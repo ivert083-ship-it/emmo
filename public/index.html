@@ -427,17 +427,21 @@
     <button class="doll-model-choice active" id="dollModelChoiceGirl" onclick="switchEmmo3DModel('pink-girl')">🎀 Pink-haired Guriya <small>1.6 MB</small></button>
     <button class="doll-model-choice" id="dollModelChoiceWoman" onclick="switchEmmo3DModel('red-haired')">🌷 Red-haired Model <small>1.4 MB</small></button>
   </div>
-  <model-viewer id="emmoOriginalGirlModel" data-model-src="https://cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4"
-    alt="Stylized Girl Character — free CC0 3D model from Mint" camera-controls auto-rotate rotation-per-second="18deg"
-    interaction-prompt="auto" loading="lazy" touch-action="pan-y" shadow-intensity="1" exposure="1.05" environment-image="neutral"
+  <model-viewer id="emmoOriginalGirlModel"
+    alt="Stylized Girl Character — free CC0 3D model from Mint" camera-controls auto-rotate rotation-per-second="12deg"
+    interaction-prompt="auto" loading="eager" reveal="auto" touch-action="pan-y" shadow-intensity="0.65" exposure="1"
     style="width:100%;height:440px;display:block;background:linear-gradient(145deg,#fff7fb,#ead7ef);border-radius:16px;">
-    <div slot="poster" class="model-viewer-poster">🌸 3D Guriya ka model load ho raha hai…</div>
+    <div slot="poster" class="model-viewer-poster">🌸 3D Guriya yahan load hogi. Neeche Load 3D button dabao.</div>
   </model-viewer>
+  <div class="doll-model-load-actions">
+    <button class="btn-luxury" type="button" onclick="loadEmmo3DModel('pink-girl')">🎀 Load Pink Guriya</button>
+    <button class="btn-glass" type="button" onclick="loadEmmo3DModel('red-haired')">🌷 Load Red-haired Model</button>
+  </div>
   <div class="doll-reference-meta">
     <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
     <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
   </div>
-  <p class="small-muted">Dono original free CC0 models hain. Finger drag se rotate aur pinch se zoom karo. Ye static models hain; editable Pakistani dresses neeche wali wardrobe mein hain. 3D dress fitting/animations baad ke update mein.</p>
+  <p class="small-muted">Upar wali full-body Guriya par 39 Pakistani outfits pehnao. Original 3D models optional hain; buttons se load karo. 3D models static hain, jabke editable wardrobe wali Guriya foran nazar aati hai.</p>
 </article>          <div class="doll-stage-card">
             <div class="doll-model-toolbar"><span class="model-status-pill">✨ Full-body Fashion Model</span><span id="dollViewLabel">Front view</span></div>
             <div class="doll-stage doll-stage-pro" id="dollStage">
