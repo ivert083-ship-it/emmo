@@ -26,9 +26,9 @@ test("PWA service worker parses and every precache asset exists", async () => {
 
 test("HTML script references resolve and no escaped newline text remains", async () => {
   const html = await read("public/index.html");
-  assert.match(html, /onclick="openModal\(\x27settingsModal\x27\)"/);
+  assert.match(html, /onclick="openModal\\(\x27settingsModal\x27\\)"/);
   assert.doesNotMatch(html, /#settingsModal\{display:none!important\}/);
-  const settings = html.slice(html.indexOf(\x27id="settingsModal"\x27), html.indexOf(\x27id="contextModal"\x27));
+  const settings = html.slice(html.indexOf("id=\\"settingsModal\\""), html.indexOf("id=\\"contextModal\\""));
   assert.match(settings, /id="modelSelect"/);
   assert.match(settings, /id="imageModelSelect"/);
   assert.equal(html.includes("\\n"), false, "HTML must not contain literal escaped newline text");
