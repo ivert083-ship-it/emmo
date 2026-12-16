@@ -589,6 +589,7 @@
         <button class="arcade-pick" data-game-select="ttt" onclick="selectArcadeGame('ttt')"><span>⭕</span><b>Tic-Tac-Toe</b><small id="tttNavBest">0 Wins</small></button>
         <button class="arcade-pick" data-game-select="ball" onclick="selectArcadeGame('ball')"><span>🏀</span><b>Ball Bounce</b><small id="ballNavBest">Best 0</small></button>
 <button class="arcade-pick" data-game-select="hidden" onclick="selectArcadeGame('hidden')"><span>🔎</span><b>Hidden Treasures</b><small id="hiddenNavBest">Find 0</small></button>
+        <button class="arcade-pick" data-game-select="memory" onclick="selectArcadeGame('memory')"><span>🧠</span><b>Memory Garden</b><small id="memoryNavBest">Best 0</small></button>
       </div>
       <div class="arcade-global-controls">
         <button id="arcadeSoundButton" class="arcade-pref-button" onclick="toggleArcadeSound()" aria-pressed="true">🔊 Sound On</button>
@@ -617,7 +618,7 @@
  <div class="hidden-object-status" id="hiddenStatus" aria-live="polite">Scene start karo aur list mein diye gaye objects dhoondo.</div>
  <div class="hidden-object-targets" id="hiddenTargetList"></div>
  <div class="hidden-object-actions">
-  <button class="btn-luxury" type="button" onclick="startHiddenObjectGame()">▶ Start / Resume</button>
+  <button class="btn-luxury" type="button" onclick="openArcadePlay('hidden',false);startHiddenObjectGame()">▶ Play / Resume</button>
   <button class="btn-glass" type="button" onclick="hintHiddenObject()">💡 Hint</button>
   <button class="btn-glass" type="button" onclick="nextHiddenScene()">Next Scene →</button>
   <button class="btn-glass" type="button" onclick="resetHiddenObjectGame()">↻ Restart</button>
@@ -707,7 +708,7 @@
           <div class="game-settings-row"><label>Difficulty<select id="memoryDifficulty" class="styled-select"><option value="easy">Easy · 4 pairs</option><option value="normal" selected>Normal · 8 pairs</option><option value="expert">Expert · 12 pairs</option></select></label><label>Theme<select id="memoryTheme" class="styled-select"><option value="garden">Garden</option><option value="sweet">Sweet Treats</option><option value="ocean">Ocean</option></select></label></div>
           <div class="memory-board" id="memoryBoard" aria-label="Memory matching cards" role="group"></div>
           <div class="game-status" id="memoryStatus" aria-live="polite">Cards flip karo aur matching pairs dhoondo!</div>
-          <div class="game-actions"><button class="btn-luxury" type="button" onclick="startMemoryGame()">▶ New Game</button><button class="btn-glass" type="button" onclick="pauseMemoryGame()">Ⅱ Pause / Resume</button><button class="btn-glass" type="button" onclick="toggleMemoryHint()">💡 Hint</button></div>
+          <div class="game-actions"><button class="btn-luxury" type="button" onclick="openArcadePlay('memory',false);startMemoryGame()">▶ Play / New Game</button><button class="btn-glass" type="button" onclick="pauseMemoryGame()">Ⅱ Pause / Resume</button><button class="btn-glass" type="button" onclick="toggleMemoryHint()">💡 Hint</button></div>
           <div class="game-hint-row"><span>Tap cards · Match all pairs</span><span id="memoryStreak">Streak ×0</span></div>
         </article>
       <div class="games-footer"><span>🏅</span><div><strong>Apni best score banao!</strong><p>Har game ka record, wins aur unlocked achievements isi device par save rehte hain.</p></div><button class="btn-glass" onclick="resetAllGameRecords()">Clear Records</button></div>
