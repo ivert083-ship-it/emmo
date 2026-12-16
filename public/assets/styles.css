@@ -1452,3 +1452,30 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
  .doll-stage-actions button,.doll-main-actions button{min-width:0;padding:10px 7px}
 }
 @media(prefers-reduced-motion:reduce){.workspace-main>.tab-panel{animation:none}.doll-asset-links a{transition:none}}
+
+
+/* Whole-app usability pass: consistent cards, media and touch targets */
+.workspace-main img,.workspace-main video,.workspace-main iframe{max-width:100%}
+.workspace-main img{height:auto}
+.workspace-main :is(p,li,small,label){overflow-wrap:anywhere}
+.workspace-main :is(input,select,textarea){max-width:100%;min-width:0}
+.workspace-main :is(.card,.panel,.feature-card,.tool-card){min-width:0}
+@media(max-width:760px){
+ .top-bar{gap:10px;align-items:center}
+ .brand-title h1{font-size:clamp(1rem,4vw,1.3rem)}
+ .brand-title p{font-size:.72rem}
+ .top-controls{gap:7px;flex-wrap:wrap;justify-content:flex-end}
+ .top-controls>.btn-glass{display:none}
+ .theme-dots{gap:5px}
+ .workspace-main :is(button,.btn-glass,.btn-luxury,.nav-tab){min-height:42px}
+ .workspace-main :is(input,select,textarea){font-size:16px}
+ .home-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .home-feature-grid{grid-template-columns:1fr}
+ .home-hero{padding:18px}
+ .home-hero-art{max-width:100%;min-width:0}
+ .home-stat{padding:12px}
+ .home-stat strong{font-size:1.35rem}
+}
