@@ -10,7 +10,7 @@ test("public paths stay inside public directory", () => {
 });
 
 test("per-IP limiter allows configured requests then blocks", () => {
-  const key = "test-ip-" + Math.random();
+  const key = "render-server-test-ip";
   const start = 1_000_000;
   assert.equal(isRateLimited(key,2,start),false);
   assert.equal(isRateLimited(key,2,start+1),false);
