@@ -43,7 +43,7 @@
     document.getElementById("dollModelChoiceWoman")?.classList.toggle("active",id==="red-haired");
     document.getElementById("dollModelChoiceRigged")?.classList.toggle("active",id==="rigged-woman");
     const clipPanel=document.getElementById("doll3DAnimationPanel");if(clipPanel)clipPanel.hidden=id!=="rigged-woman";
-    if(viewer.dataset.loadedModel===id&&viewer.getAttribute("src"))return;
+    if(viewer.dataset.loadedModel===id&&viewer.getAttribute("src")){if(id==="rigged-woman"&&viewer.model)populateEmmo3DAnimations(viewer);return;}
     status(viewer,"🌸 3D viewer tayyar ho raha hai…");
     try{
       await ensureViewer();
