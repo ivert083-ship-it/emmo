@@ -23,7 +23,7 @@
   ];
 
   const OCCASIONS = [
-    ["2027-01-06", "Shab-e-Meraj", "27 Rajab 1448 — expected"],
+    ["2027-01-05", "Shab-e-Meraj", "27 Rajab 1448 — expected"],
     ["2027-01-24", "Shab-e-Barat", "15 Sha'ban 1448 — expected"],
     ["2027-02-08", "Ramzan ka aaghaz", "1 Ramadan 1448 — expected"],
     ["2027-03-06", "Shab-e-Qadr (27th night)", "27 Ramadan 1448 — expected"],

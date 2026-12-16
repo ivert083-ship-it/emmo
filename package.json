@@ -1,13 +1,13 @@
 {
-  "name": "emmo-ahmad-ai-studio",
+  "name": "emmo-ki-pyari-duniya",
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Netlify-ready general-purpose Gemini chat and Nano Banana creative studio.",
+  "description": "Emmo ki personal family world with duas, calendar, memories and offline mini games.",
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "npx netlify-cli dev",
-    "check": "node --check public/assets/app.js && node --check public/assets/skills.js && node --check netlify/functions/chat.mjs && node --check netlify/functions/image.mjs && node --check netlify/functions/health.mjs && node --check netlify/functions/_shared/gemini.mjs && node --check netlify/functions/_shared/http.mjs",
+    "check": "node --check public/assets/app.js && node --check public/assets/skills.js && node --check public/assets/love-world.js && node --check public/assets/mini-games.js && node --check netlify/functions/chat.mjs && node --check netlify/functions/image.mjs && node --check netlify/functions/health.mjs && node --check netlify/functions/_shared/gemini.mjs && node --check netlify/functions/_shared/http.mjs",
     "test": "node --test tests/*.test.mjs"
   }
 }
