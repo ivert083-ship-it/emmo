@@ -40,7 +40,7 @@ test("the mobile layout and PWA cache include the new game and fashion features"
   assert.ok(css.includes("@media(max-width:700px)"));
   assert.ok(sw.includes("/assets/fashion-doll.js"));
   assert.ok(sw.includes("/assets/mini-games.js"));
-  assert.match(sw,/emmo-family-world-v14/);
+  assert.match(sw,/emmo-family-world-v16/);
   assert.match(pkg,/node --check public\/assets\/fashion-doll\.js/);
 });
 
@@ -57,4 +57,8 @@ test("free Mint CC0 girl models are available through a touch-enabled GLB viewer
   assert.ok(html.includes("mint.gg/free-3d-models/stylized-girl-character"));
   assert.ok(models.includes("mint.gg/free-3d-models/stylized-female-character"));
   assert.ok(models.includes("switchEmmo3DModel"));
+  assert.ok(html.includes("emmo3DFileInput"));
+  assert.ok(models.includes("window.importEmmo3DModel"));
+  assert.ok(models.includes("window.toggleEmmo3DAnimation"));
+  assert.ok(html.includes("avatars.somanyrooms.com"));
 });
