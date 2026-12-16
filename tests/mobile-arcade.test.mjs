@@ -54,7 +54,7 @@ test("each local game content pack stays below the 2MB per-game budget",async()=
 
 test("all game packs are included in the PWA cache and syntax checks",()=>{
   for(const path of ["/assets/game-packs/snake-pack.js","/assets/game-packs/ttt-pack.js","/assets/game-packs/ball-pack.js"])assert.ok(sw.includes(path));
-  assert.match(sw,/emmo-family-world-v10/);
+  assert.match(sw,/emmo-family-world-v12/);
   for(const path of ["snake-pack","ttt-pack","ball-pack"])assert.ok(pkg.includes(path+".js"));
 });
 
