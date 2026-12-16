@@ -1,4 +1,5 @@
-/* Reliable on-demand loader for the two original Mint CC0 GLB models. */
+/* On-demand 3D viewer for two original Mint CC0 GLB characters.
+   The editable fashion doll is local and stays visible if the network is unavailable. */
 (function(){
   "use strict";
   const models={
@@ -6,86 +7,50 @@
     "red-haired":{name:"Stylized Female Character",facts:"Mint Modeler · 1.4 MB · 19,162 triangles · CC0 1.0 · Static GLB",url:"https://mint.gg/free-3d-models/stylized-female-character",src:"https://cdn.mint.gg/owned-artifacts/c0e5e79b79bcb5195b1208714b651f77d74533fd27b554b35d79d1ec17f17b50",alt:"Red-haired Stylized Female Character by Mint"}
   };
   let viewerPromise=null,activeId="",loadToken=0;
-  function loadScript(url){
+  function injectViewer(url){
     return new Promise((resolve,reject)=>{
-      const script=document.createElement("script");
-      script.type="module";
-      script.src=url;
-      script.crossOrigin="anonymous";
-      const timer=setTimeout(()=>{script.remove();reject(new Error("3D viewer CDN timed out"));},12000);
+      const script=document.createElement("script");script.type="module";script.src=url;script.crossOrigin="anonymous";
+      const timer=setTimeout(()=>{script.remove();reject(new Error("Viewer CDN timeout"));},10000);
       script.onload=()=>{clearTimeout(timer);resolve();};
-      script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("3D viewer CDN failed: "+url));};
+      script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("Viewer CDN unavailable: "+url));};
       document.head.appendChild(script);
     });
   }
-  function loadViewer(){
+  function ensureViewer(){
     if(!viewerPromise){
       viewerPromise=(async()=>{
-        try{await loadScript("https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js");}
-        catch(firstError){
-          console.warn(firstError);
-          await loadScript("https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js");
-        }
+        try{await injectViewer("https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js");}
+        catch(e){console.warn(e);await injectViewer("https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js");}
         await customElements.whenDefined("model-viewer");
-      })().catch(error=>{viewerPromise=null;throw error;});
+      })().catch(e=>{viewerPromise=null;throw e;});
     }
     return viewerPromise;
   }
-  function showMessage(viewer,message){
+  function status(viewer,message){
     const poster=viewer.querySelector('[slot="poster"]');
     if(poster){poster.textContent=message;poster.style.display="grid";}
   }
   window.loadEmmo3DModel=async function(id){
     const item=models[id],viewer=document.getElementById("emmoOriginalGirlModel");
     if(!item||!viewer)return;
-    activeId=id;
-    const token=++loadToken;
+    activeId=id;const token=++loadToken;
     const name=document.getElementById("doll3DModelName"),facts=document.getElementById("doll3DModelFacts"),source=document.getElementById("doll3DModelSource");
-    if(name)name.textContent=item.name;
-    if(facts)facts.textContent=item.facts;
-    if(source)source.href=item.url;
+    if(name)name.textContent=item.name;if(facts)facts.textContent=item.facts;if(source)source.href=item.url;
     document.getElementById("dollModelChoiceGirl")?.classList.toggle("active",id==="pink-girl");
     document.getElementById("dollModelChoiceWoman")?.classList.toggle("active",id==="red-haired");
-    if(viewer.dataset.loadedModel===id&&viewer.hasAttribute("src"))return;
-    showMessage(viewer,"🌸 3D Guriya load ho rahi hai…");
+    if(viewer.dataset.loadedModel===id&&viewer.getAttribute("src"))return;
+    status(viewer,"🌸 3D viewer tayyar ho raha hai…");
     try{
-      await loadViewer();
+      await ensureViewer();
       if(token!==loadToken||activeId!==id)return;
-      viewer.addEventListener("load",function onLoad(){
-        viewer.removeEventListener("error",onError);
-        const poster=viewer.querySelector('[slot="poster"]');
-        if(poster)poster.style.display="none";
-      },{once:true});
-      function onError(){
-        viewer.removeEventListener("load",onLoad);
-        showMessage(viewer,"Model download nahi hua. Dobara try karo ya doosri Guriya select karo.");
-        viewer.dataset.loadedModel="";
-      }
-      viewer.addEventListener("error",onError,{once:true});
-      viewer.removeAttribute("src");
-      viewer.src=item.src;
-      viewer.alt=item.alt;
-      viewer.dataset.loadedModel=id;
-      viewer.setAttribute("loading","eager");
-      viewer.setAttribute("reveal","auto");
+      viewer.addEventListener("error",function(){if(token===loadToken){viewer.dataset.loadedModel="";status(viewer,"Model network se load nahi hua. Dobara Load button dabao; upar wali fashion Guriya aur wardrobe ready hain.");}},{once:true});
+      viewer.addEventListener("load",function(){if(token===loadToken){const p=viewer.querySelector('[slot="poster"]');if(p)p.style.display="none";}},{once:true});
+      viewer.removeAttribute("src");viewer.src=item.src;viewer.alt=item.alt;viewer.dataset.loadedModel=id;
+      viewer.setAttribute("loading","eager");viewer.setAttribute("reveal","auto");
     }catch(error){
-      console.error("Guriya 3D loader error:",error);
-      showMessage(viewer,"3D viewer load nahi ho saka. Page refresh karke dobara try karo.");
+      console.error("3D viewer could not start:",error);
+      status(viewer,"3D viewer CDN nahi mila. Internet check karke Load button dobara dabao. Fashion Guriya iske upar ready hai.");
     }
   };
-  window.switchEmmo3DModel=function(id){window.loadEmmo3DModel(id);};
-  document.addEventListener("DOMContentLoaded",function(){
-    const viewer=document.getElementById("emmoOriginalGirlModel");
-    if(!viewer)return;
-    viewer.setAttribute("loading","eager");
-    if("IntersectionObserver" in window){
-      const observer=new IntersectionObserver(entries=>{
-        if(entries.some(entry=>entry.isIntersecting)){
-          observer.disconnect();
-          window.loadEmmo3DModel("pink-girl");
-        }
-      },{rootMargin:"250px 0px"});
-      observer.observe(viewer);
-    }else window.loadEmmo3DModel("pink-girl");
-  });
+  window.switchEmmo3DModel=window.loadEmmo3DModel;
 })();
