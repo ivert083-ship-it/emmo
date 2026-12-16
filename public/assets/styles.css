@@ -1166,7 +1166,8 @@ button, input, textarea, select { font: inherit; }
 
 /* FULL-BODY FASHION DOLL + FITTED OUTFIT WARDROBE */
 .doll-workspace{display:grid;grid-template-columns:minmax(310px,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
-.doll-model-column,.doll-wardrobe-column{display:grid;gap:13px;min-width:0}.doll-stage-card,.doll-panel{padding:15px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-glow)}
+.doll-model-column,.doll-wardrobe-column{display:grid;gap:13px;min-width:0}
+.doll-model-column>.doll-stage-card:not(.doll-original-model-card){order:1}.doll-model-column>.doll-original-model-card{order:2}.doll-stage-card,.doll-panel{padding:15px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-glow)}
 .doll-model-toolbar,.doll-model-status,.doll-panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.doll-model-toolbar{font-size:.7rem;color:var(--text-muted);margin-bottom:10px}
 .model-status-pill{padding:6px 9px;border:1px solid var(--border);border-radius:99px;color:var(--accent);font-weight:800}
 .doll-stage-pro{position:relative;min-height:640px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 30%,#fff5fb,#f4d8e9 56%,#e8bfd9);color:#62405b}
@@ -1355,3 +1356,6 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){.arcade-play-overlay,.arcade-play-dock button{transition:none!important}}
 #snakeCanvas,#ballCanvas{touch-action:none!important;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
 #tttBoard button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* Guriya studio: local wearable doll first; external GLBs optional. */
+.doll-original-model-card model-viewer{min-height:340px;contain:layout paint}.doll-original-model-card .model-viewer-poster{min-height:300px;display:grid;place-items:center;text-align:center;padding:20px;color:#694765;font-weight:800;background:radial-gradient(circle at 50% 35%,#fff,#f3dff0 72%)}.doll-model-load-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.doll-model-load-actions button{flex:1;min-width:130px}@media(max-width:700px){.doll-stage-pro{min-height:560px}.fashion-doll-svg{height:min(570px,72vh)}.doll-outfit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.outfit-preview{height:125px}}
