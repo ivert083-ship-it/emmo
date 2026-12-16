@@ -159,3 +159,10 @@ Netlify deployment remains supported independently through `netlify.toml`; the R
 - **Conversation style:** the chat system prompt mirrors the user's language and conversational rhythm, varies phrasing, and offers automatic, detailed and long response depth. Live AI still requires a working backend and configured Gemini API key.
 
 Third-party source links and licences: [2048 (MIT)](https://github.com/gabrielecirulli/2048), [miniPaint (MIT)](https://github.com/viliusle/miniPaint), [Phaser (MIT)](https://github.com/phaserjs/phaser).
+
+
+## Islamic Companion, Painting Studio and Open Games
+
+- **Islamic Companion:** the local personal-dua composer has 200,000 combinations (20 openings × 20 needs × 25 focus topics × 20 endings). It now adds a longer supportive paragraph to each generated personal dua. Generated wording is clearly labelled as personal wording and is not presented as Qur'an or Hadith text; verified Qur'anic duas remain in the separate Duaen section.
+- **Painting Studio:** bundles [Paint Engine](https://github.com/alexandrewillame/paint-engine) v1.0.2 locally under `public/assets/vendor/`. It is MIT licensed; the original license is retained in `public/assets/vendor/PAINT-ENGINE-LICENSE.txt`. Drawing, undo, splatter and PNG export work locally without sending artwork to a server.
+- **Open-source games:** the 2048 game is bundled locally under `public/free-games/2048/` with its MIT license. EMMO's own offline Arcade also includes Snake, Tic-Tac-Toe, Ball Bounce, Memory Garden and Hidden Treasures. The app's service worker caches the game files for offline play.
