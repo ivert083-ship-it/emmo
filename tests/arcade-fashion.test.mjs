@@ -2,11 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read=(path)=>readFile(new URL(path,import.meta.url),"utf8");
-const [html,games,doll,models,css,sw,pkg]=await Promise.all([
+const [html,games,doll,models,app,css,sw,pkg]=await Promise.all([
   read("../public/index.html"),
   read("../public/assets/mini-games.js"),
   read("../public/assets/fashion-doll.js"),
   read("../public/assets/doll-models.js"),
+  read("../public/assets/app.js"),
   read("../public/assets/styles.css"),
   read("../public/sw.js"),
   read("../package.json")
@@ -48,6 +49,9 @@ test("free Mint CC0 girl models are available through a touch-enabled GLB viewer
   assert.ok(html.includes("cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4"));
   assert.ok(models.includes("cdn.mint.gg/owned-artifacts/c0e5e79b79bcb5195b1208714b651f77d74533fd27b554b35d79d1ec17f17b50"));
   assert.ok(html.includes("camera-controls"));
+  assert.ok(html.includes("Load Pink Guriya"));
+  assert.ok(app.includes('tabId === "dollTab"'),"Opening Guriya tab should trigger model loading");
+  assert.ok(css.includes(".doll-model-column>.doll-stage-card:not(.doll-original-model-card){order:1}"),"Wearable doll must appear before external 3D preview");
   assert.ok(html.includes('touch-action="pan-y"'));
   assert.ok(html.includes("CC0 1.0"));
   assert.ok(html.includes("mint.gg/free-3d-models/stylized-girl-character"));
