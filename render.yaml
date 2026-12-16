@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: emmo-family-world
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev && npm run check && npm test
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY_BACKUP
+        sync: false
