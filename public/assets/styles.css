@@ -1479,3 +1479,13 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
  .home-stat{padding:12px}
  .home-stat strong{font-size:1.35rem}
 }
+
+/* Expanded 2,050+ look wardrobe — mobile-first catalogue controls */
+.doll-wardrobe-count{font-size:.82rem;color:var(--text-muted);font-weight:700;margin:10px 0}
+.doll-wardrobe-pagination{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px}
+.doll-wardrobe-pagination span{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.doll-wardrobe-pagination button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.doll-outfit-card{min-width:0}
+.doll-outfit-pick{touch-action:manipulation}
+.doll-outfit-pick small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:560px){.doll-wardrobe-pagination button{min-height:44px;flex:1}.doll-wardrobe-pagination{gap:8px}.doll-outfit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
