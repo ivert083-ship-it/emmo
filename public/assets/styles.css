@@ -1395,3 +1395,9 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 .doll-outfit-card{transition:transform .18s ease,box-shadow .18s ease}
 .doll-outfit-card:active{transform:scale(.985)}
 @media(prefers-reduced-motion:reduce){.doll-outfit-card{transition:none}}
+
+/* Local 3D model import */
+.doll-import-panel{margin-top:14px;padding:14px;border:1px solid rgba(191,126,168,.3);border-radius:16px;background:rgba(255,255,255,.72)}
+.doll-file-label{display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
+.doll-file-label input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.doll-creator-link{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none;padding:10px 14px;border-radius:12px}
