@@ -30,3 +30,9 @@ Free sources researched for future original assets:
 - Snake uses captured pointer swipes, not only touchstart/touchend.
 - Ball supports captured pointer drag and held Left/Right buttons.
 - Games pause when the app is backgrounded.
+
+## December 16, 2026 — Guriya studio reliability update
+
+- The editable full-body SVG fashion doll is promoted above the optional external GLB viewer. It renders locally and keeps all 39 outfit designs available if a third-party model CDN is blocked.
+- The 3D GLB viewer now loads when the Guriya tab opens, with explicit retry buttons for both CC0 models and a fallback CDN.
+- The two Mint models are static characters, not rigged clothing mannequins. Do not claim the SVG wardrobe is physically fitted to their meshes.
