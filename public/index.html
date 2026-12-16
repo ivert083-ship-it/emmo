@@ -38,6 +38,7 @@
           <button class="theme-dot" style="background:linear-gradient(135deg,#fdf7f4,#e11d48);" onclick="setTheme('theme-ivory', this)" title="Pearl"></button>
         </div>
         <button class="btn-glass" onclick="goToStudioTab('loveNotesTab')">💌 Ahmad ka Paigham</button>
+        <button class="btn-glass" onclick="openModal('settingsModal')">⚙️ AI Settings</button>
       </div>
     </header>
 
@@ -149,15 +150,6 @@
             <div class="dua-trans">
               <strong>Ahmad Bhai Ki Dua:</strong> Allah meri pyari behan <strong>Imama (Emmo)</strong> ko hamesha khush, kamyab aur har buri nazar se mehfooz rakhe. Ameen! 🤲✨
             </div>
-          </div>
-
-          <div class="model-select-box technical-option" hidden>
-            <label>⚡ Fast Text Model</label>
-            <select id="modelSelect" class="styled-select" onchange="saveSelectedModel()">
-              <option value="gemini-3.5-flash-lite" selected>⚡ AI 3.5 Flash-Lite (Recommended)</option>
-              <option value="gemini-3.1-flash-lite">🌿 AI 3.1 Flash-Lite (Backup)</option>
-              <option value="gemini-3.8-flash">🚀 AI 3.8 Flash (Stronger Backup)</option>
-            </select>
           </div>
 
           <div class="model-select-box">
@@ -821,6 +813,14 @@
         </div>
 
         <div class="model-select-box">
+          <label>⚡ Text AI Model</label>
+          <select id="modelSelect" class="styled-select" onchange="saveSelectedModel()">
+            <option value="gemini-3.5-flash-lite" selected>⚡ AI 3.5 Flash-Lite (Recommended)</option>
+            <option value="gemini-3.1-flash-lite">🌿 AI 3.1 Flash-Lite (Backup)</option>
+            <option value="gemini-3.8-flash">🚀 AI 3.8 Flash (Stronger Backup)</option>
+          </select>
+        </div>
+        <div class="model-select-box">
           <label>🍌 Image Generation Model</label>
           <select id="imageModelSelect" class="styled-select" onchange="saveSelectedImageModel()">
             <option value="gemini-3.1-flash-lite-image" selected>⚡ AI Tasveer 2 Lite — fastest / lowest cost</option>
@@ -913,6 +913,6 @@
   <script src="/assets/app.js" defer></script>
   <script src="/assets/app-tools.js" defer></script>
 <!-- model-viewer is dynamically imported when the Guriya 3D preview becomes visible. -->
-<style>#settingsModal{display:none!important}.technical-option{display:none!important}</style>
+
 </body>
 </html>
