@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v31";
+const CACHE_NAME = "emmo-family-world-v32";
 const SHELL = [
   "/",
   "/index.html",
