@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v26";
+const CACHE_NAME = "emmo-family-world-v27";
 const SHELL = [
   "/",
   "/index.html",
@@ -6,6 +6,8 @@ const SHELL = [
   "/assets/gallery-data.js",
   "/assets/skills.js",
   "/assets/response-library.js",
+  "/assets/islamic-companion.js",
+  "/assets/painting-studio.js",
   "/assets/love-world.js",
   "/assets/game-packs/snake-pack.js",
   "/assets/game-packs/ttt-pack.js",
