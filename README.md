@@ -166,3 +166,15 @@ Third-party source links and licences: [2048 (MIT)](https://github.com/gabrielec
 - **Islamic Companion:** the local personal-dua composer has 200,000 combinations (20 openings × 20 needs × 25 focus topics × 20 endings). It now adds a longer supportive paragraph to each generated personal dua. Generated wording is clearly labelled as personal wording and is not presented as Qur'an or Hadith text; verified Qur'anic duas remain in the separate Duaen section.
 - **Painting Studio:** bundles [Paint Engine](https://github.com/alexandrewillame/paint-engine) v1.0.2 locally under `public/assets/vendor/`. It is MIT licensed; the original license is retained in `public/assets/vendor/PAINT-ENGINE-LICENSE.txt`. Drawing, undo, splatter and PNG export work locally without sending artwork to a server.
 - **Open-source games:** the 2048 game is bundled locally under `public/free-games/2048/` with its MIT license. EMMO's own offline Arcade also includes Snake, Tic-Tac-Toe, Ball Bounce, Memory Garden and Hidden Treasures. The app's service worker caches the game files for offline play.
+
+
+## HD Arcade Collection
+
+EMMO now includes four original, self-contained HD canvas games in `public/assets/hd-arcade.js`:
+
+- **Neon Breakout** — paddle-and-brick arcade game with glow effects, levels and lives.
+- **Star Defender** — touch-steered space shooter with waves, particles and score progression.
+- **Neon Rush** — lane-based endless traffic dodger with collectible coins and increasing speed.
+- **Bubble Pop** — timed reflex game with combos and local best scores.
+
+The HD arcade is built in-house with Canvas 2D; it does not require a game CDN, account, API key or third-party game assets. It includes responsive high-DPI rendering (capped at 2× for mobile performance), touch and keyboard controls, pause/resume, restart, sound preference, reduced background activity when the tab is hidden, and device-local best scores. The app service worker caches the module for offline play. Difficulty and sound preferences are saved locally.
