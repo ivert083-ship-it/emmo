@@ -7,10 +7,12 @@
     "red-haired":{name:"Stylized Female Character",facts:"Mint Modeler · 1.4 MB · 19,162 triangles · CC0 1.0 · Static GLB",url:"https://mint.gg/free-3d-models/stylized-female-character",src:"https://cdn.mint.gg/owned-artifacts/c0e5e79b79bcb5195b1208714b651f77d74533fd27b554b35d79d1ec17f17b50",alt:"Red-haired Stylized Female Character by Mint"}
   };
   let viewerPromise=null,activeId="",loadToken=0;
+  const CDN_TIMEOUT=18000;
+  window.applyEmmo3DPalette=function(hex){const viewer=document.getElementById("emmoOriginalGirlModel");let count=0;if(viewer&&viewer.model&&viewer.model.materials){for(const material of viewer.model.materials){const n=(material.name||"").toLowerCase();if(/cloth|dress|shirt|skirt|pants|top|outfit|garment|shoe|boot|fabric|accessor/.test(n)){try{material.pbrMetallicRoughness.setBaseColorFactor(hex);count++;}catch(_){}}}}const note=document.getElementById("doll3DPaletteStatus");if(note)note.textContent=count?("Updated "+count+" named clothing/accessory materials."):"This static GLB does not expose separately named clothing materials. Use the editable fashion doll below for outfit silhouettes.";};
   function injectViewer(url){
     return new Promise((resolve,reject)=>{
       const script=document.createElement("script");script.type="module";script.src=url;script.crossOrigin="anonymous";
-      const timer=setTimeout(()=>{script.remove();reject(new Error("Viewer CDN timeout"));},10000);
+      const timer=setTimeout(()=>{script.remove();reject(new Error("Viewer CDN timeout"));},CDN_TIMEOUT);
       script.onload=()=>{clearTimeout(timer);resolve();};
       script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("Viewer CDN unavailable: "+url));};
       document.head.appendChild(script);
