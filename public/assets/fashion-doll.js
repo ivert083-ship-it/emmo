@@ -102,11 +102,31 @@
     ["Blush","#d98da4","#fff0e4"],["Aubergine","#512b53","#d8b8a0"],["Pearl","#e8dfd2","#b88c55"],
     ["Teal","#187d83","#f3d7a0"]
   ];
-  const EXTRA_OUTFITS = DESIGNER_STYLES.flatMap((style,si)=>DESIGNER_COLOURS.map((colour,ci)=>({
-    id:"designer-"+si+"-"+ci,name:colour[0]+" "+style[0],category:style[1],cut:style[2],
-    color:colour[1],accent:colour[2],print:style[3],dup:style[4],wide:style[5],detail:style[6]
-  })));
-  OUTFITS.push(...EXTRA_OUTFITS);
+  // 12 Pakistani silhouettes x 40 colourways x 4 motif treatments = 1,920 generated looks.
+  const EXTRA_COLOURS = [
+    ["Ice Blue","#d9efff","#477b9c"],["Dusty Mauve","#a97891","#f2dce8"],["Peacock","#075b66","#e4c17a"],["Saffron","#e5a52d","#743d26"],
+    ["Forest","#1f563d","#e7d1a0"],["Rose Gold","#bd817b","#f8e2d2"],["Onyx","#20232d","#d7b879"],["Pearl Pink","#f1c8d2","#9d6476"],
+    ["Lilac Mist","#d8c7ee","#735d96"],["Coral Reef","#f07e70","#fff0d8"],["Denim","#3e6592","#d8e7f4"],["Pistachio","#c8dca7","#597343"],
+    ["Cinnamon","#9b563b","#f0d2ad"],["Ocean","#176b87","#d8e8ef"],["Plum Wine","#63284f","#e4bfd0"],["Lemon","#f3df78","#8a6b24"],
+    ["Sand","#c8b08c","#fff1d8"],["Berry","#a52a64","#f4c8df"],["Sage","#91a98e","#e9eee0"],["Midnight","#20294d","#d5c5a0"],
+    ["Copper Rose","#b96e5e","#f2d2b6"],["Glacier","#b8dce8","#4b7f8a"],["Mango","#efad45","#8c4c25"],["Jade","#25836b","#f0dfad"],
+    ["Orchid","#a65db5","#f1d6ed"],["Stone","#85858a","#f1e8df"],["Crimson","#a91f3d","#f6d18a"],["Lavender Grey","#aaa4c5","#f3edf7"],
+    ["Cocoa","#76513f","#f1d7bf"],["Aqua Pearl","#8dd4cf","#286d76"],["Rosewood","#7f3e50","#e6c1bb"],["Apricot","#f4b28b","#915b43"],
+    ["Royal Purple","#583b8c","#e7d0a0"]
+  ];
+  const ALL_COLOURS = DESIGNER_COLOURS.concat(EXTRA_COLOURS);
+  const MOTIF_VARIANTS = [["Classic Floral","floral"],["Geometric Heritage","geometric"],["Royal Embroidery","royal"],["Minimal Luxe","minimal"]];
+  const EXTRA_OUTFITS = DESIGNER_STYLES.flatMap((style,si)=>ALL_COLOURS.flatMap((colour,ci)=>MOTIF_VARIANTS.map((motif,mi)=>({
+    id:"couture-"+si+"-"+ci+"-"+mi,name:colour[0]+" "+style[0]+" · "+motif[0],category:style[1],cut:style[2],
+    color:colour[1],accent:colour[2],print:motif[1],dup:style[4],wide:style[5],detail:style[6]+" "+motif[0]+" finish."
+  }))));
+  const BASE_LAYER_OUTFITS = [
+    ["Cotton Full-Cover Base Set","#e9dfce","#a78b62"],["Long-Sleeve Inner Top & Leggings","#34313b","#c9a4b5"],
+    ["Winter Thermal Layer Set","#9ba4b2","#f1f3f7"],["Soft Modal Base Co-ord","#d9a0ad","#fff0e4"],
+    ["Everyday Modest Inner Suit","#287c65","#c5e8d7"],["Seamless Full-Cover Layer","#8bbde5","#e6f5ff"],
+    ["Ivory Cotton Slip & Trousers","#e9dfce","#d8bd91"],["Pista Lounge Base Set","#9ab8a0","#edf5e6"]
+  ].map((x,i)=>({id:"base-layer-"+i,name:x[0],category:"Base Layers",cut:"coord",color:x[1],accent:x[2],print:"minimal",dup:false,wide:false,detail:"Opaque, modest full-coverage layer designed to sit under everyday outfits."}));
+  OUTFITS.push(...EXTRA_OUTFITS,...BASE_LAYER_OUTFITS);
 
   const WEB_REFERENCES = [
     {title:"Blue embroidered shalwar kameez",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/elegant-fashion-model-in-traditional-pakistani-outfit-31323178/",image:"https://images.pexels.com/photos/31323178/pexels-photo-31323178.jpeg?auto=compress&cs=tinysrgb&w=640"},
@@ -176,6 +196,8 @@
   let currentColor = localStorage.getItem("emmo_doll_color") || "";
   let currentPose = "still";
   let currentView = "front";
+  let wardrobePage = 0;
+  const WARDROBE_PAGE_SIZE = 48;
   let favorites = readStore("emmo_doll_favorites", []);
   let savedLooks = readStore("emmo_doll_saved_looks", []);
 
@@ -205,7 +227,12 @@
     const query=($("dollSearch")?.value||"").trim().toLowerCase();
     const category=$("dollCategory")?.value||"";
     const filtered=OUTFITS.filter(item=>(!category||(category==="Favourites"?favorites.includes(item.id):item.category===category))&&(!query||(item.name+" "+item.category+" "+item.detail).toLowerCase().includes(query)));
-    root.innerHTML=filtered.map(item=>{
+    const totalPages=Math.max(1,Math.ceil(filtered.length/WARDROBE_PAGE_SIZE));
+    wardrobePage=Math.max(0,Math.min(wardrobePage,totalPages-1));
+    const visible=filtered.slice(wardrobePage*WARDROBE_PAGE_SIZE,(wardrobePage+1)*WARDROBE_PAGE_SIZE);
+    const count=$("dollWardrobeCount");if(count)count.textContent=filtered.length.toLocaleString()+" looks · page "+(wardrobePage+1)+" of "+totalPages;
+    const pager=$("dollWardrobePagination");if(pager)pager.innerHTML='<button type="button" class="btn-glass" '+(wardrobePage===0?"disabled":"")+' onclick="changeDollWardrobePage(-1)">← Previous</button><span>'+(wardrobePage+1)+" / "+totalPages+'</span><button type="button" class="btn-glass" '+(wardrobePage>=totalPages-1?"disabled":"")+' onclick="changeDollWardrobePage(1)">Next →</button>';
+    root.innerHTML=visible.map(item=>{
       const selected=item.id===currentId?" selected":"";
       const fav=favorites.includes(item.id);
       const color=item.color,shape=SHAPES[item.cut]||SHAPES.straight;
@@ -268,7 +295,8 @@
     localStorage.setItem("emmo_doll_color",value);
     renderFigure();
   };
-  window.filterDollWardrobe=function(){renderOutfitCards();};
+  window.filterDollWardrobe=function(){wardrobePage=0;renderOutfitCards();};
+  window.changeDollWardrobePage=function(delta){wardrobePage+=Number(delta)||0;renderOutfitCards();$("dollOutfitGrid")?.scrollIntoView({behavior:"smooth",block:"start"});};
   window.toggleDollFavourite=function(id){
     favorites=favorites.includes(id)?favorites.filter(x=>x!==id):favorites.concat(id);
     writeStore("emmo_doll_favorites",favorites);
@@ -355,7 +383,7 @@
   };
   document.addEventListener("DOMContentLoaded",function(){
     const category=$("dollCategory");
-    if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+    if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter","Base Layers"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
 
     const beautyAnchor=document.querySelector(".doll-colour-panel");
     if(beautyAnchor&&!document.getElementById("dollBeautyPanel")){
@@ -366,7 +394,7 @@
     setDollBeauty();setDollAccessories();
     renderReferenceGallery();
     const extraPalette=$("dollPaletteExtra");
-    if(extraPalette)extraPalette.innerHTML=PALETTE.slice(10).map(c=>'<button type="button" style="--swatch:'+c.value+'" onclick="setDollPalette(\''+c.name+'\')" aria-label="'+c.name+'" title="'+c.name+'"></button>').join("");
+    if(extraPalette)extraPalette.innerHTML=PALETTE.slice(10).concat(EXTRA_COLOURS.map(c=>({name:c[0],value:c[1],accent:c[2]}))).map(c=>'<button type="button" style="--swatch:'+c.value+'" onclick="setDollPalette(\''+c.name+'\')" aria-label="'+c.name+'" title="'+c.name+'"></button>').join("");
     renderFigure();
     renderSavedLooks();
     setDollPose("still");
