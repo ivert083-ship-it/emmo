@@ -91,3 +91,22 @@ test("game guides and model viewer are included",()=>{
 
 
 test("Memory Garden is wired into arcade, offline cache and syntax checks",async()=>{const [html,game,pack,sw,pkg]=await Promise.all([read("../public/index.html"),read("../public/assets/memory-game.js"),read("../public/assets/game-packs/memory-pack.js"),read("../public/sw.js"),read("../package.json")]);assert.match(html,/memoryGameCard/);assert.match(html,/memory-game.js/);assert.match(game,/startMemoryGame/);assert.match(game,/toggleMemoryHint/);assert.match(pack,/themes/);assert.match(sw,/memory-game.js/);assert.match(pkg,/node --check public\/assets\/memory-game.js/);});
+
+
+test("HD Arcade ships four original canvas games with touch controls and offline caching",async()=>{
+ const [html,hd,css,sw,pkg]=await Promise.all([
+  read("../public/index.html"),read("../public/assets/hd-arcade.js"),read("../public/assets/styles.css"),read("../public/sw.js"),read("../package.json")
+ ]);
+ for(const id of ["breakout","space","racer","bubble"])assert.ok(hd.includes('id:"'+id+'"'));
+ assert.match(hd,/devicePixelRatio/);
+ assert.match(hd,/requestAnimationFrame/);
+ assert.match(hd,/pointerdown/);
+ assert.match(hd,/visibilitychange/);
+ assert.match(hd,/localStorage/);
+ assert.match(html,/hd-arcade\.js/);
+ assert.match(css,/\.hd-arcade-overlay\.is-open/);
+ assert.match(css,/safe-area-inset-bottom/);
+ assert.match(sw,/\/assets\/hd-arcade\.js/);
+ assert.match(sw,/emmo-family-world-v30/);
+ assert.match(pkg,/node --check public\/assets\/hd-arcade\.js/);
+});
