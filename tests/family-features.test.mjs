@@ -47,3 +47,6 @@ test("service worker caches the new local feature scripts", () => {
   assert.ok(sw.includes("/assets/mini-games.js"));
   assert.match(sw, /emmo-family-world/);
 });
+
+
+test("VIP app tools are mobile-ready, offline-cached and expose safe settings backup",async()=>{const [html,tools,css,sw,pkg]=await Promise.all([read("../public/index.html"),read("../public/assets/app-tools.js"),read("../public/assets/styles.css"),read("../public/sw.js"),read("../package.json")]);assert.match(html,/vip-control-center/);assert.match(html,/emmoBackupInput/);assert.match(tools,/exportEmmoBackup/);assert.match(tools,/importEmmoBackup/);assert.match(tools,/startsWith\("emmo_"\)/);assert.match(css,/\.vip-control-actions/);assert.match(sw,/app-tools.js/);assert.match(pkg,/node --check public\/assets\/app-tools.js/);});
