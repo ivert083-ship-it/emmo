@@ -437,6 +437,7 @@
   <div class="doll-model-choices">
     <button class="doll-model-choice active" id="dollModelChoiceGirl" onclick="switchEmmo3DModel('pink-girl')">🎀 Pink-haired Guriya <small>1.6 MB</small></button>
     <button class="doll-model-choice" id="dollModelChoiceWoman" onclick="switchEmmo3DModel('red-haired')">🌷 Red-haired Model <small>1.4 MB</small></button>
+    <button class="doll-model-choice" id="dollModelChoiceRigged" onclick="switchEmmo3DModel('rigged-woman')">💃 Rigged Fashion Doll <small>12 MB · animated</small></button>
   </div>
   <model-viewer id="emmoOriginalGirlModel"
     alt="Stylized Girl Character — free CC0 3D model from Mint" camera-controls auto-rotate rotation-per-second="12deg"
@@ -456,6 +457,9 @@
     <button class="btn-luxury" type="button" onclick="loadEmmo3DModel('pink-girl')">🎀 Load Pink Guriya</button>
     <button class="btn-glass" type="button" onclick="loadEmmo3DModel('red-haired')">🌷 Load Red-haired Model</button>
   </div>
+  <div class="doll-model-load-actions" id="doll3DAnimationPanel" hidden>
+    <label class="doll-3d-palette-label">Animation<select id="doll3DAnimationSelect" class="styled-select" onchange="playEmmo3DClip(this.value)"><option value="0">Walk</option></select></label>
+  </div>
   <div class="doll-panel doll-import-panel">
     <div class="doll-panel-title"><h3>🧵 Apna Rigged 3D Model</h3><span>GLB / glTF import</span></div>
     <p class="small-muted">3D creator se export ki hui .glb ya .gltf file select karo. Model browser mein hi rahega, server par upload nahi hota. Rigged model mein animation clips hon to play bhi kar sakte ho.</p>
@@ -471,7 +475,7 @@
     <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
     <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
   </div>
-  <p class="small-muted">Upar wali full-body Guriya par 39 Pakistani outfits pehnao. Original 3D models optional hain; buttons se load karo. 3D models static hain, jabke editable wardrobe wali Guriya foran nazar aati hai.</p>
+  <p class="small-muted">Teen 3D models available hain: do stylized static models aur ek real humanoid rigged model jisme Walk/Run animation clips hain. Pakistani SVG wardrobe abhi editable 2D dress-up hai; rigged 3D clothes ko same skeleton par fit karna alag asset-fitting step hai.</p>
 </article>          <div class="doll-stage-card">
             <div class="doll-model-toolbar"><span class="model-status-pill">✨ Full-body Fashion Model</span><span id="dollViewLabel">Front view</span></div>
             <div class="doll-stage doll-stage-pro" id="dollStage">
@@ -554,6 +558,11 @@
         </div>
 
         <div class="doll-wardrobe-column">
+          <div class="doll-panel doll-asset-library">
+            <div class="doll-panel-title"><h3>🧵 Free 3D Wardrobe Library</h3><span>CC0 assets</span></div>
+            <p class="small-muted">Free GLB dresses, shoes aur accessories. Ye standalone 3D meshes hain; har item automatically rigged clothing nahi hota.</p>
+            <div class="doll-asset-links"><a href="https://mint.gg/free-3d-models/collection/dresses" target="_blank" rel="noopener noreferrer">👗 22 free dresses &amp; gowns ↗</a><a href="https://mint.gg/free-3d-models/collection/clothing-shoes-and-wearables" target="_blank" rel="noopener noreferrer">👠 131 clothes &amp; wearables ↗</a><a href="https://grab3d.com/models/characters/woman-base-character/" target="_blank" rel="noopener noreferrer">💃 Rigged woman base model ↗</a><a href="https://avatars.somanyrooms.com/" target="_blank" rel="noopener noreferrer">🪡 Rigged clothing creator ↗</a></div>
+          </div>
           <div class="doll-panel">
             <div class="doll-panel-title"><h3>🌸 Internet se dress ideas</h3><span>Photo kholo, style dekho</span></div>
             <div id="dollReferenceGrid" class="doll-reference-grid"></div>
