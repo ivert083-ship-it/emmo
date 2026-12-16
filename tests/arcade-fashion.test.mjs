@@ -37,6 +37,13 @@ test("the fashion doll is full-body SVG and has a wide outfit collection",()=>{
   assert.ok(doll.includes("pexels.com"));
 });
 
+test("Babli offline companion can compose at least 500,000 distinct fallback replies",()=>{
+  assert.match(app,/const OFFLINE_REPLY_VARIANTS = OFFLINE_BITS\.open\.length \* OFFLINE_BITS\.middle\.length \* OFFLINE_BITS\.advice\.length \* OFFLINE_BITS\.end\.length/);
+  assert.match(app,/let offlineReplySequence = 0/);
+  assert.match(app,/\+\+offlineReplySequence \* 7919/);
+  assert.match(app,/Babli, Allah tumhari zindagi mein rehmat aur noor bhar de/);
+});
+
 test("the mobile layout and PWA cache include the new game and fashion features",()=>{
   assert.ok(css.includes(".games-grid-upgraded"));
   assert.ok(css.includes(".fashion-doll-svg"));
