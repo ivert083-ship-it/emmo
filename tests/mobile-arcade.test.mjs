@@ -88,3 +88,6 @@ test("game guides and model viewer are included",()=>{
   assert.ok(html.includes('id="emmoOriginalGirlModel"'));
   assert.ok(html.includes("model-viewer"));
 });
+
+
+test("Memory Garden is wired into arcade, offline cache and syntax checks",async()=>{const [html,game,pack,sw,pkg]=await Promise.all([read("../public/index.html"),read("../public/assets/memory-game.js"),read("../public/assets/game-packs/memory-pack.js"),read("../public/sw.js"),read("../package.json")]);assert.match(html,/memoryGameCard/);assert.match(html,/memory-game.js/);assert.match(game,/startMemoryGame/);assert.match(game,/toggleMemoryHint/);assert.match(pack,/themes/);assert.match(sw,/memory-game.js/);assert.match(pkg,/node --check public\/assets\/memory-game.js/);});
