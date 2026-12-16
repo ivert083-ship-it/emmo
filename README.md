@@ -117,3 +117,7 @@ Scores, favourites and saved looks remain on the current browser/device only.
 - A local game-guide file provides objectives, controls, strategies, stages and researched free asset-source references for all three games.
 - Guriya includes two Mint original CC0 GLB previews: a 1.6 MB pink-haired stylized girl and a 1.4 MB red-haired stylized female. Both are static; clothing/rig animations are not implied. The editable SVG outfit wardrobe remains available.
 - See docs/ARCADE_AND_MODEL_SOURCES.md for licences and sources.
+
+## Hidden Treasures mini-game
+
+Emmo now includes an original, offline-friendly hidden-object Canvas game with five scenes, object lists, hint rings, a timer, points and a locally saved best score. It is original game code and does not bundle third-party scene artwork. Research references: [Whimsy Hollow](https://github.com/sonnymay/whimsy-hollow) (MIT game project, 59 hand-painted scenes; use its license notices if any code/assets are later incorporated) and [HumanForge](https://github.com/abdulrehman043/humanforge) (MIT code; CC0 human assets, separate 2D Forge2D avatar system). HiddenIndexEngine was not imported because its current code license is PolyForm Noncommercial and its asset catalogue is CC BY-NC.
