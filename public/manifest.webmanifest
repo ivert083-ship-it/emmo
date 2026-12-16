@@ -1,13 +1,44 @@
 {
   "name": "Emmo Ki Pyari Duniya",
   "short_name": "Emmo Studio",
-  "description": "AI chat, image studio, photo editor and dua library.",
+  "description": "A mobile-first family PWA with AI chat, image studio, duas, memories, fashion doll and five offline mini-games.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#041512",
   "theme_color": "#041512",
   "icons": [
-    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "lifestyle",
+    "education",
+    "games"
+  ],
+  "orientation": "any",
+  "shortcuts": [
+    {
+      "name": "Choti Games",
+      "short_name": "Games",
+      "description": "Open EMMO Arcade",
+      "url": "/?tab=gamesTab"
+    },
+    {
+      "name": "Guriya ka Ghar",
+      "short_name": "Guriya",
+      "description": "Open fashion doll studio",
+      "url": "/?tab=dollTab"
+    },
+    {
+      "name": "Duaen",
+      "short_name": "Duaen",
+      "description": "Open dua library",
+      "url": "/?tab=duaTab"
+    }
   ]
 }
