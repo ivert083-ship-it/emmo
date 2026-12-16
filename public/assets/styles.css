@@ -1359,3 +1359,15 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 
 /* Guriya studio: local wearable doll first; external GLBs optional. */
 .doll-original-model-card model-viewer{min-height:340px;contain:layout paint}.doll-original-model-card .model-viewer-poster{min-height:300px;display:grid;place-items:center;text-align:center;padding:20px;color:#694765;font-weight:800;background:radial-gradient(circle at 50% 35%,#fff,#f3dff0 72%)}.doll-model-load-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.doll-model-load-actions button{flex:1;min-width:130px}@media(max-width:700px){.doll-stage-pro{min-height:560px}.fashion-doll-svg{height:min(570px,72vh)}.doll-outfit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.outfit-preview{height:125px}}
+
+.doll-beauty-panel{background:linear-gradient(145deg,rgba(255,250,253,.98),rgba(248,231,244,.96));border:1px solid rgba(191,126,168,.38);box-shadow:0 16px 38px rgba(55,20,54,.12)}
+.beauty-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.beauty-control-grid label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#694765}
+.beauty-control-grid .styled-select{width:100%;min-width:0}
+.beauty-actions{display:flex;gap:8px;flex-wrap:wrap}.beauty-actions button{flex:1}
+.doll-outfit-card{transition:transform .18s ease,box-shadow .18s ease}.doll-outfit-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(68,26,67,.16)}
+.doll-outfit-card.selected{outline:2px solid #d96b91;outline-offset:2px}
+.outfit-preview{width:100%;height:155px;display:block;background:radial-gradient(ellipse at 50% 30%,#fff,#f4e8f3 78%);border-radius:12px}
+.doll-outfit-pick strong{display:block;font-size:13px;line-height:1.35;margin-top:8px}
+.doll-outfit-pick small{display:block;line-height:1.4;margin-top:4px}
+@media(max-width:640px){.beauty-control-grid{grid-template-columns:1fr 1fr}.outfit-preview{height:125px}}
