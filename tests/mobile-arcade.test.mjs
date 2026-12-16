@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 
 const read=(path)=>readFile(new URL(path,import.meta.url),"utf8");
-const [html,games,css,sw,pkg,snake,ttt,ball]=await Promise.all([
+const [html,games,css,sw,pkg,snake,ttt,ball,hidden]=await Promise.all([
   read("../public/index.html"),
   read("../public/assets/mini-games.js"),
   read("../public/assets/styles.css"),
@@ -11,7 +11,8 @@ const [html,games,css,sw,pkg,snake,ttt,ball]=await Promise.all([
   read("../package.json"),
   read("../public/assets/game-packs/snake-pack.js"),
   read("../public/assets/game-packs/ttt-pack.js"),
-  read("../public/assets/game-packs/ball-pack.js")
+  read("../public/assets/game-packs/ball-pack.js"),
+  read("../public/assets/hidden-object-game.js")
 ]);
 
 test("mobile arcade has a game picker, touch controls and focus mode",()=>{
@@ -82,6 +83,7 @@ test("snake and ball use captured pointer events for mobile touch input",()=>{
 
 test("game guides and model viewer are included",()=>{
   assert.ok(html.includes("game-guides.js"));
+  assert.equal((hidden.match(/\{name:"/g)||[]).length,10);
   assert.ok(html.includes("doll-models.js"));
   assert.ok(html.includes('id="emmoOriginalGirlModel"'));
   assert.ok(html.includes("model-viewer"));
