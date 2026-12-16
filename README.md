@@ -1,0 +1,75 @@
+# Emmo & Ahmad AI Studio — Netlify + Gemini
+
+A multi-file, responsive creative studio rebuilt from the uploaded `index.html`. It keeps the 24 embedded gallery images, four theme palettes, chat UI, voice input, local Canvas editor, context editor, and dua section while moving all Gemini requests behind Netlify Functions.
+
+## What's included
+
+- **General-purpose AI chat** — handles everyday questions, learning, research, writing, translation, coding and more. The Ahmad–Imama (Emmo) family context is added to a request only when the visitor mentions that family context; it is not sent with unrelated questions.
+- **Gemini text models** — default `gemini-3.5-flash-lite`; selectable `gemini-3.1-flash-lite` and `gemini-3.8-flash`.
+- **Nano Banana image generation/editing** — default `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite), with Nano Banana 2 and Nano Banana 3 choices.
+- **Two-key server-side rotation** — `GEMINI_API_KEY` and optional `GEMINI_API_KEY_BACKUP`; credentials stay in Netlify Function environment variables and are sent to Google in a request header, never in a public URL or browser bundle.
+- **Model fallback policy** — a backup Google project is tried on authentication, model, quota/rate-limit and temporary service errors. Switching to a different model only happens after a provider `404` (model unavailable), not when the selected model has exhausted quota; this avoids silently switching to a potentially more expensive model.
+- **AI Skills library** — 16 ready-made workflows for learning, study, coding, translation, writing, research, creative work, career and planning.
+- **Dua library** — Qur'anic supplications show Surah references. Personal family duas are labelled as personal wording, not presented as Qur'an or Hadith.
+- **PWA shell** — installable manifest and a small offline cache for the static UI. AI requires an active connection and working Netlify Functions.
+
+## Important security step before launch
+
+Both API keys that were pasted into the chat must be treated as exposed. **Revoke/delete those keys in Google AI Studio and create fresh replacement keys.** Do not paste the replacement keys into `index.html`, `app.js`, GitHub, or chat.
+
+The previous one-file HTML contained a visible hard-coded API key. This rebuild removes that key and all browser-side direct Gemini API calls. The `GEMINI_API_KEY` / `GEMINI_API_KEY_BACKUP` values are read only by Netlify Functions.
+
+## Deploy to Netlify through GitHub
+
+1. Download and extract the ZIP. Open the `emmo-ai-studio` folder. Keep its structure intact: `public/`, `netlify/`, `netlify.toml`, and `package.json` must remain at the project root.
+2. Open the empty GitHub repository `ivert083-ship-it/emmo` and upload **the contents of this folder** (not an extra nested `emmo-ai-studio/emmo-ai-studio` folder). Commit to the `main` branch.
+3. In Netlify choose **Add new site → Import an existing project → GitHub**. Authorize Netlify if asked, select `ivert083-ship-it/emmo`, and deploy.
+4. Netlify should detect `netlify.toml`. Confirm the publish directory is `public`; the Functions directory is `netlify/functions`; leave the build command blank.
+5. In Netlify, open **Site configuration → Environment variables**. Add:
+   - `GEMINI_API_KEY` = your newly rotated primary Google AI Studio API key
+   - `GEMINI_API_KEY_BACKUP` = your newly rotated second-account API key (optional but recommended for account fallback)
+6. Where the Netlify UI offers scopes, make the key available to **Functions**. Do not add the values to `netlify.toml`.
+7. Trigger a fresh deploy after saving the environment variables. The app status should say the secure backend is configured. Open the AI Chat and test a short text prompt, then test image generation separately.
+
+### Local testing
+
+Requires Node.js 20+.
+
+```bash
+npm test
+npm run check
+```
+
+To run a local Netlify-compatible server, install/use Netlify CLI and run:
+
+```bash
+npx netlify-cli dev
+```
+
+For local function testing, create a local `.env` file using the names in `.env.example`, with freshly rotated keys. `.env` is ignored by Git and must never be committed.
+
+## Cost and quota notes
+
+No app can guarantee free access from an API key. Google controls free-tier model availability, image quotas, request limits and region/project eligibility. The model choices here favour efficient Flash-Lite models, but check your own AI Studio Usage and Pricing pages before sharing the site widely. If primary and backup keys both fail, the app displays the provider error; it does not create a fake/stock image or pretend a local Canvas filter was an AI edit.
+
+An image-generation request may be billable depending on the selected model and the Google project. Nano Banana 2 Lite is listed by Google as its fastest, lowest-cost Nano Banana 2 option; Nano Banana 3 is an advanced image model. Check current pricing before selecting higher-tier image models.
+
+## API design
+
+- `GET /api/health` — returns safe status and model names; never returns a key.
+- `POST /api/chat` — general text chat, recent text history and optional image understanding.
+- `POST /api/image` — true Gemini image generation/editing. The response must contain actual image data or an error is shown.
+
+The backend uses Google's Gemini Interactions API. API keys are sent with the `x-goog-api-key` request header and never put in the URL. Requests use a server-side timeout under Netlify’s synchronous function limit, strict model allow-lists, file MIME checks, a 4 MB photo-upload limit and Netlify per-IP throttling (20 chat requests/minute, 5 image requests/minute). The Netlify environment variables are the only place to store the production secrets.
+
+## Privacy and limitations
+
+- The frontend does not include login or multi-user access controls. Anyone with the public link can use the configured AI quota. Per-IP limits reduce casual abuse, but they are not a shared global spend cap; add login or a stronger usage-control layer before broad public sharing.
+- Chat history is held only in the current page session; each Gemini Interactions request sets `store: false`, so this app does not ask Google to retain interactions for later retrieval.
+- The service worker caches the UI/gallery files only. It deliberately does not cache `/api/*` requests.
+- Voice input uses the browser's Web Speech feature and depends on browser support and microphone permission.
+- The local photo editor applies Canvas filters, frames, stickers and text without AI. AI edits use the actual Gemini image endpoint.
+
+## Current deployment status
+
+The source repository was empty when inspected for this build. This deliverable is a complete ready-to-upload project ZIP; no GitHub commit or Netlify deployment is claimed from this build session.

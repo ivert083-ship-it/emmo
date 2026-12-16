@@ -1,0 +1,895 @@
+
+    /* =========================================================
+       1. EMBEDDED GALLERY DATA (20 ORIGINAL + 4 STUDIO EDITED)
+       ========================================================= */
+    const GALLERY_DATA = window.GALLERY_DATA || [];
+    const DEFAULT_CONTEXT = `Family context (use only when relevant): Ahmad is a caring brother. His sister's name is Imama and her affectionate nickname is Emmo; family jokes include "Matlab dramay bhi ap kren, aur naraz bhi ap ho", "Kyu Emmo?", "tapr tapr chup kr", "chal teri mummy bula rhi", "le shaib tha", and "Guru 🎀". Ahmad wants the space to feel warm, funny and supportive. Do not assume every visitor is Ahmad or Imama. Do not force this context into unrelated questions.`;
+
+    const ISLAMIC_DUAS = [
+      {
+        title: "🤲 Behan Ki Hifazat Aur Nazar-e-Bad Se Bachao",
+        arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+        roman: "A'udhu bi kalimatillahit-tammati min sharri ma khalaq.",
+        meaning: "Ya Allah! Meri pyari behan Imama (Emmo) ko har buri nazar, hasad aur har takleef se apni hifazat mein rakh. Ameen! ❤️"
+      },
+      {
+        title: "✨ Kamyabi, Ilm Aur Asani Ki Dua",
+        arabic: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+        roman: "Rabbi ishrah li sadri wa yassir li amri.",
+        meaning: "Aye mere Rabb! Emmo ka seena khol de aur uske har kaam, imtehan aur zindagi ke har safar ko asaan farma de. Ameen! 🌟"
+      },
+      {
+        title: "🌸 Duniya Aur Akhirat Ki Bhalai",
+        arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        roman: "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
+        meaning: "Ya Allah! Imama (Emmo) ko duniya mein bhi behtareen khushiyan aur kamyabiyan ata farma aur akhirat mein bhi. Ameen! 💖"
+      },
+      {
+        title: "👑 Bhai-Behan Ke Pyaar Aur Barkat Ki Dua",
+        arabic: "اللَّهُمَّ بَارِكْ لِي فِي أُخْتِي إِمَامَة وَاحْفَظْهَا بِحِفْظِكَ",
+        roman: "Allahumma barik li fi ukhti Imama wahfaz-ha bi-hifzik.",
+        meaning: "Ya Allah meri behan Imama (Emmo) ki umar, sehat aur muskurahat mein be-shumar barkat daal aur hamara bhai-behan ka pyaar hamesha salamat rakh. Ameen! 🤲"
+      },
+      {
+        title: "🌙 Dil Ke Sukoon Aur Khushi Ki Dua",
+        arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ لَهَا الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+        roman: "Allahumma inni as'aluka lahal-'afwa wal-'afiyata fid-dunya wal-akhirah.",
+        meaning: "Ya Allah! Meri laadli behan Emmo ko hamesha sehat, sukoon-e-qalb aur lambi khushiyon bhari zindagi ata farma. Ameen! ✨"
+      },
+      {
+        title: "💎 Rizq, Izzat Aur Buland Muqam Ki Dua",
+        arabic: "رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا",
+        roman: "Rabbi zidni 'ilman warzuqni fahma.",
+        meaning: "Ya Allah! Emmo ko behtareen ilm, samajh aur har maidan mein izzat aur kamyabi ata farma. Ahmad bhai ki taraf se dher saari duayein! 🎓❤️"
+      }
+    ];
+
+
+    ISLAMIC_DUAS[0].reference = "Sahih Muslim 2708";
+    ISLAMIC_DUAS[1].reference = "Qur’an • Surah Taha 20:25–28";
+    ISLAMIC_DUAS[2].reference = "Qur’an • Surah Al-Baqarah 2:201";
+    ISLAMIC_DUAS[3].reference = "Personal dua wording • Ahmad bhai";
+    ISLAMIC_DUAS[4].reference = "Personal dua wording";
+    ISLAMIC_DUAS[5].reference = "Qur’an • Surah Taha 20:114 (opening phrase)";
+    ISLAMIC_DUAS.push(
+      {title:"🌿 Dil Ko Hidayat Par Qaim Rakhne Ki Dua",arabic:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ",roman:"Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana min ladunka rahmah, innaka antal-Wahhab.",meaning:"Aye hamare Rabb! Hidayat dene ke baad hamare dil tedhay na hone de aur apni taraf se rehmat ata farma.",reference:"Qur’an • Surah Aal-e-Imran 3:8"},
+      {title:"👨‍👩‍👧 Ghar Walon Ki Aankhon Ki Thandak",arabic:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",roman:"Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yunin waj'alna lil-muttaqina imama.",meaning:"Ya Allah! Hamare ghar walon ko aankhon ki thandak bana aur humein muttaqi logon ke liye achhi misaal bana.",reference:"Qur’an • Surah Al-Furqan 25:74"},
+      {title:"🛡️ Mushkil Waqt Mein Sabr",arabic:"رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",roman:"Rabbana afrigh 'alayna sabran wa thabbit aqdamana wansurna 'alal-qawmil-kafirin.",meaning:"Aye hamare Rabb! Hum par sabr undail de, hamare qadam mazboot rakh aur humein kamyabi ata farma.",reference:"Qur’an • Surah Al-Baqarah 2:250"},
+      {title:"🤲 Allah Hamare Liye Kaafi Hai",arabic:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",roman:"Hasbunallahu wa ni'mal-wakil.",meaning:"Allah hamare liye kaafi hai aur woh behtareen kaarsaaz hai.",reference:"Qur’an • Surah Aal-e-Imran 3:173"},
+      {title:"🐳 Gham Aur Pareshani Se Nijaat",arabic:"لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",roman:"La ilaha illa anta subhanaka inni kuntu minaz-zalimin.",meaning:"Tere siwa koi mabood nahi; Tu paak hai. Beshak mujh se hi kotahi hui.",reference:"Qur’an • Surah Al-Anbiya 21:87"},
+      {title:"🌸 Takleef Mein Rehmat Ki Dua",arabic:"أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ",roman:"Anni massaniyad-durru wa anta arhamur-rahimin.",meaning:"Mujhe takleef pohanchi hai aur Tu sab se zyada reham karne wala hai.",reference:"Qur’an • Surah Al-Anbiya 21:83"},
+      {title:"💗 Ghaltiyon Ki Maafi",arabic:"رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا",roman:"Rabbana la tu'akhidhna in nasina aw akhta'na. Rabbana wa la tahmil 'alayna isran kama hamaltahu 'alal-ladhina min qablina.",meaning:"Aye hamare Rabb! Bhool ya ghalti par hamari pakar na farma aur hum par bhaari bojh na rakh.",reference:"Qur’an • Surah Al-Baqarah 2:286 (part)"},
+      {title:"🌧️ Allah Ki Ata Ka Mohtaj Hoon",arabic:"رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",roman:"Rabbi inni lima anzalta ilayya min khayrin faqir.",meaning:"Aye mere Rabb! Jo bhi bhalai Tu meri taraf nazil farmaye, main us ka mohtaj hoon.",reference:"Qur’an • Surah Al-Qasas 28:24"},
+      {title:"👪 Walidain Ke Liye Maghfirat",arabic:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",roman:"Rabbanaghfir li wa liwalidayya wa lil-mu'minina yawma yaqumul-hisab.",meaning:"Aye hamare Rabb! Mujhe, mere walidain ko aur momineen ko hisaab ke din bakhsh de.",reference:"Qur’an • Surah Ibrahim 14:41"},
+      {title:"🕋 Nek Amal Ki Qabooliyat",arabic:"رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ",roman:"Rabbana taqabbal minna innaka antas-Sami'ul-'Alim.",meaning:"Aye hamare Rabb! Hum se ye amal qabool farma. Beshak Tu sab kuch sunne aur jaanne wala hai.",reference:"Qur’an • Surah Al-Baqarah 2:127"},
+      {title:"✨ Noor Aur Maghfirat",arabic:"رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",roman:"Rabbana atmim lana nurana waghfir lana innaka 'ala kulli shay'in qadir.",meaning:"Aye hamare Rabb! Hamara noor mukammal farma aur humein bakhsh de. Beshak Tu har cheez par qadir hai.",reference:"Qur’an • Surah At-Tahrim 66:8"},
+      {title:"🌼 Apne Aap Par Zulm Ki Maafi",arabic:"رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",roman:"Rabbana zalamna anfusana wa illam taghfir lana wa tarhamna lanakunanna minal-khasirin.",meaning:"Aye hamare Rabb! Hum ne apne upar zulm kiya; agar Tu humein na bakhshe aur reham na kare to hum nuqsan uthane walon mein honge.",reference:"Qur’an • Surah Al-A'raf 7:23"},
+      {title:"🌟 Ilm Mein Izafa",arabic:"رَّبِّ زِدْنِي عِلْمًا",roman:"Rabbi zidni 'ilma.",meaning:"Aye mere Rabb! Mere ilm mein izafa farma.",reference:"Qur’an • Surah Taha 20:114"}
+    );
+
+    /* =========================================================
+       2. STATE MANAGEMENT
+       ========================================================= */
+    let state = {
+      model: localStorage.getItem("emmo_model") || "gemini-3.5-flash-lite",
+      imageModel: localStorage.getItem("emmo_image_model") || "gemini-3.1-flash-lite-image",
+      apiConfigured: false,
+      context: localStorage.getItem("emmo_context") || DEFAULT_CONTEXT,
+      theme: localStorage.getItem("emmo_theme") || "theme-emerald",
+      ameenCount: parseInt(localStorage.getItem("emmo_ameen") || "108", 10),
+      imageMode: false,
+      attachedImage: null,
+      chatHistory: [],
+      vault: [...GALLERY_DATA],
+      editor: {
+        baseSrc: GALLERY_DATA[5]?.src || "",
+        filter: "gold",
+        text: "Tu Laadli Behan Hai Meri ❤️",
+        emoji: "🎀"
+      }
+    };
+
+    /* =========================================================
+       3. INITIALIZATION
+       ========================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      // Apply saved theme
+      document.documentElement.className = state.theme;
+      document.getElementById("headerAvatar").src = GALLERY_DATA[8].src; // "Kyu Emmo" cat avatar
+      document.getElementById("customContextInput").value = state.context;
+      document.getElementById("modelSelect").value = state.model;
+      document.getElementById("imageModelSelect").value = state.imageModel;
+      document.getElementById("ameenCount").textContent = state.ameenCount;
+      updateModelLabel();
+      refreshApiStatus();
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+
+      renderSidebarStickers();
+      renderSkillHub();
+      renderGallery("all");
+      renderDuas();
+      initEditor();
+      addWelcomeMessage();
+
+      // Enter key to send
+      const chatInput = document.getElementById("chatInput");
+      chatInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          handleSend();
+        }
+      });
+    });
+
+    function renderSkillHub() {
+      const grid = document.getElementById("skillGrid");
+      if (!grid || !Array.isArray(window.EMMO_SKILLS)) return;
+      const query = (document.getElementById("skillSearch")?.value || "").toLowerCase().trim();
+      const skills = window.EMMO_SKILLS.filter(skill =>
+        !query || [skill.title, skill.category, skill.description].join(" ").toLowerCase().includes(query)
+      );
+      grid.innerHTML = skills.length ? skills.map(skill => `
+        <article class="skill-card">
+          <div style="font-size:1.65rem;">${skill.icon}</div>
+          <span class="reference-pill">${skill.category}</span>
+          <h3>${skill.title}</h3>
+          <p>${skill.description}</p>
+          <button class="btn-luxury" onclick="launchSkill('${skill.id}')">Use This Skill →</button>
+        </article>
+      `).join("") : `<div class="empty-state">No skill matched your search.</div>`;
+    }
+
+    function launchSkill(skillId) {
+      const skill = (window.EMMO_SKILLS || []).find(item => item.id === skillId);
+      if (!skill) return;
+      toggleImageMode(false);
+      switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+      const input = document.getElementById("chatInput");
+      input.value = skill.prompt;
+      input.focus();
+      showToast(`${skill.title} ready. Add your topic or details ✨`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function setTheme(themeClass, btnEl) {
+      state.theme = themeClass;
+      document.documentElement.className = themeClass;
+      localStorage.setItem("emmo_theme", themeClass);
+      document.querySelectorAll(".theme-dot").forEach(d => d.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      showToast("Theme Updated ✨");
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function saveSelectedModel() {
+      state.model = document.getElementById("modelSelect").value;
+      localStorage.setItem("emmo_model", state.model);
+      updateModelLabel();
+      showToast(`Text model: ${state.model} ⚡`);
+    }
+
+    function saveSelectedImageModel() {
+      state.imageModel = document.getElementById("imageModelSelect").value;
+      localStorage.setItem("emmo_image_model", state.imageModel);
+      showToast(`Image model: ${state.imageModel} 🍌`);
+    }
+
+    function updateModelLabel() {
+      const label = document.getElementById("activeModelLabel");
+      if (label) label.textContent = `Text: ${state.model} • ${state.apiConfigured ? "Secure backend ready ✅" : "Backend setup required ⚙️"}`;
+    }
+
+    async function refreshApiStatus() {
+      const statusEls = [document.getElementById("apiStatus"), document.getElementById("aboutApiStatus")].filter(Boolean);
+      statusEls.forEach(el => { el.textContent = "Checking secure backend…"; el.className = "status-line"; });
+      try {
+        const response = await fetch("/api/health", { headers: { "Accept": "application/json" } });
+        const data = await response.json();
+        state.apiConfigured = Boolean(response.ok && data.configured);
+        const message = state.apiConfigured
+          ? `Secure Gemini backend is configured. Text: ${data.textModel}; image: ${data.imageModel}. API key remains server-side.`
+          : "Backend is reachable, but GEMINI_API_KEY is not configured in Netlify yet.";
+        statusEls.forEach(el => { el.textContent = message; el.className = `status-line ${state.apiConfigured ? "good" : "bad"}`; });
+      } catch (error) {
+        state.apiConfigured = false;
+        statusEls.forEach(el => { el.textContent = "Cannot reach /api/health. Use Netlify deployment with Functions enabled; opening index.html directly will not activate AI."; el.className = "status-line bad"; });
+      }
+      updateModelLabel();
+    }
+
+    function saveSettings() {
+      saveSelectedModel();
+      saveSelectedImageModel();
+      closeModal("settingsModal");
+      refreshApiStatus();
+    }
+
+    function saveContext() {
+      state.context = document.getElementById("customContextInput").value.trim() || DEFAULT_CONTEXT;
+      localStorage.setItem("emmo_context", state.context);
+      closeModal("contextModal");
+      showToast("Ahmad & Emmo Context Saved 💖");
+    }
+
+    function resetDefaultContext() {
+      state.context = DEFAULT_CONTEXT;
+      document.getElementById("customContextInput").value = DEFAULT_CONTEXT;
+      localStorage.setItem("emmo_context", DEFAULT_CONTEXT);
+      showToast("Default Context Restored ✨");
+    }
+
+    /* =========================================================
+       4. LOVE BLAST & AMEEN COUNTER
+       ========================================================= */
+    function triggerLoveBlast() {
+      const icons = ["❤️", "🤲", "✨", "🎀", "💖", "🌙", "👑"];
+      for (let i = 0; i < 22; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "floating-particle";
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = (8 + Math.random() * 84) + "vw";
+          el.style.bottom = (10 + Math.random() * 25) + "vh";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2300);
+        }, i * 65);
+      }
+      showToast("Allah Imama (Emmo) ko hamesha khush rakhe! Ameen 🤲❤️");
+    }
+
+    function incrementAmeen() {
+      state.ameenCount += 1;
+      localStorage.setItem("emmo_ameen", String(state.ameenCount));
+      document.getElementById("ameenCount").textContent = state.ameenCount;
+      triggerLoveBlast();
+    }
+
+    /* =========================================================
+       5. CHATBOT & NANO BANANA IMAGE GENERATION/EDITING
+       ========================================================= */
+    function addWelcomeMessage() {
+      const welcomeHtml = `
+        <strong>Assalam-o-Alaikum! Welcome to Emmo &amp; Ahmad AI Studio ✨</strong><br><br>
+        Main ek <strong>general-purpose AI assistant</strong> hoon. Aap mujh se science, history, studies, English, coding, writing, planning, everyday questions aur creative ideas ke baare mein kuch bhi pooch sakte hain.<br><br>
+        🍌 <strong>Nano Banana</strong> se image generate ya uploaded photo edit karein. 🎨 Local Photo Studio mein filters aur stickers use karein. 🤲 Dua Library mein Qur’anic duas references ke sath dekhein.<br><br>
+        <em>Roman Urdu + English mein baat karein — ya jis language mein comfortable hon. Aaj kya explore karein?</em>
+      `;
+      appendMessage("ai", welcomeHtml, GALLERY_DATA[5]?.src || null, "Welcome ✨");
+    }
+
+    function clearChat() {
+      state.chatHistory = [];
+      document.getElementById("chatMessages").innerHTML = "";
+      addWelcomeMessage();
+      showToast("Fresh Chat Ready ✨");
+    }
+
+    function toggleImageMode(forceState) {
+      state.imageMode = typeof forceState === "boolean" ? forceState : !state.imageMode;
+      const pill = document.getElementById("nanoModePill");
+      const headerBtn = document.getElementById("headerImgBtn");
+      const input = document.getElementById("chatInput");
+
+      if (state.imageMode) {
+        pill.classList.add("img-active");
+        pill.textContent = "🍌 Nano Banana Image Mode: ON ✨";
+        headerBtn.classList.add("active");
+        headerBtn.textContent = "🍌 Nano Banana Image Mode: ON";
+        input.placeholder = "Describe image to generate or edit (e.g., '3D cute cat with pink bow reading Emmo')...";
+        showToast("Nano Banana Image Mode ON 🎨");
+      } else {
+        pill.classList.remove("img-active");
+        pill.textContent = "🍌 Generate / Edit Image (Nano Banana)";
+        headerBtn.classList.remove("active");
+        headerBtn.textContent = "🍌 Nano Banana Image Mode: OFF";
+        input.placeholder = "Emmo ya Ahmad bhai kuch bhi likhein... (Roman Urdu / English ya image prompt)";
+      }
+    }
+
+    function attachDataUrl(dataUrl, label) {
+      const parts = dataUrl.split(",");
+      const mimeMatch = parts[0].match(/:(.*?);/);
+      const mimeType = mimeMatch ? mimeMatch[1] : "image/jpeg";
+      state.attachedImage = {
+        dataUrl,
+        mimeType,
+        base64: parts[1],
+        label: label || "Selected Image"
+      };
+      document.getElementById("attachPreviewImg").src = dataUrl;
+      document.getElementById("attachPreview").classList.add("show");
+      showToast(`Attached: ${state.attachedImage.label} 📎`);
+    }
+
+    function clearAttachment() {
+      state.attachedImage = null;
+      document.getElementById("attachPreview").classList.remove("show");
+      document.getElementById("chatFileInput").value = "";
+    }
+
+    function handleChatFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/") || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        showToast("Please choose a JPG, PNG or WebP image."); e.target.value = ""; return;
+      }
+      if (file.size > 4 * 1024 * 1024) {
+        showToast("Image is too large. Please upload a file under 4 MB."); e.target.value = ""; return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => attachDataUrl(reader.result, file.name);
+      reader.onerror = () => showToast("Could not read this image. Try another file.");
+      reader.readAsDataURL(file);
+    }
+
+    function renderSidebarStickers() {
+      const wrap = document.getElementById("sidebarStickers");
+      const picks = [0, 1, 4, 5, 8, 9, 11, 13];
+      wrap.innerHTML = picks.map(idx => {
+        const item = GALLERY_DATA[idx];
+        return `<div class="sticker-mini" title="${item.title}" onclick="attachDataUrl('${item.src}', '${item.title.replace(/'/g, "")}')">
+          <img src="${item.src}" alt="${item.title}" />
+        </div>`;
+      }).join("");
+    }
+
+    function sendQuickPrompt(text) {
+      toggleImageMode(false);
+      document.getElementById("chatInput").value = text;
+      handleSend();
+    }
+
+    function sendQuickImage(promptText) {
+      toggleImageMode(true);
+      document.getElementById("chatInput").value = promptText;
+      handleSend();
+    }
+
+    function formatMarkdown(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>")
+        .replace(/`(.*?)`/g, "<code style='background:rgba(0,0,0,0.28);padding:2px 6px;border-radius:6px;'>$1</code>")
+        .replace(/\n/g, "<br>");
+    }
+
+    function appendMessage(role, htmlContent, imgSrc = null, imgCaption = "") {
+      const container = document.getElementById("chatMessages");
+      const row = document.createElement("div");
+      row.className = `msg-row ${role}`;
+
+      const avatar = document.createElement("div");
+      avatar.className = "msg-avatar";
+      if (role === "ai") {
+        const avatarImage = document.createElement("img");
+        avatarImage.src = GALLERY_DATA[8]?.src || "";
+        avatarImage.alt = "Studio AI";
+        avatar.appendChild(avatarImage);
+      } else {
+        avatar.textContent = "You";
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      const content = document.createElement("div");
+      content.innerHTML = htmlContent; // All model/user text passes through formatMarkdown() which escapes HTML.
+      bubble.appendChild(content);
+
+      if (imgSrc) {
+        const imageWrap = document.createElement("div");
+        const image = document.createElement("img");
+        image.src = imgSrc;
+        image.alt = imgCaption || "Shared image";
+        image.className = "chat-img";
+        image.addEventListener("click", () => openLightbox(imgSrc, imgCaption || "Image", "Generated / shared in chat"));
+        imageWrap.appendChild(image);
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;";
+        const download = document.createElement("a");
+        download.href = imgSrc;
+        download.download = "Emmo_Studio_Art.png";
+        download.className = "chip-btn";
+        download.style.textDecoration = "none";
+        download.textContent = "⬇️ Download";
+        const save = document.createElement("button");
+        save.className = "chip-btn";
+        save.textContent = "💖 Save to Vault";
+        save.addEventListener("click", () => saveDataUrlToVault(imgSrc, imgCaption || "Emmo Studio Creation ✨"));
+        actions.append(download, save);
+        imageWrap.appendChild(actions);
+        bubble.appendChild(imageWrap);
+      }
+
+      const meta = document.createElement("div");
+      meta.className = "msg-meta";
+      const label = document.createElement("span");
+      label.textContent = role === "ai" ? "Emmo Studio AI ✨" : "You";
+      const time = document.createElement("span");
+      time.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      meta.append(label, time);
+      bubble.appendChild(meta);
+      row.append(avatar, bubble);
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function showTyping() {
+      const container = document.getElementById("chatMessages");
+      const row = document.createElement("div");
+      row.className = "msg-row ai";
+      row.id = "typingIndicator";
+      row.innerHTML = `
+        <div class="msg-avatar"><img src="${GALLERY_DATA[8].src}" alt="AI" /></div>
+        <div class="msg-bubble">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+      `;
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function removeTyping() {
+      const el = document.getElementById("typingIndicator");
+      if (el) el.remove();
+    }
+
+    function isImageIntent(text) {
+      if (state.imageMode) return true;
+      const lower = text.toLowerCase();
+      const triggers = ["image bana", "pic bana", "picture bana", "photo bana", "edit kar", "edit image", "edit this photo", "restyle", "generate image", "generate a picture", "draw ", "create an image", "sticker bana"];
+      return triggers.some(t => lower.includes(t));
+    }
+
+    async function handleSend() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text && !state.attachedImage) return;
+
+      const currentAttachment = state.attachedImage ? { ...state.attachedImage } : null;
+      const wantsImage = isImageIntent(text);
+
+      // Display user message
+      appendMessage(
+        "user",
+        formatMarkdown(text || "Is pic ko dekho / edit karo! ✨"),
+        currentAttachment ? currentAttachment.dataUrl : null,
+        currentAttachment ? currentAttachment.label : ""
+      );
+
+      input.value = "";
+      clearAttachment();
+      showTyping();
+
+      try {
+        if (wantsImage) {
+          await generateOrEditWithNanoBanana(text || "Make this super cute 3D pastel sticker with sparkles", currentAttachment);
+        } else {
+          await generateChatReply(text, currentAttachment);
+        }
+      } catch (err) {
+        removeTyping();
+        appendMessage(
+          "ai",
+          `<strong>Request complete nahi hui. 😕</strong><br>
+          <code>${formatMarkdown(err.message || "Unknown error")}</code><br><br>
+          Netlify par <strong>GEMINI_API_KEY</strong> environment variable check karein. Quota/rate-limit error ho to Google AI Studio usage limits check karein. API key browser ya chat mein paste na karein.`
+        );
+      }
+    }
+
+    async function postStudioApi(path, payload) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 56_000);
+      try {
+        const response = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const message = data.message || (response.status === 429
+            ? "Request limit reach ho gayi. Thori dair, taqreeban 1 minute, baad dobara try karein."
+            : `Server returned ${response.status}`);
+          throw new Error(message);
+        }
+        return data;
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error("Request timeout ho gayi. Thori dair baad dobara try karein.");
+        throw error;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    async function generateChatReply(userText, attachment) {
+      const mood = document.getElementById("personaMood").value;
+      const moodMap = {
+        funny_caring: "Keep a friendly, warm and lightly witty style. Use playful sibling humour only when the user asks for it or the family context is relevant.",
+        roast_emmo: "When the user is explicitly asking about Ahmad and Imama (Emmo), use playful, affectionate sibling teasing based on the saved inside jokes. Never be cruel or insulting.",
+        emotional_dua: "When a dua or family message is requested, be heartfelt and gentle. Distinguish Qur'anic or Hadith duas from personal wording; never invent a religious source.",
+        study_helper: "Act as a patient study and English coach. Explain concepts step by step with examples and simple wording."
+      };
+      const familyContextRelevant = /\b(ahmad|imama|emmo)\b|my sister|meri behan|meri behn|meri sister|my brother|mera bhai|tapr tapr/i.test(userText || "");
+      const selectiveContext = familyContextRelevant
+        ? state.context
+        : "Family-specific personal context is not relevant to this request. Do not mention Ahmad, Imama or Emmo unless the user brings them up.";
+      const systemPrompt = `${selectiveContext}
+
+General assistant requirements:
+- You are a capable general-purpose assistant. Answer the actual question on any topic; do not force the Emmo/Ahmad family story into unrelated replies.
+- Do not assume the visitor's identity. Use Roman Urdu with natural English technical terms when the user does, otherwise mirror their language.
+- Be accurate, direct and useful. Clearly flag uncertainty; never invent facts, citations, live results or image outputs.
+- For time-sensitive facts, say when live verification is needed.
+- For Islamic content, be respectful and label Qur'an/Hadith references accurately.
+Current tone: ${moodMap[mood]}`;
+      const previous = state.chatHistory.slice(-10).map(m => ({ role: m.role, text: m.text }));
+      const payload = {
+        model: state.model,
+        systemInstruction: systemPrompt,
+        history: previous,
+        message: userText || "Please inspect the attached image and describe it helpfully.",
+        image: attachment ? { mimeType: attachment.mimeType, base64: attachment.base64 } : null
+      };
+      const result = await postStudioApi("/api/chat", payload);
+      if (!result.text) throw new Error("Gemini returned an empty response. Please try again.");
+      state.chatHistory.push({ role: "user", text: userText || "Please inspect the attached image." });
+      state.chatHistory.push({ role: "model", text: result.text });
+      if (state.chatHistory.length > 20) state.chatHistory = state.chatHistory.slice(-20);
+      removeTyping();
+      const activeLabel = document.getElementById("activeModelLabel");
+      if (activeLabel) activeLabel.textContent = `Replied with ${result.modelUsed} • secure server ✅`;
+      appendMessage("ai", formatMarkdown(result.text));
+    }
+
+    async function generateOrEditWithNanoBanana(promptText, attachment) {
+      const result = await postStudioApi("/api/image", {
+        model: state.imageModel,
+        prompt: promptText || "Create a beautiful, polished, high-quality illustration.",
+        image: attachment ? { mimeType: attachment.mimeType, base64: attachment.base64 } : null
+      });
+      if (!result.image || !result.image.data) {
+        throw new Error("Gemini did not return an image. No substitute/fake image was shown.");
+      }
+      const imageUrl = `data:${result.image.mimeType || "image/png"};base64,${result.image.data}`;
+      removeTyping();
+      const activeLabel = document.getElementById("activeModelLabel");
+      if (activeLabel) activeLabel.textContent = `Image created with ${result.modelUsed} • secure server ✅`;
+      appendMessage(
+        "ai",
+        formatMarkdown(result.text || "Nano Banana ne image ready kar di hai! ✨"),
+        imageUrl,
+        promptText.slice(0, 42) || "Nano Banana image"
+      );
+    }
+
+    /* =========================================================
+       6. VOICE INPUT (WEB SPEECH API)
+       ========================================================= */
+    function startVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Voice input is not supported in this browser 😅");
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "ur-PK";
+      rec.interimResults = false;
+      showToast("🎙️ Bolain Emmo / Ahmad bhai...");
+      rec.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        document.getElementById("chatInput").value = transcript;
+        showToast("Voice captured ✅");
+      };
+      rec.onerror = () => showToast("Voice capture cancelled");
+      rec.start();
+    }
+
+    /* =========================================================
+       7. MEME & STICKER VAULT RENDERING
+       ========================================================= */
+    function renderGallery(filterCat) {
+      const grid = document.getElementById("galleryGrid");
+      const items = filterCat === "all"
+        ? state.vault
+        : state.vault.filter(item => item.cat === filterCat);
+
+      grid.innerHTML = items.map((item, index) => `
+        <article class="meme-card">
+          <div class="meme-img-wrap" onclick="openLightboxById('${item.id}')">
+            <img src="${item.src}" alt="${item.title}" loading="lazy" />
+            <span class="meme-badge">${item.tag}</span>
+          </div>
+          <div class="meme-body">
+            <h3>${item.title}</h3>
+            <p>${item.caption}</p>
+            <div class="meme-actions">
+              <button class="btn-glass" style="padding:7px 8px; font-size:0.76rem;" onclick="sendGalleryItemToChat('${item.id}')">💬 Chat Mein</button>
+              <button class="btn-luxury" style="padding:7px 8px; font-size:0.76rem;" onclick="openInEditor('${item.id}')">🎨 Edit Pic</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterGallery(cat, btnEl) {
+      document.querySelectorAll("#galleryTab .gallery-toolbar .btn-glass").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderGallery(cat);
+    }
+
+    function openLightboxById(id) {
+      const item = state.vault.find(x => x.id === id);
+      if (!item) return;
+      openLightbox(item.src, item.title, item.caption, item.id);
+    }
+
+    function openLightbox(src, title, caption, itemId = null) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxTitle").textContent = title;
+      document.getElementById("lightboxCaption").textContent = caption;
+      document.getElementById("lightboxEditBtn").onclick = () => {
+        closeModal("lightboxModal");
+        if (itemId) openInEditor(itemId);
+        else {
+          state.editor.baseSrc = src;
+          switchTab("editorTab", document.querySelectorAll(".nav-tab")[3]);
+          renderEditorCanvas();
+        }
+      };
+      document.getElementById("lightboxRemixBtn").onclick = () => {
+        closeModal("lightboxModal");
+        attachDataUrl(src, title);
+        toggleImageMode(true);
+        switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+        document.getElementById("chatInput").value = "Is image ko 3D Pixar cute sticker style mein remix karo with sparkles!";
+      };
+      openModal("lightboxModal");
+    }
+
+    function sendGalleryItemToChat(id) {
+      const item = state.vault.find(x => x.id === id);
+      if (!item) return;
+      attachDataUrl(item.src, item.title);
+      switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+      document.getElementById("chatInput").focus();
+    }
+
+    function saveDataUrlToVault(dataUrl, title) {
+      state.vault.unshift({
+        id: "custom_" + Date.now(),
+        title: title || "Emmo AI Creation ✨",
+        cat: "cute",
+        tag: "AI Created 🍌",
+        caption: "Nano Banana / Studio mein banayi gayi special pic!",
+        src: dataUrl
+      });
+      renderGallery("all");
+      showToast("Saved to Meme & Sticker Vault 💖");
+    }
+
+    /* =========================================================
+       8. KHUD SE PHOTO & STICKER EDITOR (HTML5 CANVAS)
+       ========================================================= */
+    function initEditor() {
+      const sel = document.getElementById("editorPhotoSelect");
+      sel.innerHTML = state.vault.map((item, idx) =>
+        `<option value="${item.id}" ${idx === 5 ? "selected" : ""}>${item.title}</option>`
+      ).join("");
+      renderEditorCanvas();
+    }
+
+    function openInEditor(id) {
+      const item = state.vault.find(x => x.id === id);
+      if (!item) return;
+      state.editor.baseSrc = item.src;
+      const sel = document.getElementById("editorPhotoSelect");
+      if ([...sel.options].some(o => o.value === id)) sel.value = id;
+      switchTab("editorTab", document.querySelectorAll(".nav-tab")[3]);
+      renderEditorCanvas();
+    }
+
+    function selectEditorBaseImage() {
+      const id = document.getElementById("editorPhotoSelect").value;
+      const item = state.vault.find(x => x.id === id);
+      if (item) {
+        state.editor.baseSrc = item.src;
+        renderEditorCanvas();
+      }
+    }
+
+    function loadCustomEditorImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.editor.baseSrc = reader.result;
+        renderEditorCanvas();
+        showToast("Custom Photo Loaded 🎨");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setEditorFilter(f) {
+      state.editor.filter = f;
+      renderEditorCanvas();
+    }
+
+    function setEditorPresetText(txt) {
+      document.getElementById("editorText").value = txt;
+      renderEditorCanvas();
+    }
+
+    function setEditorEmoji(em) {
+      state.editor.emoji = em;
+      renderEditorCanvas();
+    }
+
+    function renderEditorCanvas() {
+      const canvas = document.getElementById("stickerCanvas");
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      img.onload = () => {
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // Background gradient frame
+        const palettes = {
+          none: ["#1e293b", "#0f172a"],
+          gold: ["#f59e0b", "#ec4899"],
+          pastel: ["#ff6eb4", "#c084fc"],
+          emerald: ["#10b981", "#f5c451"],
+          cyber: ["#06b6d4", "#6366f1"],
+          warm: ["#f97316", "#e11d48"]
+        };
+        const [c1, c2] = palettes[state.editor.filter] || palettes.gold;
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, c1);
+        bgGrad.addColorStop(1, c2);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Filter effects
+        const filterCss = {
+          none: "none",
+          gold: "contrast(1.08) saturate(1.22) brightness(1.04)",
+          pastel: "contrast(1.04) saturate(1.32) brightness(1.08)",
+          emerald: "contrast(1.10) saturate(1.18)",
+          cyber: "contrast(1.18) saturate(1.40) hue-rotate(12deg)",
+          warm: "sepia(0.18) contrast(1.08) saturate(1.25)"
+        };
+
+        const pad = state.editor.filter === "none" ? 0 : 22;
+        ctx.save();
+        ctx.filter = filterCss[state.editor.filter] || "none";
+        ctx.drawImage(img, pad, pad, W - pad * 2, H - pad * 2);
+        ctx.restore();
+
+        if (pad > 0) {
+          ctx.strokeStyle = "rgba(255, 250, 235, 0.85)";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(pad - 3, pad - 3, W - (pad - 3) * 2, H - (pad - 3) * 2);
+        }
+
+        // Sticker Caption Pill at Bottom
+        const textVal = document.getElementById("editorText").value.trim();
+        if (textVal) {
+          ctx.save();
+          ctx.font = "700 25px 'Fredoka', 'Outfit', sans-serif";
+          const metrics = ctx.measureText(textVal);
+          const boxW = Math.min(W - 44, metrics.width + 44);
+          const boxH = 50;
+          const boxX = (W - boxW) / 2;
+          const boxY = H - 76;
+
+          ctx.fillStyle = "rgba(10, 15, 28, 0.84)";
+          ctx.beginPath();
+          ctx.roundRect(boxX, boxY, boxW, boxH, 25);
+          ctx.fill();
+
+          ctx.strokeStyle = c1;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(textVal, W / 2, boxY + boxH / 2 + 1, boxW - 24);
+          ctx.restore();
+        }
+
+        // Corner Emoji Stamp
+        if (state.editor.emoji) {
+          ctx.save();
+          ctx.font = "54px serif";
+          ctx.fillText(state.editor.emoji, W - 82, 74);
+          ctx.restore();
+        }
+      };
+      img.src = state.editor.baseSrc;
+    }
+
+    function downloadEditedImage() {
+      const canvas = document.getElementById("stickerCanvas");
+      const link = document.createElement("a");
+      link.download = `Emmo_Ahmad_Sticker_${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Sticker Downloaded ⬇️✨");
+    }
+
+    function saveEditedToVault() {
+      const canvas = document.getElementById("stickerCanvas");
+      const title = document.getElementById("editorText").value.trim() || "Emmo Custom Sticker ✨";
+      saveDataUrlToVault(canvas.toDataURL("image/jpeg", 0.9), title);
+    }
+
+    function sendCanvasToNanoBanana() {
+      const canvas = document.getElementById("stickerCanvas");
+      const dataUrl = canvas.toDataURL("image/png");
+      attachDataUrl(dataUrl, "Sticker Studio Pic");
+      toggleImageMode(true);
+      switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+      document.getElementById("chatInput").value = "Is sticker ko 3D glossy chibi art style mein aur bhi pyara bana do with sparkles!";
+    }
+
+    /* =========================================================
+       9. ISLAMIC DUAS RENDERING
+       ========================================================= */
+    function renderDuas() {
+      const grid = document.getElementById("duasGrid");
+      const query = (document.getElementById("duaSearch")?.value || "").toLowerCase().trim();
+      const matches = ISLAMIC_DUAS.map((d, index) => ({...d, index})).filter(d =>
+        !query || [d.title, d.arabic, d.roman, d.meaning, d.reference].join(" ").toLowerCase().includes(query)
+      );
+      grid.innerHTML = matches.length ? matches.map(d => `
+        <div class="dua-card">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:8px;">${d.title}</div>
+            <div class="dua-arabic" style="font-size:1.35rem;text-align:right;direction:rtl;">${d.arabic}</div>
+            <div style="font-style:italic;font-size:0.82rem;color:var(--text-main);margin:6px 0;">“${d.roman}”</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);line-height:1.5;">${d.meaning}</div>
+            <span class="reference-pill">${d.reference || "Personal dua wording"}</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button class="btn-glass" style="flex:1;font-size:0.8rem;" onclick="copyDua(${d.index})">📋 Copy Dua</button>
+            <button class="btn-luxury" style="flex:1;font-size:0.8rem;" onclick="incrementAmeen()">🤲 Ameen ❤️</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty-state">No dua matched your search. Try another word.</div>`;
+    }
+
+    function copyDua(idx) {
+      const d = ISLAMIC_DUAS[idx];
+      const txt = `${d.title}\n${d.arabic}\n${d.roman}\n${d.meaning}\n${d.reference || "Personal dua wording"}`;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Dua copied! WhatsApp pe share karein 🤲✨")).catch(() => showToast("Clipboard permission nahi mili; dua select karke copy karein."));
+      } else {
+        showToast("Secure HTTPS page par clipboard copy available hogi.");
+      }
+    }
+  

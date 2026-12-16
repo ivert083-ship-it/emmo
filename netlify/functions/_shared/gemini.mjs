@@ -1,0 +1,244 @@
+import { HttpError } from "./http.mjs";
+
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
+const API_REVISION = "2026-05-20";
+
+export const DEFAULT_TEXT_MODEL = "gemini-3.5-flash-lite";
+export const DEFAULT_IMAGE_MODEL = "gemini-3.1-flash-lite-image";
+
+const TEXT_MODELS = new Set([
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-3.8-flash"
+]);
+const IMAGE_MODELS = new Set([
+  "gemini-3.1-flash-lite-image",
+  "gemini-3.1-flash-image",
+  "gemini-nano-banana-3"
+]);
+const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const RETRYABLE_WITH_BACKUP_KEY = new Set([400, 401, 403, 404, 408, 429, 500, 502, 503, 504]);
+
+function getApiKeys() {
+  const keys = [process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_BACKUP]
+    .map(value => (value || "").trim())
+    .filter(Boolean);
+  return [...new Set(keys)];
+}
+
+function safeString(value, maxLength, label) {
+  if (typeof value !== "string") throw new HttpError(400, `${label} must be text.`);
+  const clean = value.trim();
+  if (!clean) throw new HttpError(400, `${label} is required.`);
+  if (clean.length > maxLength) throw new HttpError(413, `${label} is too long.`);
+  return clean;
+}
+
+function cleanImage(image) {
+  if (!image) return null;
+  const mimeType = String(image.mimeType || "").toLowerCase();
+  const base64 = String(image.base64 || "").replace(/\s/g, "");
+  if (!ALLOWED_IMAGE_TYPES.has(mimeType)) {
+    throw new HttpError(400, "Image type must be JPG, PNG or WebP.");
+  }
+  if (!base64 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
+    throw new HttpError(400, "Attached image data is invalid. Please re-upload it.");
+  }
+  // Keep provider requests within a conservative Netlify payload budget.
+  if (base64.length > 5_650_000) {
+    throw new HttpError(413, "Image is larger than the supported 4 MB upload limit.");
+  }
+  return { type: "image", mime_type: mimeType, data: base64 };
+}
+
+function statusMessage(status, detail) {
+  const text = String(detail || "").slice(0, 500);
+  if (status === 401 || status === 403) return "Google rejected the API key or its permissions. Check both Netlify key variables and rotate any exposed keys.";
+  if (status === 404) return "The selected Gemini model is unavailable for this Google project. Try another model from the selector.";
+  if (status === 429) return "This Google project has reached its quota or rate limit. The backup key was also tried (when configured). Check AI Studio usage and limits.";
+  if (status >= 500) return "Google Gemini is temporarily unavailable. Please retry shortly.";
+  return text || `Gemini returned HTTP ${status}.`;
+}
+
+async function callProvider(apiKey, body) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 54_000);
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+        "Api-Revision": API_REVISION
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal
+    });
+    const raw = await response.text();
+    let data = {};
+    try { data = raw ? JSON.parse(raw) : {}; } catch { data = { rawText: raw.slice(0, 500) }; }
+    if (!response.ok) {
+      const providerMessage = data?.error?.message || data?.message || data?.rawText;
+      const err = new Error(statusMessage(response.status, providerMessage));
+      err.providerStatus = response.status;
+      err.providerMessage = String(providerMessage || "").slice(0, 500);
+      throw err;
+    }
+    return data;
+  } catch (error) {
+    if (error.name === "AbortError") {
+      const timeoutError = new Error("Google Gemini request timed out. Try again with a shorter prompt or smaller image.");
+      timeoutError.providerStatus = 408;
+      throw timeoutError;
+    }
+    if (error instanceof TypeError) {
+      const networkError = new Error("Could not connect to Google Gemini. Check the Netlify Function logs and network status.");
+      networkError.providerStatus = 503;
+      throw networkError;
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function callWithKeyFallback(body) {
+  const keys = getApiKeys();
+  if (!keys.length) {
+    throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY in Netlify environment variables; optionally add GEMINI_API_KEY_BACKUP for a second Google AI Studio project.");
+  }
+  let lastError;
+  for (let index = 0; index < keys.length; index += 1) {
+    try {
+      return { data: await callProvider(keys[index], body), keyIndex: index };
+    } catch (error) {
+      lastError = error;
+      const canTryBackup = index < keys.length - 1 && RETRYABLE_WITH_BACKUP_KEY.has(error.providerStatus);
+      if (!canTryBackup) break;
+      console.warn(`Gemini primary key attempt failed with HTTP ${error.providerStatus}; trying configured backup key.`);
+    }
+  }
+  const status = lastError?.providerStatus || 502;
+  throw new HttpError(status >= 400 && status <= 599 ? status : 502, lastError?.message || "Gemini request failed.", {
+    providerStatus: status,
+    note: "No API key or raw credential is returned to the browser. Check Netlify Function logs for details."
+  });
+}
+
+function outputBlocks(data) {
+  const result = [];
+  for (const step of data?.steps || []) {
+    if (step?.type !== "model_output") continue;
+    for (const item of step?.content || []) result.push(item);
+  }
+  return result;
+}
+
+export function extractText(data) {
+  if (typeof data?.output_text === "string" && data.output_text.trim()) return data.output_text.trim();
+  return outputBlocks(data)
+    .filter(item => item?.type === "text" && typeof item.text === "string")
+    .map(item => item.text)
+    .join("\n")
+    .trim();
+}
+
+function modelTextFallbacks(requested) {
+  // Automatic model substitution is reserved for 404/model-unavailable errors;
+  // quota errors try the second user-supplied Google project, not a pricier model.
+  return [...new Set([requested, DEFAULT_TEXT_MODEL, "gemini-3.1-flash-lite", "gemini-3.8-flash"].filter(name => TEXT_MODELS.has(name)))];
+}
+
+function modelImageFallbacks(requested) {
+  return [...new Set([requested, DEFAULT_IMAGE_MODEL, "gemini-3.1-flash-image", "gemini-nano-banana-3"].filter(name => IMAGE_MODELS.has(name)))];
+}
+
+async function runModelFallback(models, buildBody) {
+  let lastError;
+  for (let index = 0; index < models.length; index += 1) {
+    try {
+      const { data, keyIndex } = await callWithKeyFallback(buildBody(models[index]));
+      return { data, modelUsed: models[index], keyIndex };
+    } catch (error) {
+      lastError = error;
+      // Only a missing model should trigger model substitution. Quota / auth errors
+      // are not retried against alternate models which might have different prices.
+      if (error.status !== 404 || index === models.length - 1) break;
+      console.warn(`Gemini model ${models[index]} was unavailable; trying the next configured model.`);
+    }
+  }
+  throw lastError || new HttpError(502, "Gemini request failed.");
+}
+
+export async function generateChat(body) {
+  const requestedModel = TEXT_MODELS.has(body.model) ? body.model : DEFAULT_TEXT_MODEL;
+  const message = safeString(body.message, 7000, "Message");
+  const systemInstruction = typeof body.systemInstruction === "string"
+    ? body.systemInstruction.slice(0, 14_000)
+    : "You are a helpful, accurate, general-purpose AI assistant.";
+  const history = Array.isArray(body.history) ? body.history.slice(-10).map(entry => {
+    const role = entry?.role === "model" ? "Assistant" : "User";
+    const text = typeof entry?.text === "string" ? entry.text.slice(0, 2500) : "";
+    return text ? `${role}: ${text}` : "";
+  }).filter(Boolean) : [];
+  const imageBlock = cleanImage(body.image);
+  const input = [];
+  if (history.length) input.push({ type: "text", text: `Recent conversation context:\n${history.join("\n\n")}` });
+  if (imageBlock) input.push(imageBlock);
+  input.push({ type: "text", text: message });
+
+  const models = modelTextFallbacks(requestedModel);
+  const result = await runModelFallback(models, model => ({
+    model,
+    system_instruction: systemInstruction,
+    input,
+    store: false,
+    generation_config: { max_output_tokens: 1600 }
+  }));
+  const text = extractText(result.data);
+  if (!text) throw new HttpError(502, "Gemini returned no text output. Please retry the message.");
+  return { text, modelUsed: result.modelUsed, keyUsed: result.keyIndex === 1 ? "backup" : "primary" };
+}
+
+export async function generateImage(body) {
+  const requestedModel = IMAGE_MODELS.has(body.model) ? body.model : DEFAULT_IMAGE_MODEL;
+  const prompt = safeString(body.prompt, 5000, "Image prompt");
+  const imageBlock = cleanImage(body.image);
+  const input = [];
+  if (imageBlock) input.push(imageBlock);
+  input.push({ type: "text", text: prompt });
+
+  const models = modelImageFallbacks(requestedModel);
+  const result = await runModelFallback(models, model => ({
+    model,
+    input,
+    store: false,
+    response_format: {
+      type: "image",
+      mime_type: "image/png",
+      aspect_ratio: "1:1",
+      image_size: "1K"
+    }
+  }));
+  const blocks = outputBlocks(result.data);
+  const generated = blocks.find(item => item?.type === "image" && typeof item.data === "string" && item.data.length > 100);
+  if (!generated) throw new HttpError(502, "Gemini did not return an image. No placeholder or third-party image was substituted.");
+  const text = blocks.filter(item => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n").trim();
+  return {
+    image: { mimeType: generated.mime_type || "image/png", data: generated.data },
+    text,
+    modelUsed: result.modelUsed,
+    keyUsed: result.keyIndex === 1 ? "backup" : "primary"
+  };
+}
+
+export function geminiHealth() {
+  const keys = getApiKeys();
+  return {
+    configured: keys.length > 0,
+    availableKeys: keys.length,
+    textModel: DEFAULT_TEXT_MODEL,
+    imageModel: DEFAULT_IMAGE_MODEL,
+    apiRevision: API_REVISION
+  };
+}
