@@ -1,0 +1,29 @@
+name: Validate EMMO Doll and Site Upgrade
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/index.html"
+      - "public/assets/app.js"
+      - "public/assets/styles.css"
+      - "public/assets/doll-models.js"
+      - "public/assets/fashion-doll.js"
+      - "public/sw.js"
+      - ".github/workflows/doll-site-check.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate app scripts
+        run: |
+          node --check public/assets/app.js
+          node --check public/assets/doll-models.js
+          node --check public/assets/fashion-doll.js
+          node --check public/assets/mini-games.js
+          node --check public/assets/relax-arcade.js
