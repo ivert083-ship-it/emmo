@@ -1,10 +1,11 @@
-const CACHE_NAME = "emmo-studio-shell-v2";
+const CACHE_NAME = "emmo-studio-shell-v3";
 const SHELL = [
   "/",
   "/index.html",
   "/assets/styles.css",
   "/assets/gallery-data.js",
   "/assets/skills.js",
+  "/assets/response-library.js",
   "/assets/app.js",
   "/manifest.webmanifest",
   "/assets/favicon.svg"

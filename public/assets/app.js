@@ -149,7 +149,7 @@
       const skill = (window.EMMO_SKILLS || []).find(item => item.id === skillId);
       if (!skill) return;
       toggleImageMode(false);
-      switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+      switchTab("chatTab", document.querySelector('.nav-tab[data-tab="chatTab"]'));
       const input = document.getElementById("chatInput");
       input.value = skill.prompt;
       input.focus();
@@ -261,7 +261,7 @@
       const item = responseLibrary.find(x => x.id === id);
       if (!item) return;
       toggleImageMode(false);
-      switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+      switchTab("chatTab", document.querySelector('.nav-tab[data-tab="chatTab"]'));
       const input = document.getElementById("chatInput");
       input.value = "Use this " + item.level.toLowerCase() + " " + item.domain + " response playbook: " + item.instruction + "\n\nMy question/task: ";
       input.focus();
@@ -282,6 +282,11 @@
       document.querySelectorAll(".theme-dot").forEach(d => d.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       showToast("Theme Updated ✨");
+    }
+
+    function goToStudioTab(tabId) {
+      const button = document.querySelector('.nav-tab[data-tab="' + tabId + '"]');
+      switchTab(tabId, button);
     }
 
     function switchTab(tabId, btnEl) {
@@ -775,7 +780,7 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         if (itemId) openInEditor(itemId);
         else {
           state.editor.baseSrc = src;
-          switchTab("editorTab", document.querySelectorAll(".nav-tab")[4]);
+          switchTab("editorTab", document.querySelector('.nav-tab[data-tab="editorTab"]'));
           renderEditorCanvas();
         }
       };
@@ -783,7 +788,7 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         closeModal("lightboxModal");
         attachDataUrl(src, title);
         toggleImageMode(true);
-        switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+        switchTab("chatTab", document.querySelector('.nav-tab[data-tab="chatTab"]'));
         document.getElementById("chatInput").value = "Is image ko 3D Pixar cute sticker style mein remix karo with sparkles!";
       };
       openModal("lightboxModal");
@@ -793,7 +798,7 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
       const item = state.vault.find(x => x.id === id);
       if (!item) return;
       attachDataUrl(item.src, item.title);
-      switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+      switchTab("chatTab", document.querySelector('.nav-tab[data-tab="chatTab"]'));
       document.getElementById("chatInput").focus();
     }
 
@@ -827,7 +832,7 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
       state.editor.baseSrc = item.src;
       const sel = document.getElementById("editorPhotoSelect");
       if ([...sel.options].some(o => o.value === id)) sel.value = id;
-      switchTab("editorTab", document.querySelectorAll(".nav-tab")[4]);
+      switchTab("editorTab", document.querySelector('.nav-tab[data-tab="editorTab"]'));
       renderEditorCanvas();
     }
 
@@ -972,7 +977,7 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
       const dataUrl = canvas.toDataURL("image/png");
       attachDataUrl(dataUrl, "Sticker Studio Pic");
       toggleImageMode(true);
-      switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+      switchTab("chatTab", document.querySelector('.nav-tab[data-tab="chatTab"]'));
       document.getElementById("chatInput").value = "Is sticker ko 3D glossy chibi art style mein aur bhi pyara bana do with sparkles!";
     }
 

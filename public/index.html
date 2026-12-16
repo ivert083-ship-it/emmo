@@ -46,20 +46,101 @@
     </header>
 
     <!-- MAIN NAVIGATION TABS -->
-    <nav class="nav-tabs">
-      <button class="btn-glass nav-tab active" onclick="switchTab('chatTab', this)">💬 AI Chat</button>
-      <button class="btn-glass nav-tab" onclick="switchTab('skillsTab', this)">🧩 AI Skills</button>
-      <button class="btn-glass nav-tab" onclick="switchTab('responsesTab', this)">📚 5K Response Vault</button>
-      <button class="btn-glass nav-tab" onclick="switchTab('galleryTab', this)">😂 Meme &amp; Sticker Vault</button>
-      <button class="btn-glass nav-tab" onclick="switchTab('editorTab', this)">🎨 Photo Studio</button>
-      <button class="btn-glass nav-tab" onclick="switchTab('duaTab', this)">🤲 Dua Library</button>
-      <button class="btn-glass nav-tab" onclick="switchTab('aboutTab', this)">✨ About &amp; Setup</button>
+    <nav class="nav-tabs" aria-label="Studio navigation">
+      <button class="btn-glass nav-tab active" data-tab="homeTab" onclick="goToStudioTab('homeTab')">🏠 Studio Home</button>
+      <button class="btn-glass nav-tab" data-tab="chatTab" onclick="goToStudioTab('chatTab')">💬 AI Chat</button>
+      <button class="btn-glass nav-tab" data-tab="skillsTab" onclick="goToStudioTab('skillsTab')">🧩 AI Skills</button>
+      <button class="btn-glass nav-tab" data-tab="responsesTab" onclick="goToStudioTab('responsesTab')">📚 5K Response Vault</button>
+      <button class="btn-glass nav-tab" data-tab="galleryTab" onclick="goToStudioTab('galleryTab')">😂 Meme &amp; Sticker Vault</button>
+      <button class="btn-glass nav-tab" data-tab="editorTab" onclick="goToStudioTab('editorTab')">🎨 Photo Studio</button>
+      <button class="btn-glass nav-tab" data-tab="duaTab" onclick="goToStudioTab('duaTab')">🤲 Dua Library</button>
+      <button class="btn-glass nav-tab" data-tab="aboutTab" onclick="goToStudioTab('aboutTab')">✨ About &amp; Setup</button>
     </nav>
+
+    <!-- STUDIO HOME DASHBOARD -->
+    <section id="homeTab" class="tab-panel active">
+      <div class="home-dashboard">
+        <div class="home-hero">
+          <div>
+            <span class="pill-tag">EMMO &amp; AHMAD • CREATIVE WORKSPACE</span>
+            <h2>Everything you need, in one studio. ✨</h2>
+            <p>Chat, create images, learn new skills, make stickers and explore your personal libraries — all from one screen.</p>
+            <div class="home-hero-actions">
+              <button class="btn-luxury" onclick="goToStudioTab('chatTab')">Start a conversation 💬</button>
+              <button class="btn-glass" onclick="goToStudioTab('skillsTab')">Explore AI Skills 🧩</button>
+            </div>
+          </div>
+          <div class="home-hero-art" aria-hidden="true">
+            <div class="home-orbit orbit-one"></div>
+            <div class="home-orbit orbit-two"></div>
+            <div class="home-hero-spark">✦</div>
+            <div class="home-hero-emoji">🤖</div>
+            <span class="home-hero-caption">AI • CREATE • EXPLORE</span>
+          </div>
+        </div>
+
+        <div class="home-stat-grid" aria-label="Studio contents">
+          <div class="home-stat"><strong>32</strong><span>AI Skills</span></div>
+          <div class="home-stat"><strong>5,000</strong><span>Response Playbooks</span></div>
+          <div class="home-stat"><strong>24</strong><span>Original Gallery Pics</span></div>
+          <div class="home-stat"><strong>6</strong><span>Creative Tools</span></div>
+        </div>
+
+        <div class="home-section-heading">
+          <div><span class="home-eyebrow">YOUR WORKSPACE</span><h2>Choose what you want to do</h2></div>
+          <span class="small-muted">Tap any card to open it</span>
+        </div>
+        <div class="home-feature-grid">
+          <button class="home-feature-card feature-chat" onclick="goToStudioTab('chatTab')">
+            <span class="home-feature-icon">💬</span><span class="home-feature-title">AI Chat</span>
+            <span class="home-feature-desc">Ask questions, learn, write, translate, code and plan with your AI assistant.</span><span class="home-feature-cta">Open chat →</span>
+          </button>
+          <button class="home-feature-card feature-image" onclick="goToStudioTab('chatTab'); toggleImageMode(true);">
+            <span class="home-feature-icon">🍌</span><span class="home-feature-title">Image Creator</span>
+            <span class="home-feature-desc">Generate a new image or upload a photo for a real AI edit with Nano Banana.</span><span class="home-feature-cta">Create an image →</span>
+          </button>
+          <button class="home-feature-card feature-skills" onclick="goToStudioTab('skillsTab')">
+            <span class="home-feature-icon">🧩</span><span class="home-feature-title">AI Skills Studio</span>
+            <span class="home-feature-desc">Ready-made workflows for study, coding, writing, research and everyday tasks.</span><span class="home-feature-cta">Browse 32 skills →</span>
+          </button>
+          <button class="home-feature-card feature-vault" onclick="goToStudioTab('responsesTab')">
+            <span class="home-feature-icon">📚</span><span class="home-feature-title">Response Vault</span>
+            <span class="home-feature-desc">Search 5,000 reusable answer playbooks across 25 subject areas.</span><span class="home-feature-cta">Explore playbooks →</span>
+          </button>
+          <button class="home-feature-card feature-gallery" onclick="goToStudioTab('galleryTab')">
+            <span class="home-feature-icon">😂</span><span class="home-feature-title">Meme &amp; Sticker Vault</span>
+            <span class="home-feature-desc">Browse the original gallery, make favourites and send pictures to AI editing.</span><span class="home-feature-cta">Open gallery →</span>
+          </button>
+          <button class="home-feature-card feature-editor" onclick="goToStudioTab('editorTab')">
+            <span class="home-feature-icon">🎨</span><span class="home-feature-title">Photo Studio</span>
+            <span class="home-feature-desc">Add filters, frames, captions and emoji stickers, then save your creation.</span><span class="home-feature-cta">Edit a photo →</span>
+          </button>
+          <button class="home-feature-card feature-dua" onclick="goToStudioTab('duaTab')">
+            <span class="home-feature-icon">🤲</span><span class="home-feature-title">Dua Library</span>
+            <span class="home-feature-desc">Browse supplications with clear references and personal duas.</span><span class="home-feature-cta">Open duas →</span>
+          </button>
+          <button class="home-feature-card feature-settings" onclick="goToStudioTab('aboutTab'); openModal('settingsModal')">
+            <span class="home-feature-icon">⚙️</span><span class="home-feature-title">AI Settings</span>
+            <span class="home-feature-desc">Check the secure connection and choose the available text and image models.</span><span class="home-feature-cta">Check settings →</span>
+          </button>
+        </div>
+
+        <div class="home-quick-start">
+          <div><span class="home-eyebrow">QUICK START</span><h2>Try something right now</h2><p>One tap loads a starter request into AI Chat.</p></div>
+          <div class="home-quick-actions">
+            <button class="chip-btn" onclick="goToStudioTab('chatTab'); sendQuickPrompt('Explain a difficult topic in simple Roman Urdu with an example.')">📖 Explain a topic</button>
+            <button class="chip-btn" onclick="goToStudioTab('chatTab'); sendQuickPrompt('Help me write a polished professional email. Ask for the missing details if needed.')">✍️ Write something</button>
+            <button class="chip-btn" onclick="goToStudioTab('chatTab'); sendQuickPrompt('Give me 5 creative ideas and explain which one is most practical.')">💡 Brainstorm ideas</button>
+            <button class="chip-btn" onclick="goToStudioTab('chatTab'); sendQuickImage('Create a beautiful, high-quality 3D illustration with soft studio lighting and refined details.')">🖼️ Create an image</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- =========================================================
          TAB 1: AI CHAT & NANO BANANA IMAGE GENERATOR
          ========================================================= -->
-    <section id="chatTab" class="tab-panel active">
+    <section id="chatTab" class="tab-panel">
       <div class="chat-layout">
         <!-- LEFT SIDEBAR -->
         <aside class="sidebar-card">
@@ -178,7 +259,7 @@
       </div>
       <div class="gallery-toolbar">
         <div><h2 style="font-family:'Outfit',sans-serif;font-size:1.2rem;">Choose a skill</h2><p class="small-muted">Skills are prompt presets, not separate paid subscriptions.</p></div>
-        <button class="btn-glass" onclick="switchTab('chatTab', document.querySelectorAll('.nav-tab')[0])">Open AI Chat 💬</button>
+        <button class="btn-glass" onclick="goToStudioTab('chatTab')">Open AI Chat 💬</button>
       </div>
       <div class="skill-grid" id="skillGrid"></div>
     </section>
