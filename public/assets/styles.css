@@ -1401,3 +1401,9 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 .doll-file-label{display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
 .doll-file-label input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .doll-creator-link{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none;padding:10px 14px;border-radius:12px}
+
+/* Memory Garden */
+.memory-game-card{grid-column:span 1}.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.memory-card{min-width:0;aspect-ratio:1;border:1px solid rgba(255,255,255,.32);border-radius:13px;background:linear-gradient(145deg,#f5b6d2,#9c78c5);color:#fff;font-size:clamp(1.25rem,4vw,2rem);font-weight:800;box-shadow:0 5px 12px #2b17441c;transition:transform .2s,background .2s}
+.memory-card:focus-visible{outline:3px solid #edc56b;outline-offset:2px}.memory-card.is-open,.memory-card.is-matched{background:linear-gradient(145deg,#fff8ed,#f3d6e5);color:#704b72}.memory-card.is-matched{opacity:.68;transform:scale(.96)}.memory-card:disabled{cursor:default}
+@media(max-width:480px){.memory-board{gap:6px}.memory-card{border-radius:10px}}
