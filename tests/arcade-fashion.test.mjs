@@ -25,7 +25,9 @@ test("the fashion doll is full-body SVG and has a wide outfit collection",()=>{
   assert.ok(html.includes('id="fashionDollSvg"'));
   for(const id of ["dollPants","dollShirt","dollSleeveLeft","dollSleeveRight","dollDupatta","dollEmbroidery","dollOutfitGrid","dollReferenceGrid","dollSavedLooks"])assert.ok(html.includes('id="'+id+'"'),"Missing "+id);
   const outfitCount=(doll.match(/\{id:"[a-z-]+",name:/g)||[]).length;
-  assert.ok(outfitCount>=16,"Expected at least 16 outfit styles");
+  assert.equal(outfitCount,39,"Expected all 39 Pakistani outfit styles");
+  assert.equal((doll.match(/\{name:/g)||[]).length,33,"Expected 33 colour palettes");
+  assert.ok(doll.includes("outfit-preview"),"Every dress card must show an outfit illustration");
   for(const fn of ["selectDollOutfit","setDollPalette","setDollPose","turnDoll","saveDollLook","downloadDollLook"])assert.ok(doll.includes("window."+fn),"Missing "+fn);
   assert.ok(doll.includes("pexels.com"));
 });
@@ -33,10 +35,11 @@ test("the fashion doll is full-body SVG and has a wide outfit collection",()=>{
 test("the mobile layout and PWA cache include the new game and fashion features",()=>{
   assert.ok(css.includes(".games-grid-upgraded"));
   assert.ok(css.includes(".fashion-doll-svg"));
+  assert.ok(css.includes("max-height:none;overflow:visible"),"Wardrobe must expand instead of hiding outfits in an inner scroll box");
   assert.ok(css.includes("@media(max-width:700px)"));
   assert.ok(sw.includes("/assets/fashion-doll.js"));
   assert.ok(sw.includes("/assets/mini-games.js"));
-  assert.match(sw,/emmo-family-world-v8/);
+  assert.match(sw,/emmo-family-world-v10/);
   assert.match(pkg,/node --check public\/assets\/fashion-doll\.js/);
 });
 
