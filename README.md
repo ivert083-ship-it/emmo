@@ -178,3 +178,12 @@ EMMO now includes four original, self-contained HD canvas games in `public/asset
 - **Bubble Pop** — timed reflex game with combos and local best scores.
 
 The HD arcade is built in-house with Canvas 2D; it does not require a game CDN, account, API key or third-party game assets. It includes responsive high-DPI rendering (capped at 2× for mobile performance), touch and keyboard controls, pause/resume, restart, sound preference, reduced background activity when the tab is hidden, and device-local best scores. The app service worker caches the module for offline play. Difficulty and sound preferences are saved locally.
+
+## Story World and Relax Arcade
+
+- **Udaas Dil:** 1,000 locally generated emotional story variations across themes such as sister separation, family, friendship, grief, sacrifice and healing.
+- **Kahani Ghar:** 10,000 original cinematic-style story variations across romance, family drama, mystery, adventure, fantasy, thriller and friendship.
+- Stories are assembled from original narrative modules into eight chapters with four paragraphs per chapter. These are generated variations, not 11,000 separately hand-authored novels or adaptations of copyrighted books and films.
+- **Relax Arcade:** twelve additional offline mini-games, including Zen Doodle, Star Catcher, Color Match, Lights Out, Sliding Tiles, Rock Paper Scissors, Whack-a-Mole, Simon Memory, 2048 Calm, Breathing Garden and Number Garden.
+- **AI Settings:** accessible from the header and mobile sidebar. Text and image model choices, backend health status and secure server-side key configuration are shown in one place.
+- **PWA integrity checks:** CI parses the service worker, verifies every precache path and checks local script references and install manifest settings. API routes are intentionally excluded from offline caching.
