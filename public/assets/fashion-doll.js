@@ -81,6 +81,33 @@
     {id:"velvet-wine",name:"Winter Wine Velvet",category:"Winter",cut:"formal",color:"#5d183c",accent:"#d8bd91",print:"royal",dup:true,wide:false,detail:"Rich wine velvet formal with warm shawl tone."}
   ];
 
+
+  // 84 additional Pakistani designer colourways: 12 cuts x 7 palettes.
+  const DESIGNER_STYLES = [
+    ["Lahore Chikankari Luxe","Daily","straight","ornate",true,false,"Chikankari neckline and scalloped hem."],
+    ["Peshawar Mirrorwork Peshwas","Traditional","kalidar","sparkle",true,true,"Mirrorwork-inspired panelled peshwas."],
+    ["Sindhi Ajrak Heritage","Traditional","straight","geometric",true,false,"Ajrak-inspired block print."],
+    ["Multani Blue Pottery Suit","Daily","straight","floral",true,false,"Blue pottery-inspired floral motifs."],
+    ["Kashmiri Aari Embroidery","Formal","formal","ornate",true,false,"Aari-inspired threadwork and cuffs."],
+    ["Royal Zardozi Anarkali","Formal","anarkali","royal",true,true,"Zardozi-inspired formal flare."],
+    ["Gota Patti Sharara","Festive","gharara","sparkle",true,true,"Gota-inspired festive sharara."],
+    ["Raw Silk Angrakha","Formal","angrakha","royal",true,true,"Raw-silk wrap-front detailing."],
+    ["Cotton Lawn Co-ord","Modern","coord","minimal",false,false,"Easy summer co-ord."],
+    ["Velvet Shawl Ensemble","Winter","formal","royal",true,false,"Velvet-look shirt and shawl."],
+    ["Modest Embroidered Abaya","Modern","abaya","ornate",false,true,"Full-length modest abaya."],
+    ["Farshi Gharara Heritage","Traditional","farshi","ornate",true,true,"Wide farshi silhouette."]
+  ];
+  const DESIGNER_COLOURS = [
+    ["Ruby","#a51f42","#f4d18a"],["Moss","#66764a","#e8dcb4"],["Cobalt","#244f91","#f1d18a"],
+    ["Blush","#d98da4","#fff0e4"],["Aubergine","#512b53","#d8b8a0"],["Pearl","#e8dfd2","#b88c55"],
+    ["Teal","#187d83","#f3d7a0"]
+  ];
+  const EXTRA_OUTFITS = DESIGNER_STYLES.flatMap((style,si)=>DESIGNER_COLOURS.map((colour,ci)=>({
+    id:"designer-"+si+"-"+ci,name:colour[0]+" "+style[0],category:style[1],cut:style[2],
+    color:colour[1],accent:colour[2],print:style[3],dup:style[4],wide:style[5],detail:style[6]
+  })));
+  OUTFITS.push(...EXTRA_OUTFITS);
+
   const WEB_REFERENCES = [
     {title:"Blue embroidered shalwar kameez",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/elegant-fashion-model-in-traditional-pakistani-outfit-31323178/",image:"https://images.pexels.com/photos/31323178/pexels-photo-31323178.jpeg?auto=compress&cs=tinysrgb&w=640"},
     {title:"Ivory embroidered 3-piece",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/model-in-traditional-embroidered-salwar-kameez-dress-and-scarf-25184999/",image:"https://images.pexels.com/photos/25184999/pexels-photo-25184999.jpeg?auto=compress&cs=tinysrgb&w=640"},
@@ -306,9 +333,34 @@
     root.innerHTML=savedLooks.map(item=>'<article class="doll-saved-look"><span class="saved-look-swatch" style="background:'+safe(item.color)+'"></span><div><strong>'+safe(item.name)+'</strong><small>'+new Date(item.date).toLocaleDateString("en-PK")+'</small></div><button onclick="loadSavedDollLook(\''+item.id+'\')">Wear</button><button onclick="deleteSavedDollLook(\''+item.id+'\')" aria-label="Delete">×</button></article>').join("")||'<p class="small-muted">Abhi koi look save nahi. Apni pehli dress save karo.</p>';
     updateDollSummary();
   }
+
+  window.setDollBeauty=function(){
+    const lip=document.getElementById("dollLipChoice")?.value||"#b84d68";
+    const eye=document.getElementById("dollEyeChoice")?.value||"#b58a9c";
+    const blush=document.getElementById("dollBlushChoice")?.value||"#e88f9b";
+    document.getElementById("dollLipstick")?.setAttribute("stroke",lip);
+    document.getElementById("dollEyeShadow")?.setAttribute("stroke",eye);
+    document.getElementById("dollBlushL")?.setAttribute("fill",blush);
+    document.getElementById("dollBlushR")?.setAttribute("fill",blush);
+  };
+  window.resetDollBeauty=function(){["dollLipChoice","dollEyeChoice","dollBlushChoice"].forEach(id=>{const el=document.getElementById(id);if(el)el.selectedIndex=0;});setDollBeauty();};
+  window.setDollAccessories=function(){
+    const shoe=document.getElementById("dollShoeChoice")?.value||"#6c4258";
+    const jewel=document.getElementById("dollJewelleryChoice")?.value||"#e8bd6f";
+    document.getElementById("dollShoes")?.setAttribute("fill",shoe);
+    document.querySelectorAll("#dollHeadAccessories circle").forEach(el=>el.setAttribute("fill",jewel));
+    document.querySelectorAll("#dollHeadAccessories path").forEach(el=>el.setAttribute("stroke",jewel));
+  };
   document.addEventListener("DOMContentLoaded",function(){
     const category=$("dollCategory");
     if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+
+    const beautyAnchor=document.querySelector(".doll-colour-panel");
+    if(beautyAnchor&&!document.getElementById("dollBeautyPanel")){
+      beautyAnchor.insertAdjacentHTML("afterend",'<div class="doll-panel doll-beauty-panel" id="dollBeautyPanel"><div class="doll-panel-title"><h3>💄 Beauty & Styling Studio</h3><span>Adult fashion avatar</span></div><div class="beauty-control-grid"><label>Lip colour<select id="dollLipChoice" class="styled-select" onchange="setDollBeauty()"><option value="#b84d68">Rose</option><option value="#9f2445">Ruby</option><option value="#c66b75">Peach</option><option value="#813c68">Berry</option><option value="#a65d45">Nude</option></select></label><label>Eye shadow<select id="dollEyeChoice" class="styled-select" onchange="setDollBeauty()"><option value="#b58a9c">Mauve</option><option value="#c69b59">Gold</option><option value="#9277aa">Lilac</option><option value="#6e806a">Olive</option></select></label><label>Blush<select id="dollBlushChoice" class="styled-select" onchange="setDollBeauty()"><option value="#e88f9b">Soft pink</option><option value="#d98270">Peach</option><option value="#c66a82">Rose</option></select></label><label>Shoes<select id="dollShoeChoice" class="styled-select" onchange="setDollAccessories()"><option value="#6c4258">Berry heels</option><option value="#b58a36">Gold khussa</option><option value="#202333">Black heels</option><option value="#c78391">Blush flats</option><option value="#287c65">Emerald khussa</option></select></label><label>Jewellery<select id="dollJewelleryChoice" class="styled-select" onchange="setDollAccessories()"><option value="#e8bd6f">Gold jhumkay</option><option value="#c7d2df">Silver set</option><option value="#b76e79">Pearl & rose</option><option value="#287f8b">Turquoise</option></select></label><label>Inner layer<select id="dollInnerChoice" class="styled-select" onchange="setDollAccessories()"><option value="#f0dfd2">Ivory camisole</option><option value="#d9a0ad">Rose inner top</option><option value="#34313b">Black inner top</option></select></label></div><div class="beauty-actions"><button class="btn-luxury" type="button" onclick="setDollBeauty()">✨ Apply makeup</button><button class="btn-glass" type="button" onclick="resetDollBeauty()">Reset</button></div><p class="small-muted">Makeup, shoes, jewellery aur modest inner-layer styling.</p></div>');
+    const face=document.getElementById("dollFaceGroup");
+    if(face&&!document.getElementById("dollBeautyOverlay"))face.insertAdjacentHTML("beforeend",'<g id="dollBeautyOverlay"><path id="dollEyeShadow" d="M155 88 Q166 80 176 88 M185 88 Q196 80 206 88" fill="none" stroke="#b58a9c" stroke-width="5" opacity=".65"/><ellipse id="dollBlushL" cx="151" cy="111" rx="8" ry="5" fill="#e88f9b" opacity=".38"/><ellipse id="dollBlushR" cx="209" cy="111" rx="8" ry="5" fill="#e88f9b" opacity=".38"/><path id="dollLipstick" d="M168 121 Q180 131 192 121" stroke="#b84d68" stroke-width="4" fill="none" stroke-linecap="round"/></g>');
+    setDollBeauty();setDollAccessories();
     renderReferenceGallery();
     const extraPalette=$("dollPaletteExtra");
     if(extraPalette)extraPalette.innerHTML=PALETTE.slice(10).map(c=>'<button type="button" style="--swatch:'+c.value+'" onclick="setDollPalette(\''+c.name+'\')" aria-label="'+c.name+'" title="'+c.name+'"></button>').join("");
