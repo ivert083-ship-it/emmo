@@ -54,6 +54,35 @@ test("each local game content pack stays below the 2MB per-game budget",async()=
 
 test("all game packs are included in the PWA cache and syntax checks",()=>{
   for(const path of ["/assets/game-packs/snake-pack.js","/assets/game-packs/ttt-pack.js","/assets/game-packs/ball-pack.js"])assert.ok(sw.includes(path));
-  assert.match(sw,/emmo-family-world-v7/);
+  assert.match(sw,/emmo-family-world-v8/);
   for(const path of ["snake-pack","ttt-pack","ball-pack"])assert.ok(pkg.includes(path+".js"));
+});
+
+
+test("games open in a full-viewport play layer with a fixed bottom control dock",()=>{
+  assert.ok(html.includes('id="arcadePlayOverlay"'));
+  assert.ok(html.includes('id="arcadeOverlayStage"'));
+  assert.ok(html.includes('id="arcadeOverlayDock"'));
+  assert.ok(html.includes("openArcadePlay('snake', true)"));
+  assert.ok(html.includes("openArcadePlay('ball', true)"));
+  assert.ok(games.includes("window.openArcadePlay"));
+  assert.ok(games.includes("window.closeArcadePlay"));
+  assert.ok(games.includes("setPointerCapture"));
+  assert.ok(css.includes(".arcade-play-overlay.is-open"));
+  assert.ok(css.includes(".arcade-play-dock"));
+  assert.ok(css.includes("env(safe-area-inset-bottom)"));
+});
+
+test("snake and ball use captured pointer events for mobile touch input",()=>{
+  assert.ok(games.includes('addEventListener("pointerup"'));
+  assert.ok(games.includes('addEventListener("pointercancel"'));
+  assert.ok(games.includes('window.startBallPaddle'));
+  assert.ok(css.includes("#snakeCanvas,#ballCanvas{touch-action:none!important"));
+});
+
+test("game guides and model viewer are included",()=>{
+  assert.ok(html.includes("game-guides.js"));
+  assert.ok(html.includes("doll-models.js"));
+  assert.ok(html.includes('id="emmoOriginalGirlModel"'));
+  assert.ok(html.includes("model-viewer"));
 });

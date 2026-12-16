@@ -109,3 +109,11 @@ Scores, favourites and saved looks remain on the current browser/device only.
 - Sound effects are synthesised locally with Web Audio; optional vibration uses device haptics. No remote audio or image files are required.
 - Separate local data packs: Snake 5,311 bytes, Tic-Tac-Toe 1,246 bytes, Ball Bounce 6,142 bytes. Each is below the 2 MB per-game budget. The 2 MB figure is a ceiling, not an instruction to waste mobile data.
 - Game settings, badges and records are stored locally in the current browser/device.
+
+## Mobile fullscreen arcade and original 3D models
+- Games open in a viewport-filling play layer. Native Fullscreen is attempted where available, with an iOS CSS viewport fallback.
+- Canvas/board and controls temporarily move into the play layer and return to their original cards on close.
+- Controls stay in a bottom dock with mobile safe-area padding. Snake uses captured pointer swipes; Ball supports captured pointer drag and press-and-hold controls.
+- A local game-guide file provides objectives, controls, strategies, stages and researched free asset-source references for all three games.
+- Guriya includes two Mint original CC0 GLB previews: a 1.6 MB pink-haired stylized girl and a 1.4 MB red-haired stylized female. Both are static; clothing/rig animations are not implied. The editable SVG outfit wardrobe remains available.
+- See docs/ARCADE_AND_MODEL_SOURCES.md for licences and sources.

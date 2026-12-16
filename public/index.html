@@ -419,7 +419,24 @@
 
       <div class="doll-workspace">
         <div class="doll-model-column">
-          <div class="doll-stage-card">
+<article class="doll-stage-card doll-original-model-card">
+  <div class="doll-model-toolbar"><span class="model-status-pill">🌸 Original Free 3D Models</span><span>Finger se ghumao</span></div>
+  <div class="doll-model-choices">
+    <button class="doll-model-choice active" id="dollModelChoiceGirl" onclick="switchEmmo3DModel('pink-girl')">🎀 Pink-haired Guriya <small>1.6 MB</small></button>
+    <button class="doll-model-choice" id="dollModelChoiceWoman" onclick="switchEmmo3DModel('red-haired')">🌷 Red-haired Model <small>1.4 MB</small></button>
+  </div>
+  <model-viewer id="emmoOriginalGirlModel" src="https://cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4"
+    alt="Stylized Girl Character — free CC0 3D model from Mint" camera-controls auto-rotate rotation-per-second="18deg"
+    interaction-prompt="auto" loading="lazy" touch-action="pan-y" shadow-intensity="1" exposure="1.05" environment-image="neutral"
+    style="width:100%;height:440px;display:block;background:linear-gradient(145deg,#fff7fb,#ead7ef);border-radius:16px;">
+    <div slot="poster" class="model-viewer-poster">🌸 3D Guriya ka model load ho raha hai…</div>
+  </model-viewer>
+  <div class="doll-reference-meta">
+    <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
+    <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
+  </div>
+  <p class="small-muted">Dono original free CC0 models hain. Finger drag se rotate aur pinch se zoom karo. Ye static models hain; editable Pakistani dresses neeche wali wardrobe mein hain. 3D dress fitting/animations baad ke update mein.</p>
+</article>          <div class="doll-stage-card">
             <div class="doll-model-toolbar"><span class="model-status-pill">✨ Full-body Fashion Model</span><span id="dollViewLabel">Front view</span></div>
             <div class="doll-stage doll-stage-pro" id="dollStage">
               <div class="doll-stage-glow"></div>
@@ -540,6 +557,12 @@
         <button id="arcadeHapticButton" class="arcade-pref-button" onclick="toggleArcadeHaptics()" aria-pressed="true">📳 Vibration On</button>
         <span>Mobile par behtar game feel</span>
       </div>
+      <div class="arcade-guide-card" id="arcadeGuideCard" aria-live="polite">
+  <div class="arcade-guide-heading"><span>📖 GAME GUIDE</span><strong id="arcadeGuideTitle">Snake kaise khelein</strong></div>
+  <p id="arcadeGuideObjective">Apple collect karo, walls se bacho aur score banao.</p>
+  <div class="arcade-guide-details"><div><b>Controls</b><span id="arcadeGuideControls">Swipe ya arrows</span></div><div><b>Winning tip</b><span id="arcadeGuideTip">Corners par jaldi turn mat lo.</span></div></div>
+  <details class="arcade-guide-more"><summary>Mazeed rules aur tips</summary><div id="arcadeGuideMore">Har game ka mukammal guide yahan milega.</div></details>
+</div>
       <div class="arcade-achievement-wrap">
         <div class="arcade-achievement-heading"><strong>🏅 Tumhare Badges</strong><span>Jeet par unlock honge</span></div>
         <div id="arcadeAchievementShelf" class="arcade-achievement-shelf"><span class="small-muted">Pehla badge jeetne ke liye game shuru karo!</span></div>
@@ -565,10 +588,9 @@
             <label>Snake<select id="snakeSkin" class="styled-select"><option value="mint">Mint</option><option value="sunset">Sunset</option><option value="berry">Berry</option><option value="gold">Golden</option></select></label>
           </div>
           <div class="game-actions">
-            <button class="btn-luxury" onclick="startSnake()">▶ Start</button>
+            <button class="btn-luxury" onclick="openArcadePlay('snake', true)">▶ Full Screen Play</button>
             <button class="btn-glass" onclick="pauseSnake()">Ⅱ Pause</button>
             <button class="btn-glass" onclick="resetSnake()">↻ New</button>
-            <button class="btn-glass" onclick="toggleGameFullscreen('snakeGameCard')">⛶ Full</button>
           </div>
           <div class="game-pad game-pad-large">
             <button onclick="snakeTurn('up')" aria-label="Up">↑</button>
@@ -582,6 +604,7 @@
         <article class="game-card game-card-premium arcade-game-card" id="tttGameCard" data-game-card="ttt">
           <div class="game-card-heading"><div><span>02 • BRAIN + STRATEGY</span><h3>⭕ Tic-Tac-Toe Arena</h3></div><strong id="tttScore">🏆 0 — 0</strong></div>
           <div class="ttt-score-strip"><span id="tttDraws">Draws 0</span><span id="tttMatchResult">Best of 3 ya single round</span></div>
+          <button class="btn-luxury ttt-fullscreen-launch" type="button" onclick="openArcadePlay('ttt', false)">▶ Full Screen Match</button>
           <div class="ttt-streak-banner" id="tttStreak">Winning streak: 0 🔥</div>
           <div class="ttt-board" id="tttBoard">
             <button data-cell="0" aria-label="Cell 1"></button><button data-cell="1" aria-label="Cell 2"></button><button data-cell="2" aria-label="Cell 3"></button>
@@ -597,7 +620,6 @@
           <div class="game-actions">
             <button class="btn-luxury" onclick="nextTicTacToeRound()">Next Round</button>
             <button class="btn-glass" onclick="resetTicTacToe()">New Match</button>
-            <button class="btn-glass" onclick="toggleGameFullscreen('tttGameCard')">⛶ Full</button>
           </div>
           <small>Expert computer perfect strategy use karta hai. Do players ek mobile par bhi khel sakte hain.</small>
         </article>
@@ -613,14 +635,13 @@
             <label>Style<select id="ballWorld" class="styled-select"><option value="classic">Classic</option><option value="neon">Neon</option><option value="cosmic">Cosmic</option></select></label>
           </div>
           <div class="game-actions">
-            <button class="btn-luxury" onclick="startBallGame()">▶ Serve</button>
+            <button class="btn-luxury" onclick="openArcadePlay('ball', true)">▶ Full Screen Play</button>
             <button class="btn-glass" onclick="pauseBallGame()">Ⅱ Pause</button>
             <button class="btn-glass" onclick="resetBallGame()">↻ New</button>
-            <button class="btn-glass" onclick="toggleGameFullscreen('ballGameCard')">⛶ Full</button>
           </div>
           <div class="ball-controls ball-controls-large">
-            <button onpointerdown="moveBallPaddle(-1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()" onpointercancel="stopBallPaddle()">← Left</button>
-            <button onpointerdown="moveBallPaddle(1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()" onpointercancel="stopBallPaddle()">Right →</button>
+            <button onpointerdown="startBallPaddle(event,-1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()" onpointercancel="stopBallPaddle()">← Left</button>
+            <button onpointerdown="startBallPaddle(event,1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()" onpointercancel="stopBallPaddle()">Right →</button>
           </div>
           <div class="game-hint-row"><span>Finger drag / buttons / keyboard</span><span id="ballPowerStatus">Power-ups ready</span></div>
         </article>
@@ -752,7 +773,21 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="arcade-play-overlay" id="arcadePlayOverlay" aria-hidden="true">
+  <div class="arcade-play-shell">
+    <header class="arcade-play-header">
+      <div class="arcade-play-heading"><span>EMMO ARCADE</span><strong id="arcadePlayTitle">Snake Challenge</strong></div>
+      <div class="arcade-play-header-actions">
+        <button class="arcade-pref-button" onclick="toggleArcadeSound()" aria-label="Sound on or off">🔊</button>
+        <button class="arcade-pref-button" onclick="toggleArcadeHaptics()" aria-label="Vibration on or off">📳</button>
+        <button class="arcade-close-button" onclick="closeArcadePlay()" aria-label="Close game">✕</button>
+      </div>
+    </header>
+    <div class="arcade-play-stage" id="arcadeOverlayStage"></div>
+    <div class="arcade-play-dock" id="arcadeOverlayDock"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
   
   <script src="/assets/gallery-data.js" defer></script>
@@ -762,9 +797,12 @@
   <script src="/assets/game-packs/snake-pack.js" defer></script>
   <script src="/assets/game-packs/ttt-pack.js" defer></script>
   <script src="/assets/game-packs/ball-pack.js" defer></script>
+  <script src="/assets/game-guides.js" defer></script>
+  <script src="/assets/doll-models.js" defer></script>
   <script src="/assets/mini-games.js" defer></script>
   <script src="/assets/fashion-doll.js" defer></script>
   <script src="/assets/app.js" defer></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
 <style>#settingsModal{display:none!important}.technical-option{display:none!important}</style>
 </body>
 </html>

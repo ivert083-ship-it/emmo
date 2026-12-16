@@ -123,8 +123,96 @@
   }
 
   // One-game focus view on mobile keeps play controls easy to reach.
+  // Full-viewport play layer. Existing game nodes move into a fixed stage/dock
+  // and return to their cards when the player closes the game.
+  let arcadeCurrentGame = null;
+  let arcadeMovedNodes = [];
+  const arcadeGameTitles = {snake:"🐍 Snake Challenge",ttt:"⭕ Tic-Tac-Toe Arena",ball:"🏀 Ball Bounce"};
+  function moveArcadeNode(node,target){
+    if(!node||!target||!node.parentNode)return;
+    const marker=document.createComment("arcade-node-restore");
+    node.parentNode.insertBefore(marker,node);
+    target.appendChild(node);
+    arcadeMovedNodes.push({node:node,marker:marker});
+  }
+  function renderArcadeGuide(id){
+    const guide=window.EMMO_ARCADE_GUIDES&&window.EMMO_ARCADE_GUIDES.games&&window.EMMO_ARCADE_GUIDES.games[id];
+    if(!guide)return;
+    const title=$("arcadeGuideTitle"),objective=$("arcadeGuideObjective"),controls=$("arcadeGuideControls"),tip=$("arcadeGuideTip");
+    if(title)title.textContent=guide.title;
+    if(objective)objective.textContent=guide.objective;
+    if(controls)controls.textContent=guide.controls;
+    if(tip)tip.textContent=guide.tip;
+    const more=$("arcadeGuideMore");
+    if(more)more.textContent=[guide.levels,guide.rewards,(guide.modes||[]).join(" • "),...(guide.detailedTips||[])].filter(Boolean).join("  ");
+  }
+  window.openArcadePlay=function(id,startNow){
+    if(!["snake","ttt","ball"].includes(id))return false;
+    const overlay=$("arcadePlayOverlay"),stage=$("arcadeOverlayStage"),dock=$("arcadeOverlayDock");
+    if(!overlay||!stage||!dock)return false;
+    if(arcadeCurrentGame===id&&overlay.classList.contains("is-open")){
+      if(startNow&&id==="snake")window.startSnake();
+      if(startNow&&id==="ball")window.startBallGame();
+      return true;
+    }
+    if(arcadeCurrentGame)window.closeArcadePlay();
+    const card=$(id+"GameCard");
+    if(!card)return false;
+    stage.replaceChildren();dock.replaceChildren();arcadeMovedNodes=[];
+    const stageSelectors=id==="ttt"
+      ?[".ttt-score-strip",".ttt-streak-banner","#tttScore","#tttBoard","#tttStatus"]
+      :[".game-mini-stats",".game-progress",id==="snake"?"#snakeCanvas":"#ballCanvas",id==="snake"?"#snakeStatus":"#ballStatus"];
+    stageSelectors.forEach(selector=>moveArcadeNode(card.querySelector(selector),stage));
+    const dockSelectors=id==="snake"?[".game-actions",".game-pad"]:id==="ball"?[".game-actions",".ball-controls"]:[".game-actions"];
+    dockSelectors.forEach(selector=>moveArcadeNode(card.querySelector(selector),dock));
+    const title=$("arcadePlayTitle");if(title)title.textContent=arcadeGameTitles[id];
+    overlay.classList.add("is-open");
+    overlay.setAttribute("aria-hidden","false");
+    document.body.classList.add("arcade-play-active");
+    arcadeCurrentGame=id;
+    renderArcadeGuide(id);
+    try{
+      if(!document.fullscreenElement&&overlay.requestFullscreen){
+        const promise=overlay.requestFullscreen({navigationUI:"hide"});
+        if(promise&&typeof promise.catch==="function")promise.catch(()=>{});
+      }
+    }catch(_){}
+    if(startNow&&id==="snake")window.startSnake();
+    if(startNow&&id==="ball")window.startBallGame();
+    return true;
+  };
+  window.closeArcadePlay=function(){
+    const overlay=$("arcadePlayOverlay");
+    if(!overlay||!arcadeCurrentGame)return;
+    if(arcadeCurrentGame==="snake"&&snakeRunning)snakePauseInternal("Game pause hai. Dobara Start karo.");
+    if(arcadeCurrentGame==="ball"&&ballRunning){
+      ballRunning=false;cancelAnimationFrame(ballRAF);ballHUD("Game pause hai. Dobara Serve karo.");drawBall();
+    }
+    if(document.fullscreenElement===overlay&&document.exitFullscreen){
+      try{const promise=document.exitFullscreen();if(promise&&typeof promise.catch==="function")promise.catch(()=>{});}catch(_){}
+    }
+    for(let i=arcadeMovedNodes.length-1;i>=0;i--){
+      const item=arcadeMovedNodes[i];
+      if(item.marker.parentNode)item.marker.parentNode.insertBefore(item.node,item.marker);
+      item.marker.remove();
+    }
+    arcadeMovedNodes=[];
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden","true");
+    document.body.classList.remove("arcade-play-active");
+    arcadeCurrentGame=null;
+  };
+  window.startBallPaddle=function(event,direction){
+    if(!arcadeCurrentGame)window.openArcadePlay("ball",false);
+    try{event.currentTarget.setPointerCapture(event.pointerId);}catch(_){}
+    window.moveBallPaddle(direction);
+    if(!ballRunning)window.startBallGame();
+  };
+
   window.selectArcadeGame=function(id,scroll){
     const valid=["snake","ttt","ball"];if(!valid.includes(id))return;
+    if(arcadeCurrentGame&&arcadeCurrentGame!==id)window.closeArcadePlay();
+    renderArcadeGuide(id);
     document.querySelectorAll("[data-game-select]").forEach(btn=>btn.classList.toggle("active",btn.dataset.gameSelect===id));
     document.querySelectorAll("[data-game-card]").forEach(card=>{
       const match=card.dataset.gameCard===id;
@@ -305,20 +393,34 @@
   window.pauseSnake=function(){if(snakeRunning)snakePauseInternal("Game pause hai. Resume dabao.");else snakeStart();};
   window.resetSnake=snakeReset;
   window.snakeTurn=function(way){
+    if(!arcadeCurrentGame)window.openArcadePlay("snake",false);
     const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
     const d=dirs[way];if(!d)return;
     if(d.x===-snakeDirection.x&&d.y===-snakeDirection.y)return;
     snakeNext=d;if(!snakeRunning)snakeStart();sound("tap");
   };
   if(snakeCanvas){
-    let sx=0,sy=0;
-    snakeCanvas.addEventListener("touchstart",e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
-    snakeCanvas.addEventListener("touchend",e=>{
-      const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-      if(Math.max(Math.abs(dx),Math.abs(dy))<16)return;
-      if(Math.abs(dx)>Math.abs(dy))window.snakeTurn(dx>0?"right":"left");else window.snakeTurn(dy>0?"down":"up");
-    },{passive:true});
-    snakeCanvas.addEventListener("pointerdown",()=>{if(!snakeRunning)snakeStart();});
+    let swipePointer=null,swipeX=0,swipeY=0;
+    snakeCanvas.addEventListener("pointerdown",event=>{
+      if(event.pointerType==="mouse"&&event.button!==0)return;
+      swipePointer=event.pointerId;swipeX=event.clientX;swipeY=event.clientY;
+      if(!arcadeCurrentGame)window.openArcadePlay("snake",false);
+      try{snakeCanvas.setPointerCapture(event.pointerId);}catch(_){}
+      if(!snakeRunning)snakeStart();
+      event.preventDefault();
+    },{passive:false});
+    snakeCanvas.addEventListener("pointerup",event=>{
+      if(swipePointer!==event.pointerId)return;
+      const dx=event.clientX-swipeX,dy=event.clientY-swipeY;
+      if(Math.max(Math.abs(dx),Math.abs(dy))>=18){
+        if(Math.abs(dx)>Math.abs(dy))window.snakeTurn(dx>0?"right":"left");
+        else window.snakeTurn(dy>0?"down":"up");
+      }
+      swipePointer=null;event.preventDefault();
+      try{snakeCanvas.releasePointerCapture(event.pointerId);}catch(_){}
+    },{passive:false});
+    snakeCanvas.addEventListener("pointercancel",event=>{if(swipePointer===event.pointerId)swipePointer=null;});
+    snakeCanvas.addEventListener("lostpointercapture",()=>{swipePointer=null;});
   }
   ["snakeDifficulty","snakeMission","snakeWorld","snakeSkin"].forEach(id=>{
     if($(id))$(id).addEventListener("change",()=>{
@@ -405,6 +507,7 @@
     return true;
   }
   function playTTT(index){
+    if(!arcadeCurrentGame)window.openArcadePlay("ttt",false);
     if(tttBusy||tttRoundOver||board[index])return;
     if(tttMode()==="two"){
       const mark=tttTurn;board[index]=mark;tttTurn=mark==="X"?"O":"X";
@@ -601,14 +704,27 @@
   window.moveBallPaddle=function(dir){paddleMove=dir;};
   window.stopBallPaddle=function(){paddleMove=0;};
   if(ballCanvas){
+    let ballPointerId=null;
+    function movePaddleToPointer(e){
+      const rect=ballCanvas.getBoundingClientRect();
+      paddle.x=Math.max(0,Math.min(BW-paddle.w,(e.clientX-rect.left)*(BW/rect.width)-paddle.w/2));
+      drawBall();
+    }
     ballCanvas.addEventListener("pointermove",e=>{
-      if(e.pointerType==="mouse"||e.buttons||e.pointerType==="touch"){
-        const rect=ballCanvas.getBoundingClientRect();
-        paddle.x=Math.max(0,Math.min(BW-paddle.w,(e.clientX-rect.left)*(BW/rect.width)-paddle.w/2));
-        drawBall();
-      }
+      if(e.pointerType==="mouse"||e.pointerId===ballPointerId)movePaddleToPointer(e);
     });
-    ballCanvas.addEventListener("pointerdown",e=>{ballCanvas.setPointerCapture?.(e.pointerId);if(!ballRunning&&ballLives>0)window.startBallGame();});
+    ballCanvas.addEventListener("pointerdown",e=>{
+      if(e.pointerType==="mouse"&&e.button!==0)return;
+      if(!arcadeCurrentGame)window.openArcadePlay("ball",false);
+      ballPointerId=e.pointerId;
+      try{ballCanvas.setPointerCapture(e.pointerId);}catch(_){}
+      movePaddleToPointer(e);
+      if(!ballRunning&&ballLives>0)window.startBallGame();
+      e.preventDefault();
+    },{passive:false});
+    ballCanvas.addEventListener("pointerup",e=>{if(e.pointerId===ballPointerId)ballPointerId=null;});
+    ballCanvas.addEventListener("pointercancel",e=>{if(e.pointerId===ballPointerId)ballPointerId=null;});
+    ballCanvas.addEventListener("lostpointercapture",()=>{ballPointerId=null;});
     document.addEventListener("keydown",e=>{
       if(!$("gamesTab")?.classList.contains("active"))return;
       if(e.key==="ArrowLeft")paddleMove=-1;

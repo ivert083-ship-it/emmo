@@ -1276,3 +1276,82 @@ button, input, textarea, select { font: inherit; }
 @media(prefers-reduced-motion:reduce){
   .arcade-pick,.ttt-board button,.game-progress i{transition:none}
 }
+
+
+/* FULL VIEWPORT ARCADE — bottom controls stay fixed above phone safe area */
+body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
+.arcade-play-overlay{box-sizing:border-box;position:fixed;inset:0;z-index:10050;display:none;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:#08111d;color:#f8fafc;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overscroll-behavior:contain;touch-action:pan-y}
+.arcade-play-overlay.is-open{display:flex}
+.arcade-play-shell{box-sizing:border-box;width:100%;max-width:900px;height:100%;min-height:0;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(90,75,140,.16),transparent 45%),#08111d}
+.arcade-play-header{height:58px;min-height:58px;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.12);background:rgba(9,16,28,.96)}
+.arcade-play-heading{display:flex;flex-direction:column;gap:2px;min-width:0}.arcade-play-heading span{font-size:.57rem;letter-spacing:.17em;color:#c3a8ff;font-weight:900}.arcade-play-heading strong{font:800 .96rem 'Outfit',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arcade-play-header-actions{display:flex;align-items:center;gap:7px}.arcade-play-header-actions .arcade-pref-button{width:39px;height:39px;min-height:39px;padding:0;display:grid;place-items:center;background:#152238;border-color:rgba(255,255,255,.14);color:#fff}
+.arcade-close-button{width:43px;height:43px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:#243249;color:#fff;font-size:1.1rem;font-weight:900;cursor:pointer;touch-action:manipulation}
+.arcade-play-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;padding:8px 12px}
+.arcade-play-stage>.game-mini-stats{width:min(100%,520px);display:flex;gap:6px;margin:0}
+.arcade-play-stage>.game-mini-stats span{flex:1;text-align:center;padding:7px 5px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#142338;color:#e7e8ff;font-size:.72rem}
+.arcade-play-stage>.game-progress{flex:0 0 5px;width:min(100%,520px);margin:0;background:#223047}
+.arcade-play-stage>.game-status{width:min(100%,560px);min-height:35px;margin:0;padding:7px 9px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#142338;color:#e8edf7;text-align:center;font-size:.72rem}
+.arcade-play-stage #snakeCanvas{display:block;width:min(88vw,48dvh,470px);height:auto;max-height:50dvh;aspect-ratio:1/1;border:1px solid rgba(255,255,255,.12);border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none}
+.arcade-play-stage #ballCanvas{display:block;width:min(82vw,43dvh,430px);height:auto;max-height:48dvh;aspect-ratio:9/11;border:1px solid rgba(255,255,255,.12);border-radius:15px;touch-action:none;user-select:none;-webkit-user-select:none}
+.arcade-play-stage #tttBoard{width:min(88vw,49dvh,380px);height:auto;aspect-ratio:1;margin:0;gap:8px;touch-action:manipulation}
+.arcade-play-stage #tttBoard button{min-height:0;width:100%;height:100%;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:#182841;color:#fff;font-size:clamp(2.5rem,11vw,4rem);touch-action:manipulation}
+.arcade-play-stage #tttBoard button.x-cell{color:#5eead4}.arcade-play-stage #tttBoard button.o-cell{color:#f9a8d4}
+.arcade-play-stage #tttScore{font-size:1rem;color:#f5c451;padding:4px 10px}
+.arcade-play-stage .ttt-score-strip,.arcade-play-stage .ttt-streak-banner{width:min(100%,420px);margin:0;color:#e2e8f0}
+.arcade-play-stage .ttt-streak-banner{background:#17263b;border-color:rgba(255,255,255,.13)}
+.arcade-play-dock{box-sizing:border-box;flex:0 0 auto;width:100%;padding:8px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.13);background:rgba(10,19,32,.98);display:flex;flex-direction:column;gap:9px;align-items:center}
+.arcade-play-dock .game-actions{width:min(100%,650px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+.arcade-play-dock .game-actions button{min-width:0;min-height:47px;padding:9px 6px;border-radius:13px;font-size:.74rem;touch-action:manipulation}
+.arcade-play-dock .game-pad{width:190px;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.arcade-play-dock .game-pad button{min-height:43px;height:43px;border:1px solid rgba(255,255,255,.17);border-radius:12px;background:#203149;color:#fff;font-size:1.15rem;touch-action:manipulation}
+.arcade-play-dock .ball-controls{width:min(100%,540px);display:flex;gap:10px;margin:0}
+.arcade-play-dock .ball-controls button{min-height:56px;flex:1;border:1px solid rgba(255,255,255,.17);border-radius:15px;background:#203149;color:white;font-size:1rem;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}
+.arcade-play-overlay:fullscreen{width:100vw;height:100dvh}.arcade-play-overlay:fullscreen .arcade-play-shell{max-width:none}
+.arcade-guide-card{margin:10px 0 14px;padding:13px 15px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.arcade-guide-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}
+.arcade-guide-heading span{font-size:.6rem;letter-spacing:.14em;font-weight:900;color:var(--accent)}
+.arcade-guide-heading strong{font:800 .82rem 'Outfit',sans-serif;text-align:right}
+.arcade-guide-card>p{font-size:.76rem;line-height:1.45;color:var(--text-main)}
+.arcade-guide-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.arcade-guide-details>div{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:11px;background:var(--surface-elevated)}
+.arcade-guide-details b{font-size:.65rem;color:var(--accent)}.arcade-guide-details span{font-size:.69rem;color:var(--text-muted);line-height:1.35}
+.arcade-guide-more{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+.arcade-guide-more summary{font-size:.72rem;font-weight:800;color:var(--accent);cursor:pointer}.arcade-guide-more div{font-size:.7rem;line-height:1.5;color:var(--text-muted);padding-top:7px}
+.doll-original-model-card model-viewer{--poster-color:transparent;--progress-bar-color:#d96b91;--progress-mask:#fff0f8}
+.model-viewer-poster{display:grid;place-items:center;width:100%;height:100%;color:#835a7b;font:800 .86rem 'Outfit',sans-serif}
+.doll-model-choices{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.doll-model-choice{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:50px;padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--surface-elevated);color:var(--text-main);font-size:.72rem;font-weight:800;cursor:pointer}
+.doll-model-choice small{font-size:.63rem;color:var(--text-muted);font-weight:600}
+.doll-model-choice.active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.doll-reference-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.doll-reference-meta>div{display:flex;flex-direction:column;gap:3px}.doll-reference-meta strong{font-size:.77rem}.doll-reference-meta small{font-size:.65rem;color:var(--text-muted)}
+.doll-reference-meta a{font-size:.69rem;color:var(--accent);font-weight:800;text-decoration:none;text-align:right}
+.ttt-fullscreen-launch{width:100%;min-height:42px;margin:5px 0 8px;touch-action:manipulation}
+@media(max-width:760px){
+  .arcade-play-header{height:54px;min-height:54px;padding-left:12px;padding-right:10px}
+  .arcade-play-stage{padding:6px 8px;gap:6px}
+  .arcade-play-stage #snakeCanvas{width:min(88vw,48dvh,430px);max-height:48dvh}
+  .arcade-play-stage #ballCanvas{width:min(82vw,42dvh,390px);max-height:44dvh}
+  .arcade-play-stage #tttBoard{width:min(86vw,46dvh,350px)}
+  .arcade-play-dock{gap:7px;padding-left:10px;padding-right:10px}
+  .arcade-play-dock .game-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .arcade-play-dock .game-actions button{min-height:50px;font-size:.7rem}
+  .arcade-play-dock .game-pad{width:180px}
+  .arcade-play-dock .game-pad button{height:44px;min-height:44px}
+  .arcade-play-dock .ball-controls button{min-height:60px;font-size:1.05rem}
+  .arcade-guide-details{grid-template-columns:1fr}
+  .doll-original-model-card model-viewer{height:380px!important}
+}
+@media(max-height:700px) and (max-width:760px){
+  .arcade-play-stage{gap:4px;padding:4px 8px}
+  .arcade-play-stage #snakeCanvas{width:min(74vw,42dvh,360px);max-height:42dvh}
+  .arcade-play-stage #ballCanvas{width:min(70vw,38dvh,340px);max-height:39dvh}
+  .arcade-play-stage #tttBoard{width:min(72vw,39dvh,300px)}
+  .arcade-play-dock{gap:5px}
+  .arcade-play-dock .game-pad button{height:38px;min-height:38px}
+  .arcade-play-dock .ball-controls button{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){.arcade-play-overlay,.arcade-play-dock button{transition:none!important}}
+#snakeCanvas,#ballCanvas{touch-action:none!important;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+#tttBoard button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
