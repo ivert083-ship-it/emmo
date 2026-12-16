@@ -46,7 +46,7 @@ test("the mobile layout and PWA cache include the new game and fashion features"
 
 
 test("free Mint CC0 girl models are available through a touch-enabled GLB viewer",()=>{
-  assert.ok(html.includes("cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4"));
+  assert.ok(models.includes("cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4"));
   assert.ok(models.includes("cdn.mint.gg/owned-artifacts/c0e5e79b79bcb5195b1208714b651f77d74533fd27b554b35d79d1ec17f17b50"));
   assert.ok(html.includes("camera-controls"));
   assert.ok(html.includes("Load Pink Guriya"));
