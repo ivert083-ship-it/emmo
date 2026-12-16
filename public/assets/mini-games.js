@@ -127,7 +127,7 @@
   // and return to their cards when the player closes the game.
   let arcadeCurrentGame = null;
   let arcadeMovedNodes = [];
-  const arcadeGameTitles = {snake:"🐍 Snake Challenge",ttt:"⭕ Tic-Tac-Toe Arena",ball:"🏀 Ball Bounce"};
+  const arcadeGameTitles = {snake:"🐍 Snake Challenge",ttt:"⭕ Tic-Tac-Toe Arena",ball:"🏀 Ball Bounce",hidden:"🔎 Hidden Treasures",memory:"🧠 Memory Garden"};
   function moveArcadeNode(node,target){
     if(!node||!target||!node.parentNode)return;
     const marker=document.createComment("arcade-node-restore");
@@ -147,7 +147,7 @@
     if(more)more.textContent=[guide.levels,guide.rewards,(guide.modes||[]).join(" • "),...(guide.detailedTips||[])].filter(Boolean).join("  ");
   }
   window.openArcadePlay=function(id,startNow){
-    if(!["snake","ttt","ball"].includes(id))return false;
+    if(!["snake","ttt","ball","hidden","memory"].includes(id))return false;
     const overlay=$("arcadePlayOverlay"),stage=$("arcadeOverlayStage"),dock=$("arcadeOverlayDock");
     if(!overlay||!stage||!dock)return false;
     if(arcadeCurrentGame===id&&overlay.classList.contains("is-open")){
@@ -161,9 +161,13 @@
     stage.replaceChildren();dock.replaceChildren();arcadeMovedNodes=[];
     const stageSelectors=id==="ttt"
       ?[".ttt-score-strip",".ttt-streak-banner","#tttScore","#tttBoard","#tttStatus"]
-      :[".game-mini-stats",".game-progress",id==="snake"?"#snakeCanvas":"#ballCanvas",id==="snake"?"#snakeStatus":"#ballStatus"];
+      :id==="hidden"
+        ?[".hidden-object-toolbar",".hidden-object-progress","#hiddenObjectCanvas","#hiddenStatus","#hiddenTargetList"]
+        :id==="memory"
+          ?[".game-mini-stats",".game-settings-row","#memoryBoard","#memoryStatus",".game-hint-row"]
+          :[".game-mini-stats",".game-progress",id==="snake"?"#snakeCanvas":"#ballCanvas",id==="snake"?"#snakeStatus":"#ballStatus"];
     stageSelectors.forEach(selector=>moveArcadeNode(card.querySelector(selector),stage));
-    const dockSelectors=id==="snake"?[".game-actions",".game-pad"]:id==="ball"?[".game-actions",".ball-controls"]:[".game-actions"];
+    const dockSelectors=id==="snake"?[".game-actions",".game-pad"]:id==="ball"?[".game-actions",".ball-controls"]:id==="hidden"?[".hidden-object-actions"]:[".game-actions"];
     dockSelectors.forEach(selector=>moveArcadeNode(card.querySelector(selector),dock));
     const title=$("arcadePlayTitle");if(title)title.textContent=arcadeGameTitles[id];
     overlay.classList.add("is-open");
@@ -188,6 +192,8 @@
     if(arcadeCurrentGame==="ball"&&ballRunning){
       ballRunning=false;cancelAnimationFrame(ballRAF);ballHUD("Game pause hai. Dobara Serve karo.");drawBall();
     }
+    if(arcadeCurrentGame==="hidden"&&window.pauseHiddenObjectGame)window.pauseHiddenObjectGame();
+    if(arcadeCurrentGame==="memory"&&window.pauseMemoryGame)window.pauseMemoryGame();
     if(document.fullscreenElement===overlay&&document.exitFullscreen){
       try{const promise=document.exitFullscreen();if(promise&&typeof promise.catch==="function")promise.catch(()=>{});}catch(_){}
     }
