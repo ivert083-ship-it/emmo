@@ -600,7 +600,8 @@
         "InshaAllah sab behtar hoga, ek qadam ek waqt par. 🤍","Tumhari patience ko salaam, Babli madam! 👑","Chalo ab thori si chai aur thora sa sabr. ☕","Allah tumhein buri nazar aur har takleef se bachaye. Ameen.","Main yahin hoon jab tum dobara try karna chaho. 🎀",
         "Babli, loading ko bhi thora tameez seekhni chahiye 😂","Dil chhota nahi karna, meri jaan. 💗","Allah tumhari har jaiz dua qabool farmaye. Ameen. 🤲","Aaj ki taraf se ek extra smile tumhare naam. 😊","Tumhari himmat buffering se zyada strong hai! 💪",
         "Chal Babli, ab narazgi ko bye bye bolo 👋","Dua hai ghar mein khushi aur aman rahe. Ameen.","Jab service wapas aaye gi, phir full detail se baat hogi. ✨","Babli, tumhari value kisi loading icon se kam nahi. 💎","Allah tumhare qadam qadam par asani farmaye. Ameen.",
-        "Ek pyari si jhappi, aur phir retry. 🤗","Network ko bhi kabhi kabhi neend aa jati hai 😂","Khush raho aur apni roshni barkarar rakho. 🌟","Babli, tumhari team tumhare saath hai. 💞","InshaAllah agla message behtar waqt par pohanchay ga. 🌷"
+        "Ek pyari si jhappi, aur phir retry. 🤗","Network ko bhi kabhi kabhi neend aa jati hai 😂","Khush raho aur apni roshni barkarar rakho. 🌟","Babli, tumhari team tumhare saath hai. 💞","InshaAllah agla message behtar waqt par pohanchay ga. 🌷",
+        "Babli, Allah tumhari zindagi mein rehmat aur noor bhar de. Ameen. 🤲","Tumhari hansi EMMO ki favourite notification hai! 🔔","Chalo, agli baar network ko bhi saath bithayenge 😂","Sabr ka phal meetha hota hai, aur chai ke saath aur bhi ☕","Babli, tumhari khushi ke liye ek aur dua. Ameen. 💖"
       ]
     };
     const OFFLINE_REPLY_VARIANTS = OFFLINE_BITS.open.length * OFFLINE_BITS.middle.length * OFFLINE_BITS.advice.length * OFFLINE_BITS.end.length;
