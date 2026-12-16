@@ -8,6 +8,7 @@ const SHELL = [
   "/assets/response-library.js",
   "/assets/islamic-companion.js",
   "/assets/vendor/paint-engine.js",
+  "/assets/vendor/PAINT-ENGINE-LICENSE.txt",
   "/assets/painting-studio.js",
   "/assets/love-world.js",
   "/assets/game-packs/snake-pack.js",
