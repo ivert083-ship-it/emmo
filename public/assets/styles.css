@@ -1385,3 +1385,13 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 .hidden-object-actions{display:flex;gap:8px;flex-wrap:wrap}.hidden-object-actions button{flex:1;min-width:125px}
 .hidden-object-credit{display:block;margin-top:12px;color:var(--text-muted);line-height:1.5}
 @media(max-width:620px){.hidden-object-toolbar{font-size:.76rem}#hiddenObjectCanvas{min-height:240px}.hidden-object-targets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Major fashion studio refinement */
+.doll-3d-palette-label{display:grid;gap:7px;width:100%;font-weight:800;font-size:.86rem}
+#doll3DPaletteStatus{display:block;line-height:1.5}
+.doll-model-load-actions{display:flex;flex-wrap:wrap;gap:10px}
+.doll-model-load-actions>*{min-width:150px;flex:1}
+.doll-model-load-actions small{flex-basis:100%}
+.doll-outfit-card{transition:transform .18s ease,box-shadow .18s ease}
+.doll-outfit-card:active{transform:scale(.985)}
+@media(prefers-reduced-motion:reduce){.doll-outfit-card{transition:none}}
