@@ -347,7 +347,7 @@
   window.setDollAccessories=function(){
     const shoe=document.getElementById("dollShoeChoice")?.value||"#6c4258";
     const jewel=document.getElementById("dollJewelleryChoice")?.value||"#e8bd6f";
-    document.getElementById("dollShoes")?.setAttribute("fill",shoe);
+    document.getElementById("dollShoes")?.setAttribute("fill",shoe);\n    const inner=document.getElementById("dollInnerChoice")?.value||"#f0dfd2";\n    const layer=document.getElementById("dollInnerLayer");if(layer){layer.setAttribute("fill",inner);layer.setAttribute("opacity","0.95");}
     document.querySelectorAll("#dollHeadAccessories circle").forEach(el=>el.setAttribute("fill",jewel));
     document.querySelectorAll("#dollHeadAccessories path").forEach(el=>el.setAttribute("stroke",jewel));
   };
