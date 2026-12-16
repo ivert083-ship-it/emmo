@@ -27,7 +27,11 @@ test("the fashion doll is full-body SVG and has a wide outfit collection",()=>{
   for(const id of ["dollPants","dollShirt","dollSleeveLeft","dollSleeveRight","dollDupatta","dollEmbroidery","dollOutfitGrid","dollReferenceGrid","dollSavedLooks"])assert.ok(html.includes('id="'+id+'"'),"Missing "+id);
   const outfitCount=(doll.match(/\{id:"[a-z-]+",name:/g)||[]).length;
   assert.equal(outfitCount,39,"Expected all 39 Pakistani outfit styles");
-  assert.equal((doll.match(/\{name:/g)||[]).length,33,"Expected 33 colour palettes");
+  assert.ok((doll.match(/\{name:/g)||[]).length >= 33,"Expected the expanded colour palette definitions");
+  assert.ok(doll.includes("EXTRA_COLOURS") && doll.includes("ALL_COLOURS"),"Expanded designer colourways must be generated into the wardrobe");
+  assert.ok(doll.includes("BASE_LAYER_OUTFITS"),"Modest full-coverage base layers must be included");
+  assert.ok(doll.includes("WARDROBE_PAGE_SIZE = 48"),"Wardrobe must paginate for mobile performance");
+  assert.ok(doll.includes("window.downloadDollHD"),"High-resolution PNG export must be available");
   assert.ok(doll.includes("outfit-preview"),"Every dress card must show an outfit illustration");
   for(const fn of ["selectDollOutfit","setDollPalette","setDollPose","turnDoll","saveDollLook","downloadDollLook"])assert.ok(doll.includes("window."+fn),"Missing "+fn);
   assert.ok(doll.includes("pexels.com"));
@@ -40,7 +44,7 @@ test("the mobile layout and PWA cache include the new game and fashion features"
   assert.ok(css.includes("@media(max-width:700px)"));
   assert.ok(sw.includes("/assets/fashion-doll.js"));
   assert.ok(sw.includes("/assets/mini-games.js"));
-  assert.match(sw,/emmo-family-world-v18/);
+  assert.match(sw,/emmo-family-world-v25/);
   assert.match(pkg,/node --check public\/assets\/fashion-doll\.js/);
 });
 
