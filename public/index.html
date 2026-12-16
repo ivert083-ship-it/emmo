@@ -58,6 +58,9 @@
           <button class="btn-glass nav-tab" data-tab="responsesTab" onclick="goToStudioTab('responsesTab')">📚 Jawabat ki Library</button>
           <button class="btn-glass nav-tab" data-tab="galleryTab" onclick="goToStudioTab('galleryTab')">🎀 Yaadein aur Stickers</button>
           <button class="btn-glass nav-tab" data-tab="editorTab" onclick="goToStudioTab('editorTab')">🎨 Tasveer ka Corner</button>
+<button class="btn-glass nav-tab" data-tab="islamicCompanionTab" onclick="goToStudioTab('islamicCompanionTab')">🤲 Islamic Companion</button>
+<button class="btn-glass nav-tab" data-tab="paintingStudioTab" onclick="goToStudioTab('paintingStudioTab')">🎨 Painting Studio</button>
+<button class="btn-glass nav-tab" data-tab="openGamesTab" onclick="goToStudioTab('openGamesTab')">🕹️ Open-source Games</button>
           <button class="btn-glass nav-tab" data-tab="duaTab" onclick="goToStudioTab('duaTab')">🤲 Duaen</button>
           <button class="btn-glass nav-tab" data-tab="tasbeehTab" onclick="goToStudioTab('tasbeehTab')">📿 Tasbeeh Counter</button>
           <button class="btn-glass nav-tab" data-tab="calendarTab" onclick="goToStudioTab('calendarTab')">🌙 Islamic + Local Calendar</button>
@@ -166,6 +169,7 @@
             </select>
           </div>
 
+          <div class="model-select-box"><label>📝 Jawab ki tafseel</label><select id="responseDepth" class="styled-select"><option value="auto" selected>✨ Baat ke mutabiq</option><option value="detailed">📖 Detailed</option><option value="long">🧠 Bohat tafseeli</option></select></div>
           <div>
             <div style="font-size:0.76rem; font-weight:700; color:var(--accent); margin-bottom:7px; text-transform:uppercase; letter-spacing:0.6px;">
               🎀 Quick Sticker Send (Click to Attach)
@@ -363,6 +367,9 @@
     <!-- =========================================================
          TAB 4: BHAI KI DUAYEIN & LOVE NOTE
          ========================================================= -->
+<section id="islamicCompanionTab" class="tab-panel"><div class="love-hero"><span class="pill-tag">ISLAMIC COMPANION</span><h2>🤲 Har baar nayi personal dua</h2><p class="section-intro">200,000 possible combinations. Yeh personal dua wording hai, Qur'an ya Hadith ka quote nahi. Asal Qur'ani duaen existing Duaen section mein hain.</p></div><div class="islamic-dua-card"><div class="small-muted">200,000 possible personal dua combinations</div><p class="islamic-dua-text" id="islamicDuaText" aria-live="polite"></p><div class="islamic-dua-label" id="islamicDuaLabel"></div><div class="islamic-actions"><button class="btn-luxury" onclick="generateIslamicDua()">🌙 Nayi Dua Sunao</button><button class="btn-glass" onclick="copyIslamicDua()">📋 Copy</button><button class="btn-glass" onclick="sendIslamicDuaToChat()">💬 AI se samjho</button></div></div><p class="paint-note">Generated wording personal dua hai, Qur'ani ayat ya Hadith nahi.</p></section>
+<section id="paintingStudioTab" class="tab-panel"><div class="love-hero"><span class="pill-tag">OFFLINE • TOUCH FRIENDLY</span><h2>🎨 EMMO Painting Studio</h2><p class="section-intro">Finger, mouse ya stylus se draw karo. Drawing browser mein hi rehti hai; save karne par PNG download hogi.</p></div><div class="paint-studio"><div class="paint-toolbar"><label>Rang <input id="paintColor" type="color" value="#ec4899"></label><label>Brush <input id="paintSize" type="range" min="2" max="48" value="8"></label><button class="btn-glass" id="paintEraser" data-on="0" onclick="emmoPaintEraser()">🖌️ Brush ON</button><button class="btn-glass" onclick="emmoPaintUndo()">↶ Undo</button><button class="btn-glass" onclick="emmoPaintClear()">🗑️ Clear</button><button class="btn-luxury" onclick="emmoPaintSave()">⬇️ Save PNG</button></div><div class="paint-canvas-wrap"><canvas id="emmoPaintCanvas" class="paint-canvas" width="1200" height="800"></canvas></div><p class="paint-note">Advanced editor: <a href="https://viliusle.github.io/miniPaint/" target="_blank" rel="noopener">miniPaint by viliusle</a> (internet required). Basic EMMO canvas works offline.</p></div></section>
+<section id="openGamesTab" class="tab-panel"><div class="love-hero"><span class="pill-tag">FREE OPEN-SOURCE GAME</span><h2>🕹️ 2048 — EMMO Edition</h2><p class="section-intro">Original 2048 game ka MIT-licensed source EMMO ke andar bundled hai. Mobile par swipe aur desktop par arrow keys use karo.</p></div><div class="open-source-game-shell"><iframe class="open-source-game-frame" src="/free-games/2048/index.html" title="2048 open-source game" loading="lazy" allow="fullscreen"></iframe></div><p class="paint-note">Source: <a href="https://github.com/gabrielecirulli/2048" target="_blank" rel="noopener">gabrielecirulli/2048</a>. MIT licence notice bundled in the game folder.</p><div class="home-feature-grid"><a class="home-feature-card" href="https://viliusle.github.io/miniPaint/" target="_blank" rel="noopener"><span class="home-feature-icon">🖼️</span><span class="home-feature-title">miniPaint</span><span class="home-feature-desc">Advanced image editing, layers and effects.</span><span class="home-feature-cta">Open editor →</span></a><a class="home-feature-card" href="https://github.com/phaserjs/phaser" target="_blank" rel="noopener"><span class="home-feature-icon">🧰</span><span class="home-feature-title">Phaser Engine</span><span class="home-feature-desc">MIT HTML5 game engine for future mobile games.</span><span class="home-feature-cta">Explore source →</span></a></div></section>
     <section id="duaTab" class="tab-panel">
       <div class="love-hero">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
@@ -883,6 +890,8 @@
   <script src="/assets/mini-games.js" defer></script>
   <script src="/assets/relax-arcade.js" defer></script>
   <script src="/assets/fashion-doll.js" defer></script>
+  <script src="/assets/islamic-companion.js" defer></script>
+  <script src="/assets/painting-studio.js" defer></script>
   <script src="/assets/app.js" defer></script>
   <script src="/assets/app-tools.js" defer></script>
 <!-- model-viewer is dynamically imported when the Guriya 3D preview becomes visible. -->
