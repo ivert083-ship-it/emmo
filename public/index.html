@@ -476,7 +476,8 @@
                   <path id="dollScarfFront" d="M220 180 Q245 223 256 280 L272 365 Q260 377 250 361 L222 282 Z" fill="#dce9ff" opacity=".82"/>
                   <g id="dollEmbroidery" fill="none" stroke="#dce9ff" stroke-width="3"><path d="M150 164 Q180 192 210 164"/></g>
                 </g>
-                <path id="dollInnerLayer" d="M158 163 Q180 179 202 163 L197 181 Q180 193 163 181 Z" fill="#f0dfd2" opacity=".0"/>\n                <g id="dollFaceGroup">
+                <path id="dollInnerLayer" d="M158 163 Q180 179 202 163 L197 181 Q180 193 163 181 Z" fill="#f0dfd2" opacity=".0"/>
+                <g id="dollFaceGroup">
                   <ellipse cx="180" cy="91" rx="39" ry="46" fill="url(#skinGradient)"/>
                   <path d="M143 81 Q146 36 183 36 Q222 37 220 89 Q211 61 198 58 Q174 77 145 73 Z" fill="url(#hairGradient)"/>
                   <path d="M157 92 Q165 86 172 92 M188 92 Q196 86 203 92" stroke="#51313d" stroke-width="3" stroke-linecap="round" fill="none"/>
@@ -557,6 +558,7 @@
         <button class="arcade-pick active" data-game-select="snake" onclick="selectArcadeGame('snake')"><span>🐍</span><b>Snake</b><small id="snakeNavBest">Best 0</small></button>
         <button class="arcade-pick" data-game-select="ttt" onclick="selectArcadeGame('ttt')"><span>⭕</span><b>Tic-Tac-Toe</b><small id="tttNavBest">0 Wins</small></button>
         <button class="arcade-pick" data-game-select="ball" onclick="selectArcadeGame('ball')"><span>🏀</span><b>Ball Bounce</b><small id="ballNavBest">Best 0</small></button>
+<button class="arcade-pick" data-game-select="hidden" onclick="selectArcadeGame('hidden')"><span>🔎</span><b>Hidden Treasures</b><small id="hiddenNavBest">Find 0</small></button>
       </div>
       <div class="arcade-global-controls">
         <button id="arcadeSoundButton" class="arcade-pref-button" onclick="toggleArcadeSound()" aria-pressed="true">🔊 Sound On</button>
@@ -575,7 +577,24 @@
         <div id="arcadeBadgeToast" class="arcade-badge-toast" aria-live="polite"></div>
       </div>
 
-      <div class="game-section-heading"><div><span class="home-eyebrow">APNA RECORD</span><h2>🏆 Local Champions</h2></div><span class="small-muted">High scores isi device par save hain</span></div>
+      
+<article class="game-card game-card-premium hidden-object-card" id="hiddenObjectGameCard" data-game-card="hidden">
+ <div class="game-card-heading"><div><span>04 • OBSERVATION + ADVENTURE</span><h3>🔎 Emmo's Hidden Treasures</h3></div><strong id="hiddenBest">Best 0</strong></div>
+ <p class="hidden-object-intro">Cozy Pakistani ghar, bazaar aur garden scenes mein chhupi cheezein dhoondo. Hints aur saved progress available.</p>
+ <div class="hidden-object-toolbar"><span id="hiddenLevelLabel">Scene 1 / 5</span><span id="hiddenFoundCount">0 / 6 found</span><span id="hiddenTimer">00:00</span></div>
+ <div class="hidden-object-progress"><i id="hiddenProgressBar"></i></div>
+ <canvas id="hiddenObjectCanvas" width="900" height="560" aria-label="Hidden object scene"></canvas>
+ <div class="hidden-object-status" id="hiddenStatus" aria-live="polite">Scene start karo aur list mein diye gaye objects dhoondo.</div>
+ <div class="hidden-object-targets" id="hiddenTargetList"></div>
+ <div class="hidden-object-actions">
+  <button class="btn-luxury" type="button" onclick="startHiddenObjectGame()">▶ Start / Resume</button>
+  <button class="btn-glass" type="button" onclick="hintHiddenObject()">💡 Hint</button>
+  <button class="btn-glass" type="button" onclick="nextHiddenScene()">Next Scene →</button>
+  <button class="btn-glass" type="button" onclick="resetHiddenObjectGame()">↻ Restart</button>
+ </div>
+ <small class="hidden-object-credit">Original Emmo mini-game. Open-source inspiration: Whimsy Hollow (MIT); no third-party art copied.</small>
+</article>
+<div class="game-section-heading"><div><span class="home-eyebrow">APNA RECORD</span><h2>🏆 Local Champions</h2></div><span class="small-muted">High scores isi device par save hain</span></div>
       <div class="games-leaderboard" id="gamesLeaderboard"></div>
 
       <div class="games-grid games-grid-upgraded" id="arcadeGameDeck">
@@ -804,6 +823,7 @@
   <script src="/assets/game-packs/ttt-pack.js" defer></script>
   <script src="/assets/game-packs/ball-pack.js" defer></script>
   <script src="/assets/game-guides.js" defer></script>
+<script src="/assets/hidden-object-game.js" defer></script>
   <script src="/assets/doll-models.js" defer></script>
   <script src="/assets/mini-games.js" defer></script>
   <script src="/assets/fashion-doll.js" defer></script>
