@@ -8,14 +8,20 @@
     {name:"Gulabi Rooftop Garden",targets:["Titli","Seb","Moti","Pani can","Chaand","Guitar"],items:[["🦋",.18,.2,"Titli"],["🍎",.73,.24,"Seb"],["⚪",.46,.14,"Moti"],["🚿",.84,.76,"Pani can"],["🌙",.27,.76,"Chaand"],["🎸",.58,.82,"Guitar"],["🌻",.1,.58],["🪴",.38,.38],["🐦",.9,.42],["🍋",.67,.54],["🌷",.22,.43],["🧺",.48,.63],["🪺",.77,.43],["🍃",.12,.83]]},
     {name:"Purani Kitaabon ki Dukaan",targets:["Chashma","Feather","Clock","Key","Mug","Book"],items:[["👓",.13,.23,"Chashma"],["🪶",.72,.25,"Feather"],["🕰️",.45,.16,"Clock"],["🔑",.83,.77,"Key"],["☕",.25,.73,"Mug"],["📕",.57,.82,"Book"],["📚",.1,.56],["🪴",.38,.5],["🧸",.9,.55],["🗞️",.5,.31],["🪟",.68,.43],["🧺",.32,.82],["🕯️",.78,.6],["🪭",.06,.4]]},
     {name:"Shaam ka Mehfil Courtyard",targets:["Sitara","Dholki","Diya","Phool","Kangan","Chaand"],items:[["⭐",.13,.2,"Sitara"],["🥁",.72,.25,"Dholki"],["🪔",.45,.16,"Diya"],["🌺",.83,.77,"Phool"],["💫",.25,.73,"Kangan"],["🌙",.57,.82,"Chaand"],["🎐",.1,.56],["🪴",.38,.5],["🧿",.9,.55],["🪷",.5,.31],["🪟",.68,.43],["🧺",.32,.82],["🕯️",.78,.6],["🎀",.06,.4]]}
+
+    {name:"Eid Celebration Lounge",targets:["Lantern","Mithai","Eidi","Cushion","Chand","Ribbon"],items:[["🏮",.15,.22,"Lantern"],["🍬",.72,.25,"Mithai"],["💌",.45,.16,"Eidi"],["🛋️",.83,.77,"Cushion"],["🌙",.25,.73,"Chand"],["🎀",.57,.82,"Ribbon"],["🪔",.1,.56],["🪴",.38,.5],["🧿",.9,.55],["🌸",.5,.31],["🪟",.68,.43],["🧺",.32,.82],["🕯️",.78,.6],["📿",.06,.4]]},
+    {name:"Beach Picnic",targets:["Shell","Ball","Juice","Kite","Sunglasses","Starfish"],items:[["🐚",.15,.22,"Shell"],["🏐",.72,.25,"Ball"],["🧃",.45,.16,"Juice"],["🪁",.83,.77,"Kite"],["🕶️",.25,.73,"Sunglasses"],["⭐",.57,.82,"Starfish"],["🦀",.1,.56],["🌴",.38,.5],["🐠",.9,.55],["🍉",.5,.31],["🩴",.68,.43],["🧺",.32,.82],["☀️",.78,.6],["🪸",.06,.4]]},
+    {name:"Little Bakery",targets:["Cupcake","Whisk","Donut","Rolling Pin","Cherry","Cookie"],items:[["🧁",.15,.22,"Cupcake"],["🥣",.72,.25,"Whisk"],["🍩",.45,.16,"Donut"],["🪵",.83,.77,"Rolling Pin"],["🍒",.25,.73,"Cherry"],["🍪",.57,.82,"Cookie"],["🥐",.1,.56],["🍓",.38,.5],["🥛",.9,.55],["🍰",.5,.31],["🫖",.68,.43],["🍫",.32,.82],["🍋",.78,.6],["🍞",.06,.4]]},
+    {name:"Magic Library",targets:["Magic Book","Crystal","Owl","Potion","Key","Moon"],items:[["📘",.15,.22,"Magic Book"],["🔮",.72,.25,"Crystal"],["🦉",.45,.16,"Owl"],["🧪",.83,.77,"Potion"],["🗝️",.25,.73,"Key"],["🌙",.57,.82,"Moon"],["🪄",.1,.56],["🕯️",.38,.5],["⭐",.9,.55],["🧙",.5,.31],["🧿",.68,.43],["📜",.32,.82],["🪶",.78,.6],["🦋",.06,.4]]},
+    {name:"Spring Flower Park",targets:["Tulip","Butterfly","Watering Can","Nest","Strawberry","Rainbow"],items:[["🌷",.15,.22,"Tulip"],["🦋",.72,.25,"Butterfly"],["🚿",.45,.16,"Watering Can"],["🪺",.83,.77,"Nest"],["🍓",.25,.73,"Strawberry"],["🌈",.57,.82,"Rainbow"],["🌻",.1,.56],["🐝",.38,.5],["🐞",.9,.55],["🌼",.5,.31],["🪴",.68,.43],["🍃",.32,.82],["🐦",.78,.6],["🌱",.06,.4]]}
   ];
   let level=0,found=new Set(),running=false,started=0,elapsed=0,clock=null,points=0,best=Number(localStorage.getItem("emmo_hidden_best")||0),hint=-1;
   const canvas=$("hiddenObjectCanvas"),ctx=canvas&&canvas.getContext("2d");
   function box(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
   function draw(){
     if(!ctx)return;const s=scenes[level],w=canvas.width,h=canvas.height;
-    ctx.clearRect(0,0,w,h);ctx.fillStyle=["#f8e9df","#f7e9c8","#e9f1df","#f2e8d5","#f1e3ed"][level];ctx.fillRect(0,0,w,h);
-    ctx.fillStyle=["#c99b82","#c78b54","#9ab18e","#a88b68","#927b9d"][level];ctx.fillRect(0,390,w,170);
+    ctx.clearRect(0,0,w,h);ctx.fillStyle=["#f8e9df","#f7e9c8","#e9f1df","#f2e8d5","#f1e3ed","#f7e5d7","#dcecf3","#f4e6d8","#e8e3f4","#e3f1df"][level%10];ctx.fillRect(0,0,w,h);
+    ctx.fillStyle=["#c99b82","#c78b54","#9ab18e","#a88b68","#927b9d","#c58e73","#72a9b7","#c99b82","#8e80a8","#8eaf82"][level%10];ctx.fillRect(0,390,w,170);
     ctx.strokeStyle="rgba(100,70,60,.12)";ctx.lineWidth=2;
     for(let x=55;x<880;x+=110){ctx.beginPath();ctx.moveTo(x,390);ctx.lineTo(x-22,560);ctx.stroke();}
     box(80,270,220,145,18,"#9c6d57");box(100,245,180,45,12,"#c89a75");
