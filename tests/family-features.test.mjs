@@ -3,16 +3,19 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
-const [html, app, calendar, games, sw] = await Promise.all([
+const [html, app, calendar, games, sw, islamic, painting, paintEngine] = await Promise.all([
   read("../public/index.html"),
   read("../public/assets/app.js"),
   read("../public/assets/love-world.js"),
   read("../public/assets/mini-games.js"),
-  read("../public/sw.js")
+  read("../public/sw.js"),
+  read("../public/assets/islamic-companion.js"),
+  read("../public/assets/painting-studio.js"),
+  read("../public/assets/vendor/paint-engine.js")
 ]);
 
 test("all personal sections are linked in the side menu", () => {
-  for (const id of ["homeTab","chatTab","skillsTab","responsesTab","galleryTab","editorTab","duaTab","tasbeehTab","calendarTab","dollTab","gamesTab","loveNotesTab","memoriesTab","moodTab","aboutTab"]) {
+  for (const id of ["homeTab","chatTab","skillsTab","responsesTab","galleryTab","editorTab","islamicCompanionTab","paintingStudioTab","openGamesTab","duaTab","tasbeehTab","calendarTab","dollTab","gamesTab","loveNotesTab","memoriesTab","moodTab","aboutTab"]) {
     assert.match(html, new RegExp('id="' + id + '"'));
     assert.match(html, new RegExp('data-tab="' + id + '"'));
   }
@@ -50,3 +53,21 @@ test("service worker caches the new local feature scripts", () => {
 
 
 test("VIP app tools are mobile-ready, offline-cached and expose safe settings backup",async()=>{const [html,tools,css,sw,pkg]=await Promise.all([read("../public/index.html"),read("../public/assets/app-tools.js"),read("../public/assets/styles.css"),read("../public/sw.js"),read("../package.json")]);assert.match(html,/vip-control-center/);assert.match(html,/emmoBackupInput/);assert.match(tools,/exportEmmoBackup/);assert.match(tools,/importEmmoBackup/);assert.match(tools,/startsWith\("emmo_"\)/);assert.match(css,/\.vip-control-actions/);assert.match(sw,/app-tools.js/);assert.match(pkg,/node --check public\/assets\/app-tools.js/);});
+
+
+test("Islamic companion composes exactly 200,000 varied longer personal duas", () => {
+  assert.match(islamic, /20 x 20 x 25 x 20 = 200,000/);
+  assert.match(islamic, /SUPPORT\[n%SUPPORT\.length\]/);
+  assert.match(islamic, /Quran\/Hadith ka matn nahi/);
+  assert.match(html, /200,000 possible combinations/);
+});
+
+test("painting studio uses the bundled MIT acrylic engine offline", () => {
+  assert.match(html, /id="emmoPaintCanvasWrap"/);
+  assert.match(html, /assets\/vendor\/paint-engine\.js/);
+  assert.match(painting, /PaintEngine\.mount/);
+  assert.match(painting, /paint\.flush\(\)/);
+  assert.match(paintEngine, /Paint Engine v1\.0\.2/);
+  assert.match(sw, /assets\/vendor\/paint-engine\.js/);
+  assert.match(sw, /emmo-family-world-v29/);
+});
