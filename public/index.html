@@ -569,14 +569,17 @@
             <p class="small-muted">Reference photos Pexels contributors ki hain. In se inspiration lo; neeche wali original cartoon wardrobe mein suit select karke model ko pehnao.</p>
           </div>
           <div class="doll-panel">
-            <div class="doll-panel-title"><h3>👗 Pakistani Suit Collection</h3><span>123+ Pakistani looks · 33+ colour palettes</span></div>
+            <div class="doll-panel-title"><h3>👗 Global Pakistani Fashion Wardrobe</h3><span>2,050+ looks · 60+ colour palettes</span></div>
             <div class="doll-wardrobe-filters">
               <input id="dollSearch" class="styled-input" type="search" placeholder="Suit search karo…" oninput="filterDollWardrobe()" />
               <select id="dollCategory" class="styled-select" onchange="filterDollWardrobe()"><option value="">All Styles</option></select>
               <button class="btn-glass" onclick="showDollFavourites()">♥ Favourites</button>
             </div>
             <p id="dollOutfitSummary" class="doll-outfit-summary">Dress select karo.</p>
+            <div class="doll-wardrobe-count" id="dollWardrobeCount" aria-live="polite">Wardrobe loading…</div>
             <div id="dollOutfitGrid" class="doll-outfit-grid"></div>
+            <div id="dollWardrobePagination" class="doll-wardrobe-pagination" aria-label="Wardrobe pages"></div>
+            <p class="small-muted">Har page par 48 looks load hote hain taake mobile smooth rahe. Search aur category filters se apni pasand ka style dhoondo.</p>
           </div>
         </div>
       </div>
