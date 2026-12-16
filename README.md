@@ -95,7 +95,7 @@ Calendar estimates must be checked against Central Ruet-e-Hilal Committee announ
 
 ## Fashion Doll upgrade
 - A full-body, fully clothed original SVG fashion figure; selecting an outfit applies the complete shirt/frock, sleeves, trousers and dupatta.
-- 16 Pakistani-inspired outfit cuts, colour choices, animated walk/twirl, front/back turn, favourites, saved looks and SVG download.
+- 39 Pakistani-inspired outfit styles and 33 colour palettes, animated walk/twirl, front/back turn, favourites, saved looks and SVG download.
 - Fashion inspiration photos link to Pexels and credit photographer Muneeb Malhotra: [photo 31323178](https://www.pexels.com/photo/elegant-fashion-model-in-traditional-pakistani-outfit-31323178/), [photo 25184999](https://www.pexels.com/photo/model-in-traditional-embroidered-salwar-kameez-dress-and-scarf-25184999/), [photo 20777203](https://www.pexels.com/photo/model-in-blue-embroidered-shalwar-kameez-dress-with-scarf-20777203/), and [photo 31874434](https://www.pexels.com/photo/elegant-pakistani-fashion-portrait-in-lahore-31874434/). Wardrobe artwork itself is original SVG.
  
 Scores, favourites and saved looks remain on the current browser/device only.
