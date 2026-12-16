@@ -181,8 +181,9 @@
     root.innerHTML=filtered.map(item=>{
       const selected=item.id===currentId?" selected":"";
       const fav=favorites.includes(item.id);
-      const color=item.color;
-      return '<article class="doll-outfit-card'+selected+'"><button class="doll-outfit-pick" type="button" onclick="selectDollOutfit(\''+item.id+'\')"><span class="outfit-swatch" style="--swatch:'+color+'"><i></i><b></b></span><strong>'+safe(item.name)+'</strong><small>'+safe(item.category)+' · '+safe(item.detail)+'</small></button><button class="doll-fav-button'+(fav?' active':'')+'" type="button" aria-label="Favourite outfit" onclick="toggleDollFavourite(\''+item.id+'\')">'+(fav?"♥":"♡")+'</button></article>';
+      const color=item.color,shape=SHAPES[item.cut]||SHAPES.straight;
+      const preview='<svg class="outfit-preview" viewBox="0 0 360 560" role="img" aria-label="'+safe(item.name)+' illustration"><path d="'+shape.pants+'" fill="'+color+'" stroke="'+item.accent+'" stroke-width="3"/><path d="'+shape.shirt+'" fill="'+color+'" stroke="'+item.accent+'" stroke-width="3"/><path d="'+shape.sleeveL+'" fill="'+color+'" stroke="'+item.accent+'" stroke-width="3"/><path d="'+shape.sleeveR+'" fill="'+color+'" stroke="'+item.accent+'" stroke-width="3"/>'+(item.dup?'<path d="M218 171 Q251 181 264 230 Q291 300 324 410 Q306 430 286 415 Q262 341 228 300 Q216 259 218 171 Z" fill="'+item.accent+'" opacity=".88"/>':'')+'<path d="M150 164 Q180 192 210 164" fill="none" stroke="'+item.accent+'" stroke-width="7" stroke-linecap="round"/><path d="M110 '+(shape.hem-10)+' Q180 '+(shape.hem+5)+' 250 '+(shape.hem-10)+'" fill="none" stroke="'+item.accent+'" stroke-width="5"/></svg>';
+      return '<article class="doll-outfit-card'+selected+'"><button class="doll-outfit-pick" type="button" onclick="selectDollOutfit(\\''+item.id+'\\')">'+preview+'<strong>'+safe(item.name)+'</strong><small>'+safe(item.category)+' · '+safe(item.detail)+'</small></button><button class="doll-fav-button'+(fav?' active':'')+'" type="button" aria-label="Favourite outfit" onclick="toggleDollFavourite(\\''+item.id+'\\')">'+(fav?"♥":"♡")+'</button></article>';
     }).join("")||'<div class="empty-state">Is search mein koi dress nahi mili.</div>';
     updateDollSummary();
   }
