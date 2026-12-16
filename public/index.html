@@ -434,6 +434,14 @@
     <div slot="poster" class="model-viewer-poster">🌸 3D Guriya yahan load hogi. Neeche Load 3D button dabao.</div>
   </model-viewer>
   <div class="doll-model-load-actions">
+    <label class="doll-3d-palette-label">3D material tint (when GLB has separate clothing materials)
+      <select id="doll3DPalette" class="styled-select" onchange="applyEmmo3DPalette(this.value)">
+        <option value="#b52e54">Ruby red</option><option value="#176b55">Emerald</option><option value="#244f91">Royal blue</option><option value="#d7a6b8">Rose pink</option><option value="#e8dfd2">Ivory</option><option value="#5b315f">Plum</option><option value="#c38a2b">Mustard gold</option><option value="#187d83">Teal</option>
+      </select>
+    </label>
+    <small id="doll3DPaletteStatus" class="small-muted">3D tint works only where the GLB includes separate named clothing materials.</small>
+  </div>
+  <div class="doll-model-load-actions">
     <button class="btn-luxury" type="button" onclick="loadEmmo3DModel('pink-girl')">🎀 Load Pink Guriya</button>
     <button class="btn-glass" type="button" onclick="loadEmmo3DModel('red-haired')">🌷 Load Red-haired Model</button>
   </div>
@@ -530,7 +538,7 @@
             <p class="small-muted">Reference photos Pexels contributors ki hain. In se inspiration lo; neeche wali original cartoon wardrobe mein suit select karke model ko pehnao.</p>
           </div>
           <div class="doll-panel">
-            <div class="doll-panel-title"><h3>👗 Pakistani Suit Collection</h3><span>123 designer looks · 33+ colour palettes</span></div>
+            <div class="doll-panel-title"><h3>👗 Pakistani Suit Collection</h3><span>123+ Pakistani looks · 33+ colour palettes</span></div>
             <div class="doll-wardrobe-filters">
               <input id="dollSearch" class="styled-input" type="search" placeholder="Suit search karo…" oninput="filterDollWardrobe()" />
               <select id="dollCategory" class="styled-select" onchange="filterDollWardrobe()"><option value="">All Styles</option></select>
