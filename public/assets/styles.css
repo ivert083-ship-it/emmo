@@ -1548,3 +1548,9 @@ body.hd-arcade-playing{overflow:hidden}
 .story-rights-note{line-height:1.7;margin:18px 4px}
 @media(max-width:720px){.story-library-stats{gap:7px}.story-library-stats>div{padding:12px 9px}.story-library-stats span{font-size:.7rem}.story-toolbar{grid-template-columns:1fr}.story-results{grid-template-columns:1fr}.story-result{padding:14px}.story-pagination{align-items:stretch;flex-wrap:wrap}.story-reader-top{flex-direction:column}.story-reader-body{line-height:1.85}}
 @media(prefers-reduced-motion:reduce){.story-result{transition:none}.story-result:hover{transform:none}}
+
+.story-chapter{max-width:850px;margin:26px auto 34px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.story-chapter h4{font:800 clamp(1.08rem,2vw,1.35rem) 'Outfit',sans-serif;color:var(--accent);margin:0 0 16px;letter-spacing:.01em}
+.story-chapter p{font-size:clamp(1rem,1.55vw,1.13rem);line-height:2.05;margin:0 0 1.35em;text-wrap:pretty}
+.story-chapter:last-child{border-bottom:0}
+.story-result small{font-weight:600}
