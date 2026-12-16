@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v27";
+const CACHE_NAME = "emmo-family-world-v28";
 const SHELL = [
   "/",
   "/index.html",
@@ -23,7 +23,19 @@ const SHELL = [
   "/assets/app.js",
   "/assets/app-tools.js",
   "/manifest.webmanifest",
-  "/assets/favicon.svg"
+  "/assets/favicon.svg",
+  "/free-games/2048/index.html",
+  "/free-games/2048/style/main.css",
+  "/free-games/2048/js/bind_polyfill.js",
+  "/free-games/2048/js/classlist_polyfill.js",
+  "/free-games/2048/js/animframe_polyfill.js",
+  "/free-games/2048/js/keyboard_input_manager.js",
+  "/free-games/2048/js/html_actuator.js",
+  "/free-games/2048/js/grid.js",
+  "/free-games/2048/js/tile.js",
+  "/free-games/2048/js/local_storage_manager.js",
+  "/free-games/2048/js/game_manager.js",
+  "/free-games/2048/js/application.js",
 ];
 
 self.addEventListener("install", event => {
