@@ -53,6 +53,6 @@
   function next(){if(found.size!==scenes[level].targets.length){$("hiddenStatus").textContent="Pehle current scene complete karo.";return;}stop();level=(level+1)%scenes.length;found=new Set();elapsed=0;points=0;hint=-1;draw();render();$("hiddenStatus").textContent="Nayi jagah! Start dabao aur chhupi cheezein dhoondo.";}
   function reset(){stop();level=0;found=new Set();elapsed=0;points=0;hint=-1;draw();render();$("hiddenStatus").textContent="Naya adventure ready hai. Start dabao!";}
   if(canvas)canvas.addEventListener("pointerdown",click);
-  window.startHiddenObjectGame=start;window.hintHiddenObject=giveHint;window.nextHiddenScene=next;window.resetHiddenObjectGame=reset;
+  window.startHiddenObjectGame=start;window.pauseHiddenObjectGame=stop;window.hintHiddenObject=giveHint;window.nextHiddenScene=next;window.resetHiddenObjectGame=reset;
   document.addEventListener("DOMContentLoaded",()=>{draw();render();});
 })();
