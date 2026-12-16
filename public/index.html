@@ -425,7 +425,7 @@
     <button class="doll-model-choice active" id="dollModelChoiceGirl" onclick="switchEmmo3DModel('pink-girl')">🎀 Pink-haired Guriya <small>1.6 MB</small></button>
     <button class="doll-model-choice" id="dollModelChoiceWoman" onclick="switchEmmo3DModel('red-haired')">🌷 Red-haired Model <small>1.4 MB</small></button>
   </div>
-  <model-viewer id="emmoOriginalGirlModel" src="https://cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4"
+  <model-viewer id="emmoOriginalGirlModel" data-model-src="https://cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4"
     alt="Stylized Girl Character — free CC0 3D model from Mint" camera-controls auto-rotate rotation-per-second="18deg"
     interaction-prompt="auto" loading="lazy" touch-action="pan-y" shadow-intensity="1" exposure="1.05" environment-image="neutral"
     style="width:100%;height:440px;display:block;background:linear-gradient(145deg,#fff7fb,#ead7ef);border-radius:16px;">
@@ -510,7 +510,7 @@
               <button style="--swatch:#e9dfce" onclick="setDollPalette('Ivory')" aria-label="Ivory"></button>
               <button style="--swatch:#34313b" onclick="setDollPalette('Black')" aria-label="Black"></button>
               <button style="--swatch:#9ab8a0" onclick="setDollPalette('Pista')" aria-label="Pista"></button>
-              <button style="--swatch:#287f8b" onclick="setDollPalette('Teal')" aria-label="Teal"></button>
+              <button style="--swatch:#287f8b" onclick="setDollPalette('Teal')" aria-label="Teal"></button><span id="dollPaletteExtra" class="doll-palette-extra" aria-label="More colour choices"></span>
             </div>
           </div>
           <div class="doll-panel"><div class="doll-panel-title"><h3>💗 Saved Looks</h3><span>Apni favourite dresses</span></div><div id="dollSavedLooks" class="doll-saved-looks"></div></div>
@@ -523,7 +523,7 @@
             <p class="small-muted">Reference photos Pexels contributors ki hain. In se inspiration lo; neeche wali original cartoon wardrobe mein suit select karke model ko pehnao.</p>
           </div>
           <div class="doll-panel">
-            <div class="doll-panel-title"><h3>👗 Pakistani Suit Collection</h3><span>16 full-body outfits</span></div>
+            <div class="doll-panel-title"><h3>👗 Pakistani Suit Collection</h3><span>39 full-body outfits</span></div>
             <div class="doll-wardrobe-filters">
               <input id="dollSearch" class="styled-input" type="search" placeholder="Suit search karo…" oninput="filterDollWardrobe()" />
               <select id="dollCategory" class="styled-select" onchange="filterDollWardrobe()"><option value="">All Styles</option></select>
@@ -802,7 +802,7 @@
   <script src="/assets/mini-games.js" defer></script>
   <script src="/assets/fashion-doll.js" defer></script>
   <script src="/assets/app.js" defer></script>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
+<!-- model-viewer is dynamically imported when the Guriya 3D preview becomes visible. -->
 <style>#settingsModal{display:none!important}.technical-option{display:none!important}</style>
 </body>
 </html>
