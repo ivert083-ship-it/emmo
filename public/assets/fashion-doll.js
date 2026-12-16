@@ -107,7 +107,8 @@
     ["Winter Coat & Trouser","Winter","formal","geometric",false,false,"Layered winter coat and trouser look."],
     ["Sporty Tracksuit Set","Modern","coord","minimal",false,false,"Comfortable modest sports co-ord."],
     ["Eid Lehenga Ensemble","Festive","kalidar","royal",true,true,"Festive lehenga-inspired flared outfit."],
-    ["College Modest Uniform","Daily","straight","minimal",false,false,"Neat modest everyday uniform styling."]
+    ["College Modest Uniform","Daily","straight","minimal",false,false,"Neat modest everyday uniform styling."],
+    ["Modest Jilbab & Tunic Set","Modern","abaya","minimal",false,true,"Full-coverage jilbab-inspired layered tunic look."]
   ];
   const DESIGNER_COLOURS = [
     ["Ruby","#a51f42","#f4d18a"],["Moss","#66764a","#e8dcb4"],["Cobalt","#244f91","#f1d18a"],
