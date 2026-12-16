@@ -1371,3 +1371,17 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 .doll-outfit-pick strong{display:block;font-size:13px;line-height:1.35;margin-top:8px}
 .doll-outfit-pick small{display:block;line-height:1.4;margin-top:4px}
 @media(max-width:640px){.beauty-control-grid{grid-template-columns:1fr 1fr}.outfit-preview{height:125px}}
+
+.hidden-object-card{grid-column:1/-1;overflow:hidden}
+.hidden-object-intro{color:var(--text-muted);line-height:1.6}
+.hidden-object-toolbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;font-size:.84rem;margin:12px 0}
+.hidden-object-progress{height:9px;border-radius:99px;background:rgba(130,90,130,.15);overflow:hidden;margin-bottom:12px}
+.hidden-object-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d96b91,#e6b65d);transition:width .25s}
+#hiddenObjectCanvas{width:100%;height:auto;display:block;aspect-ratio:900/560;max-height:580px;object-fit:contain;border-radius:16px;border:1px solid rgba(180,120,160,.35);background:#f6e9d8;touch-action:manipulation;cursor:crosshair}
+.hidden-object-status{padding:12px;border-radius:12px;background:rgba(218,174,202,.14);margin:12px 0;font-weight:700;min-height:46px}
+.hidden-object-targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:12px 0}
+.hidden-target{display:flex;align-items:center;gap:7px;border:1px solid rgba(180,120,160,.3);border-radius:11px;padding:9px;background:rgba(255,255,255,.58);font-size:.84rem;font-weight:700}
+.hidden-target.found{text-decoration:line-through;opacity:.5;background:rgba(91,157,115,.12)}
+.hidden-object-actions{display:flex;gap:8px;flex-wrap:wrap}.hidden-object-actions button{flex:1;min-width:125px}
+.hidden-object-credit{display:block;margin-top:12px;color:var(--text-muted);line-height:1.5}
+@media(max-width:620px){.hidden-object-toolbar{font-size:.76rem}#hiddenObjectCanvas{min-height:240px}.hidden-object-targets{grid-template-columns:repeat(2,minmax(0,1fr))}}
