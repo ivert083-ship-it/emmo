@@ -20,10 +20,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate app scripts
-        run: |
-          node --check public/assets/app.js
-          node --check public/assets/doll-models.js
-          node --check public/assets/fashion-doll.js
-          node --check public/assets/mini-games.js
-          node --check public/assets/relax-arcade.js
+      - name: Check doll model loader
+        run: node --check public/assets/doll-models.js
+      - name: Check editable fashion doll
+        run: node --check public/assets/fashion-doll.js
+      - name: Check mini games
+        run: node --check public/assets/mini-games.js
+      - name: Check relax arcade
+        run: node --check public/assets/relax-arcade.js
+      - name: Check app shell script
+        run: node --check public/assets/app.js
