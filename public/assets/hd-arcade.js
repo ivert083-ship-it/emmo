@@ -58,7 +58,7 @@
   } else if(current==="space"){
    state.ship={x:W/2,y:465};state.bullets=[];state.enemies=[];state.spawn=0;state.fire=0;state.stars=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,z:.5+Math.random()*2}));
   } else if(current==="racer"){
-   state.lane=1;state.road=[];state.coins=[];state.spawn=0;state.speed=240*scale;state.carY=440;state.distance=0;
+   state.lane=1;state.road=[];state.coins=[];state.spawn=0;state.speed=240*scale;state.carY=440;state.distance=0;state.laneCooldown=0;
   } else if(current==="bubble"){
    state.bubbles=[];state.spawn=0;state.timeLeft=35;state.combo=0;
   }
@@ -92,7 +92,7 @@
   state.stars.forEach(a=>{a.y+=(45+a.z*80)*dt;if(a.y>H){a.y=0;a.x=Math.random()*W;}});
  }
  function updateRacer(dt){
-  const lanes=[W*.31,W*.5,W*.69];if(keys.left)state.lane=Math.max(0,state.lane-1);if(keys.right)state.lane=Math.min(2,state.lane+1);keys.left=false;keys.right=false;
+  const lanes=[W*.31,W*.5,W*.69];state.laneCooldown-=dt;if(state.laneCooldown<=0&&(keys.left||keys.right)){state.lane=Math.max(0,Math.min(2,state.lane+(keys.left?-1:1)));state.laneCooldown=.22;}
   state.distance+=state.speed*dt;state.score=Math.floor(state.distance/12);
   state.spawn-=dt;if(state.spawn<=0){state.road.push({lane:Math.floor(Math.random()*3),y:-80,kind:Math.random()<.24?"coin":"car",hue:Math.random()*360});state.spawn=Math.max(.34,.8/state.scale-state.score*.00015);}
   state.road.forEach(o=>o.y+=state.speed*dt);for(const o of state.road){if(o.dead)continue;if(o.lane===state.lane&&o.y>state.carY-35&&o.y<state.carY+48){if(o.kind==="coin"){o.dead=true;state.score+=50;impact(lanes[state.lane],o.y,"#ffe17b");tone(820,.05);}else{o.dead=true;state.lives--;state.shake=10;impact(lanes[state.lane],o.y,"#ff6c91");tone(130,.12);if(state.lives<=0)finish();}}}
