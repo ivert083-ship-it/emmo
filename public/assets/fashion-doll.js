@@ -95,7 +95,19 @@
     ["Cotton Lawn Co-ord","Modern","coord","minimal",false,false,"Easy summer co-ord."],
     ["Velvet Shawl Ensemble","Winter","formal","royal",true,false,"Velvet-look shirt and shawl."],
     ["Modest Embroidered Abaya","Modern","abaya","ornate",false,true,"Full-length modest abaya."],
-    ["Farshi Gharara Heritage","Traditional","farshi","ornate",true,true,"Wide farshi silhouette."]
+    ["Farshi Gharara Heritage","Traditional","farshi","ornate",true,true,"Wide farshi silhouette."],
+    ["Pakistani Saree Draped Ensemble","Traditional","formal","royal",true,true,"Saree-inspired draped formal silhouette."],
+    ["Punjabi Patiala Suit","Traditional","gharara","floral",true,true,"Patiala-inspired pleated salwar with short kameez."],
+    ["Balochi Embroidered Frock","Traditional","kalidar","ornate",true,true,"Balochi-inspired detailed embroidery and flare."],
+    ["Peshawari Everyday Suit","Daily","straight","geometric",true,false,"Peshawari-inspired everyday kameez shalwar."],
+    ["Kashmiri Pheran Set","Winter","abaya","ornate",true,true,"Warm pheran-inspired modest winter silhouette."],
+    ["Denim Jeans & Long Tunic","Modern","coord","minimal",false,false,"Casual denim-inspired trousers and long tunic."],
+    ["Western Top & Trousers","Modern","coord","minimal",false,false,"Smart casual top and tailored trouser set."],
+    ["Modest Maxi Dress","Modern","abaya","floral",false,true,"Full-length modest maxi dress."],
+    ["Winter Coat & Trouser","Winter","formal","geometric",false,false,"Layered winter coat and trouser look."],
+    ["Sporty Tracksuit Set","Modern","coord","minimal",false,false,"Comfortable modest sports co-ord."],
+    ["Eid Lehenga Ensemble","Festive","kalidar","royal",true,true,"Festive lehenga-inspired flared outfit."],
+    ["College Modest Uniform","Daily","straight","minimal",false,false,"Neat modest everyday uniform styling."]
   ];
   const DESIGNER_COLOURS = [
     ["Ruby","#a51f42","#f4d18a"],["Moss","#66764a","#e8dcb4"],["Cobalt","#244f91","#f1d18a"],
