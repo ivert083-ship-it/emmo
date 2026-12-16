@@ -411,57 +411,177 @@
     </section>
 
     <section id="dollTab" class="tab-panel">
-      <div class="love-hero doll-hero"><span class="pill-tag">SIRF EMMO KE LIYE 🎀</span><h2>👗 Emmo ki Guriya ka Ghar</h2><p class="section-intro">Apni guriya ko kapray, ribbon aur pyare accessories pehnao. Look isi device par save hoga.</p></div>
-      <div class="doll-layout">
-        <div class="doll-stage-card">
-          <div class="doll-stage" id="dollStage" data-bg="pink">
-            <span class="doll-stage-star star-a">✦</span><span class="doll-stage-star star-b">♡</span>
-            <div class="doll-character"><div id="dollHair" class="doll-hair">🎀</div><div id="dollFace" class="doll-face">👧🏻</div><div id="dollDress" class="doll-dress">👗</div><div id="dollAccessory" class="doll-accessory">🦋</div></div>
-            <div class="doll-stage-name">Emmo ki Guriya</div>
+      <div class="love-hero doll-hero">
+        <span class="pill-tag">EMMO KI FASHION ALMARI 🎀</span>
+        <h2>👗 Guriya ka Fashion Ghar</h2>
+        <p class="section-intro">Full-body cartoon model par jo suit pasand aaye us par tap karo. Pura outfit, trouser, sleeves aur dupatta ek saath fit ho jayega.</p>
+      </div>
+
+      <div class="doll-workspace">
+        <div class="doll-model-column">
+          <div class="doll-stage-card">
+            <div class="doll-model-toolbar"><span class="model-status-pill">✨ Full-body Fashion Model</span><span id="dollViewLabel">Front view</span></div>
+            <div class="doll-stage doll-stage-pro" id="dollStage">
+              <div class="doll-stage-glow"></div>
+              <svg id="fashionDollSvg" class="fashion-doll-svg" viewBox="0 0 360 620" role="img" aria-label="Fully clothed cartoon fashion model wearing Pakistani dress">
+                <defs>
+                  <linearGradient id="skinGradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5c9a8"/><stop offset="1" stop-color="#d99578"/></linearGradient>
+                  <linearGradient id="hairGradient" x1="0" x2="1"><stop offset="0" stop-color="#34222b"/><stop offset=".5" stop-color="#68404a"/><stop offset="1" stop-color="#271c28"/></linearGradient>
+                  <pattern id="fabricPattern" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 3 L16 10 L23 13 L16 16 L13 23 L10 16 L3 13 L10 10 Z" fill="#fff" opacity=".36"/><circle cx="13" cy="13" r="2.4" fill="#fff" opacity=".48"/></pattern>
+                  <pattern id="smallFloral" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="13" r="3" fill="#fff" opacity=".62"/><path d="M17 5 Q9 13 17 20 Q25 13 17 5 M17 13 L17 28" stroke="#fff" stroke-width="1.2" opacity=".55" fill="none"/></pattern>
+                  <filter id="dollShadow" x="-30%" y="-20%" width="160%" height="160%"><feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#583d60" flood-opacity=".22"/></filter>
+                </defs>
+                <ellipse cx="180" cy="587" rx="90" ry="16" fill="#846e85" opacity=".18"/>
+                <g id="dollHairBack" fill="url(#hairGradient)"><path d="M133 80 Q115 42 154 35 Q192 16 226 49 Q251 81 233 147 L245 224 Q227 250 213 216 L210 128 L145 130 L140 218 Q121 241 110 214 L122 132 Z"/></g>
+                <g id="dollBodyBase" fill="url(#skinGradient)">
+                  <path d="M151 143 Q180 132 209 143 L213 178 Q208 198 180 200 Q152 198 147 178 Z"/>
+                  <path d="M139 159 Q120 164 115 190 L96 270 Q90 294 101 315 Q107 323 115 312 L132 252 Q147 207 157 183 Z"/>
+                  <path d="M221 159 Q240 164 245 190 L264 270 Q270 294 259 315 Q253 323 245 312 L228 252 Q213 207 203 183 Z"/>
+                  <path d="M110 305 Q104 315 111 325 Q119 330 126 317 L133 294 L117 287 Z M250 305 Q256 315 249 325 Q241 330 234 317 L227 294 L243 287 Z"/>
+                  <path d="M137 353 Q158 365 180 362 Q202 365 223 353 L224 458 Q216 488 211 548 L190 552 L180 466 L170 552 L149 548 Q144 488 136 458 Z"/>
+                </g>
+                <g id="dollPantsGroup" fill="#426eaf" stroke="#dce9ff" stroke-width="2">
+                  <path id="dollPants" d="M116 378 Q143 383 178 380 L174 472 Q169 512 161 554 L125 554 Q133 506 125 466 Z M182 380 Q217 383 244 378 L235 466 Q227 506 235 554 L199 554 Q191 512 186 472 Z"/>
+                </g>
+                <g id="dollShoes" fill="#6c4258"><path d="M126 548 Q145 544 164 548 L166 568 Q145 577 119 568 Z M196 548 Q215 544 234 548 L241 568 Q215 577 194 568 Z"/></g>
+                <g id="dollGarment" filter="url(#dollShadow)">
+                  <path id="dollSleeveLeft" d="M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z" fill="#426eaf" stroke="#dce9ff" stroke-width="2"/>
+                  <path id="dollSleeveRight" d="M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z" fill="#426eaf" stroke="#dce9ff" stroke-width="2"/>
+                  <path id="dollShirt" d="M137 158 Q180 145 223 158 L245 205 Q252 272 258 386 Q180 402 102 386 Q108 272 115 205 Z" fill="#426eaf" stroke="#dce9ff" stroke-width="2"/>
+                  <path id="dollFabricPattern" d="M137 158 Q180 145 223 158 L245 205 Q252 272 258 386 Q180 402 102 386 Q108 272 115 205 Z" fill="url(#fabricPattern)" opacity=".42"/>
+                  <path id="dollDupatta" d="M218 171 Q251 181 264 230 Q291 300 324 410 Q306 430 286 415 Q262 341 228 300 Q216 259 218 171 Z" fill="#dce9ff" opacity=".84" stroke="#426eaf" stroke-width="2"/>
+                  <path id="dollScarfFront" d="M220 180 Q245 223 256 280 L272 365 Q260 377 250 361 L222 282 Z" fill="#dce9ff" opacity=".82"/>
+                  <g id="dollEmbroidery" fill="none" stroke="#dce9ff" stroke-width="3"><path d="M150 164 Q180 192 210 164"/></g>
+                </g>
+                <g id="dollFaceGroup">
+                  <ellipse cx="180" cy="91" rx="39" ry="46" fill="url(#skinGradient)"/>
+                  <path d="M143 81 Q146 36 183 36 Q222 37 220 89 Q211 61 198 58 Q174 77 145 73 Z" fill="url(#hairGradient)"/>
+                  <path d="M157 92 Q165 86 172 92 M188 92 Q196 86 203 92" stroke="#51313d" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="166" cy="100" rx="3" ry="4" fill="#382632"/><ellipse cx="195" cy="100" rx="3" ry="4" fill="#382632"/>
+                  <path d="M176 108 Q180 112 184 108" stroke="#bd7b70" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <path d="M168 121 Q180 131 192 121" stroke="#a94d64" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path d="M145 85 Q126 117 145 150 Q153 163 159 155 L153 120 Z M215 85 Q234 117 215 150 Q207 163 201 155 L207 120 Z" fill="url(#hairGradient)"/>
+                  <circle cx="140" cy="111" r="5" fill="#e8bd6f"/><circle cx="220" cy="111" r="5" fill="#e8bd6f"/>
+                </g>
+                <g id="dollHeadAccessories"><path d="M156 45 Q180 20 204 45" fill="none" stroke="#e8bd6f" stroke-width="5" stroke-linecap="round"/><path d="M180 22 L186 35 L201 37 L189 46 L192 60 L180 52 L168 60 L171 46 L159 37 L174 35 Z" fill="#f5c451" stroke="#b98542" stroke-width="1.5"/></g>
+              </svg>
+              <span class="doll-stage-label" id="dollOutfitName">Lawn Floral 3-Piece</span>
+            </div>
+            <div class="doll-model-status"><span id="dollPoseLabel">Standing</span><span id="dollSavedCount">0 saved looks</span></div>
+            <div class="doll-stage-actions">
+              <button class="btn-glass" onclick="setDollPose('still')">Stand</button>
+              <button class="btn-glass" onclick="setDollPose('walk')">🚶 Walk</button>
+              <button class="btn-glass" onclick="setDollPose('twirl')">✨ Twirl</button>
+              <button class="btn-glass" onclick="turnDoll()">↻ Front / Back</button>
+            </div>
+            <div class="doll-main-actions">
+              <button class="btn-luxury" onclick="saveDollLook()">💗 Save Look</button>
+              <button class="btn-glass" onclick="randomDollLook()">🎲 Surprise Suit</button>
+              <button class="btn-glass" onclick="downloadDollLook()">⬇ Download Doll</button>
+            </div>
+            <div class="doll-saved-note" id="dollSavedNote">Dress select karo, poora outfit model par apply hoga.</div>
           </div>
-          <div class="doll-main-actions"><button class="btn-luxury" onclick="saveDollLook()">💗 Look Save Karo</button><button class="btn-glass" onclick="randomDollLook()">🎲 Surprise Look</button><button class="btn-glass" onclick="resetDollLook()">↩ Reset</button></div>
-          <div class="doll-saved-note" id="dollSavedNote">Apni guriya ko sajao! 🎀</div>
+          <div class="doll-panel doll-colour-panel">
+            <div class="doll-panel-title"><h3>🎨 Rang chuno</h3><span>Suit ka colour badlo</span></div>
+            <div class="doll-colour-swatches">
+              <button style="--swatch:#d96b91" onclick="setDollPalette('Rose')" aria-label="Rose"></button>
+              <button style="--swatch:#426eaf" onclick="setDollPalette('Royal Blue')" aria-label="Royal Blue"></button>
+              <button style="--swatch:#287c65" onclick="setDollPalette('Emerald')" aria-label="Emerald"></button>
+              <button style="--swatch:#987ab9" onclick="setDollPalette('Lavender')" aria-label="Lavender"></button>
+              <button style="--swatch:#c38a2b" onclick="setDollPalette('Mustard')" aria-label="Mustard"></button>
+              <button style="--swatch:#7d2948" onclick="setDollPalette('Maroon')" aria-label="Maroon"></button>
+              <button style="--swatch:#e9dfce" onclick="setDollPalette('Ivory')" aria-label="Ivory"></button>
+              <button style="--swatch:#34313b" onclick="setDollPalette('Black')" aria-label="Black"></button>
+              <button style="--swatch:#9ab8a0" onclick="setDollPalette('Pista')" aria-label="Pista"></button>
+              <button style="--swatch:#287f8b" onclick="setDollPalette('Teal')" aria-label="Teal"></button>
+            </div>
+          </div>
+          <div class="doll-panel"><div class="doll-panel-title"><h3>💗 Saved Looks</h3><span>Apni favourite dresses</span></div><div id="dollSavedLooks" class="doll-saved-looks"></div></div>
         </div>
-        <div class="doll-wardrobe">
-          <div class="wardrobe-group"><h3>🎀 Hair aur Ribbon</h3><div class="wardrobe-options"><button onclick="chooseDollPart('hair','🎀')">🎀 Bow</button><button onclick="chooseDollPart('hair','👑')">👑 Crown</button><button onclick="chooseDollPart('hair','🌸')">🌸 Flower</button><button onclick="chooseDollPart('hair','💇🏻‍♀️')">💇🏻‍♀️ Hair</button></div></div>
-          <div class="wardrobe-group"><h3>👗 Kapray</h3><div class="wardrobe-options"><button onclick="chooseDollPart('dress','👗')">👗 Frock</button><button onclick="chooseDollPart('dress','🥻')">🥻 Saree</button><button onclick="chooseDollPart('dress','👚')">👚 Top</button><button onclick="chooseDollPart('dress','🧥')">🧥 Coat</button><button onclick="chooseDollPart('dress','🩰')">🩰 Ballet</button></div></div>
-          <div class="wardrobe-group"><h3>🦋 Accessories</h3><div class="wardrobe-options"><button onclick="chooseDollPart('accessory','🦋')">🦋 Butterfly</button><button onclick="chooseDollPart('accessory','💖')">💖 Heart</button><button onclick="chooseDollPart('accessory','🌼')">🌼 Daisy</button><button onclick="chooseDollPart('accessory','✨')">✨ Sparkle</button><button onclick="chooseDollPart('accessory','🧸')">🧸 Teddy</button></div></div>
-          <div class="wardrobe-group"><h3>🌈 Background</h3><div class="wardrobe-options"><button onclick="chooseDollPart('background','pink')">🎀 Pink</button><button onclick="chooseDollPart('background','lavender')">💜 Lavender</button><button onclick="chooseDollPart('background','mint')">🌿 Mint</button><button onclick="chooseDollPart('background','gold')">👑 Gold</button></div></div>
+
+        <div class="doll-wardrobe-column">
+          <div class="doll-panel">
+            <div class="doll-panel-title"><h3>🌸 Internet se dress ideas</h3><span>Photo kholo, style dekho</span></div>
+            <div id="dollReferenceGrid" class="doll-reference-grid"></div>
+            <p class="small-muted">Reference photos Pexels contributors ki hain. In se inspiration lo; neeche wali original cartoon wardrobe mein suit select karke model ko pehnao.</p>
+          </div>
+          <div class="doll-panel">
+            <div class="doll-panel-title"><h3>👗 Pakistani Suit Collection</h3><span>16 full-body outfits</span></div>
+            <div class="doll-wardrobe-filters">
+              <input id="dollSearch" class="styled-input" type="search" placeholder="Suit search karo…" oninput="filterDollWardrobe()" />
+              <select id="dollCategory" class="styled-select" onchange="filterDollWardrobe()"><option value="">All Styles</option></select>
+              <button class="btn-glass" onclick="showDollFavourites()">♥ Favourites</button>
+            </div>
+            <p id="dollOutfitSummary" class="doll-outfit-summary">Dress select karo.</p>
+            <div id="dollOutfitGrid" class="doll-outfit-grid"></div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="gamesTab" class="tab-panel">
-      <div class="love-hero"><span class="pill-tag">BINA INTERNET KE • LOCAL GAMES</span><h2>🎮 Choti Choti Games</h2><p class="section-intro">Jab dil kare game khelo. Koi account, download ya online connection nahi chahiye.</p></div>
-      <div class="games-grid">
-        <article class="game-card">
-          <div class="game-card-heading"><div><span>01 • CLASSIC</span><h3>🐍 Snake</h3></div><strong id="snakeScore">Score: 0</strong></div>
+      <div class="love-hero game-hero">
+        <span class="pill-tag">EMMO KA GAME ZONE • ROZ NAYA CHALLENGE</span>
+        <h2>🎮 Aaj ka Game Muqabla</h2>
+        <p class="section-intro">Teen games, levels, apne records aur choti choti jeetain. Sab games isi device par chalti hain.</p>
+        <div class="game-challenge-strip">
+          <div><span>AAJ KA CHALLENGE</span><strong>Teen games try karo</strong><small id="dailyChallengeProgress">0 / 3 games completed</small></div>
+          <div><span>TOTAL GAMES</span><strong id="gamesTotalPlays">0</strong><small>Ab tak ke rounds</small></div>
+        </div>
+      </div>
+
+      <div class="game-section-heading"><div><span class="home-eyebrow">APNA RECORD</span><h2>Local Champions</h2></div><span class="small-muted">High scores isi device par save hain</span></div>
+      <div class="games-leaderboard" id="gamesLeaderboard"></div>
+
+      <div class="games-grid games-grid-upgraded">
+        <article class="game-card game-card-premium">
+          <div class="game-card-heading"><div><span>01 • SPEED + SURVIVAL</span><h3>🐍 Snake Challenge</h3></div><strong id="snakeBest">Best 0</strong></div>
+          <div class="game-mini-stats"><span id="snakeScore">0</span><span id="snakeLevel">Level 1</span><span id="snakeLives">❤❤❤</span></div>
+          <div class="game-progress"><i id="snakeLevelProgress"></i></div>
           <canvas id="snakeCanvas" width="320" height="320" aria-label="Snake game"></canvas>
-          <div id="snakeStatus" class="game-status">Start dabao aur dots khao!</div>
-          <div class="game-actions"><button class="btn-luxury" onclick="startSnake()">Start / Resume</button><button class="btn-glass" onclick="resetSnake()">Restart</button></div>
+          <div id="snakeStatus" class="game-status">Difficulty aur mission chuno.</div>
+          <div class="game-settings-row">
+            <label>Level speed<select id="snakeDifficulty" class="styled-select"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label>
+            <label>Mission<select id="snakeMission" class="styled-select"><option value="endless">Endless</option><option value="ten">10 Apples</option><option value="twenty">20 Apples</option></select></label>
+          </div>
+          <div class="game-actions"><button class="btn-luxury" onclick="startSnake()">▶ Start / Resume</button><button class="btn-glass" onclick="pauseSnake()">Ⅱ Pause</button><button class="btn-glass" onclick="resetSnake()">↻ New Round</button></div>
           <div class="game-pad"><button onclick="snakeTurn('up')">↑</button><button onclick="snakeTurn('left')">←</button><button onclick="snakeTurn('down')">↓</button><button onclick="snakeTurn('right')">→</button></div>
-          <small>Mobile par arrows ya screen swipe use karo.</small>
+          <small>Mobile: arrows ya canvas par swipe. Har 5 apples ke baad next level.</small>
         </article>
-        <article class="game-card">
-          <div class="game-card-heading"><div><span>02 • SOCH SAMAJH</span><h3>⭕ Tic-Tac-Toe</h3></div><strong id="tttScore">Tum X ho</strong></div>
+
+        <article class="game-card game-card-premium">
+          <div class="game-card-heading"><div><span>02 • BRAIN + STRATEGY</span><h3>⭕ Tic-Tac-Toe Arena</h3></div><strong id="tttScore">🏆 0 — 0</strong></div>
+          <div class="ttt-score-strip"><span id="tttDraws">Draws 0</span><span id="tttMatchResult">Best of 3 ya single round</span></div>
           <div class="ttt-board" id="tttBoard">
             <button data-cell="0" aria-label="Cell 1"></button><button data-cell="1" aria-label="Cell 2"></button><button data-cell="2" aria-label="Cell 3"></button>
             <button data-cell="3" aria-label="Cell 4"></button><button data-cell="4" aria-label="Cell 5"></button><button data-cell="5" aria-label="Cell 6"></button>
             <button data-cell="6" aria-label="Cell 7"></button><button data-cell="7" aria-label="Cell 8"></button><button data-cell="8" aria-label="Cell 9"></button>
           </div>
-          <div id="tttStatus" class="game-status">Apni bari — pehla nishan lagao!</div>
-          <div class="game-actions"><button class="btn-luxury" onclick="resetTicTacToe()">Nayi Game</button></div>
-          <small>Computer ke khilaf khelo — woh bhi apni chal chalega.</small>
+          <div id="tttStatus" class="game-status">Apni bari — X lagao.</div>
+          <div class="game-settings-row">
+            <label>Kis ke saath?<select id="tttMode" class="styled-select"><option value="cpu" selected>Computer</option><option value="two">Do players</option></select></label>
+            <label>Challenge<select id="tttDifficulty" class="styled-select"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Expert</option></select></label>
+          </div>
+          <label class="game-format-label">Match format<select id="tttFormat" class="styled-select"><option value="single">Single round</option><option value="best3">Best of 3 rounds</option></select></label>
+          <div class="game-actions"><button class="btn-luxury" onclick="nextTicTacToeRound()">Next Round</button><button class="btn-glass" onclick="resetTicTacToe()">New Match</button></div>
+          <small>Expert computer perfect strategy use karta hai. Two-player mode bhi available hai.</small>
         </article>
-        <article class="game-card">
-          <div class="game-card-heading"><div><span>03 • QUICK HANDS</span><h3>🏀 Ball Bounce</h3></div><strong id="ballScore">Score: 0</strong></div>
-          <canvas id="ballCanvas" width="320" height="300" aria-label="Ball bounce game"></canvas>
-          <div id="ballStatus" class="game-status">Ball ko paddle se wapas uchhalo!</div>
-          <div class="game-actions"><button class="btn-luxury" onclick="startBallGame()">Start / Resume</button><button class="btn-glass" onclick="resetBallGame()">Restart</button></div>
-          <div class="ball-controls"><button onpointerdown="moveBallPaddle(-1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()">← Left</button><button onpointerdown="moveBallPaddle(1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()">Right →</button></div>
-          <small>Mouse ya finger se paddle ko left/right le jao.</small>
+
+        <article class="game-card game-card-premium">
+          <div class="game-card-heading"><div><span>03 • ARCADE + LEVELS</span><h3>🏀 Ball Bounce</h3></div><strong id="ballBest">Best 0</strong></div>
+          <div class="game-mini-stats"><span id="ballScore">0</span><span id="ballLevel">Level 1 / 10</span><span id="ballLives">❤❤❤</span></div>
+          <canvas id="ballCanvas" width="360" height="420" aria-label="Ball bounce arcade game"></canvas>
+          <div id="ballStatus" class="game-status">Bricks todo aur 10 levels jeeto!</div>
+          <div class="game-settings-row">
+            <label>Speed<select id="ballDifficulty" class="styled-select"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label>
+            <label>Controls<span class="game-control-hint">Finger / mouse / keyboard</span></label>
+          </div>
+          <div class="game-actions"><button class="btn-luxury" onclick="startBallGame()">▶ Start / Serve</button><button class="btn-glass" onclick="pauseBallGame()">Ⅱ Pause</button><button class="btn-glass" onclick="resetBallGame()">↻ New Game</button></div>
+          <div class="ball-controls"><button onpointerdown="moveBallPaddle(-1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()" onpointercancel="stopBallPaddle()">← Left</button><button onpointerdown="moveBallPaddle(1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()" onpointercancel="stopBallPaddle()">Right →</button></div>
+          <small>Power-ups: wide paddle, slow ball aur extra life. Har level mein bricks mazboot honge.</small>
         </article>
       </div>
+      <div class="games-footer"><span>🏅</span><div><strong>Apni best score banao!</strong><p>Game records reset karne ka option sirf neeche hai; saved scores local hain.</p></div><button class="btn-glass" onclick="resetAllGameRecords()">Clear Records</button></div>
     </section>
 
     <section id="tasbeehTab" class="tab-panel">
@@ -596,6 +716,7 @@
   <script src="/assets/response-library.js" defer></script>
   <script src="/assets/love-world.js" defer></script>
   <script src="/assets/mini-games.js" defer></script>
+  <script src="/assets/fashion-doll.js" defer></script>
   <script src="/assets/app.js" defer></script>
 <style>#settingsModal{display:none!important}.technical-option{display:none!important}</style>
 </body>

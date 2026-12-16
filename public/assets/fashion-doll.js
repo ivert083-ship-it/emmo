@@ -1,0 +1,270 @@
+/* Fashion Doll — full-body, fully clothed Pakistani outfit dress-up.
+   Outfit references below link to free Pexels photos; the dress-up figure is original SVG art. */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const PALETTE = [
+    {name:"Rose",value:"#d96b91",accent:"#f8d5e1"},
+    {name:"Royal Blue",value:"#426eaf",accent:"#dce9ff"},
+    {name:"Emerald",value:"#287c65",accent:"#c5e8d7"},
+    {name:"Lavender",value:"#987ab9",accent:"#e8def8"},
+    {name:"Mustard",value:"#c38a2b",accent:"#f4e2ad"},
+    {name:"Maroon",value:"#7d2948",accent:"#f1c3d2"},
+    {name:"Ivory",value:"#e9dfce",accent:"#a78b62"},
+    {name:"Black",value:"#34313b",accent:"#c9a4b5"},
+    {name:"Pista",value:"#9ab8a0",accent:"#edf5e6"},
+    {name:"Teal",value:"#287f8b",accent:"#bfe5e7"}
+  ];
+
+  const OUTFITS = [
+    {id:"lawn-floral",name:"Lawn Floral 3-Piece",category:"Daily",cut:"straight",color:"#5d91a9",accent:"#f0d5b2",print:"floral",dup:true,wide:false,detail:"Printed lawn shirt, trouser aur matching dupatta."},
+    {id:"embroidered-straight",name:"Embroidered Straight Suit",category:"Daily",cut:"straight",color:"#426eaf",accent:"#e6d7b5",print:"ornate",dup:true,wide:false,detail:"Straight kameez with neckline aur daaman embroidery."},
+    {id:"anarkali",name:"Anarkali Frock",category:"Frocks",cut:"anarkali",color:"#987ab9",accent:"#f4d5ea",print:"floral",dup:true,wide:true,detail:"Full flare Anarkali frock with soft dupatta."},
+    {id:"angrakha",name:"Angrakha Frock",category:"Frocks",cut:"angrakha",color:"#7d2948",accent:"#e7c8d1",print:"ornate",dup:true,wide:true,detail:"Wrap-style front, tassels aur embroidered border."},
+    {id:"kalidar",name:"Kalidar Peshwas",category:"Frocks",cut:"kalidar",color:"#9ab8a0",accent:"#e7d7a7",print:"floral",dup:true,wide:true,detail:"Panelled peshwas with flowing flare."},
+    {id:"eid-pastel",name:"Eid Pastel Chiffon",category:"Festive",cut:"anarkali",color:"#b6a6ce",accent:"#f7e7eb",print:"sparkle",dup:true,wide:true,detail:"Pastel chiffon look with soft embroidered detailing."},
+    {id:"farshi",name:"Farshi Shalwar Suit",category:"Traditional",cut:"farshi",color:"#34313b",accent:"#d8a0ad",print:"ornate",dup:true,wide:true,detail:"Long embroidered shirt, wide farshi shalwar aur dupatta."},
+    {id:"gharara",name:"Gharara Set",category:"Traditional",cut:"gharara",color:"#c38a2b",accent:"#f3e5bb",print:"ornate",dup:true,wide:true,detail:"Shorter formal kameez with gharara flare."},
+    {id:"velvet-formal",name:"Velvet Formal Suit",category:"Formal",cut:"formal",color:"#5b315f",accent:"#e2bd76",print:"royal",dup:true,wide:false,detail:"Rich velvet look with gold-style border."},
+    {id:"royal-red",name:"Royal Red Wedding Set",category:"Formal",cut:"kalidar",color:"#8e2639",accent:"#edc67b",print:"royal",dup:true,wide:true,detail:"Festive red peshwas with a gold-inspired finish."},
+    {id:"black-embroidered",name:"Black Embroidered 3-Piece",category:"Formal",cut:"straight",color:"#30313c",accent:"#d6a2b3",print:"ornate",dup:true,wide:false,detail:"Black suit with pink and silver-inspired embroidery."},
+    {id:"white-sage",name:"White & Sage Suit",category:"Daily",cut:"straight",color:"#e8e3d6",accent:"#73917d",print:"floral",dup:true,wide:false,detail:"Light sage and ivory embroidered outfit."},
+    {id:"mustard-frock",name:"Mustard Printed Frock",category:"Frocks",cut:"kalidar",color:"#bd8528",accent:"#382b36",print:"floral",dup:true,wide:true,detail:"Mustard frock, dark contrast detail aur dupatta."},
+    {id:"co-ord",name:"Modern Co-ord Set",category:"Modern",cut:"coord",color:"#287f8b",accent:"#d7eef0",print:"minimal",dup:false,wide:false,detail:"Contemporary long top with matching trousers."},
+    {id:"long-robe",name:"Modest Long Abaya",category:"Modern",cut:"abaya",color:"#313344",accent:"#b8a4cf",print:"minimal",dup:false,wide:true,detail:"Full-length modest robe with matching head scarf."},
+    {id:"winter",name:"Winter Shawl Suit",category:"Winter",cut:"straight",color:"#6a526d",accent:"#dfc6d1",print:"geometric",dup:true,wide:false,detail:"Warm-toned suit with shawl and cuff detail."}
+  ];
+
+  const WEB_REFERENCES = [
+    {title:"Blue embroidered shalwar kameez",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/elegant-fashion-model-in-traditional-pakistani-outfit-31323178/",image:"https://images.pexels.com/photos/31323178/pexels-photo-31323178.jpeg?auto=compress&cs=tinysrgb&w=640"},
+    {title:"Ivory embroidered 3-piece",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/model-in-traditional-embroidered-salwar-kameez-dress-and-scarf-25184999/",image:"https://images.pexels.com/photos/25184999/pexels-photo-25184999.jpeg?auto=compress&cs=tinysrgb&w=640"},
+    {title:"Sky-blue embroidered suit",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/model-in-blue-embroidered-shalwar-kameez-dress-with-scarf-20777203/",image:"https://images.pexels.com/photos/20777203/pexels-photo-20777203.jpeg?auto=compress&cs=tinysrgb&w=640"},
+    {title:"Black formal suit with dupatta",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/elegant-pakistani-fashion-portrait-in-lahore-31874434/",image:"https://images.pexels.com/photos/31874434/pexels-photo-31874434.jpeg?auto=compress&cs=tinysrgb&w=640"}
+  ];
+
+  const SHAPES = {
+    straight:{
+      shirt:"M137 158 Q180 145 223 158 L245 205 Q252 272 258 386 Q180 402 102 386 Q108 272 115 205 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:386,pants:"M116 378 Q143 383 178 380 L174 472 Q169 512 161 554 L125 554 Q133 506 125 466 Z M182 380 Q217 383 244 378 L235 466 Q227 506 235 554 L199 554 Q191 512 186 472 Z"
+    },
+    anarkali:{
+      shirt:"M137 158 Q180 145 223 158 L244 207 Q251 295 312 460 Q180 490 48 460 Q109 295 116 207 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:460,pants:"M139 440 Q158 444 178 440 L173 494 Q169 522 163 554 L132 554 Q137 514 132 484 Z M182 440 Q202 444 221 440 L228 484 Q223 514 229 554 L197 554 Q190 522 186 494 Z"
+    },
+    angrakha:{
+      shirt:"M137 158 Q180 145 223 158 L245 205 Q250 280 267 392 Q180 410 93 392 Q110 280 115 205 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:392,pants:"M116 378 Q143 383 178 380 L174 472 Q169 512 161 554 L125 554 Q133 506 125 466 Z M182 380 Q217 383 244 378 L235 466 Q227 506 235 554 L199 554 Q191 512 186 472 Z"
+    },
+    kalidar:{
+      shirt:"M137 158 Q180 145 223 158 L245 207 Q249 290 292 448 Q180 478 68 448 Q111 290 115 207 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:448,pants:"M139 430 Q158 434 178 430 L173 494 Q169 522 163 554 L132 554 Q137 514 132 484 Z M182 430 Q202 434 221 430 L228 484 Q223 514 229 554 L197 554 Q190 522 186 494 Z"
+    },
+    farshi:{
+      shirt:"M137 158 Q180 145 223 158 L245 205 Q250 258 252 322 Q180 340 108 322 Q110 258 115 205 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:322,pants:"M111 318 Q143 326 178 320 L178 385 Q177 420 177 475 Q153 505 115 530 Q94 504 103 468 Q118 414 111 318 Z M182 320 Q217 326 249 318 Q242 414 257 468 Q266 504 245 530 Q207 505 183 475 Q183 420 182 385 Z"
+    },
+    gharara:{
+      shirt:"M137 158 Q180 145 223 158 L245 205 Q249 264 252 322 Q180 344 108 322 Q111 264 115 205 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:322,pants:"M118 320 Q148 330 178 323 L176 386 Q170 414 150 432 Q132 451 113 516 Q92 506 99 472 Q116 397 118 320 Z M182 323 Q212 330 242 320 Q244 397 261 472 Q268 506 247 516 Q228 451 210 432 Q190 414 184 386 Z"
+    },
+    formal:{
+      shirt:"M137 158 Q180 145 223 158 L245 205 Q252 280 277 424 Q180 450 83 424 Q108 280 115 205 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:424,pants:"M132 415 Q157 423 178 418 L174 484 Q169 519 163 554 L128 554 Q133 514 129 480 Z M182 418 Q204 423 228 415 L231 480 Q227 514 232 554 L197 554 Q190 519 186 484 Z"
+    },
+    coord:{
+      shirt:"M137 158 Q180 145 223 158 L245 205 Q252 264 249 345 Q180 360 111 345 Q108 264 115 205 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:345,pants:"M116 338 Q143 345 178 340 L174 470 Q169 512 161 554 L125 554 Q133 506 125 464 Z M182 340 Q217 345 244 338 L235 464 Q227 506 235 554 L199 554 Q191 512 186 470 Z"
+    },
+    abaya:{
+      shirt:"M137 158 Q180 145 223 158 L253 205 Q263 315 300 512 Q180 545 60 512 Q97 315 107 205 Z",
+      sleeveL:"M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z",
+      sleeveR:"M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z",
+      hem:512,pants:"M139 495 Q158 500 178 495 L173 524 Q169 538 163 554 L132 554 Q137 536 132 518 Z M182 495 Q202 500 221 495 L228 518 Q223 536 229 554 L197 554 Q190 538 186 524 Z"
+    }
+  };
+
+  let currentId = localStorage.getItem("emmo_doll_outfit") || "lawn-floral";
+  let currentColor = localStorage.getItem("emmo_doll_color") || "";
+  let currentPose = "still";
+  let currentView = "front";
+  let favorites = readStore("emmo_doll_favorites", []);
+  let savedLooks = readStore("emmo_doll_saved_looks", []);
+
+  function readStore(key,fallback) {
+    try { const v=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(v)?v.slice():fallback.slice(); }
+    catch (_) { return fallback.slice(); }
+  }
+  function writeStore(key,value) {
+    try { localStorage.setItem(key,JSON.stringify(value));return true; } catch (_) { return false; }
+  }
+  function currentOutfit() { return OUTFITS.find(x=>x.id===currentId)||OUTFITS[0]; }
+  function colorsFor(outfit) {
+    if (!currentColor) return {base:outfit.color,accent:outfit.accent};
+    const choice=PALETTE.find(x=>x.name===currentColor);
+    return choice?{base:choice.value,accent:choice.accent}:{base:outfit.color,accent:outfit.accent};
+  }
+  function safe(value) {
+    return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  function renderReferenceGallery() {
+    const root=$("dollReferenceGrid"); if(!root)return;
+    root.innerHTML=WEB_REFERENCES.map((item,index)=>'<a class="doll-reference-card" href="'+item.url+'" target="_blank" rel="noopener noreferrer"><img src="'+item.image+'" alt="'+safe(item.title)+'" loading="lazy"><span>'+safe(item.title)+'</span><small>'+safe(item.author)+' · Inspiration</small></a>').join("");
+  }
+  function renderOutfitCards() {
+    const root=$("dollOutfitGrid");if(!root)return;
+    const query=($("dollSearch")?.value||"").trim().toLowerCase();
+    const category=$("dollCategory")?.value||"";
+    const filtered=OUTFITS.filter(item=>(!category||item.category===category)&&(!query||(item.name+" "+item.category+" "+item.detail).toLowerCase().includes(query)));
+    root.innerHTML=filtered.map(item=>{
+      const selected=item.id===currentId?" selected":"";
+      const fav=favorites.includes(item.id);
+      const color=item.color;
+      return '<article class="doll-outfit-card'+selected+'"><button class="doll-outfit-pick" type="button" onclick="selectDollOutfit(\''+item.id+'\')"><span class="outfit-swatch" style="--swatch:'+color+'"><i></i><b></b></span><strong>'+safe(item.name)+'</strong><small>'+safe(item.category)+' · '+safe(item.detail)+'</small></button><button class="doll-fav-button'+(fav?' active':'')+'" type="button" aria-label="Favourite outfit" onclick="toggleDollFavourite(\''+item.id+'\')">'+(fav?"♥":"♡")+'</button></article>';
+    }).join("")||'<div class="empty-state">Is search mein koi dress nahi mili.</div>';
+    updateDollSummary();
+  }
+  function updateDollSummary() {
+    const outfit=currentOutfit(), text=$("dollOutfitSummary");
+    if(text)text.textContent=outfit.name+" — "+outfit.detail;
+    const count=$("dollSavedCount");
+    if(count)count.textContent=savedLooks.length+" saved looks";
+  }
+
+  function renderFigure() {
+    const outfit=currentOutfit(), shape=SHAPES[outfit.cut]||SHAPES.straight;
+    const colors=colorsFor(outfit);
+    const shirt=$("dollShirt"),left=$("dollSleeveLeft"),right=$("dollSleeveRight");
+    const pants=$("dollPants"),dupatta=$("dollDupatta"),pattern=$("dollFabricPattern");
+    if(!shirt||!left||!right||!pants||!dupatta)return;
+    shirt.setAttribute("d",shape.shirt);
+    left.setAttribute("d",shape.sleeveL);
+    right.setAttribute("d",shape.sleeveR);
+    pants.setAttribute("d",shape.pants);
+    shirt.setAttribute("fill",colors.base);left.setAttribute("fill",colors.base);right.setAttribute("fill",colors.base);pants.setAttribute("fill",colors.base);
+    shirt.setAttribute("stroke",colors.accent);left.setAttribute("stroke",colors.accent);right.setAttribute("stroke",colors.accent);pants.setAttribute("stroke",colors.accent);
+    shirt.setAttribute("stroke-width","2.2");left.setAttribute("stroke-width","2");right.setAttribute("stroke-width","2");pants.setAttribute("stroke-width","2");
+    const dupShape=outfit.dup
+      ?"M218 171 Q251 181 264 230 Q291 300 324 410 Q306 430 286 415 Q262 341 228 300 Q216 259 218 171 Z"
+      :"M211 166 Q242 178 253 215 L276 270 Q261 282 248 264 L218 219 Z";
+    dupatta.setAttribute("d",dupShape);
+    dupatta.setAttribute("fill",colors.accent);
+    dupatta.setAttribute("opacity",outfit.dup?"0.84":"0.48");
+    dupatta.setAttribute("stroke",colors.base);
+    dupatta.setAttribute("stroke-width","2");
+    if(pattern){pattern.setAttribute("d",shape.shirt);pattern.setAttribute("fill",outfit.print==="minimal"?"none":"url(#fabricPattern)");}
+    const emb=$("dollEmbroidery");
+    if(emb){
+      const collar=outfit.cut==="angrakha"?"M155 164 Q173 205 211 225": "M150 164 Q180 192 210 164";
+      const border=outfit.cut==="anarkali"||outfit.cut==="kalidar"||outfit.cut==="abaya"?"M54 451 Q180 486 306 451":"M105 "+(shape.hem-14)+" Q180 "+(shape.hem+2)+" 255 "+(shape.hem-14);
+      emb.innerHTML='<path d="'+collar+'" fill="none" stroke="'+colors.accent+'" stroke-width="4" stroke-linecap="round"/><path d="'+border+'" fill="none" stroke="'+colors.accent+'" stroke-width="5" opacity=".9"/><path d="M180 196 L180 '+Math.min(shape.hem-28,330)+'" stroke="'+colors.accent+'" stroke-width="2" stroke-dasharray="3 7" opacity=".7"/>';
+    }
+    if(pattern){pattern.setAttribute("opacity",outfit.print==="minimal"?"0":outfit.print==="floral"?"0.46":"0.34");}
+    const scarf=$("dollScarfFront");
+    if(scarf){scarf.setAttribute("fill",colors.accent);scarf.style.display=outfit.dup?"":"none";}
+    const badge=$("dollOutfitName");if(badge)badge.textContent=outfit.name;
+    renderOutfitCards();
+  }
+
+  window.selectDollOutfit=function(id){
+    if(!OUTFITS.some(x=>x.id===id))return;
+    currentId=id;currentColor="";
+    localStorage.setItem("emmo_doll_outfit",currentId);
+    localStorage.removeItem("emmo_doll_color");
+    renderFigure();
+  };
+  window.setDollPalette=function(value){
+    currentColor=value;
+    localStorage.setItem("emmo_doll_color",value);
+    renderFigure();
+  };
+  window.filterDollWardrobe=function(){renderOutfitCards();};
+  window.toggleDollFavourite=function(id){
+    favorites=favorites.includes(id)?favorites.filter(x=>x!==id):favorites.concat(id);
+    writeStore("emmo_doll_favorites",favorites);
+    renderOutfitCards();
+  };
+  window.showDollFavourites=function(){
+    const select=$("dollCategory");if(select)select.value="Favourites";
+    const root=$("dollOutfitGrid");if(!root)return;
+    const list=OUTFITS.filter(x=>favorites.includes(x.id));
+    root.innerHTML=list.map(item=>'<article class="doll-outfit-card'+(item.id===currentId?" selected":"")+'"><button class="doll-outfit-pick" onclick="selectDollOutfit(\''+item.id+'\')"><span class="outfit-swatch" style="--swatch:'+item.color+'"><i></i><b></b></span><strong>'+safe(item.name)+'</strong><small>'+safe(item.detail)+'</small></button><button class="doll-fav-button active" onclick="toggleDollFavourite(\''+item.id+'\')">♥</button></article>').join("")||'<p class="empty-state">Abhi koi favourite suit nahi. Dil wala button dabao.</p>';
+  };
+  window.randomDollLook=function(){
+    const item=OUTFITS[Math.floor(Math.random()*OUTFITS.length)];
+    currentId=item.id;currentColor="";
+    localStorage.setItem("emmo_doll_outfit",currentId);localStorage.removeItem("emmo_doll_color");
+    renderFigure();
+  };
+  window.setDollPose=function(pose){
+    currentPose=pose;
+    const stage=$("dollStage");if(!stage)return;
+    stage.classList.remove("pose-walk","pose-twirl","pose-pose");
+    if(pose==="walk")stage.classList.add("pose-walk");
+    if(pose==="twirl")stage.classList.add("pose-twirl");
+    if(pose==="pose")stage.classList.add("pose-pose");
+    const label=$("dollPoseLabel");if(label)label.textContent=pose==="walk"?"Walk mode":pose==="twirl"?"Twirl mode":pose==="pose"?"Photo pose":"Standing";
+  };
+  window.turnDoll=function(){
+    currentView=currentView==="front"?"back":"front";
+    const svg=$("fashionDollSvg");if(svg)svg.classList.toggle("back-view",currentView==="back");
+    const label=$("dollViewLabel");if(label)label.textContent=currentView==="back"?"Back view":"Front view";
+  };
+  window.saveDollLook=function(){
+    const outfit=currentOutfit(),colors=colorsFor(outfit);
+    const entry={id:String(Date.now()),outfitId:outfit.id,name:outfit.name,color:colors.base,accent:colors.accent,pose:currentPose,date:new Date().toISOString()};
+    savedLooks.unshift(entry);savedLooks=savedLooks.slice(0,30);
+    const ok=writeStore("emmo_doll_saved_looks",savedLooks);
+    const note=$("dollSavedNote");if(note)note.textContent=ok?"Yeh look tumhari almari mein save ho gaya. 💗":"Browser storage full hai.";
+    renderSavedLooks();
+  };
+  window.loadSavedDollLook=function(id){
+    const item=savedLooks.find(x=>x.id===id);if(!item)return;
+    currentId=item.outfitId;currentColor="";
+    const palette=PALETTE.find(x=>x.value===item.color);if(palette)currentColor=palette.name;
+    localStorage.setItem("emmo_doll_outfit",currentId);
+    localStorage.setItem("emmo_doll_color",currentColor);
+    setDollPose(item.pose||"still");renderFigure();
+  };
+  window.deleteSavedDollLook=function(id){
+    savedLooks=savedLooks.filter(x=>x.id!==id);writeStore("emmo_doll_saved_looks",savedLooks);renderSavedLooks();
+  };
+  window.downloadDollLook=function(){
+    const svg=$("fashionDollSvg");if(!svg)return;
+    const clone=svg.cloneNode(true);clone.setAttribute("xmlns","http://www.w3.org/2000/svg");
+    clone.classList.remove("back-view");
+    const source='<?xml version="1.0" encoding="UTF-8"?>'+clone.outerHTML;
+    const url=URL.createObjectURL(new Blob([source],{type:"image/svg+xml;charset=utf-8"}));
+    const a=document.createElement("a");a.href=url;a.download="Emmo-Guriya-Look.svg";a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  function renderSavedLooks(){
+    const root=$("dollSavedLooks");if(!root)return;
+    root.innerHTML=savedLooks.map(item=>'<article class="doll-saved-look"><span class="saved-look-swatch" style="background:'+safe(item.color)+'"></span><div><strong>'+safe(item.name)+'</strong><small>'+new Date(item.date).toLocaleDateString("en-PK")+'</small></div><button onclick="loadSavedDollLook(\''+item.id+'\')">Wear</button><button onclick="deleteSavedDollLook(\''+item.id+'\')" aria-label="Delete">×</button></article>').join("")||'<p class="small-muted">Abhi koi look save nahi. Apni pehli dress save karo.</p>';
+    updateDollSummary();
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    const category=$("dollCategory");
+    if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+    renderReferenceGallery();
+    renderFigure();
+    renderSavedLooks();
+    setDollPose("still");
+  });
+})();
