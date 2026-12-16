@@ -20,7 +20,7 @@ test("PWA service worker parses and every precache asset exists", async () => {
   assert.ok(assets.length >= 30, "offline shell should include core app and game assets");
   for (const asset of assets) {
     const relative = asset === "/" ? "public/index.html" : "public" + asset;
-    await assert.doesNotReject(access(new URL(relative, root)), "missing precache asset: " + asset);
+    await assert.doesNotReject(() => access(new URL(relative, root)), "missing precache asset: " + asset);
   }
 });
 
@@ -31,7 +31,7 @@ test("HTML script references resolve and no escaped newline text remains", async
   assert.ok(scripts.length >= 15);
   for (const src of scripts) {
     if (src.startsWith("http://") || src.startsWith("https://")) continue;
-    await assert.doesNotReject(access(new URL("public" + src, root)), "missing script: " + src);
+    await assert.doesNotReject(() => access(new URL("public" + src, root)), "missing script: " + src);
   }
   const manifest = JSON.parse(await read("public/manifest.webmanifest"));
   assert.equal(manifest.start_url, "/");
