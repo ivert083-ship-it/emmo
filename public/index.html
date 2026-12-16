@@ -445,6 +445,17 @@
     <button class="btn-luxury" type="button" onclick="loadEmmo3DModel('pink-girl')">🎀 Load Pink Guriya</button>
     <button class="btn-glass" type="button" onclick="loadEmmo3DModel('red-haired')">🌷 Load Red-haired Model</button>
   </div>
+  <div class="doll-panel doll-import-panel">
+    <div class="doll-panel-title"><h3>🧵 Apna Rigged 3D Model</h3><span>GLB / glTF import</span></div>
+    <p class="small-muted">3D creator se export ki hui .glb ya .gltf file select karo. Model browser mein hi rahega, server par upload nahi hota. Rigged model mein animation clips hon to play bhi kar sakte ho.</p>
+    <div class="doll-model-load-actions">
+      <label class="btn-luxury doll-file-label">📂 Import 3D Model<input id="emmo3DFileInput" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" onchange="importEmmo3DModel(event)" /></label>
+      <button class="btn-glass" type="button" onclick="resetEmmo3DModel()">↺ Original Model</button>
+      <button class="btn-glass" type="button" onclick="toggleEmmo3DAnimation()" id="emmo3DAnimationButton">▶ Play Animation</button>
+    </div>
+    <small id="emmo3DImportStatus" class="small-muted" aria-live="polite">Maximum 30 MB. GLB recommended.</small>
+    <a class="btn-glass doll-creator-link" href="https://avatars.somanyrooms.com/" target="_blank" rel="noopener noreferrer">✨ Open Rigged Clothing Creator ↗</a>
+  </div>
   <div class="doll-reference-meta">
     <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
     <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
