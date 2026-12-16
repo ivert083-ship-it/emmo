@@ -690,6 +690,15 @@
           <div class="game-hint-row"><span>Finger drag / buttons / keyboard</span><span id="ballPowerStatus">Power-ups ready</span></div>
         </article>
       </div>
+        <article class="game-card game-card-premium arcade-game-card memory-game-card" id="memoryGameCard" data-game-card="memory">
+          <div class="game-card-heading"><div><span>04 • MEMORY + FOCUS</span><h3>🧠 Memory Garden</h3></div><strong id="memoryBest">Best 0</strong></div>
+          <div class="game-mini-stats"><span id="memoryMoves">Moves 0</span><span id="memoryTime">00:00</span><span id="memoryPairs">Pairs 0 / 8</span></div>
+          <div class="game-settings-row"><label>Difficulty<select id="memoryDifficulty" class="styled-select"><option value="easy">Easy · 4 pairs</option><option value="normal" selected>Normal · 8 pairs</option><option value="expert">Expert · 12 pairs</option></select></label><label>Theme<select id="memoryTheme" class="styled-select"><option value="garden">Garden</option><option value="sweet">Sweet Treats</option><option value="ocean">Ocean</option></select></label></div>
+          <div class="memory-board" id="memoryBoard" aria-label="Memory matching cards" role="group"></div>
+          <div class="game-status" id="memoryStatus" aria-live="polite">Cards flip karo aur matching pairs dhoondo!</div>
+          <div class="game-actions"><button class="btn-luxury" type="button" onclick="startMemoryGame()">▶ New Game</button><button class="btn-glass" type="button" onclick="pauseMemoryGame()">Ⅱ Pause / Resume</button><button class="btn-glass" type="button" onclick="toggleMemoryHint()">💡 Hint</button></div>
+          <div class="game-hint-row"><span>Tap cards · Match all pairs</span><span id="memoryStreak">Streak ×0</span></div>
+        </article>
       <div class="games-footer"><span>🏅</span><div><strong>Apni best score banao!</strong><p>Har game ka record, wins aur unlocked achievements isi device par save rehte hain.</p></div><button class="btn-glass" onclick="resetAllGameRecords()">Clear Records</button></div>
     </section>
 
@@ -841,6 +850,8 @@
   <script src="/assets/game-packs/snake-pack.js" defer></script>
   <script src="/assets/game-packs/ttt-pack.js" defer></script>
   <script src="/assets/game-packs/ball-pack.js" defer></script>
+  <script src="/assets/game-packs/memory-pack.js" defer></script>
+  <script src="/assets/memory-game.js" defer></script>
   <script src="/assets/game-guides.js" defer></script>
 <script src="/assets/hidden-object-game.js" defer></script>
   <script src="/assets/doll-models.js" defer></script>
