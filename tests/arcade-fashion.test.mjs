@@ -39,7 +39,7 @@ test("the mobile layout and PWA cache include the new game and fashion features"
   assert.ok(css.includes("@media(max-width:700px)"));
   assert.ok(sw.includes("/assets/fashion-doll.js"));
   assert.ok(sw.includes("/assets/mini-games.js"));
-  assert.match(sw,/emmo-family-world-v10/);
+  assert.match(sw,/emmo-family-world-v11/);
   assert.match(pkg,/node --check public\/assets\/fashion-doll\.js/);
 });
 
