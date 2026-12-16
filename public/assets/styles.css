@@ -1417,3 +1417,38 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 @media(max-width:700px){.vip-control-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.vip-control-heading{align-items:flex-start}.vip-control-heading p{max-width:34ch}}
 @media(max-width:380px){.vip-action-card{padding:11px}.vip-action-card strong{font-size:.78rem}.vip-action-card small{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.vip-action-card{transition:none}.vip-action-card:hover{transform:none}}
+
+
+/* EMMO 2026 VIP responsive refinement — shared across every section */
+.workspace-main{min-width:0}
+.workspace-main>.tab-panel{width:100%;max-width:1500px;margin-inline:auto;animation:emmoSectionIn .28s ease both}
+@keyframes emmoSectionIn{from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.workspace-main>.tab-panel:not(.active){display:none}
+.workspace-main .section-intro,.workspace-main .small-muted{line-height:1.65}
+.workspace-main :is(button,a,input,select,textarea){touch-action:manipulation}
+.workspace-main :is(button,a):focus-visible,.app-sidebar :is(button,a):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.workspace-main :is(.doll-panel,.doll-stage-card,.home-feature-card,.home-stat,.vip-control-center){min-width:0}
+.doll-model-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:12px 0}
+.doll-model-choice{border:1px solid var(--border-strong);border-radius:13px;padding:11px;background:var(--surface-solid);color:var(--text-main);font-weight:800;cursor:pointer;text-align:left}
+.doll-model-choice small{display:block;color:var(--text-muted);font-size:.72rem;margin-top:4px}
+.doll-model-choice.active{outline:2px solid var(--accent);background:var(--surface-elevated)}
+#doll3DAnimationPanel[hidden]{display:none!important}
+.doll-asset-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.doll-asset-links a{display:flex;align-items:center;min-height:48px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-solid);color:var(--text-main);font-size:.82rem;font-weight:800;text-decoration:none}
+.doll-asset-links a:hover{border-color:var(--accent);transform:translateY(-1px)}
+#emmoOriginalGirlModel{max-height:min(58vh,560px);min-height:300px}
+@media(max-width:760px){
+ .workspace-main{padding-left:clamp(10px,3vw,18px);padding-right:clamp(10px,3vw,18px)}
+ .workspace-main>.tab-panel{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+ .doll-workspace{grid-template-columns:minmax(0,1fr)!important}
+ .doll-model-column,.doll-wardrobe-column{min-width:0;width:100%}
+ #emmoOriginalGirlModel{height:min(54vh,430px)!important;min-height:280px}
+ .doll-asset-links{grid-template-columns:1fr}
+ .doll-model-load-actions>*{min-width:0}
+}
+@media(max-width:420px){
+ .doll-model-choices{grid-template-columns:1fr}
+ .doll-stage-actions,.doll-main-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .doll-stage-actions button,.doll-main-actions button{min-width:0;padding:10px 7px}
+}
+@media(prefers-reduced-motion:reduce){.workspace-main>.tab-panel{animation:none}.doll-asset-links a{transition:none}}
