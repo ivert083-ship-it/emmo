@@ -522,6 +522,12 @@
       const content = document.createElement("div");
       content.innerHTML = htmlContent; // All model/user text passes through formatMarkdown() which escapes HTML.
       bubble.appendChild(content);
+      if (statusText) {
+        const status = document.createElement("small");
+        status.className = "chat-message-status";
+        status.textContent = statusText;
+        bubble.appendChild(status);
+      }
 
       if (imgSrc) {
         const imageWrap = document.createElement("div");
