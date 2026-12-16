@@ -6,7 +6,7 @@
     "pink-girl":{name:"Stylized Girl Character",facts:"Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB",url:"https://mint.gg/free-3d-models/stylized-girl-character",src:"https://cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4",alt:"Pink-haired Stylized Girl Character by Mint"},
     "red-haired":{name:"Stylized Female Character",facts:"Mint Modeler · 1.4 MB · 19,162 triangles · CC0 1.0 · Static GLB",url:"https://mint.gg/free-3d-models/stylized-female-character",src:"https://cdn.mint.gg/owned-artifacts/c0e5e79b79bcb5195b1208714b651f77d74533fd27b554b35d79d1ec17f17b50",alt:"Red-haired Stylized Female Character by Mint"}
   };
-  let viewerPromise=null,activeId="",loadToken=0;
+  let viewerPromise=null,activeId="",loadToken=0,localModelUrl="";
   const CDN_TIMEOUT=18000;
   window.applyEmmo3DPalette=function(hex){const viewer=document.getElementById("emmoOriginalGirlModel");let count=0;if(viewer&&viewer.model&&viewer.model.materials){for(const material of viewer.model.materials){const n=(material.name||"").toLowerCase();if(/cloth|dress|shirt|skirt|pants|top|outfit|garment|shoe|boot|fabric|accessor/.test(n)){try{material.pbrMetallicRoughness.setBaseColorFactor(hex);count++;}catch(_){}}}}const note=document.getElementById("doll3DPaletteStatus");if(note)note.textContent=count?("Updated "+count+" named clothing/accessory materials."):"This static GLB does not expose separately named clothing materials. Use the editable fashion doll below for outfit silhouettes.";};
   function injectViewer(url){
@@ -53,6 +53,32 @@
       console.error("3D viewer could not start:",error);
       status(viewer,"3D viewer CDN nahi mila. Internet check karke Load button dobara dabao. Fashion Guriya iske upar ready hai.");
     }
+  };
+  window.importEmmo3DModel=async function(event){
+    const file=event?.target?.files?.[0],viewer=document.getElementById("emmoOriginalGirlModel"),note=document.getElementById("emmo3DImportStatus");
+    if(!file||!viewer)return;
+    if(!/\\.(glb|gltf)$/i.test(file.name)){if(note)note.textContent="Sirf .glb ya .gltf file select karo.";event.target.value="";return;}
+    if(file.size>30*1024*1024){if(note)note.textContent="File 30 MB se bari hai. Optimized GLB export karo.";event.target.value="";return;}
+    try{
+      await ensureViewer();if(localModelUrl)URL.revokeObjectURL(localModelUrl);
+      localModelUrl=URL.createObjectURL(file);activeId="local";viewer.removeAttribute("src");viewer.dataset.loadedModel="local";viewer.src=localModelUrl;viewer.alt="Imported model "+file.name;viewer.setAttribute("loading","eager");
+      const name=document.getElementById("doll3DModelName"),facts=document.getElementById("doll3DModelFacts");
+      if(name)name.textContent=file.name;if(facts)facts.textContent=(file.size/1048576).toFixed(2)+" MB · Local browser preview";
+      if(note)note.textContent="Imported: "+file.name+". Embedded animation clips hon to Play Animation dabao.";
+    }catch(error){console.error(error);if(note)note.textContent="3D viewer load nahi hua. Internet/CDN check karo.";}
+  };
+  window.toggleEmmo3DAnimation=function(){
+    const viewer=document.getElementById("emmoOriginalGirlModel"),button=document.getElementById("emmo3DAnimationButton");
+    if(!viewer||!viewer.model)return;const clips=viewer.availableAnimations||[];
+    if(!clips.length){if(button)button.textContent="No animation clips";const note=document.getElementById("emmo3DImportStatus");if(note)note.textContent="Is model mein embedded animation clips nahi milin.";return;}
+    if(viewer.paused){viewer.play({repetitions:Infinity});if(button)button.textContent="Ⅱ Pause Animation";}
+    else{viewer.pause();if(button)button.textContent="▶ Play Animation";}
+  };
+  window.resetEmmo3DModel=function(){
+    if(localModelUrl){URL.revokeObjectURL(localModelUrl);localModelUrl="";}
+    const input=document.getElementById("emmo3DFileInput");if(input)input.value="";
+    const note=document.getElementById("emmo3DImportStatus");if(note)note.textContent="Original model selected.";
+    window.loadEmmo3DModel("pink-girl");
   };
   window.switchEmmo3DModel=window.loadEmmo3DModel;
 })();
