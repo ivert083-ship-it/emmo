@@ -1489,3 +1489,10 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 .doll-outfit-pick{touch-action:manipulation}
 .doll-outfit-pick small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:560px){.doll-wardrobe-pagination button{min-height:44px;flex:1}.doll-wardrobe-pagination{gap:8px}.doll-outfit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Friendly connection and offline reply hints */
+.chat-message-status,.chat-connection-hint{display:block;margin-top:7px;font-size:.68rem;line-height:1.4;color:var(--text-muted);opacity:.88}
+.chat-message-status{padding-top:5px;border-top:1px dashed var(--border)}
+.chat-connection-hint{font-style:italic}
+@media(max-width:560px){.chat-message-status,.chat-connection-hint{font-size:.66rem}}
