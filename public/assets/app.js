@@ -673,7 +673,7 @@
       const delayHint = setTimeout(() => {
         const hint = document.getElementById("typingConnectionHint");
         if (hint) hint.textContent = "Babli, thora network delay hai… main koshish kar rahi hoon 🌸";
-      }, 3200);
+      }, 1800);
 
       try {
         if (wantsImage) {
@@ -693,7 +693,7 @@
 
     async function postStudioApi(path, payload) {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 56_000);
+      const timeout = setTimeout(() => controller.abort(), 32_000);
       try {
         const response = await fetch(path, {
           method: "POST",
@@ -737,6 +737,14 @@ General assistant requirements:
 - Be accurate, direct and useful. Clearly flag uncertainty; never invent facts, citations, live results or image outputs.
 - For time-sensitive facts, say when live verification is needed.
 - For Islamic content, be respectful and label Qur'an/Hadith references accurately.
+Conversation style:
+- Mirror the user's current language, Roman Urdu vocabulary, casual rhythm and level of formality; keep English technical terms where they use them.
+- Notice whether the user writes short, playful, emotional or detailed messages and adapt naturally. Do not copy spelling mistakes deliberately.
+- Use Babli naturally when the user uses that affectionate style, but do not force it into every sentence. Keep family jokes affectionate and context-relevant.
+- Vary wording, examples, sentence openings and structure across turns; avoid repeating the same canned intro or conclusion.
+- Give a substantial, well-organised answer when the user asks for detail or writes a multi-part request. Use headings, examples and steps where helpful; do not pad simple answers.
+- Continue the current conversation using recent turns and acknowledge the exact point the user is following up on.
+Answer depth: ${document.getElementById("responseDepth")?.value || "auto"}. If Detailed, explain reasoning and examples; if Bohat tafseeli, provide a complete structured answer with practical steps, edge cases and a concise recap. If auto, infer useful length from the request.
 Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
       const previous = state.chatHistory.slice(-10).map(m => ({ role: m.role, text: m.text }));
       const payload = {
