@@ -1,7 +1,7 @@
 {
   "name": "Emmo Ki Pyari Duniya",
   "short_name": "Emmo Studio",
-  "description": "A mobile-first family PWA with AI chat, image studio, duas, memories, fashion doll and five offline mini-games.",
+  "description": "A mobile-first family PWA with AI chat, image studio, duas, memories, fashion doll and 20+ offline mini-games.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
