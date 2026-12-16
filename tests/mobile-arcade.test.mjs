@@ -1,0 +1,59 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, stat } from "node:fs/promises";
+
+const read=(path)=>readFile(new URL(path,import.meta.url),"utf8");
+const [html,games,css,sw,pkg,snake,ttt,ball]=await Promise.all([
+  read("../public/index.html"),
+  read("../public/assets/mini-games.js"),
+  read("../public/assets/styles.css"),
+  read("../public/sw.js"),
+  read("../package.json"),
+  read("../public/assets/game-packs/snake-pack.js"),
+  read("../public/assets/game-packs/ttt-pack.js"),
+  read("../public/assets/game-packs/ball-pack.js")
+]);
+
+test("mobile arcade has a game picker, touch controls and focus mode",()=>{
+  assert.ok(html.includes('id="gameQuickNav"'));
+  for(const id of ["snakeGameCard","tttGameCard","ballGameCard","snakeCanvas","tttBoard","ballCanvas","arcadeSoundButton","arcadeHapticButton","arcadeAchievementShelf"])assert.ok(html.includes('id="'+id+'"'));
+  assert.ok(games.includes("window.selectArcadeGame"));
+  assert.ok(games.includes("window.toggleGameFullscreen"));
+  assert.ok(css.includes(".mobile-game-hidden"));
+  assert.ok(css.includes(".game-pad-large button{min-height:52px"));
+});
+
+test("snake has 30 stages, worlds, skins, missions and lives",()=>{
+  assert.ok(snake.includes("window.EMMO_SNAKE_PACK"));
+  assert.match(snake,/"level":30/);
+  for(const token of ["garden","neon","desert","ocean","survival","Snake Champion"])assert.ok(snake.includes(token));
+  for(const fn of ["startSnake","pauseSnake","resetSnake","snakeTurn"])assert.ok(games.includes("window."+fn));
+});
+
+test("tic tac toe has 3 difficulties, 2-player mode, best of 5 and perfect AI",()=>{
+  assert.ok(ttt.includes("window.EMMO_TTT_PACK"));
+  assert.ok(html.includes('value="two"'));
+  assert.ok(html.includes('value="best5"'));
+  assert.ok(games.includes("minimax"));
+  assert.ok(games.includes("tttDifficulty"));
+  assert.ok(games.includes("tttMode"));
+});
+
+test("ball bounce has 20 configured levels and five power ups",()=>{
+  assert.ok(ball.includes("window.EMMO_BALL_PACK"));
+  assert.match(ball,/"level":20/);
+  for(const token of ["wide","slow","life","shield","blast"])assert.ok(ball.includes('"id":"'+token+'"'));
+  assert.ok(games.includes("ballBrickCollision"));
+  assert.ok(games.includes("movingRail"));
+});
+
+test("each local game content pack stays below the 2MB per-game budget",async()=>{
+  const paths=["../public/assets/game-packs/snake-pack.js","../public/assets/game-packs/ttt-pack.js","../public/assets/game-packs/ball-pack.js"];
+  for(const path of paths){const info=await stat(new URL(path,import.meta.url));assert.ok(info.size<2*1024*1024,path+" exceeded 2 MB");}
+});
+
+test("all game packs are included in the PWA cache and syntax checks",()=>{
+  for(const path of ["/assets/game-packs/snake-pack.js","/assets/game-packs/ttt-pack.js","/assets/game-packs/ball-pack.js"])assert.ok(sw.includes(path));
+  assert.match(sw,/emmo-family-world-v7/);
+  for(const path of ["snake-pack","ttt-pack","ball-pack"])assert.ok(pkg.includes(path+".js"));
+});

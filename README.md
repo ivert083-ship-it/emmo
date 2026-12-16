@@ -99,3 +99,13 @@ Calendar estimates must be checked against Central Ruet-e-Hilal Committee announ
 - Fashion inspiration photos link to Pexels and credit photographer Muneeb Malhotra: [photo 31323178](https://www.pexels.com/photo/elegant-fashion-model-in-traditional-pakistani-outfit-31323178/), [photo 25184999](https://www.pexels.com/photo/model-in-traditional-embroidered-salwar-kameez-dress-and-scarf-25184999/), [photo 20777203](https://www.pexels.com/photo/model-in-blue-embroidered-shalwar-kameez-dress-with-scarf-20777203/), and [photo 31874434](https://www.pexels.com/photo/elegant-pakistani-fashion-portrait-in-lahore-31874434/). Wardrobe artwork itself is original SVG.
  
 Scores, favourites and saved looks remain on the current browser/device only.
+
+
+## Emmo Arcade v3 — Mobile Game Packs
+- Snake has 30 procedural stage configurations, four themed worlds, four colour skins, survival/food missions, bonus fruit, combo scoring and lives.
+- Tic-Tac-Toe includes Easy / Medium / Expert play, local two-player, single / Best of 3 / Best of 5 matches, win streaks and badges.
+- Ball Bounce has 20 configured levels, armored bricks, moving rails and five locally generated power-ups.
+- Mobile play uses a one-game-at-a-time selector, large touch controls, full-screen mode, swipe/drag and auto-pause when the app is backgrounded.
+- Sound effects are synthesised locally with Web Audio; optional vibration uses device haptics. No remote audio or image files are required.
+- Separate local data packs: Snake 5,311 bytes, Tic-Tac-Toe 1,246 bytes, Ball Bounce 6,142 bytes. Each is below the 2 MB per-game budget. The 2 MB figure is a ceiling, not an instruction to waste mobile data.
+- Game settings, badges and records are stored locally in the current browser/device.
