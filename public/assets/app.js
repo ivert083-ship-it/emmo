@@ -337,7 +337,7 @@
         statusEls.forEach(el => { el.textContent = message; el.className = `status-line ${state.apiConfigured ? "good" : "bad"}`; });
       } catch (error) {
         state.apiConfigured = false;
-        statusEls.forEach(el => { el.textContent = "Cannot reach /api/health. Use Netlify deployment with Functions enabled; opening index.html directly will not activate AI."; el.className = "status-line bad"; });
+        statusEls.forEach(el => { el.textContent = "Cannot reach /api/health. Use the Render Node service or Netlify deployment with APIs enabled; opening index.html directly will not activate AI."; el.className = "status-line bad"; });
       }
       updateModelLabel();
     }
