@@ -13,7 +13,30 @@
     {name:"Ivory",value:"#e9dfce",accent:"#a78b62"},
     {name:"Black",value:"#34313b",accent:"#c9a4b5"},
     {name:"Pista",value:"#9ab8a0",accent:"#edf5e6"},
-    {name:"Teal",value:"#287f8b",accent:"#bfe5e7"}
+    {name:"Teal",value:"#287f8b",accent:"#bfe5e7"},
+    {name:"Fuchsia",value:"#c21872",accent:"#ffd0e8"},
+    {name:"Mehndi Green",value:"#526b35",accent:"#e1d7a3"},
+    {name:"Champagne",value:"#d8bd91",accent:"#fff0d2"},
+    {name:"Sky Blue",value:"#8bbde5",accent:"#e6f5ff"},
+    {name:"Peach",value:"#efaa91",accent:"#ffe0d4"},
+    {name:"Coral",value:"#e76d63",accent:"#ffe0dc"},
+    {name:"Navy",value:"#172b55",accent:"#d8e2ff"},
+    {name:"Sapphire",value:"#1457a6",accent:"#d4e5ff"},
+    {name:"Turquoise",value:"#28a6a1",accent:"#d3f5f0"},
+    {name:"Mint",value:"#a7d8c4",accent:"#effcf5"},
+    {name:"Lilac",value:"#c3a2df",accent:"#f3e9ff"},
+    {name:"Dusty Pink",value:"#c78391",accent:"#f8e0e5"},
+    {name:"Wine",value:"#5d183c",accent:"#e9c3d5"},
+    {name:"Copper",value:"#ad623f",accent:"#f3d0b5"},
+    {name:"Silver",value:"#9ba4b2",accent:"#f1f3f7"},
+    {name:"Gold",value:"#b58a36",accent:"#f8e8b6"},
+    {name:"Olive",value:"#777b3b",accent:"#e7e5b5"},
+    {name:"Powder Blue",value:"#b6cfe8",accent:"#f1f7ff"},
+    {name:"Plum",value:"#633b70",accent:"#e8d5ef"},
+    {name:"Chocolate",value:"#654334",accent:"#ead5c5"},
+    {name:"Cherry",value:"#ad1738",accent:"#ffd7e0"},
+    {name:"Aqua",value:"#6bc7c8",accent:"#e0ffff"},
+    {name:"Butter Yellow",value:"#f0d77b",accent:"#fff6d5"}
   ];
 
   const OUTFITS = [
@@ -32,7 +55,30 @@
     {id:"mustard-frock",name:"Mustard Printed Frock",category:"Frocks",cut:"kalidar",color:"#bd8528",accent:"#382b36",print:"floral",dup:true,wide:true,detail:"Mustard frock, dark contrast detail aur dupatta."},
     {id:"co-ord",name:"Modern Co-ord Set",category:"Modern",cut:"coord",color:"#287f8b",accent:"#d7eef0",print:"minimal",dup:false,wide:false,detail:"Contemporary long top with matching trousers."},
     {id:"long-robe",name:"Modest Long Abaya",category:"Modern",cut:"abaya",color:"#313344",accent:"#b8a4cf",print:"minimal",dup:false,wide:true,detail:"Full-length modest robe with matching head scarf."},
-    {id:"winter",name:"Winter Shawl Suit",category:"Winter",cut:"straight",color:"#6a526d",accent:"#dfc6d1",print:"geometric",dup:true,wide:false,detail:"Warm-toned suit with shawl and cuff detail."}
+    {id:"winter",name:"Winter Shawl Suit",category:"Winter",cut:"straight",color:"#6a526d",accent:"#dfc6d1",print:"geometric",dup:true,wide:false,detail:"Warm-toned suit with shawl and cuff detail."},
+    {id:"chikankari",name:"Chikankari Lawn Suit",category:"Daily",cut:"straight",color:"#e8e3d6",accent:"#73917d",print:"ornate",dup:true,wide:false,detail:"Soft chikankari-inspired neckline and sleeves."},
+    {id:"ajrakh",name:"Ajrak Print 3-Piece",category:"Traditional",cut:"straight",color:"#8e2639",accent:"#f0d5b2",print:"geometric",dup:true,wide:false,detail:"Sindhi ajrak-inspired deep red and ivory print."},
+    {id:"sindhi",name:"Sindhi Mirror Work Frock",category:"Traditional",cut:"kalidar",color:"#287f8b",accent:"#f4e2ad",print:"sparkle",dup:true,wide:true,detail:"Colourful mirror-work inspired kalidar frock."},
+    {id:"peshwas",name:"Classic Bridal Peshwas",category:"Formal",cut:"kalidar",color:"#8e2639",accent:"#edc67b",print:"royal",dup:true,wide:true,detail:"Floor-length peshwas with ornate gold border."},
+    {id:"mehndi",name:"Mehndi Yellow Gharara",category:"Festive",cut:"gharara",color:"#c38a2b",accent:"#287c65",print:"floral",dup:true,wide:true,detail:"Mustard mehndi gharara with green accents."},
+    {id:"nikah",name:"Nikah Ivory Anarkali",category:"Formal",cut:"anarkali",color:"#e9dfce",accent:"#b58a36",print:"royal",dup:true,wide:true,detail:"Ivory anarkali with champagne embroidery."},
+    {id:"barat",name:"Barat Red Lehenga Look",category:"Formal",cut:"kalidar",color:"#ad1738",accent:"#f8e8b6",print:"royal",dup:true,wide:true,detail:"Red bridal-style flared outfit with gold details."},
+    {id:"walima",name:"Walima Pastel Peshwas",category:"Formal",cut:"kalidar",color:"#c3a2df",accent:"#fff0d2",print:"sparkle",dup:true,wide:true,detail:"Pastel lavender formal peshwas."},
+    {id:"eid-green",name:"Eid Emerald Suit",category:"Festive",cut:"straight",color:"#287c65",accent:"#f8e8b6",print:"ornate",dup:true,wide:false,detail:"Emerald three-piece with festive embroidery."},
+    {id:"eid-pink",name:"Eid Pink Sharara",category:"Festive",cut:"gharara",color:"#c21872",accent:"#ffd0e8",print:"floral",dup:true,wide:true,detail:"Bright pink sharara-inspired festive set."},
+    {id:"peplum",name:"Peplum with Gharara",category:"Traditional",cut:"gharara",color:"#1457a6",accent:"#f8e8b6",print:"ornate",dup:true,wide:true,detail:"Short peplum-style top with flared gharara."},
+    {id:"long-kurti",name:"Long Kurti with Cigarette Pants",category:"Daily",cut:"straight",color:"#8bbde5",accent:"#ffffff",print:"minimal",dup:false,wide:false,detail:"Minimal long kurti with slim trouser look."},
+    {id:"kaftan",name:"Embroidered Kaftan",category:"Modern",cut:"abaya",color:"#633b70",accent:"#d8bd91",print:"royal",dup:false,wide:true,detail:"Relaxed modest kaftan with decorative trim."},
+    {id:"abaya-open",name:"Open Front Abaya Set",category:"Modern",cut:"abaya",color:"#172b55",accent:"#d8bd91",print:"minimal",dup:false,wide:true,detail:"Navy modest abaya with contrasting inner look."},
+    {id:"angrakha-pastel",name:"Pastel Angrakha Suit",category:"Frocks",cut:"angrakha",color:"#efaa91",accent:"#fff0d2",print:"floral",dup:true,wide:true,detail:"Peach wrap-front angrakha with soft dupatta."},
+    {id:"anarkali-blue",name:"Royal Blue Anarkali",category:"Frocks",cut:"anarkali",color:"#1457a6",accent:"#f8e8b6",print:"royal",dup:true,wide:true,detail:"Royal blue flare with gold-inspired motifs."},
+    {id:"farshi-pink",name:"Dusty Rose Farshi Suit",category:"Traditional",cut:"farshi",color:"#c78391",accent:"#f8e0e5",print:"ornate",dup:true,wide:true,detail:"Farshi shalwar with dusty rose embroidered shirt."},
+    {id:"gharara-teal",name:"Teal Wedding Gharara",category:"Formal",cut:"gharara",color:"#287f8b",accent:"#f8e8b6",print:"royal",dup:true,wide:true,detail:"Teal gharara with champagne detailing."},
+    {id:"cotton",name:"Everyday Cotton Suit",category:"Daily",cut:"straight",color:"#a7d8c4",accent:"#526b35",print:"floral",dup:true,wide:false,detail:"Comfortable cotton kameez shalwar set."},
+    {id:"summer",name:"Summer Printed Lawn",category:"Daily",cut:"straight",color:"#f0d77b",accent:"#287f8b",print:"floral",dup:true,wide:false,detail:"Bright summer lawn print with matching dupatta."},
+    {id:"party",name:"Party Wear Sequin Frock",category:"Festive",cut:"anarkali",color:"#5d183c",accent:"#f8e8b6",print:"sparkle",dup:true,wide:true,detail:"Deep wine party frock with shimmer accents."},
+    {id:"formal-black",name:"Black & Gold Formal",category:"Formal",cut:"formal",color:"#30313c",accent:"#b58a36",print:"royal",dup:true,wide:false,detail:"Black formal suit with gold-style embellishment."},
+    {id:"velvet-wine",name:"Winter Wine Velvet",category:"Winter",cut:"formal",color:"#5d183c",accent:"#d8bd91",print:"royal",dup:true,wide:false,detail:"Rich wine velvet formal with warm shawl tone."}
   ];
 
   const WEB_REFERENCES = [
@@ -263,6 +309,8 @@
     const category=$("dollCategory");
     if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
     renderReferenceGallery();
+    const extraPalette=$("dollPaletteExtra");
+    if(extraPalette)extraPalette.innerHTML=PALETTE.slice(10).map(c=>'<button type="button" style="--swatch:'+c.value+'" onclick="setDollPalette(\''+c.name+'\')" aria-label="'+c.name+'" title="'+c.name+'"></button>').join("");
     renderFigure();
     renderSavedLooks();
     setDollPose("still");
