@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
+const source = await readFile(new URL("../public/assets/response-library.js", import.meta.url), "utf8");
+const sandbox = { window: {} };
+runInNewContext(source, sandbox);
+const library = sandbox.window.EMMO_RESPONSE_LIBRARY;
+const entries = library.getEntries();
+test("the Response Vault builds exactly 5,000 entries", () => { assert.equal(library.count, 5000); assert.equal(entries.length, 5000); });
+test("the 5K catalogue dimensions are 25 domains, 50 workflows and four depths", () => { assert.equal(library.domainCount, 25); assert.equal(library.intentCount, 50); assert.deepEqual(Array.from(library.levelNames), ["Quick","Practical","Detailed","Expert"]); });
+test("every playbook has a unique stable ID and usable guidance", () => { assert.equal(new Set(entries.map(entry => entry.id)).size, 5000); for (const entry of entries) { assert.ok(entry.domain); assert.ok(entry.intent); assert.ok(entry.title); assert.ok(entry.instruction); assert.ok(entry.keywords.length >= 4); } });
+test("playbooks are explicitly response guidance rather than factual citations", () => { assert.ok(entries.every(entry => entry.instruction.includes("never invent citations or source references"))); });
