@@ -149,3 +149,13 @@ The repository includes `render.yaml` and `server.mjs`. Render runs the same `pu
 Render's free web services may sleep after inactivity and take time to wake up. In-memory rate limits reset when the service restarts and are per instance, not a global billing cap. Configure a persistent database/authentication or stronger global quota before sharing the AI publicly at scale.
 
 Netlify deployment remains supported independently through `netlify.toml`; the Render adapter does not remove or replace the Netlify Functions.
+
+
+## Islamic companion, painting studio and open-source games
+
+- **Islamic Companion:** generates up to 200,000 phrase-combination personal dua wordings. These are explicitly labelled as personal wording, not Qur'an or Hadith. The original Duaen section remains the place for separately referenced Qur'anic duas.
+- **Offline Painting Studio:** a lightweight pointer/touch canvas with brush colour and size, eraser, undo, clear and PNG export. Drawings stay in the browser. For advanced layers and effects, the UI links to the upstream miniPaint project; that hosted editor needs an internet connection and is not vendored into this repository.
+- **2048:** original MIT-licensed source from `gabrielecirulli/2048` is bundled under `public/free-games/2048/`. Its original MIT notice is preserved in `LICENSE.txt`; storage keys are namespaced for EMMO and the game files are included in the PWA shell cache.
+- **Conversation style:** the chat system prompt mirrors the user's language and conversational rhythm, varies phrasing, and offers automatic, detailed and long response depth. Live AI still requires a working backend and configured Gemini API key.
+
+Third-party source links and licences: [2048 (MIT)](https://github.com/gabrielecirulli/2048), [miniPaint (MIT)](https://github.com/viliusle/miniPaint), [Phaser (MIT)](https://github.com/phaserjs/phaser).
