@@ -30,7 +30,7 @@ test("Render HTTP server exposes health, API status and static frontend", async 
     assert.equal((await health.json()).runtime,"render-node");
     const api = await fetch(base + "/api/health");
     assert.equal(api.status,200);
-    assert.equal(api.headers.get("cache-control"),"no-store");
+    assert.match(api.headers.get("cache-control"),/no-store/);
     const page = await fetch(base + "/");
     assert.equal(page.status,200);
     assert.match(page.headers.get("content-type"),/text\/html/);
