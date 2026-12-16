@@ -603,6 +603,7 @@
         <div class="msg-avatar"><img src="${GALLERY_DATA[8].src}" alt="AI" /></div>
         <div class="msg-bubble">
           <div class="typing-dots"><span></span><span></span><span></span></div>
+          <small class="chat-connection-hint" id="typingConnectionHint">Babli, jawab aa raha hai… 💗</small>
         </div>
       `;
       container.appendChild(row);
@@ -628,18 +629,16 @@
 
       const currentAttachment = state.attachedImage ? { ...state.attachedImage } : null;
       const wantsImage = isImageIntent(text);
-
-      // Display user message
-      appendMessage(
-        "user",
-        formatMarkdown(text || "Is pic ko dekho / edit karo! ✨"),
+      appendMessage("user", formatMarkdown(text || "Is pic ko dekho / edit karo! ✨"),
         currentAttachment ? currentAttachment.dataUrl : null,
-        currentAttachment ? currentAttachment.label : ""
-      );
-
+        currentAttachment ? currentAttachment.label : "");
       input.value = "";
       clearAttachment();
       showTyping();
+      const delayHint = setTimeout(() => {
+        const hint = document.getElementById("typingConnectionHint");
+        if (hint) hint.textContent = "Babli, thora network delay hai… main koshish kar rahi hoon 🌸";
+      }, 3200);
 
       try {
         if (wantsImage) {
@@ -649,12 +648,11 @@
         }
       } catch (err) {
         removeTyping();
-        const message = /quota|rate.?limit|429|resource.?exhausted/i.test(String(err && err.message || ""))
-          ? "Aaj ka istemaal thora zyada ho gaya lagta hai. Kuch dair baad dobara koshish karo. 💗"
-          : (wantsImage
-            ? "Abhi tasveer tayyar nahi ho saki. Internet check karke dobara koshish karo. 🎨"
-            : "Abhi jawab nahi aa saka. Internet check karke thori dair baad dobara koshish karo. 💗");
-        appendMessage("ai", message);
+        const message = makeOfflineReply(text, err, wantsImage);
+        appendMessage("ai", formatMarkdown(message), null, "",
+          "Chhota local comfort reply • live AI abhi connect nahi hua");
+      } finally {
+        clearTimeout(delayHint);
       }
     }
 
