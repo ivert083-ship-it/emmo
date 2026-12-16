@@ -10,7 +10,7 @@ test("PWA service worker parses and every precache asset exists", async () => {
   const sw = await read("public/sw.js");
   assert.equal(sw.includes("\\n"), false, "service worker must not contain literal escaped newlines");
   assert.doesNotMatch(sw, /emmo-family-world-v31/);
-  assert.match(sw, /emmo-family-world-v32/);
+  assert.match(sw, /emmo-family-world-v33/);
   assert.doesNotThrow(() => new vm.Script(sw, { filename: "public/sw.js" }));
   const start = sw.indexOf("const SHELL = [");
   const end = sw.indexOf("];", start);
@@ -26,6 +26,11 @@ test("PWA service worker parses and every precache asset exists", async () => {
 
 test("HTML script references resolve and no escaped newline text remains", async () => {
   const html = await read("public/index.html");
+  assert.match(html, /onclick="openModal\(\x27settingsModal\x27\)"/);
+  assert.doesNotMatch(html, /#settingsModal\{display:none!important\}/);
+  const settings = html.slice(html.indexOf(\x27id="settingsModal"\x27), html.indexOf(\x27id="contextModal"\x27));
+  assert.match(settings, /id="modelSelect"/);
+  assert.match(settings, /id="imageModelSelect"/);
   assert.equal(html.includes("\\n"), false, "HTML must not contain literal escaped newline text");
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]);
   assert.ok(scripts.length >= 15);
