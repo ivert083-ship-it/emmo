@@ -212,7 +212,8 @@
   function colorsFor(outfit) {
     if (!currentColor) return {base:outfit.color,accent:outfit.accent};
     const choice=PALETTE.find(x=>x.name===currentColor);
-    return choice?{base:choice.value,accent:choice.accent}:{base:outfit.color,accent:outfit.accent};
+    const extra=EXTRA_COLOURS.find(x=>x[0]===currentColor);
+    return choice?{base:choice.value,accent:choice.accent}:extra?{base:extra[1],accent:extra[2]}:{base:outfit.color,accent:outfit.accent};
   }
   function safe(value) {
     return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -346,6 +347,13 @@
   };
   window.deleteSavedDollLook=function(id){
     savedLooks=savedLooks.filter(x=>x.id!==id);writeStore("emmo_doll_saved_looks",savedLooks);renderSavedLooks();
+  };
+  window.downloadDollHD=function(){
+    const svg=$("fashionDollSvg");if(!svg)return;
+    const clone=svg.cloneNode(true);clone.setAttribute("xmlns","http://www.w3.org/2000/svg");clone.classList.remove("back-view");clone.setAttribute("width","1080");clone.setAttribute("height","1860");
+    const blob=new Blob([new XMLSerializer().serializeToString(clone)],{type:"image/svg+xml;charset=utf-8"});const url=URL.createObjectURL(blob);const img=new Image();
+    img.onload=function(){const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1860;const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,1080,1860);canvas.toBlob(function(png){if(!png)return;const pngUrl=URL.createObjectURL(png);const a=document.createElement("a");a.href=pngUrl;a.download="Emmo-Guriya-HD-1080x1860.png";a.click();setTimeout(function(){URL.revokeObjectURL(pngUrl);},1500);},"image/png");URL.revokeObjectURL(url);};
+    img.onerror=function(){URL.revokeObjectURL(url);const note=$("dollSavedNote");if(note)note.textContent="HD export is browser mein complete nahi hua; SVG download try karo.";};img.src=url;
   };
   window.downloadDollLook=function(){
     const svg=$("fashionDollSvg");if(!svg)return;
