@@ -1520,3 +1520,31 @@ body.hd-arcade-playing{overflow:hidden}
 @media(max-width:720px){.hd-arcade-grid{grid-template-columns:1fr}.hd-game-tile{grid-template-columns:88px minmax(0,1fr) auto}.hd-game-art{aspect-ratio:1}.hd-game-art b{font-size:2rem}.hd-arcade-heading{align-items:flex-start}.hd-arcade-heading p{max-width:36ch}.hd-arcade-toolbar>span{width:100%;margin-left:0}.hd-arcade-bottom{flex-wrap:wrap;justify-content:center}.hd-arcade-bottom>span{width:100%;text-align:center}.hd-arcade-bottom>div{order:2}.hd-arcade-bottom>#hdRestartBtn{order:3}.hd-stage-wrap{padding:4px}.hd-stage-wrap canvas{width:100%;height:auto;max-height:100%;}}
 @media(max-width:390px){.hd-game-tile{grid-template-columns:70px minmax(0,1fr);}.hd-play-chip{display:none}.hd-game-meta em{font-size:.63rem}.hd-arcade-foot{gap:8px}.hd-top-actions span{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){.hd-game-tile{transition:none}.hd-game-tile:hover{transform:none}}
+
+/* EMMO STORY WORLD — responsive reading library */
+.story-hero{background:radial-gradient(circle at 90% 10%,rgba(236,72,153,.2),transparent 38%),linear-gradient(135deg,rgba(35,18,39,.96),rgba(12,35,38,.96))}
+.story-library-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.story-library-stats>div{padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--surface);display:flex;flex-direction:column;gap:5px}
+.story-library-stats strong{font:800 clamp(1.5rem,4vw,2.1rem) 'Outfit',sans-serif;color:var(--accent)}
+.story-library-stats span,.story-count-line{font-size:.82rem;color:var(--text-muted)}
+.story-library-panel,.story-reader{padding:clamp(14px,2.5vw,24px);border:1px solid var(--border);border-radius:22px;background:var(--surface);box-shadow:var(--shadow-glow);margin:16px 0}
+.story-toolbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px}
+.story-toolbar label,.story-pagination label{display:flex;flex-direction:column;gap:7px;font-size:.8rem;font-weight:700;color:var(--text-muted)}
+.story-count-line{padding:14px 0}
+.story-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.story-result{text-align:left;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface-elevated);color:var(--text-main);cursor:pointer;min-width:0}
+.story-result:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.story-result span{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.story-result strong{font:700 1rem 'Outfit',sans-serif;overflow-wrap:anywhere}
+.story-result small{color:var(--text-muted);font-size:.74rem}
+.story-pagination{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:16px}
+.story-pagination label{max-width:120px}
+.story-reader[hidden]{display:none}
+.story-reader-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px}
+.story-reader-top span{font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.story-reader-top h3{font:800 clamp(1.35rem,3vw,2rem) 'Outfit',sans-serif;margin:7px 0}
+.story-reader-body{max-width:850px;margin:18px auto;font-size:clamp(1rem,1.5vw,1.12rem);line-height:2;color:var(--text-main)}
+.story-reader-body p{margin:0 0 1.35em}
+.story-rights-note{line-height:1.7;margin:18px 4px}
+@media(max-width:720px){.story-library-stats{gap:7px}.story-library-stats>div{padding:12px 9px}.story-library-stats span{font-size:.7rem}.story-toolbar{grid-template-columns:1fr}.story-results{grid-template-columns:1fr}.story-result{padding:14px}.story-pagination{align-items:stretch;flex-wrap:wrap}.story-reader-top{flex-direction:column}.story-reader-body{line-height:1.85}}
+@media(prefers-reduced-motion:reduce){.story-result{transition:none}.story-result:hover{transform:none}}
