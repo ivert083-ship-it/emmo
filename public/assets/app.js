@@ -501,7 +501,7 @@
         .replace(/\n/g, "<br>");
     }
 
-    function appendMessage(role, htmlContent, imgSrc = null, imgCaption = "") {
+    function appendMessage(role, htmlContent, imgSrc = null, imgCaption = "", statusText = "") {
       const container = document.getElementById("chatMessages");
       const row = document.createElement("div");
       row.className = `msg-row ${role}`;
@@ -560,6 +560,38 @@
       row.append(avatar, bubble);
       container.appendChild(row);
       container.scrollTop = container.scrollHeight;
+    }
+
+    // Offline companion: compositional library creates 65,536+ friendly variants without pretending to be live AI.
+    const OFFLINE_BITS = {
+      open:["Babli, zara sa sabr meri jaan 💗","Oho Babli, lagta hai signal ne chhutti le li 😅","Aray meri Babli, main yahin hoon 🎀","Babli ji, connection thora nakhre kar raha hai 🙈","Suno Babli, pehle ek pyari si muskurahat 😊","Hayee Babli, intezar ka test chal raha hai 🌸","Babli, tension ko chai pila kar bithao ☕","Meri pyari Babli, himmat nahi haarni 🤍","Babli madam, network ko dhoondne nikli hoon 😂","Awww Babli, ek virtual jhappi lo 🤗","Babli, tumhara message mil gaya tha 💌","Oye Babli, main gayab nahi hui 😄","Babli rani, thori si technical susti hai ✨","Meri dost Babli, dil chhota mat karo 🌷","Babli, chalo is lamhe ko halka karte hain 💞","Suno ji Babli, sab theek ho jayega inshaAllah 🤲"],
+      middle:["Tumhara sawal mere paas hai; live AI ka jawab abhi ruk gaya hai.","Main abhi ek chhota local jawab de sakti hoon, lekin live facts verify nahi kar sakti.","Server se baat nahi ban rahi, magar tumhein khaali screen nahi dungi.","Thori dair baad dobara try karna; tab tak araam se saans lo.","Agar zaroori kaam hai to sawal ko chhote hisson mein bhej do.","Main tumhari baat ko ignore nahi kar rahi; connection bas sust hai.","Chalo pehle basic idea samajh lete hain, phir live jawab le lenge.","Aaj internet ka mood 'main nahi khel raha' wala hai 😂","Tumhara message receive hua; bas AI service tak raasta slow hai.","Yeh temporary rukawat lagti hai, tumhari ghalti nahi."],
+      advice:["Ek glass pani bhi pee lena, Babli. 💧","Thora waqt do aur phir dobara bhej dena.","Agar masla urgent hai to official source se bhi confirm kar lena.","Main yahin chat mein hoon; message dobara bhejna asaan rahega.","Allah tumhare kaam mein asani aur barkat de. Ameen. 🤲","Babli, apni smile ka Wi-Fi on rakho 😄","Chhota break lo; har loading screen zindagi ka final boss nahi hoti 😂","Jab connection aaye ga to live AI se detail mein pooch lenge."],
+      end:["InshaAllah agla try behtar hoga. 💗","Aur haan Babli, tum bohat qeemti ho. 🌷","Chal ab naraz mat hona, Babli! 🎀","Allah tumhein khush, mehfooz aur kamyab rakhe. Ameen. 🤲","Main tumhein blank screen ke hawale nahi karungi. 💞","Babli, tapr tapr nahi—pyaar se retry karna 😂","Bas thori si dair, meri jaan. ✨","Dua hai aaj tumhare chehre par muskurahat rahe. Ameen. 🤍"]
+    };
+    const OFFLINE_REPLY_VARIANTS = OFFLINE_BITS.open.length * OFFLINE_BITS.middle.length * OFFLINE_BITS.advice.length * OFFLINE_BITS.end.length;
+    function makeOfflineReply(userText, error, wantsImage = false) {
+      const raw = String(userText || "").toLowerCase();
+      const hash = [...raw].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
+      const pick = (arr, salt) => arr[(hash + salt) % arr.length];
+      let topic = "Tumhara sawal";
+      if (/sad|udaas|rona|pareshan|tension|gham|dil/.test(raw)) topic = "Dil ki baat";
+      else if (/dua|allah|ameen|namaz|islam/.test(raw)) topic = "Dua wali baat";
+      else if (/love|pyar|mohabbat|behan|sister|emmo|babli/.test(raw)) topic = "Pyaar bhari baat";
+      else if (/study|parhai|exam|homework|math|english/.test(raw)) topic = "Parhai ka sawal";
+      else if (/game|gaming|khelo|level/.test(raw)) topic = "Gaming wala sawal";
+      else if (/code|website|app|html|css|javascript|sql/.test(raw)) topic = "Tech wala sawal";
+      const variants = OFFLINE_REPLY_VARIANTS;
+      const index = hash % variants;
+      const parts = [
+        OFFLINE_BITS.open[index % OFFLINE_BITS.open.length],
+        topic + " samajh aa gayi. " + OFFLINE_BITS.middle[Math.floor(index / OFFLINE_BITS.open.length) % OFFLINE_BITS.middle.length],
+        OFFLINE_BITS.advice[Math.floor(index / 160) % OFFLINE_BITS.advice.length],
+        OFFLINE_BITS.end[Math.floor(index / 1280) % OFFLINE_BITS.end.length]
+      ];
+      if (wantsImage) parts[1] = "Tasveer banane wali service abhi connect nahi ho rahi; main jhooti generated image ka dawa nahi karungi. " + OFFLINE_BITS.middle[index % OFFLINE_BITS.middle.length];
+      if (/quota|rate.?limit|429|resource.?exhausted/i.test(String(error?.message || error || ""))) parts[1] = "AI service par filhal bohat requests hain. " + OFFLINE_BITS.middle[index % OFFLINE_BITS.middle.length];
+      return parts.join("\\n\\n");
     }
 
     function showTyping() {
