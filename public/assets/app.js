@@ -591,7 +591,7 @@
       ];
       if (wantsImage) parts[1] = "Tasveer banane wali service abhi connect nahi ho rahi; main jhooti generated image ka dawa nahi karungi. " + OFFLINE_BITS.middle[index % OFFLINE_BITS.middle.length];
       if (/quota|rate.?limit|429|resource.?exhausted/i.test(String(error?.message || error || ""))) parts[1] = "AI service par filhal bohat requests hain. " + OFFLINE_BITS.middle[index % OFFLINE_BITS.middle.length];
-      return parts.join("\\n\\n");
+      return parts.join("\n\n");
     }
 
     function showTyping() {
