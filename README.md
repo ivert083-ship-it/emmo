@@ -121,3 +121,31 @@ Scores, favourites and saved looks remain on the current browser/device only.
 ## Hidden Treasures mini-game
 
 Emmo now includes an original, offline-friendly hidden-object Canvas game with five scenes, object lists, hint rings, a timer, points and a locally saved best score. It is original game code and does not bundle third-party scene artwork. Research references: [Whimsy Hollow](https://github.com/sonnymay/whimsy-hollow) (MIT game project, 59 hand-painted scenes; use its license notices if any code/assets are later incorporated) and [HumanForge](https://github.com/abdulrehman043/humanforge) (MIT code; CC0 human assets, separate 2D Forge2D avatar system). HiddenIndexEngine was not imported because its current code license is PolyForm Noncommercial and its asset catalogue is CC BY-NC.
+
+## Deploy to Render (GitHub-connected Node web service)
+
+The repository includes `render.yaml` and `server.mjs`. Render runs the same `public/` frontend and the existing Gemini handlers from `netlify/functions/`; this avoids maintaining a second copy of the AI provider logic.
+
+1. Sign in to Render and choose **New → Blueprint**.
+2. Connect GitHub account if prompted, then select `ivert083-ship-it/emmo` and branch `main`.
+3. Render reads `render.yaml`. Confirm the service name is `emmo-family-world`, runtime is Node, build command is `npm install --omit=dev && npm run check && npm test`, and start command is `npm start`.
+4. Before or after the first deploy, open the Render service **Environment** page and add:
+   - `GEMINI_API_KEY` — a newly rotated Google AI Studio key.
+   - `GEMINI_API_KEY_BACKUP` — optional second project key.
+   Keep both values in Render Environment only. Never commit them to GitHub or put them in browser code.
+5. Save changes and trigger **Manual Deploy → Deploy latest commit** if needed. Automatic deploys are enabled for later pushes to `main`.
+6. Open the generated `onrender.com` URL. Check `/healthz` for server health and `/api/health` for safe Gemini configuration status. Test chat and image generation from the app.
+
+### Render routes and runtime
+
+- `GET /healthz` — Render health-check endpoint; no secrets returned.
+- `GET /api/health` — safe Gemini status and model names.
+- `POST /api/chat` — existing Gemini chat handler.
+- `POST /api/image` — existing Gemini image handler.
+- Other paths serve the matching file from `public/`; path traversal outside that directory is rejected.
+- API requests are not cached. The Node adapter applies per-IP in-memory limits of 20 chat and 5 image requests per minute, and a 5.9 MB request-body ceiling.
+- Node 20+ is required; the Render Blueprint uses the platform-provided `PORT` and binds to `0.0.0.0`.
+
+Render's free web services may sleep after inactivity and take time to wake up. In-memory rate limits reset when the service restarts and are per instance, not a global billing cap. Configure a persistent database/authentication or stronger global quota before sharing the AI publicly at scale.
+
+Netlify deployment remains supported independently through `netlify.toml`; the Render adapter does not remove or replace the Netlify Functions.
