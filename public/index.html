@@ -49,6 +49,7 @@
     <nav class="nav-tabs">
       <button class="btn-glass nav-tab active" onclick="switchTab('chatTab', this)">💬 AI Chat</button>
       <button class="btn-glass nav-tab" onclick="switchTab('skillsTab', this)">🧩 AI Skills</button>
+      <button class="btn-glass nav-tab" onclick="switchTab('responsesTab', this)">📚 5K Response Vault</button>
       <button class="btn-glass nav-tab" onclick="switchTab('galleryTab', this)">😂 Meme &amp; Sticker Vault</button>
       <button class="btn-glass nav-tab" onclick="switchTab('editorTab', this)">🎨 Photo Studio</button>
       <button class="btn-glass nav-tab" onclick="switchTab('duaTab', this)">🤲 Dua Library</button>
@@ -185,6 +186,12 @@
     <!-- =========================================================
          TAB 2: MEME & STICKER VAULT
          ========================================================= -->
+<section id="responsesTab" class="tab-panel">
+<style>.response-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}.response-card{padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);display:flex;flex-direction:column;gap:9px}.response-card p,.response-card small{color:var(--text-muted);font-size:.82rem}.response-toolbar{display:grid;grid-template-columns:1fr 240px 180px;gap:10px;margin:12px 0}@media(max-width:760px){.response-toolbar{grid-template-columns:1fr}}</style>
+<div class="love-hero"><span class="pill-tag">5,000 Response Playbooks • 25 Domains • 50 Workflows • 4 Depths</span><h2 style="font-family:Outfit,sans-serif;font-size:1.55rem;margin:9px 0">📚 Response Vault</h2><p class="section-intro">5,000 reusable answer frameworks. Ye factual answer database nahi; AI ko explain, compare, debug, research, study aur writing requests ko behtar structure karne mein guide karte hain.</p><div class="response-stats" id="responseLibraryStatus">Library opening par load hogi…</div></div>
+<div class="response-toolbar"><input id="responseSearch" class="styled-input" type="search" placeholder="Search response playbooks…" oninput="renderResponseLibrary(true)"/><select id="responseDomain" class="styled-select" onchange="renderResponseLibrary(true)"><option value="">All domains</option></select><select id="responseLevel" class="styled-select" onchange="renderResponseLibrary(true)"><option value="">All depths</option><option>Quick</option><option>Practical</option><option>Detailed</option><option>Expert</option></select></div>
+<div class="small-muted" id="responseResultCount"></div><div class="response-grid" id="responseGrid"></div><button class="btn-glass" id="responseLoadMore" onclick="renderResponseLibrary(false)">Load more ↓</button>
+</section>
     <section id="galleryTab" class="tab-panel">
       <div class="gallery-toolbar">
         <div>
@@ -412,6 +419,7 @@
   
   <script src="/assets/gallery-data.js" defer></script>
   <script src="/assets/skills.js" defer></script>
+  <script src="/assets/response-library.js" defer></script>
   <script src="/assets/app.js" defer></script>
 </body>
 </html>

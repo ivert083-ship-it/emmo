@@ -9,9 +9,14 @@ A multi-file, responsive creative studio rebuilt from the uploaded `index.html`.
 - **Nano Banana image generation/editing** — default `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite), with Nano Banana 2 and Nano Banana 3 choices.
 - **Two-key server-side rotation** — `GEMINI_API_KEY` and optional `GEMINI_API_KEY_BACKUP`; credentials stay in Netlify Function environment variables and are sent to Google in a request header, never in a public URL or browser bundle.
 - **Model fallback policy** — a backup Google project is tried on authentication, model, quota/rate-limit and temporary service errors. Switching to a different model only happens after a provider `404` (model unavailable), not when the selected model has exhausted quota; this avoids silently switching to a potentially more expensive model.
-- **AI Skills library** — 16 ready-made workflows for learning, study, coding, translation, writing, research, creative work, career and planning.
+- **AI Skills library** — 32 ready-made workflows for learning, study, coding, translation, writing, research, creative work, career and planning.
 - **Dua library** — Qur'anic supplications show Surah references. Personal family duas are labelled as personal wording, not presented as Qur'an or Hadith.
 - **PWA shell** — installable manifest and a small offline cache for the static UI. AI requires an active connection and working Netlify Functions.
+
+
+## 5,000-response playbook vault (v2.1)
+
+The Response Vault provides exactly 5,000 reusable answer frameworks: 25 subject domains × 50 workflows × 4 answer depths (Quick, Practical, Detailed and Expert). A compact `public/assets/response-library.js` generator creates entries on demand; the catalogue is not downloaded as a large JSON file. The UI supports search, domain/depth filters, loading a playbook into chat and automatic matching of up to two relevant playbooks for text questions. These are answer-structure guides, not prewritten factual answers, a factual knowledge base, or sources of citations.
 
 ## Important security step before launch
 
@@ -72,4 +77,4 @@ The backend uses Google's Gemini Interactions API. API keys are sent with the `x
 
 ## Current deployment status
 
-The source repository was empty when inspected for this build. This deliverable is a complete ready-to-upload project ZIP; no GitHub commit or Netlify deployment is claimed from this build session.
+The project is maintained in this GitHub repository. A push to `main` can trigger Netlify deployment when the site is connected. Gemini API keys must be configured as Netlify environment variables.

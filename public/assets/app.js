@@ -70,6 +70,10 @@
     /* =========================================================
        2. STATE MANAGEMENT
        ========================================================= */
+    let responseLibrary = [];
+    let responseLibraryLoading = false;
+    let responseVisibleCount = 18;
+
     let state = {
       model: localStorage.getItem("emmo_model") || "gemini-3.5-flash-lite",
       imageModel: localStorage.getItem("emmo_image_model") || "gemini-3.1-flash-lite-image",
@@ -152,6 +156,118 @@
       showToast(`${skill.title} ready. Add your topic or details ✨`);
     }
 
+
+    function loadResponseLibrary() {
+      if (responseLibrary.length || responseLibraryLoading) return;
+      responseLibraryLoading = true;
+      const status = document.getElementById("responseLibraryStatus");
+      try {
+        const source = window.EMMO_RESPONSE_LIBRARY;
+        if (!source || source.count !== 5000) throw new Error("Response library bundle missing.");
+        responseLibrary = source.getEntries();
+        const select = document.getElementById("responseDomain");
+        if (select) {
+          select.innerHTML = '<option value="">All domains</option>';
+          for (const domain of source.domains) {
+            const option = document.createElement("option");
+            option.value = domain;
+            option.textContent = domain;
+            select.appendChild(option);
+          }
+        }
+        if (status) status.textContent = "✅ " + responseLibrary.length.toLocaleString() + " playbooks loaded • " + source.domainCount + " domains • " + source.levelNames.length + " answer depths";
+        renderResponseLibrary(true);
+      } catch (error) {
+        if (status) status.textContent = "Response library unavailable: " + error.message;
+      } finally { responseLibraryLoading = false; }
+    }
+
+    function responseTokens(value) {
+      const stop = new Set(["the","and","for","with","this","that","your","you","are","how","what","when","where","why","please","help","about","mera","meri","mujhe","kya","hai","hain","aur","ke","ka","ki"]);
+      return [...new Set((String(value || "").toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []).filter(x => !stop.has(x)))];
+    }
+
+    function rankResponsePlaybooks(query, limit = 2) {
+      if (!responseLibrary.length || !String(query || "").trim()) return [];
+      const tokens = responseTokens(query), ranked = [];
+      for (const item of responseLibrary) {
+        let score = 0;
+        for (const word of [...item.keywords, item.domain, item.intent, item.level]) {
+          const term = String(word).toLowerCase();
+          if (tokens.includes(term)) score += 2;
+          else if (term.includes(" ") && query.toLowerCase().includes(term)) score += 4;
+        }
+        if (score > 1.5) ranked.push({ item, score });
+      }
+      ranked.sort((a,b) => b.score - a.score);
+      const chosen = [], used = new Set();
+      for (const row of ranked) {
+        const key = row.item.domain + "|" + row.item.intentId;
+        if (used.has(key)) continue;
+        used.add(key); chosen.push(row.item);
+        if (chosen.length >= limit) break;
+      }
+      return chosen;
+    }
+
+    function getResponsePlaybookContext(query) {
+      if (!responseLibrary.length) loadResponseLibrary();
+      const matches = rankResponsePlaybooks(query, 2);
+      if (!matches.length) return "";
+      return "\n\nRelevant response playbooks (format guidance only, NOT factual sources):\n" +
+        matches.map((x,i) => (i+1) + ". " + x.domain + " — " + x.title + ": " + x.instruction).join("\n") +
+        "\nVerify facts independently; never invent citations.";
+    }
+
+    function renderResponseLibrary(reset = true) {
+      const grid = document.getElementById("responseGrid");
+      if (!grid) return;
+      if (!responseLibrary.length) { loadResponseLibrary(); if (!responseLibrary.length) return; }
+      if (reset) responseVisibleCount = 18; else responseVisibleCount += 18;
+      const query = (document.getElementById("responseSearch")?.value || "").trim().toLowerCase();
+      const domain = document.getElementById("responseDomain")?.value || "";
+      const level = document.getElementById("responseLevel")?.value || "";
+      const tokens = responseTokens(query);
+      const filtered = responseLibrary.filter(item => {
+        if (domain && item.domain !== domain) return false;
+        if (level && item.level !== level) return false;
+        if (!query) return true;
+        const hay = (item.title + " " + item.domain + " " + item.intent + " " + item.summary + " " + item.keywords.join(" ")).toLowerCase();
+        return hay.includes(query) || tokens.some(token => hay.includes(token));
+      });
+      const shown = filtered.slice(0, responseVisibleCount);
+      grid.replaceChildren();
+      for (const item of shown) {
+        const card = document.createElement("article");
+        card.className = "response-card";
+        const top = document.createElement("div"); top.className = "response-card-top";
+        const category = document.createElement("span"); category.textContent = item.domainIcon + " " + item.domain;
+        const depth = document.createElement("span"); depth.textContent = item.level;
+        top.append(category, depth);
+        const title = document.createElement("h3"); title.textContent = item.title;
+        const summary = document.createElement("p"); summary.textContent = item.summary;
+        const example = document.createElement("small"); example.textContent = item.example;
+        const button = document.createElement("button"); button.className = "btn-luxury"; button.textContent = "Use this playbook →";
+        button.addEventListener("click", () => launchResponsePlaybook(item.id));
+        card.append(top, title, summary, example, button); grid.appendChild(card);
+      }
+      const counter = document.getElementById("responseResultCount");
+      if (counter) counter.textContent = filtered.length.toLocaleString() + " matching playbooks • showing " + shown.length.toLocaleString();
+      const more = document.getElementById("responseLoadMore");
+      if (more) more.hidden = responseVisibleCount >= filtered.length;
+    }
+
+    function launchResponsePlaybook(id) {
+      const item = responseLibrary.find(x => x.id === id);
+      if (!item) return;
+      toggleImageMode(false);
+      switchTab("chatTab", document.querySelectorAll(".nav-tab")[0]);
+      const input = document.getElementById("chatInput");
+      input.value = "Use this " + item.level.toLowerCase() + " " + item.domain + " response playbook: " + item.instruction + "\n\nMy question/task: ";
+      input.focus();
+      showToast(item.title + " loaded into AI Chat ✨");
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
@@ -170,9 +286,12 @@
 
     function switchTab(tabId, btnEl) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
+      const panel = document.getElementById(tabId);
+      if (!panel) return;
+      panel.classList.add("active");
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
+      if (tabId === "responsesTab") loadResponseLibrary();
     }
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
@@ -545,7 +664,7 @@ General assistant requirements:
 - Be accurate, direct and useful. Clearly flag uncertainty; never invent facts, citations, live results or image outputs.
 - For time-sensitive facts, say when live verification is needed.
 - For Islamic content, be respectful and label Qur'an/Hadith references accurately.
-Current tone: ${moodMap[mood]}`;
+Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
       const previous = state.chatHistory.slice(-10).map(m => ({ role: m.role, text: m.text }));
       const payload = {
         model: state.model,
@@ -656,7 +775,7 @@ Current tone: ${moodMap[mood]}`;
         if (itemId) openInEditor(itemId);
         else {
           state.editor.baseSrc = src;
-          switchTab("editorTab", document.querySelectorAll(".nav-tab")[3]);
+          switchTab("editorTab", document.querySelectorAll(".nav-tab")[4]);
           renderEditorCanvas();
         }
       };
@@ -708,7 +827,7 @@ Current tone: ${moodMap[mood]}`;
       state.editor.baseSrc = item.src;
       const sel = document.getElementById("editorPhotoSelect");
       if ([...sel.options].some(o => o.value === id)) sel.value = id;
-      switchTab("editorTab", document.querySelectorAll(".nav-tab")[3]);
+      switchTab("editorTab", document.querySelectorAll(".nav-tab")[4]);
       renderEditorCanvas();
     }
 
