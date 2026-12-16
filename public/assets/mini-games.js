@@ -210,7 +210,7 @@
   };
 
   window.selectArcadeGame=function(id,scroll){
-    const valid=["snake","ttt","ball"];if(!valid.includes(id))return;
+    const valid=["snake","ttt","ball","hidden"];if(!valid.includes(id))return;
     if(arcadeCurrentGame&&arcadeCurrentGame!==id)window.closeArcadePlay();
     renderArcadeGuide(id);
     document.querySelectorAll("[data-game-select]").forEach(btn=>btn.classList.toggle("active",btn.dataset.gameSelect===id));
