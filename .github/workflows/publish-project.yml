@@ -1,0 +1,54 @@
+name: Publish Emmo AI Studio project files
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Emmo-AI-Studio-Netlify.zip"
+      - ".github/workflows/publish-project.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: emmo-project-publish
+  cancel-in-progress: false
+
+jobs:
+  extract-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract project files from the uploaded ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f Emmo-AI-Studio-Netlify.zip
+          rm -rf /tmp/emmo-project-package
+          mkdir -p /tmp/emmo-project-package
+          unzip -q Emmo-AI-Studio-Netlify.zip -d /tmp/emmo-project-package
+          SOURCE_DIR="/tmp/emmo-project-package/emmo-ai-studio"
+          test -f "$SOURCE_DIR/netlify.toml"
+          test -f "$SOURCE_DIR/public/index.html"
+          test -f "$SOURCE_DIR/netlify/functions/chat.mjs"
+          cp -a "$SOURCE_DIR"/. "$GITHUB_WORKSPACE"/
+
+      - name: Commit and push the project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Project files are already up to date."
+            exit 0
+          fi
+          git commit -m "Publish complete Emmo AI Studio Netlify project"
+          git push origin HEAD:main
