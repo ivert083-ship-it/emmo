@@ -1,0 +1,1 @@
+window.EMMO_MEMORY_PACK={version:1,themes:{garden:["🌷","🌼","🦋","🐝","🍃","🌻","🐞","🌱","🌹","🐌","🌸","🍀"],sweet:["🍓","🧁","🍭","🍩","🍒","🍪","🍬","🍰","🍉","🍫","🍡","🥨"],ocean:["🐚","🐠","🐬","🪼","🦀","🐙","🪸","🐳","🦑","🦭","🪷","🐡"]},difficulties:{easy:{pairs:4},normal:{pairs:8},expert:{pairs:12}}};
