@@ -1,6 +1,6 @@
 # Emmo Ki Pyari Duniya
 
-A responsive personal family app for Emmo with duas, messages, memories, calendar, doll dress-up, local games and helpful everyday tools. It keeps the 24 embedded gallery images, four theme palettes, chat UI, voice input, local Canvas editor, context editor, and dua section while moving all Gemini requests behind Netlify Functions.
+A responsive personal family app for Emmo with duas, messages, memories, calendar, doll dress-up, local games and helpful everyday tools. It keeps the 24 embedded gallery images, four theme palettes, chat UI, voice input, local Canvas editor, context editor, and dua section while moving all Gemini requests behind server-side APIs on Render Node or Netlify Functions.
 
 ## What's included
 
@@ -15,7 +15,7 @@ A responsive personal family app for Emmo with duas, messages, memories, calenda
 - **Ahmad ke Paigham** and **Yaadon ka Sandook** — personal messages and browser-local memories.
 - **AI Skills library** — 32 ready-made workflows for learning, study, coding, translation, writing, research, creative work, career and planning.
 - **Dua library** — Qur'anic supplications show Surah references. Personal family duas are labelled as personal wording, not presented as Qur'an or Hadith.
-- **PWA shell** — installable manifest and a small offline cache for the static UI. AI requires an active connection and working Netlify Functions.
+- **PWA shell** — installable manifest and a small offline cache for the static UI. AI requires an active connection and working Render Node API or Netlify Functions.
 
 
 ## 5,000-response playbook vault (v2.1)
