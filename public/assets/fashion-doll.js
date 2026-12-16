@@ -177,7 +177,7 @@
     const root=$("dollOutfitGrid");if(!root)return;
     const query=($("dollSearch")?.value||"").trim().toLowerCase();
     const category=$("dollCategory")?.value||"";
-    const filtered=OUTFITS.filter(item=>(!category||item.category===category)&&(!query||(item.name+" "+item.category+" "+item.detail).toLowerCase().includes(query)));
+    const filtered=OUTFITS.filter(item=>(!category||(category==="Favourites"?favorites.includes(item.id):item.category===category))&&(!query||(item.name+" "+item.category+" "+item.detail).toLowerCase().includes(query)));
     root.innerHTML=filtered.map(item=>{
       const selected=item.id===currentId?" selected":"";
       const fav=favorites.includes(item.id);
