@@ -69,6 +69,7 @@
           <button class="btn-glass nav-tab" data-tab="loveNotesTab" onclick="goToStudioTab('loveNotesTab')">💌 Ahmad ke Paigham</button>
           <button class="btn-glass nav-tab" data-tab="memoriesTab" onclick="goToStudioTab('memoriesTab')">📔 Yaadon ka Sandook</button>
           <button class="btn-glass nav-tab" data-tab="moodTab" onclick="goToStudioTab('moodTab')">🌈 Aaj ka Mood</button>
+          <button class="btn-glass nav-tab" data-tab="storiesTab" onclick="goToStudioTab('storiesTab')">📖 Udaas Dil & Kahani Ghar</button>
           <button class="btn-glass nav-tab" data-tab="aboutTab" onclick="goToStudioTab('aboutTab')">ℹ️ Madad</button>
         </nav>
         <div class="sidebar-dua-card">
@@ -734,7 +735,20 @@
       <div class="games-footer"><span>🏅</span><div><strong>Apni best score banao!</strong><p>Har game ka record, wins aur unlocked achievements isi device par save rehte hain.</p></div><button class="btn-glass" onclick="resetAllGameRecords()">Clear Records</button></div>
     </section>
 
-    <section id="tasbeehTab" class="tab-panel">
+
+    <section id="storiesTab" class="tab-panel">
+      <div class="love-hero story-hero"><span class="pill-tag">EMMO STORY WORLD • ROMAN URDU</span><h2>📖 Udaas Dil & Kahani Ghar</h2><p class="section-intro">Judai, family bonds, romance, mystery, adventure aur cinematic original kahaniyan.</p></div>
+      <div class="story-library-stats"><div><strong>1,000</strong><span>Udaas Dil variations</span></div><div><strong>10,000</strong><span>Kahani Ghar capsules</span></div><div><strong>4</strong><span>Paragraphs per story</span></div></div>
+      <div class="story-library-panel"><div class="story-toolbar">
+        <label>Reading shelf<select id="storyType" class="styled-select"><option value="sad">💔 Udaas Dil — judai, yaadein, family & heartbreak</option><option value="library">🎬 Kahani Ghar — romance, mystery, adventure & film-style plots</option></select></label>
+        <label>Category<select id="storyCategory" class="styled-select"><option value="">All categories</option></select></label>
+        <label>Search<input id="storySearch" class="styled-input" type="search" placeholder="Behan, judai, romance, mystery…"></label>
+      </div><div class="story-count-line" id="storyCount">Stories loading…</div><div class="story-results" id="storyResults"></div>
+      <div class="story-pagination"><label>Page <input id="storyPage" class="styled-input" type="number" min="1" max="500" value="1"></label><button class="btn-glass" id="storyRandom" type="button">🎲 Random kahani</button></div></div>
+      <article class="story-reader" id="storyReader" hidden><div class="story-reader-top"><div><span id="storyReaderMeta"></span><h3 id="storyReaderTitle"></h3></div><button class="btn-glass" id="storyCopy" type="button">📋 Copy</button></div><div class="story-reader-body" id="storyReaderBody"></div><button class="btn-luxury" id="storyNext" type="button">Agli kahani ✨</button></article>
+      <p class="small-muted story-rights-note">Yeh original Roman Urdu stories aur generated plot capsules hain. Copyrighted films ya published books ki poori script/kitab copy nahi ki gayi.</p>
+    </section>
+\n    <section id="tasbeehTab" class="tab-panel">
       <div class="love-hero"><span class="pill-tag">CHOTI SI YAAD-DIHANI 🤲</span><h2>📿 Digital Tasbeeh</h2><p class="section-intro">Aaram se zikr karo. Count tumhare browser mein save rahega.</p></div>
       <div class="tasbeeh-card">
         <label for="tasbeehPhrase">Zikr chunein</label>
@@ -878,7 +892,7 @@
   <script src="/assets/gallery-data.js" defer></script>
   <script src="/assets/skills.js" defer></script>
   <script src="/assets/response-library.js" defer></script>
-  <script src="/assets/love-world.js" defer></script>
+  <script src="/assets/love-world.js" defer></script>\n  <script src="/assets/story-world.js" defer></script>
   <script src="/assets/game-packs/snake-pack.js" defer></script>
   <script src="/assets/game-packs/ttt-pack.js" defer></script>
   <script src="/assets/game-packs/ball-pack.js" defer></script>
