@@ -49,14 +49,14 @@ test("ball bounce has 20 configured levels and five power ups",()=>{
 });
 
 test("each local game content pack stays below the 2MB per-game budget",async()=>{
-  const paths=["../public/assets/game-packs/snake-pack.js","../public/assets/game-packs/ttt-pack.js","../public/assets/game-packs/ball-pack.js"];
+  const paths=["../public/assets/game-packs/snake-pack.js","../public/assets/game-packs/ttt-pack.js","../public/assets/game-packs/ball-pack.js","../public/assets/game-packs/memory-pack.js","../public/assets/memory-game.js"];
   for(const path of paths){const info=await stat(new URL(path,import.meta.url));assert.ok(info.size<2*1024*1024,path+" exceeded 2 MB");}
 });
 
 test("all game packs are included in the PWA cache and syntax checks",()=>{
-  for(const path of ["/assets/game-packs/snake-pack.js","/assets/game-packs/ttt-pack.js","/assets/game-packs/ball-pack.js"])assert.ok(sw.includes(path));
-  assert.match(sw,/emmo-family-world-v16/);
-  for(const path of ["snake-pack","ttt-pack","ball-pack"])assert.ok(pkg.includes(path+".js"));
+  for(const path of ["/assets/game-packs/snake-pack.js","/assets/game-packs/ttt-pack.js","/assets/game-packs/ball-pack.js","/assets/game-packs/memory-pack.js","/assets/memory-game.js"])assert.ok(sw.includes(path));
+  assert.match(sw,/emmo-family-world-v17/);
+  for(const path of ["snake-pack","ttt-pack","ball-pack","memory-pack"])assert.ok(pkg.includes(path+".js"));
 });
 
 
