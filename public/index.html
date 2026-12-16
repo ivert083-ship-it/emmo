@@ -97,11 +97,22 @@
           </div>
           <div class="home-hero-art" aria-hidden="true"><div class="home-orbit orbit-one"></div><div class="home-orbit orbit-two"></div><div class="home-hero-spark">♡</div><div class="home-hero-emoji">👧🏻</div><span class="home-hero-caption">PYAR • DUA • MUSKURAHAT</span></div>
         </div>
+        <section class="vip-control-center" aria-label="App control center">
+          <div class="vip-control-heading"><div><span class="home-eyebrow">EMMO • VIP EXPERIENCE</span><h2>App Control Center</h2><p>Install, connection aur apne device ka backup ek jagah.</p></div><span class="vip-live-pill"><i id="emmoNetworkDot"></i><span id="emmoNetworkLabel">Checking…</span></span></div>
+          <div class="vip-control-actions">
+            <button class="vip-action-card" id="emmoInstallButton" type="button" hidden><span>📲</span><strong>Install App</strong><small>Home screen par rakho</small></button>
+            <button class="vip-action-card" type="button" onclick="exportEmmoBackup()"><span>💾</span><strong>Backup Settings</strong><small>Device preferences export</small></button>
+            <button class="vip-action-card" type="button" onclick="document.getElementById('emmoBackupInput').click()"><span>♻️</span><strong>Restore Backup</strong><small>Apni settings wapas lao</small></button>
+            <button class="vip-action-card" type="button" onclick="checkEmmoStorage()"><span>🛡️</span><strong>Storage Health</strong><small>Local storage check</small></button>
+          </div>
+          <input id="emmoBackupInput" type="file" accept="application/json,.json" hidden onchange="importEmmoBackup(event)">
+          <p class="vip-control-note" id="emmoToolsStatus" aria-live="polite">Backup sirf is browser ke Emmo settings/progress keys export karta hai. AI chats aur cloud data included nahi.</p>
+        </section>
         <div class="home-stat-grid">
           <div class="home-stat"><strong>32</strong><span>Seekhne ke tareeqe</span></div>
           <div class="home-stat"><strong>5,000</strong><span>Jawab ke playbooks</span></div>
           <div class="home-stat"><strong>24</strong><span>Yaadon wali pictures</span></div>
-          <div class="home-stat"><strong>3</strong><span>Choti games</span></div>
+          <div class="home-stat"><strong>5</strong><span>Playable arcade games</span></div>
         </div>
         <div class="home-section-heading"><div><span class="home-eyebrow">SAB KUCH EK JAGAH</span><h2>Apni pasand ka kona kholo</h2></div><span class="small-muted">Har card par tap karo</span></div>
         <div class="home-feature-grid">
@@ -858,6 +869,7 @@
   <script src="/assets/mini-games.js" defer></script>
   <script src="/assets/fashion-doll.js" defer></script>
   <script src="/assets/app.js" defer></script>
+  <script src="/assets/app-tools.js" defer></script>
 <!-- model-viewer is dynamically imported when the Guriya 3D preview becomes visible. -->
 <style>#settingsModal{display:none!important}.technical-option{display:none!important}</style>
 </body>
