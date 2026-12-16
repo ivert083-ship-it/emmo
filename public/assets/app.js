@@ -153,7 +153,8 @@
       const input = document.getElementById("chatInput");
       input.value = skill.prompt;
       input.focus();
-      showToast(`${skill.title} ready. Add your topic or details ✨`);
+      showToast(skill.title + " shuru ho raha hai ✨");
+      handleSend();
     }
 
 
@@ -287,6 +288,7 @@
     function goToStudioTab(tabId) {
       const button = document.querySelector('.nav-tab[data-tab="' + tabId + '"]');
       switchTab(tabId, button);
+      if (typeof toggleAppMenu === "function") toggleAppMenu(false);
     }
 
     function switchTab(tabId, btnEl) {
@@ -318,7 +320,7 @@
 
     function updateModelLabel() {
       const label = document.getElementById("activeModelLabel");
-      if (label) label.textContent = `Text: ${state.model} • ${state.apiConfigured ? "Secure backend ready ✅" : "Backend setup required ⚙️"}`;
+      if (label) label.textContent = "Ahmad ka Smart Dost — apni baat likho 💗";
     }
 
     async function refreshApiStatus() {
@@ -329,8 +331,8 @@
         const data = await response.json();
         state.apiConfigured = Boolean(response.ok && data.configured);
         const message = state.apiConfigured
-          ? `Secure Gemini backend is configured. Text: ${data.textModel}; image: ${data.imageModel}. API key remains server-side.`
-          : "Backend is reachable, but GEMINI_API_KEY is not configured in Netlify yet.";
+          ? `Sab theek hai. Text: ${data.textModel}; image: ${data.imageModel}. API key remains server-side.`
+          : "Abhi baat cheet ki service tayyar nahi.";
         statusEls.forEach(el => { el.textContent = message; el.className = `status-line ${state.apiConfigured ? "good" : "bad"}`; });
       } catch (error) {
         state.apiConfigured = false;
@@ -391,7 +393,7 @@
        ========================================================= */
     function addWelcomeMessage() {
       const welcomeHtml = `
-        <strong>Assalam-o-Alaikum! Welcome to Emmo &amp; Ahmad AI Studio ✨</strong><br><br>
+        <strong>Assalam-o-Alaikum! Emmo ki pyari duniya mein khush aamdeed ✨</strong><br><br>
         Main ek <strong>general-purpose AI assistant</strong> hoon. Aap mujh se science, history, studies, English, coding, writing, planning, everyday questions aur creative ideas ke baare mein kuch bhi pooch sakte hain.<br><br>
         🍌 <strong>Nano Banana</strong> se image generate ya uploaded photo edit karein. 🎨 Local Photo Studio mein filters aur stickers use karein. 🤲 Dua Library mein Qur’anic duas references ke sath dekhein.<br><br>
         <em>Roman Urdu + English mein baat karein — ya jis language mein comfortable hon. Aaj kya explore karein?</em>
@@ -414,16 +416,16 @@
 
       if (state.imageMode) {
         pill.classList.add("img-active");
-        pill.textContent = "🍌 Nano Banana Image Mode: ON ✨";
+        pill.textContent = "🍌 Tasveer Mode: ON ✨";
         headerBtn.classList.add("active");
-        headerBtn.textContent = "🍌 Nano Banana Image Mode: ON";
-        input.placeholder = "Describe image to generate or edit (e.g., '3D cute cat with pink bow reading Emmo')...";
-        showToast("Nano Banana Image Mode ON 🎨");
+        headerBtn.textContent = "🍌 Tasveer Mode: ON";
+        input.placeholder = "Tasveer kaisi chahiye ya photo mein kya badalna hai?";
+        showToast("Tasveer Mode ON 🎨");
       } else {
         pill.classList.remove("img-active");
         pill.textContent = "🍌 Generate / Edit Image (Nano Banana)";
         headerBtn.classList.remove("active");
-        headerBtn.textContent = "🍌 Nano Banana Image Mode: OFF";
+        headerBtn.textContent = "🍌 Tasveer Mode: OFF";
         input.placeholder = "Emmo ya Ahmad bhai kuch bhi likhein... (Roman Urdu / English ya image prompt)";
       }
     }
@@ -704,9 +706,9 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
       if (activeLabel) activeLabel.textContent = `Image created with ${result.modelUsed} • secure server ✅`;
       appendMessage(
         "ai",
-        formatMarkdown(result.text || "Nano Banana ne image ready kar di hai! ✨"),
+        formatMarkdown(result.text || "Tumhari tasveer tayyar hai! ✨"),
         imageUrl,
-        promptText.slice(0, 42) || "Nano Banana image"
+        promptText.slice(0, 42) || "AI tasveer"
       );
     }
 
@@ -808,7 +810,7 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         title: title || "Emmo AI Creation ✨",
         cat: "cute",
         tag: "AI Created 🍌",
-        caption: "Nano Banana / Studio mein banayi gayi special pic!",
+        caption: "Photo Corner mein banayi gayi special tasveer!",
         src: dataUrl
       });
       renderGallery("all");

@@ -1,6 +1,6 @@
-# Emmo & Ahmad AI Studio — Netlify + Gemini
+# Emmo Ki Pyari Duniya
 
-A multi-file, responsive creative studio rebuilt from the uploaded `index.html`. It keeps the 24 embedded gallery images, four theme palettes, chat UI, voice input, local Canvas editor, context editor, and dua section while moving all Gemini requests behind Netlify Functions.
+A responsive personal family app for Emmo with duas, messages, memories, calendar, doll dress-up, local games and helpful everyday tools. It keeps the 24 embedded gallery images, four theme palettes, chat UI, voice input, local Canvas editor, context editor, and dua section while moving all Gemini requests behind Netlify Functions.
 
 ## What's included
 
@@ -9,7 +9,10 @@ A multi-file, responsive creative studio rebuilt from the uploaded `index.html`.
 - **Nano Banana image generation/editing** — default `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite), with Nano Banana 2 and Nano Banana 3 choices.
 - **Two-key server-side rotation** — `GEMINI_API_KEY` and optional `GEMINI_API_KEY_BACKUP`; credentials stay in Netlify Function environment variables and are sent to Google in a request header, never in a public URL or browser bundle.
 - **Model fallback policy** — a backup Google project is tried on authentication, model, quota/rate-limit and temporary service errors. Switching to a different model only happens after a provider `404` (model unavailable), not when the selected model has exhausted quota; this avoids silently switching to a potentially more expensive model.
-- **Studio Home dashboard** — a clear launch screen with cards for every tool, quick starts and mobile-friendly navigation.
+- **Emmo ki Duniya** — a left-side menu with personal sections and mobile drawer.
+- **Pakistan dual calendar** — Gregorian and estimated Hijri dates from December 2026 to December 2027, based on PMD lunar forecast and local moon-sighting updates.
+- **Guriya ka Ghar, Choti Games, Tasbeeh, Mood diary** — local features that work without AI requests.
+- **Ahmad ke Paigham** and **Yaadon ka Sandook** — personal messages and browser-local memories.
 - **AI Skills library** — 32 ready-made workflows for learning, study, coding, translation, writing, research, creative work, career and planning.
 - **Dua library** — Qur'anic supplications show Surah references. Personal family duas are labelled as personal wording, not presented as Qur'an or Hadith.
 - **PWA shell** — installable manifest and a small offline cache for the static UI. AI requires an active connection and working Netlify Functions.
@@ -79,3 +82,6 @@ The backend uses Google's Gemini Interactions API. API keys are sent with the `x
 ## Current deployment status
 
 The project is maintained in this GitHub repository. A push to `main` can trigger Netlify deployment when the site is connected. Gemini API keys must be configured as Netlify environment variables.
+
+
+Calendar estimates must be checked against Central Ruet-e-Hilal Committee announcements. Local game scores, event reminders, saved doll looks, tasbeeh and mood notes stay on the current browser/device unless a future cloud sync is built.

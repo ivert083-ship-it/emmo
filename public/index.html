@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emmo &amp; Ahmad AI Studio</title>
+  <title>Emmo Ki Pyari Duniya</title>
   <meta name="theme-color" content="#041512">
-  <meta name="description" content="A general-purpose AI chat and creative studio with Nano Banana image tools, photo editor, gallery and dua library.">
+  <meta name="description" content="Ahmad ki taraf se Emmo ke liye pyaar, duaein, yaadein, calendar, guriya aur games.">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,120 +19,103 @@
     <header class="top-bar">
       <div class="brand-block">
         <div class="brand-avatar">
-          <img id="headerAvatar" alt="Emmo Avatar" />
+          <img id="headerAvatar" alt="Emmo" />
           <span class="brand-badge">EMMO</span>
         </div>
         <div class="brand-title">
-          <h1>
-            Ahmad &amp; Emmo AI Studio
-            <span class="pill-tag">Imama • Laadli Behan ✨</span>
-          </h1>
-          <p>Roman Urdu + English AI Companion • Nano Banana Image Creator • Meme &amp; Dua World</p>
+          <h1>Emmo Ki Pyari Duniya <span class="pill-tag">Ahmad ki Laadli ❤️</span></h1>
+          <p>Ahmad ki taraf se pyaar, duaein, yaadein aur masti</p>
         </div>
       </div>
-
       <div class="top-controls">
-        <div class="theme-dots" title="Switch Theme">
-          <button class="theme-dot active" style="background: linear-gradient(135deg,#10b981,#f5c451);" onclick="setTheme('theme-emerald', this)" title="Noor Emerald & Gold"></button>
-          <button class="theme-dot" style="background: linear-gradient(135deg,#ff6eb4,#a855f7);" onclick="setTheme('theme-emmo', this)" title="Emmo Rose & Lavender"></button>
-          <button class="theme-dot" style="background: linear-gradient(135deg,#38bdf8,#818cf8);" onclick="setTheme('theme-cyber', this)" title="Cyber Midnight"></button>
-          <button class="theme-dot" style="background: linear-gradient(135deg,#fdf7f4,#e11d48);" onclick="setTheme('theme-ivory', this)" title="Pearl & Rose Gold"></button>
+        <button class="mobile-menu-btn btn-glass" type="button" onclick="toggleAppMenu()">☰ Menu</button>
+        <div class="theme-dots" title="Rang badlein">
+          <button class="theme-dot active" style="background:linear-gradient(135deg,#10b981,#f5c451);" onclick="setTheme('theme-emerald', this)" title="Emerald"></button>
+          <button class="theme-dot" style="background:linear-gradient(135deg,#ff6eb4,#a855f7);" onclick="setTheme('theme-emmo', this)" title="Pink"></button>
+          <button class="theme-dot" style="background:linear-gradient(135deg,#38bdf8,#818cf8);" onclick="setTheme('theme-cyber', this)" title="Blue"></button>
+          <button class="theme-dot" style="background:linear-gradient(135deg,#fdf7f4,#e11d48);" onclick="setTheme('theme-ivory', this)" title="Pearl"></button>
         </div>
-
-        <button class="btn-glass" onclick="triggerLoveBlast()">💖 Dua &amp; Love</button>
-        <button class="btn-glass" onclick="openModal('contextModal')">🧠 Context</button>
-        <button class="btn-glass" onclick="openModal('settingsModal')">⚙️ API &amp; Models</button>
+        <button class="btn-glass" onclick="goToStudioTab('loveNotesTab')">💌 Ahmad ka Paigham</button>
       </div>
     </header>
 
     <!-- MAIN NAVIGATION TABS -->
-    <nav class="nav-tabs" aria-label="Studio navigation">
-      <button class="btn-glass nav-tab active" data-tab="homeTab" onclick="goToStudioTab('homeTab')">🏠 Studio Home</button>
-      <button class="btn-glass nav-tab" data-tab="chatTab" onclick="goToStudioTab('chatTab')">💬 AI Chat</button>
-      <button class="btn-glass nav-tab" data-tab="skillsTab" onclick="goToStudioTab('skillsTab')">🧩 AI Skills</button>
-      <button class="btn-glass nav-tab" data-tab="responsesTab" onclick="goToStudioTab('responsesTab')">📚 5K Response Vault</button>
-      <button class="btn-glass nav-tab" data-tab="galleryTab" onclick="goToStudioTab('galleryTab')">😂 Meme &amp; Sticker Vault</button>
-      <button class="btn-glass nav-tab" data-tab="editorTab" onclick="goToStudioTab('editorTab')">🎨 Photo Studio</button>
-      <button class="btn-glass nav-tab" data-tab="duaTab" onclick="goToStudioTab('duaTab')">🤲 Dua Library</button>
-      <button class="btn-glass nav-tab" data-tab="aboutTab" onclick="goToStudioTab('aboutTab')">✨ About &amp; Setup</button>
-    </nav>
+    <div class="workspace-layout">
+      <aside class="app-sidebar" id="appSidebar" aria-label="Emmo ka menu">
+        <div class="sidebar-brand"><div class="sidebar-brand-icon">💗</div><div><strong>Emmo ki Duniya</strong><small>Ahmad ki taraf se</small></div></div>
+        <div class="sidebar-love-note">
+          <span class="sidebar-love-kicker">EK CHOTI SI BAAT</span>
+          <strong>Emmo, Ahmad tumse bohat pyaar karta hai. ❤️</strong>
+          <p>Hansi, shararat aur har dua mein tumhari khushi shamil hai.</p>
+        </div>
+        <div class="sidebar-menu-label">TUMHARI DUNIYA</div>
+        <nav class="nav-tabs" aria-label="Emmo ke sections">
+          <button class="btn-glass nav-tab active" data-tab="homeTab" onclick="goToStudioTab('homeTab')">🏠 Ghar</button>
+          <button class="btn-glass nav-tab" data-tab="chatTab" onclick="goToStudioTab('chatTab')">💬 Baat Cheet</button>
+          <button class="btn-glass nav-tab" data-tab="skillsTab" onclick="goToStudioTab('skillsTab')">🧩 Seekho aur Karo</button>
+          <button class="btn-glass nav-tab" data-tab="responsesTab" onclick="goToStudioTab('responsesTab')">📚 Jawabat ki Library</button>
+          <button class="btn-glass nav-tab" data-tab="galleryTab" onclick="goToStudioTab('galleryTab')">🎀 Yaadein aur Stickers</button>
+          <button class="btn-glass nav-tab" data-tab="editorTab" onclick="goToStudioTab('editorTab')">🎨 Tasveer ka Corner</button>
+          <button class="btn-glass nav-tab" data-tab="duaTab" onclick="goToStudioTab('duaTab')">🤲 Duaen</button>
+          <button class="btn-glass nav-tab" data-tab="tasbeehTab" onclick="goToStudioTab('tasbeehTab')">📿 Tasbeeh Counter</button>
+          <button class="btn-glass nav-tab" data-tab="calendarTab" onclick="goToStudioTab('calendarTab')">🌙 Islamic + Local Calendar</button>
+          <button class="btn-glass nav-tab" data-tab="dollTab" onclick="goToStudioTab('dollTab')">👗 Guriya ka Ghar</button>
+          <button class="btn-glass nav-tab" data-tab="gamesTab" onclick="goToStudioTab('gamesTab')">🎮 Choti Games</button>
+          <button class="btn-glass nav-tab" data-tab="loveNotesTab" onclick="goToStudioTab('loveNotesTab')">💌 Ahmad ke Paigham</button>
+          <button class="btn-glass nav-tab" data-tab="memoriesTab" onclick="goToStudioTab('memoriesTab')">📔 Yaadon ka Sandook</button>
+          <button class="btn-glass nav-tab" data-tab="moodTab" onclick="goToStudioTab('moodTab')">🌈 Aaj ka Mood</button>
+          <button class="btn-glass nav-tab" data-tab="aboutTab" onclick="goToStudioTab('aboutTab')">ℹ️ Madad</button>
+        </nav>
+        <div class="sidebar-dua-card">
+          <div class="sidebar-dua-title">🤲 Ahmad ki Dua</div>
+          <div class="sidebar-dua-arabic">رَبِّ احْفَظْهَا وَأَسْعِدْ قَلْبَهَا</div>
+          <p>Ya Allah, Emmo ko hamesha khush, mehfooz aur kamyab rakh. Ameen.</p>
+          <button class="btn-glass" onclick="goToStudioTab('duaTab')">Saari Duaen Dekho →</button>
+        </div>
+        <div class="sidebar-date-card">
+          <span>AAJ KA DIN</span><strong id="sidebarLocalDate">Pakistan time…</strong><small id="sidebarHijriDate">Hijri date…</small>
+          <button class="sidebar-date-link" onclick="goToStudioTab('calendarTab')">Calendar kholo →</button>
+        </div>
+      </aside>
+      <div class="sidebar-scrim" id="sidebarScrim" onclick="toggleAppMenu(false)"></div>
+      <main class="workspace-main">
 
     <!-- STUDIO HOME DASHBOARD -->
     <section id="homeTab" class="tab-panel active">
       <div class="home-dashboard">
         <div class="home-hero">
           <div>
-            <span class="pill-tag">EMMO &amp; AHMAD • CREATIVE WORKSPACE</span>
-            <h2>Everything you need, in one studio. ✨</h2>
-            <p>Chat, create images, learn new skills, make stickers and explore your personal libraries — all from one screen.</p>
+            <span class="pill-tag">AHMAD KI TARAF SE • EMMO KE LIYE ❤️</span>
+            <h2>Emmo, tum Ahmad ki bohat pyari behan ho! 💗</h2>
+            <p>Yeh tumhari choti si pyari duniya hai — jahan duaein, hansi, yaadein, seekhna, guriya aur dher sara pyaar hai.</p>
             <div class="home-hero-actions">
-              <button class="btn-luxury" onclick="goToStudioTab('chatTab')">Start a conversation 💬</button>
-              <button class="btn-glass" onclick="goToStudioTab('skillsTab')">Explore AI Skills 🧩</button>
+              <button class="btn-luxury" onclick="goToStudioTab('loveNotesTab')">Ahmad ka paigham parho 💌</button>
+              <button class="btn-glass" onclick="goToStudioTab('duaTab')">Ek pyari dua 🤲</button>
             </div>
           </div>
-          <div class="home-hero-art" aria-hidden="true">
-            <div class="home-orbit orbit-one"></div>
-            <div class="home-orbit orbit-two"></div>
-            <div class="home-hero-spark">✦</div>
-            <div class="home-hero-emoji">🤖</div>
-            <span class="home-hero-caption">AI • CREATE • EXPLORE</span>
-          </div>
+          <div class="home-hero-art" aria-hidden="true"><div class="home-orbit orbit-one"></div><div class="home-orbit orbit-two"></div><div class="home-hero-spark">♡</div><div class="home-hero-emoji">👧🏻</div><span class="home-hero-caption">PYAR • DUA • MUSKURAHAT</span></div>
         </div>
-
-        <div class="home-stat-grid" aria-label="Studio contents">
-          <div class="home-stat"><strong>32</strong><span>AI Skills</span></div>
-          <div class="home-stat"><strong>5,000</strong><span>Response Playbooks</span></div>
-          <div class="home-stat"><strong>24</strong><span>Original Gallery Pics</span></div>
-          <div class="home-stat"><strong>6</strong><span>Creative Tools</span></div>
+        <div class="home-stat-grid">
+          <div class="home-stat"><strong>32</strong><span>Seekhne ke tareeqe</span></div>
+          <div class="home-stat"><strong>5,000</strong><span>Jawab ke playbooks</span></div>
+          <div class="home-stat"><strong>24</strong><span>Yaadon wali pictures</span></div>
+          <div class="home-stat"><strong>3</strong><span>Choti games</span></div>
         </div>
-
-        <div class="home-section-heading">
-          <div><span class="home-eyebrow">YOUR WORKSPACE</span><h2>Choose what you want to do</h2></div>
-          <span class="small-muted">Tap any card to open it</span>
-        </div>
+        <div class="home-section-heading"><div><span class="home-eyebrow">SAB KUCH EK JAGAH</span><h2>Apni pasand ka kona kholo</h2></div><span class="small-muted">Har card par tap karo</span></div>
         <div class="home-feature-grid">
-          <button class="home-feature-card feature-chat" onclick="goToStudioTab('chatTab')">
-            <span class="home-feature-icon">💬</span><span class="home-feature-title">AI Chat</span>
-            <span class="home-feature-desc">Ask questions, learn, write, translate, code and plan with your AI assistant.</span><span class="home-feature-cta">Open chat →</span>
-          </button>
-          <button class="home-feature-card feature-image" onclick="goToStudioTab('chatTab'); toggleImageMode(true);">
-            <span class="home-feature-icon">🍌</span><span class="home-feature-title">Image Creator</span>
-            <span class="home-feature-desc">Generate a new image or upload a photo for a real AI edit with Nano Banana.</span><span class="home-feature-cta">Create an image →</span>
-          </button>
-          <button class="home-feature-card feature-skills" onclick="goToStudioTab('skillsTab')">
-            <span class="home-feature-icon">🧩</span><span class="home-feature-title">AI Skills Studio</span>
-            <span class="home-feature-desc">Ready-made workflows for study, coding, writing, research and everyday tasks.</span><span class="home-feature-cta">Browse 32 skills →</span>
-          </button>
-          <button class="home-feature-card feature-vault" onclick="goToStudioTab('responsesTab')">
-            <span class="home-feature-icon">📚</span><span class="home-feature-title">Response Vault</span>
-            <span class="home-feature-desc">Search 5,000 reusable answer playbooks across 25 subject areas.</span><span class="home-feature-cta">Explore playbooks →</span>
-          </button>
-          <button class="home-feature-card feature-gallery" onclick="goToStudioTab('galleryTab')">
-            <span class="home-feature-icon">😂</span><span class="home-feature-title">Meme &amp; Sticker Vault</span>
-            <span class="home-feature-desc">Browse the original gallery, make favourites and send pictures to AI editing.</span><span class="home-feature-cta">Open gallery →</span>
-          </button>
-          <button class="home-feature-card feature-editor" onclick="goToStudioTab('editorTab')">
-            <span class="home-feature-icon">🎨</span><span class="home-feature-title">Photo Studio</span>
-            <span class="home-feature-desc">Add filters, frames, captions and emoji stickers, then save your creation.</span><span class="home-feature-cta">Edit a photo →</span>
-          </button>
-          <button class="home-feature-card feature-dua" onclick="goToStudioTab('duaTab')">
-            <span class="home-feature-icon">🤲</span><span class="home-feature-title">Dua Library</span>
-            <span class="home-feature-desc">Browse supplications with clear references and personal duas.</span><span class="home-feature-cta">Open duas →</span>
-          </button>
-          <button class="home-feature-card feature-settings" onclick="goToStudioTab('aboutTab'); openModal('settingsModal')">
-            <span class="home-feature-icon">⚙️</span><span class="home-feature-title">AI Settings</span>
-            <span class="home-feature-desc">Check the secure connection and choose the available text and image models.</span><span class="home-feature-cta">Check settings →</span>
-          </button>
-        </div>
-
-        <div class="home-quick-start">
-          <div><span class="home-eyebrow">QUICK START</span><h2>Try something right now</h2><p>One tap loads a starter request into AI Chat.</p></div>
-          <div class="home-quick-actions">
-            <button class="chip-btn" onclick="goToStudioTab('chatTab'); sendQuickPrompt('Explain a difficult topic in simple Roman Urdu with an example.')">📖 Explain a topic</button>
-            <button class="chip-btn" onclick="goToStudioTab('chatTab'); sendQuickPrompt('Help me write a polished professional email. Ask for the missing details if needed.')">✍️ Write something</button>
-            <button class="chip-btn" onclick="goToStudioTab('chatTab'); sendQuickPrompt('Give me 5 creative ideas and explain which one is most practical.')">💡 Brainstorm ideas</button>
-            <button class="chip-btn" onclick="goToStudioTab('chatTab'); sendQuickImage('Create a beautiful, high-quality 3D illustration with soft studio lighting and refined details.')">🖼️ Create an image</button>
-          </div>
+          <button class="home-feature-card feature-love" onclick="goToStudioTab('loveNotesTab')"><span class="home-feature-icon">💌</span><span class="home-feature-title">Ahmad ke Paigham</span><span class="home-feature-desc">Bhai ki taraf se pyari baatein, duaein aur surprise messages.</span><span class="home-feature-cta">Paigham parho →</span></button>
+          <button class="home-feature-card feature-dua" onclick="goToStudioTab('duaTab')"><span class="home-feature-icon">🤲</span><span class="home-feature-title">Duaen</span><span class="home-feature-desc">Qurani duaen, unka matlab aur khaas duaein.</span><span class="home-feature-cta">Duaen parho →</span></button>
+          <button class="home-feature-card feature-calendar" onclick="goToStudioTab('calendarTab')"><span class="home-feature-icon">🌙</span><span class="home-feature-title">Islamic + Local Calendar</span><span class="home-feature-desc">December 2026 se December 2027 tak dono tareekhein.</span><span class="home-feature-cta">Calendar kholo →</span></button>
+          <button class="home-feature-card feature-doll" onclick="goToStudioTab('dollTab')"><span class="home-feature-icon">👗</span><span class="home-feature-title">Guriya ka Ghar</span><span class="home-feature-desc">Guriya ko naye kapray, ribbon aur accessories pehnao.</span><span class="home-feature-cta">Guriya sajao →</span></button>
+          <button class="home-feature-card feature-games" onclick="goToStudioTab('gamesTab')"><span class="home-feature-icon">🎮</span><span class="home-feature-title">Choti Games</span><span class="home-feature-desc">Snake, Tic-Tac-Toe aur Ball Bounce — bina internet.</span><span class="home-feature-cta">Game khelo →</span></button>
+          <button class="home-feature-card feature-chat" onclick="goToStudioTab('chatTab')"><span class="home-feature-icon">💬</span><span class="home-feature-title">Baat Cheet</span><span class="home-feature-desc">Koi sawal, padhai ya rozmarra ki baat poochho.</span><span class="home-feature-cta">Baat shuru karo →</span></button>
+          <button class="home-feature-card feature-skills" onclick="goToStudioTab('skillsTab')"><span class="home-feature-icon">🧩</span><span class="home-feature-title">Seekho aur Karo</span><span class="home-feature-desc">English, study, writing, coding aur naye ideas.</span><span class="home-feature-cta">Apna kaam chuno →</span></button>
+          <button class="home-feature-card feature-gallery" onclick="goToStudioTab('galleryTab')"><span class="home-feature-icon">🎀</span><span class="home-feature-title">Yaadein aur Stickers</span><span class="home-feature-desc">Pyari pictures aur funny stickers.</span><span class="home-feature-cta">Yaadein dekho →</span></button>
+          <button class="home-feature-card feature-editor" onclick="goToStudioTab('editorTab')"><span class="home-feature-icon">🎨</span><span class="home-feature-title">Tasveer ka Corner</span><span class="home-feature-desc">Rang, frame, caption aur stickers lagao.</span><span class="home-feature-cta">Tasveer sajao →</span></button>
+          <button class="home-feature-card feature-vault" onclick="goToStudioTab('responsesTab')"><span class="home-feature-icon">📚</span><span class="home-feature-title">Jawabat ki Library</span><span class="home-feature-desc">Mukhtalif topics ke reusable jawab ideas.</span><span class="home-feature-cta">Library kholo →</span></button>
+          <button class="home-feature-card feature-memory" onclick="goToStudioTab('memoriesTab')"><span class="home-feature-icon">📔</span><span class="home-feature-title">Yaadon ka Sandook</span><span class="home-feature-desc">Special baatein aur khushi ke lamhe save karo.</span><span class="home-feature-cta">Yaad save karo →</span></button>
+          <button class="home-feature-card feature-tasbeeh" onclick="goToStudioTab('tasbeehTab')"><span class="home-feature-icon">📿</span><span class="home-feature-title">Tasbeeh Counter</span><span class="home-feature-desc">Roz ke azkar aur digital tasbeeh.</span><span class="home-feature-cta">Tasbeeh shuru karo →</span></button>
+          <button class="home-feature-card feature-mood" onclick="goToStudioTab('moodTab')"><span class="home-feature-icon">🌈</span><span class="home-feature-title">Aaj ka Mood</span><span class="home-feature-desc">Apna mood aur choti si diary entry save karo.</span><span class="home-feature-cta">Mood likho →</span></button>
         </div>
       </div>
     </section>
@@ -151,22 +134,22 @@
             </div>
           </div>
 
-          <div class="model-select-box">
+          <div class="model-select-box technical-option" hidden>
             <label>⚡ Fast Text Model</label>
             <select id="modelSelect" class="styled-select" onchange="saveSelectedModel()">
-              <option value="gemini-3.5-flash-lite" selected>⚡ Gemini 3.5 Flash-Lite (Recommended)</option>
-              <option value="gemini-3.1-flash-lite">🌿 Gemini 3.1 Flash-Lite (Backup)</option>
-              <option value="gemini-3.8-flash">🚀 Gemini 3.8 Flash (Stronger Backup)</option>
+              <option value="gemini-3.5-flash-lite" selected>⚡ AI 3.5 Flash-Lite (Recommended)</option>
+              <option value="gemini-3.1-flash-lite">🌿 AI 3.1 Flash-Lite (Backup)</option>
+              <option value="gemini-3.8-flash">🚀 AI 3.8 Flash (Stronger Backup)</option>
             </select>
           </div>
 
           <div class="model-select-box">
-            <label>🎭 Chat Mood / Vibe</label>
+            <label>🎭 Baat ka andaaz</label>
             <select id="personaMood" class="styled-select">
-              <option value="funny_caring" selected>😂 Funny + Caring Ahmad Bhai (Default)</option>
-              <option value="roast_emmo">😜 Full Comedy Roast ("Tapr Tapr Chup Kr")</option>
-              <option value="emotional_dua">🤲 Heartfelt Duas &amp; Bhai Love</option>
-              <option value="study_helper">📚 Smart Study &amp; English Helper</option>
+              <option value="funny_caring" selected>😂 Funny aur pyara</option>
+              <option value="roast_emmo">😜 Thori si shararat</option>
+              <option value="emotional_dua">🤲 Pyaar aur duaein</option>
+              <option value="study_helper">📚 Padhai mein madad</option>
             </select>
           </div>
 
@@ -187,16 +170,16 @@
               <span class="status-dot"></span>
               <div>
                 <div style="font-family:'Outfit',sans-serif; font-weight:700; font-size:0.96rem;">
-                  General AI Assistant &amp; Creative Studio
+                  Ahmad ka Smart Dost
                 </div>
                 <div style="font-size:0.75rem; color:var(--text-muted);" id="activeModelLabel">
-                  Secure AI backend • checking…
+                  Yahan apni baat likho 💗
                 </div>
               </div>
             </div>
             <div style="display:flex; gap:6px;">
               <button class="btn-glass" style="padding:6px 11px; font-size:0.78rem;" onclick="toggleImageMode()" id="headerImgBtn">
-                🍌 Nano Banana Image Mode: OFF
+                🍌 Tasveer Mode: OFF
               </button>
             </div>
           </div>
@@ -217,7 +200,7 @@
             <img id="attachPreviewImg" alt="Attached" />
             <div style="flex:1; font-size:0.82rem;">
               <strong style="color:var(--accent);">Image Attached!</strong>
-              <div style="color:var(--text-muted);" id="attachHint">Ask a question about this picture or switch on Nano Banana to edit it.</div>
+              <div style="color:var(--text-muted);" id="attachHint">Ask a question about this picture or switch on AI Tasveer to edit it.</div>
             </div>
             <button class="btn-glass" style="padding:5px 10px; font-size:0.78rem;" onclick="clearAttachment()">✖ Remove</button>
           </div>
@@ -227,11 +210,11 @@
             <div class="composer-toolbar">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <label class="mode-pill" style="cursor:pointer;">
-                  📷 Photo Upload
+                  📷 Tasveer Upload
                   <input type="file" id="chatFileInput" accept="image/*" style="display:none;" onchange="handleChatFileUpload(event)" />
                 </label>
                 <button class="mode-pill" id="nanoModePill" onclick="toggleImageMode()">
-                  🍌 Generate / Edit Image (Nano Banana)
+                  🍌 Tasveer Banao / Photo Badlo
                 </button>
                 <button class="mode-pill" onclick="startVoiceInput()" title="Speak in Urdu/English">
                   🎙️ Voice
@@ -253,7 +236,7 @@
     <section id="skillsTab" class="tab-panel">
       <div class="love-hero">
         <span class="pill-tag">Prompt &amp; Workflow Library</span>
-        <h2 style="font-family:'Outfit',sans-serif;font-size:1.5rem;margin:9px 0;">🧩 AI Skills Studio</h2>
+        <h2 style="font-family:'Outfit',sans-serif;font-size:1.5rem;margin:9px 0;">🧩 Seekho aur Karo</h2>
         <p class="section-intro">Ready-made skills for study, writing, coding, translation, planning, creativity and everyday questions. Select a skill to load a high-quality prompt into the chat; the assistant remains general-purpose and can answer anything.</p>
         <input id="skillSearch" class="styled-input" type="search" placeholder="Search skills… (e.g. English, coding, study)" oninput="renderSkillHub()" />
       </div>
@@ -269,7 +252,7 @@
          ========================================================= -->
 <section id="responsesTab" class="tab-panel">
 <style>.response-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}.response-card{padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);display:flex;flex-direction:column;gap:9px}.response-card p,.response-card small{color:var(--text-muted);font-size:.82rem}.response-toolbar{display:grid;grid-template-columns:1fr 240px 180px;gap:10px;margin:12px 0}@media(max-width:760px){.response-toolbar{grid-template-columns:1fr}}</style>
-<div class="love-hero"><span class="pill-tag">5,000 Response Playbooks • 25 Domains • 50 Workflows • 4 Depths</span><h2 style="font-family:Outfit,sans-serif;font-size:1.55rem;margin:9px 0">📚 Response Vault</h2><p class="section-intro">5,000 reusable answer frameworks. Ye factual answer database nahi; AI ko explain, compare, debug, research, study aur writing requests ko behtar structure karne mein guide karte hain.</p><div class="response-stats" id="responseLibraryStatus">Library opening par load hogi…</div></div>
+<div class="love-hero"><span class="pill-tag">5,000 Response Playbooks • 25 Domains • 50 Workflows • 4 Depths</span><h2 style="font-family:Outfit,sans-serif;font-size:1.55rem;margin:9px 0">📚 Jawabat ki Library</h2><p class="section-intro">5,000 reusable answer frameworks. Ye factual answer database nahi; AI ko explain, compare, debug, research, study aur writing requests ko behtar structure karne mein guide karte hain.</p><div class="response-stats" id="responseLibraryStatus">Library opening par load hogi…</div></div>
 <div class="response-toolbar"><input id="responseSearch" class="styled-input" type="search" placeholder="Search response playbooks…" oninput="renderResponseLibrary(true)"/><select id="responseDomain" class="styled-select" onchange="renderResponseLibrary(true)"><option value="">All domains</option></select><select id="responseLevel" class="styled-select" onchange="renderResponseLibrary(true)"><option value="">All depths</option><option>Quick</option><option>Practical</option><option>Detailed</option><option>Expert</option></select></div>
 <div class="small-muted" id="responseResultCount"></div><div class="response-grid" id="responseGrid"></div><button class="btn-glass" id="responseLoadMore" onclick="renderResponseLibrary(false)">Load more ↓</button>
 </section>
@@ -277,10 +260,10 @@
       <div class="gallery-toolbar">
         <div>
           <h2 style="font-family:'Outfit',sans-serif; font-size:1.35rem; font-weight:800;">
-            😂 Emmo &amp; Ahmad Meme &amp; Sticker Vault
+            😂 Emmo &amp; Ahmad Yaadein aur Stickers
           </h2>
           <p style="font-size:0.84rem; color:var(--text-muted);">
-            24 embedded pictures from your original upload — kisi bhi pic ko Edit ya Nano Banana se Remix karein!
+            24 embedded pictures from your original upload — kisi bhi pic ko Edit ya AI Tasveer se Remix karein!
           </p>
         </div>
 
@@ -316,7 +299,7 @@
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
             <button class="btn-luxury" onclick="downloadEditedImage()">⬇️ Download HD Sticker</button>
             <button class="btn-glass" onclick="saveEditedToVault()">💖 Vault Mein Save Karein</button>
-            <button class="btn-glass" onclick="sendCanvasToNanoBanana()">🍌 Nano Banana Se AI Edit Karein</button>
+            <button class="btn-glass" onclick="sendCanvasToNanoBanana()">✨ Tasveer Behtar Banao</button>
           </div>
         </div>
 
@@ -393,36 +376,146 @@
       <div class="duas-grid" id="duasGrid"></div>
     </section>
 
-    <section id="aboutTab" class="tab-panel">
-      <div class="love-hero">
-        <span class="pill-tag">Emmo &amp; Ahmad Studio • Version 2</span>
-        <h2 style="font-family:'Outfit',sans-serif;font-size:1.55rem;margin:9px 0;">A creative space with a proper AI backend ✨</h2>
-        <p class="section-intro">This is a general-purpose AI assistant with optional Ahmad–Imama family context, real image generation/editing, an offline photo editor, a personal gallery and a curated dua library.</p>
-        <div id="aboutApiStatus" class="status-line">Checking backend status…</div>
+    <section id="calendarTab" class="tab-panel">
+      <div class="love-hero calendar-hero">
+        <span class="pill-tag">PAKISTAN • DECEMBER 2026 — DECEMBER 2027</span>
+        <h2>🌙 Islamic aur Local Calendar</h2>
+        <p class="section-intro">Har din ki English tareekh ke saath Hijri tareekh bhi. Apne khaas din aur yaad-dihaniyan save karo.</p>
+        <div class="calendar-today-strip"><div><span>AAJ PAKISTAN MEIN</span><strong id="calendarTodayLocal">Date loading…</strong></div><div><span>HIJRI TAREEKH</span><strong id="calendarTodayHijri">Hijri date…</strong></div></div>
       </div>
-      <div class="info-grid" style="margin-bottom:18px;">
-        <article class="info-card"><h3>💬 General-purpose assistant</h3><p>Ask about science, history, coding, study, writing, ideas, planning and everyday questions. It does not assume every visitor is Imama.</p></article>
-        <article class="info-card"><h3>🍌 Nano Banana studio</h3><p>Create images from prompts or edit uploaded pictures using a real Gemini image model. If Google rejects a request, the actual error is shown.</p></article>
-        <article class="info-card"><h3>🖼️ Embedded image gallery</h3><p>The 24 original embedded pictures from your uploaded file are preserved. Local Canvas filters and sticker editing do not use AI credits.</p></article>
-        <article class="info-card"><h3>🔐 Private API key handling</h3><p>Gemini calls run in Netlify Functions. The browser never receives the API key. Never commit .env files to GitHub.</p></article>
-      </div>
-      <div class="love-hero">
-        <h2 style="font-family:'Outfit',sans-serif;font-size:1.25rem;margin-bottom:12px;">🚀 Netlify deployment checklist</h2>
-        <div class="setup-steps">
-          <div class="setup-step">Upload the complete extracted project folder to GitHub repository <strong>emmo</strong>, keeping all folder names unchanged.</div>
-          <div class="setup-step">In Netlify choose <strong>Add new site → Import an existing project</strong>, connect GitHub and select <strong>ivert083-ship-it/emmo</strong>.</div>
-          <div class="setup-step">In Netlify → <strong>Site configuration → Environment variables</strong>, add <code>GEMINI_API_KEY</code> and paste a newly created, rotated Google AI Studio key. Select Function scope when available.</div>
-          <div class="setup-step">Set production branch to <code>main</code>. This project uses <code>public</code> as the publish folder and <code>netlify/functions</code> as the backend. Build command can remain blank.</div>
-          <div class="setup-step">Deploy the site. After adding or changing the environment variable, trigger a fresh deploy. Test text chat and image generation separately.</div>
+      <div class="calendar-panel">
+        <div class="calendar-toolbar">
+          <button class="btn-glass" type="button" onclick="changeCalendarMonth(-1)">← Pichla</button>
+          <select id="calendarMonthSelect" class="styled-select" aria-label="Mahina chunein" onchange="setCalendarMonth(Number(this.value))"></select>
+          <button class="btn-glass" type="button" onclick="changeCalendarMonth(1)">Agla →</button>
+          <button class="btn-luxury" type="button" onclick="goToCalendarToday()">Aaj</button>
         </div>
+        <div class="calendar-month-heading"><h3 id="calendarMonthTitle">December 2026</h3><span id="calendarHijriRange">Hijri month</span></div>
+        <div class="calendar-weekdays"><span>Itwaar</span><span>Peer</span><span>Mangal</span><span>Budh</span><span>Jumeraat</span><span>Jumma</span><span>Hafta</span></div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+        <div class="calendar-legend"><span><i class="legend-dot today-dot"></i>Aaj</span><span><i class="legend-dot event-dot"></i>Apna saved event</span><span>Upar English date • Neeche Hijri date</span></div>
       </div>
-      <div class="info-card" style="margin-top:16px;">
-        <h3>⚠️ Cost and privacy notes</h3>
-        <p>Gemini free-tier access, rate limits and image quotas depend on your Google project and can change. “Fast / low cost” does not guarantee every image request is free. Check Google AI Studio usage and pricing. Revoke the API keys previously pasted in chat and create new ones before going live.</p>
-        <p class="small-muted">Chat history stays in the current browser session. This release does not include user accounts, cloud chat-history storage or analytics.</p>
+      <div class="calendar-note"><strong>Chand ki tareekh ka note</strong><p>Hijri month starts Pakistan Meteorological Department ke probable lunar calendar par mabni hain. Final tareekh Central Ruet-e-Hilal Committee ke elan ke mutabiq ek din badal sakti hai. Hijri din maghrib ke baad shuru hota hai.</p><p class="calendar-sources"><a href="https://weather.gov.pk/storage/uploads/cdpc/lunar_calendar/pdf/probable%202027.pdf" target="_blank" rel="noopener">PMD 2027 moon calendar</a> · <a href="https://calendar.pk/en/hijri/1448/rajab" target="_blank" rel="noopener">Pakistan Rajab 1448 calendar</a></p></div>
+      <div class="calendar-panel"><h3 class="calendar-section-title">🌟 Ahm Islamic din (andazay ke mutabiq)</h3><div id="calendarOccasions" class="calendar-occasions"></div></div>
+      <div class="calendar-panel">
+        <h3 class="calendar-section-title">📌 Apne khaas din save karo</h3>
+        <form class="calendar-event-form" onsubmit="saveCalendarEvent(event)">
+          <label>Tareekh <input id="calendarEventDate" type="date" min="2026-12-01" max="2027-12-31" required /></label>
+          <label>Event ka naam <input id="calendarEventTitle" type="text" maxlength="70" placeholder="Birthday, exam, family day…" required /></label>
+          <label>Choti si detail <input id="calendarEventNote" type="text" maxlength="180" placeholder="Optional note" /></label>
+          <button class="btn-luxury" type="submit">＋ Save Event</button>
+        </form>
+        <div id="calendarEventsList" class="calendar-events-list"></div>
+        <p class="small-muted">Events isi browser/device par save honge.</p>
       </div>
     </section>
 
+    <section id="dollTab" class="tab-panel">
+      <div class="love-hero doll-hero"><span class="pill-tag">SIRF EMMO KE LIYE 🎀</span><h2>👗 Emmo ki Guriya ka Ghar</h2><p class="section-intro">Apni guriya ko kapray, ribbon aur pyare accessories pehnao. Look isi device par save hoga.</p></div>
+      <div class="doll-layout">
+        <div class="doll-stage-card">
+          <div class="doll-stage" id="dollStage" data-bg="pink">
+            <span class="doll-stage-star star-a">✦</span><span class="doll-stage-star star-b">♡</span>
+            <div class="doll-character"><div id="dollHair" class="doll-hair">🎀</div><div id="dollFace" class="doll-face">👧🏻</div><div id="dollDress" class="doll-dress">👗</div><div id="dollAccessory" class="doll-accessory">🦋</div></div>
+            <div class="doll-stage-name">Emmo ki Guriya</div>
+          </div>
+          <div class="doll-main-actions"><button class="btn-luxury" onclick="saveDollLook()">💗 Look Save Karo</button><button class="btn-glass" onclick="randomDollLook()">🎲 Surprise Look</button><button class="btn-glass" onclick="resetDollLook()">↩ Reset</button></div>
+          <div class="doll-saved-note" id="dollSavedNote">Apni guriya ko sajao! 🎀</div>
+        </div>
+        <div class="doll-wardrobe">
+          <div class="wardrobe-group"><h3>🎀 Hair aur Ribbon</h3><div class="wardrobe-options"><button onclick="chooseDollPart('hair','🎀')">🎀 Bow</button><button onclick="chooseDollPart('hair','👑')">👑 Crown</button><button onclick="chooseDollPart('hair','🌸')">🌸 Flower</button><button onclick="chooseDollPart('hair','💇🏻‍♀️')">💇🏻‍♀️ Hair</button></div></div>
+          <div class="wardrobe-group"><h3>👗 Kapray</h3><div class="wardrobe-options"><button onclick="chooseDollPart('dress','👗')">👗 Frock</button><button onclick="chooseDollPart('dress','🥻')">🥻 Saree</button><button onclick="chooseDollPart('dress','👚')">👚 Top</button><button onclick="chooseDollPart('dress','🧥')">🧥 Coat</button><button onclick="chooseDollPart('dress','🩰')">🩰 Ballet</button></div></div>
+          <div class="wardrobe-group"><h3>🦋 Accessories</h3><div class="wardrobe-options"><button onclick="chooseDollPart('accessory','🦋')">🦋 Butterfly</button><button onclick="chooseDollPart('accessory','💖')">💖 Heart</button><button onclick="chooseDollPart('accessory','🌼')">🌼 Daisy</button><button onclick="chooseDollPart('accessory','✨')">✨ Sparkle</button><button onclick="chooseDollPart('accessory','🧸')">🧸 Teddy</button></div></div>
+          <div class="wardrobe-group"><h3>🌈 Background</h3><div class="wardrobe-options"><button onclick="chooseDollPart('background','pink')">🎀 Pink</button><button onclick="chooseDollPart('background','lavender')">💜 Lavender</button><button onclick="chooseDollPart('background','mint')">🌿 Mint</button><button onclick="chooseDollPart('background','gold')">👑 Gold</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gamesTab" class="tab-panel">
+      <div class="love-hero"><span class="pill-tag">BINA INTERNET KE • LOCAL GAMES</span><h2>🎮 Choti Choti Games</h2><p class="section-intro">Jab dil kare game khelo. Koi account, download ya online connection nahi chahiye.</p></div>
+      <div class="games-grid">
+        <article class="game-card">
+          <div class="game-card-heading"><div><span>01 • CLASSIC</span><h3>🐍 Snake</h3></div><strong id="snakeScore">Score: 0</strong></div>
+          <canvas id="snakeCanvas" width="320" height="320" aria-label="Snake game"></canvas>
+          <div id="snakeStatus" class="game-status">Start dabao aur dots khao!</div>
+          <div class="game-actions"><button class="btn-luxury" onclick="startSnake()">Start / Resume</button><button class="btn-glass" onclick="resetSnake()">Restart</button></div>
+          <div class="game-pad"><button onclick="snakeTurn('up')">↑</button><button onclick="snakeTurn('left')">←</button><button onclick="snakeTurn('down')">↓</button><button onclick="snakeTurn('right')">→</button></div>
+          <small>Mobile par arrows ya screen swipe use karo.</small>
+        </article>
+        <article class="game-card">
+          <div class="game-card-heading"><div><span>02 • SOCH SAMAJH</span><h3>⭕ Tic-Tac-Toe</h3></div><strong id="tttScore">Tum X ho</strong></div>
+          <div class="ttt-board" id="tttBoard">
+            <button data-cell="0" aria-label="Cell 1"></button><button data-cell="1" aria-label="Cell 2"></button><button data-cell="2" aria-label="Cell 3"></button>
+            <button data-cell="3" aria-label="Cell 4"></button><button data-cell="4" aria-label="Cell 5"></button><button data-cell="5" aria-label="Cell 6"></button>
+            <button data-cell="6" aria-label="Cell 7"></button><button data-cell="7" aria-label="Cell 8"></button><button data-cell="8" aria-label="Cell 9"></button>
+          </div>
+          <div id="tttStatus" class="game-status">Apni bari — pehla nishan lagao!</div>
+          <div class="game-actions"><button class="btn-luxury" onclick="resetTicTacToe()">Nayi Game</button></div>
+          <small>Computer ke khilaf khelo — woh bhi apni chal chalega.</small>
+        </article>
+        <article class="game-card">
+          <div class="game-card-heading"><div><span>03 • QUICK HANDS</span><h3>🏀 Ball Bounce</h3></div><strong id="ballScore">Score: 0</strong></div>
+          <canvas id="ballCanvas" width="320" height="300" aria-label="Ball bounce game"></canvas>
+          <div id="ballStatus" class="game-status">Ball ko paddle se wapas uchhalo!</div>
+          <div class="game-actions"><button class="btn-luxury" onclick="startBallGame()">Start / Resume</button><button class="btn-glass" onclick="resetBallGame()">Restart</button></div>
+          <div class="ball-controls"><button onpointerdown="moveBallPaddle(-1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()">← Left</button><button onpointerdown="moveBallPaddle(1)" onpointerup="stopBallPaddle()" onpointerleave="stopBallPaddle()">Right →</button></div>
+          <small>Mouse ya finger se paddle ko left/right le jao.</small>
+        </article>
+      </div>
+    </section>
+
+    <section id="tasbeehTab" class="tab-panel">
+      <div class="love-hero"><span class="pill-tag">CHOTI SI YAAD-DIHANI 🤲</span><h2>📿 Digital Tasbeeh</h2><p class="section-intro">Aaram se zikr karo. Count tumhare browser mein save rahega.</p></div>
+      <div class="tasbeeh-card">
+        <label for="tasbeehPhrase">Zikr chunein</label>
+        <select id="tasbeehPhrase" class="styled-select" onchange="selectTasbeehPhrase()"><option>SubhanAllah</option><option>Alhamdulillah</option><option>Allahu Akbar</option><option>Astaghfirullah</option><option>La ilaha illallah</option></select>
+        <div class="tasbeeh-count" id="tasbeehCount">0</div>
+        <div class="tasbeeh-target" id="tasbeehTarget">33 mein se 0</div>
+        <div class="tasbeeh-actions"><button class="btn-luxury" onclick="incrementTasbeeh()">Tasbeeh +1</button><button class="btn-glass" onclick="resetTasbeeh()">Reset</button><button class="btn-glass" onclick="setTasbeehTarget(100)">100 ka target</button></div>
+      </div>
+    </section>
+
+    <section id="loveNotesTab" class="tab-panel">
+      <div class="love-hero"><span class="pill-tag">AHMAD BHAI ❤️ EMMO</span><h2>💌 Ahmad ke Dil se</h2><p class="section-intro">Kabhi pyari si baat, kabhi shararat, aur hamesha dil se nikli dua.</p></div>
+      <div class="love-note-card"><div class="love-note-flower">♡</div><span>AAJ KA PAIGHAM</span><blockquote id="dailyLoveMessage">Emmo, tum hamesha khush raho. Ahmad ki dua tumhare saath hai. ❤️</blockquote><div class="love-note-signature">— Ahmad Bhai</div><div class="love-note-actions"><button class="btn-luxury" onclick="nextLoveMessage()">Agla paigham 💗</button><button class="btn-glass" onclick="copyLoveMessage()">📋 Copy karo</button></div></div>
+      <div class="love-notes-list"><h3>Choti choti dil ki baatein</h3><div class="info-grid"><article class="info-card"><h3>🤲 Hamesha ki dua</h3><p>Allah tumhein sehat, sukoon, izzat, kamyabi aur har qadam par apni hifazat ata farmaye.</p></article><article class="info-card"><h3>🌷 Tumhari muskurahat</h3><p>Tumhari muskurahat ghar ki ronak hai. Hamesha hansti muskurati raho.</p></article><article class="info-card"><h3>😂 Thori si shararat</h3><p>Chahe roz thori si nok-jhok ho, bhai ka pyaar kabhi kam nahi hota.</p></article><article class="info-card"><h3>🌟 Tumhari kamyabi</h3><p>Apne khwab poore karna, mehnat karna aur khud par yaqeen rakhna.</p></article></div></div>
+    </section>
+
+    <section id="memoriesTab" class="tab-panel">
+      <div class="love-hero"><span class="pill-tag">TUMHARI APNI YAADEN 📔</span><h2>Yaadon ka Sandook</h2><p class="section-intro">Koi pyari baat, funny moment, birthday ya special din likho — yahan save ho jayega.</p></div>
+      <div class="memory-compose"><label>Yaad ka title <input id="memoryTitle" class="styled-input" type="text" maxlength="70" placeholder="Aaj ki pyari si yaad…" /></label><label>Is yaad ke baare mein <textarea id="memoryText" class="styled-textarea" rows="4" maxlength="600" placeholder="Yahan apni baat likho…"></textarea></label><button class="btn-luxury" onclick="saveMemory()">📔 Yaad Save Karo</button></div>
+      <div class="memory-heading"><h3>💗 Hamari yaadein</h3><span class="small-muted">Sirf isi browser mein save hongi</span></div><div id="memoryList" class="memory-list"></div>
+    </section>
+
+    <section id="moodTab" class="tab-panel">
+      <div class="love-hero"><span class="pill-tag">APNE DIL KI SUNO 🌈</span><h2>Aaj tum kaisa mehsoos kar rahi ho?</h2><p class="section-intro">Apna mood chuno aur chaaho to choti si baat likh kar save kar lo.</p></div>
+      <div class="mood-card">
+        <div class="mood-options">
+          <button onclick="chooseMood('😊 Khush')">😊<span>Khush</span></button><button onclick="chooseMood('🥰 Pyari si feeling')">🥰<span>Pyari si feeling</span></button><button onclick="chooseMood('😴 Thaki hui')">😴<span>Thaki hui</span></button><button onclick="chooseMood('😟 Pareshan')">😟<span>Pareshan</span></button><button onclick="chooseMood('😡 Gussa')">😡<span>Gussa</span></button><button onclick="chooseMood('😌 Sukoon')">😌<span>Sukoon</span></button>
+        </div>
+        <div id="selectedMood" class="selected-mood">Abhi mood select nahi kiya.</div>
+        <textarea id="moodNote" class="styled-textarea" rows="4" maxlength="500" placeholder="Aaj dil mein kya chal raha hai? (optional)"></textarea>
+        <button class="btn-luxury" onclick="saveMood()">Aaj ka mood save karo 💗</button>
+        <div id="moodHistory" class="memory-list"></div>
+      </div>
+    </section>
+
+    <section id="aboutTab" class="tab-panel">
+      <div class="love-hero">
+        <span class="pill-tag">ASANI SE ISTEMAAL KAREIN</span>
+        <h2>Yeh jagah tumhare liye hai 💗</h2>
+        <p class="section-intro">Side menu se apna pasandeeda hissa kholo. Duayein parho, calendar dekho, guriya sajao, games khelo ya apni baat likho.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card"><h3>💬 Baat Cheet</h3><p>Jo bhi poochhna ho apni zubaan mein likho. Jawab Roman Urdu ya English mein le sakti ho.</p></article>
+        <article class="info-card"><h3>🧩 Seekho aur Karo</h3><p>Kisi skill par tap karo. Woh apna kaam khud shuru kar degi; alag se prompt copy karne ki zaroorat nahi.</p></article>
+        <article class="info-card"><h3>📔 Tumhari Yaadein</h3><p>Calendar ke events, guriya ke looks aur diary entries isi device par save hoti hain.</p></article>
+        <article class="info-card"><h3>🌐 Internet ke baghair</h3><p>Guriya, games, tasbeeh aur saved yaadein local chalti hain. Baat Cheet aur online tasveer banane ke liye internet chahiye.</p></article>
+      </div>
+    </section>
+
+      </main>
+    </div>
   </div>
 
   <!-- =========================================================
@@ -437,7 +530,7 @@
 
       <div style="display:flex; flex-direction:column; gap:13px;">
         <div>
-          <label style="font-size:0.8rem;font-weight:700;color:var(--accent);display:block;margin-bottom:5px;">🔐 Secure Gemini Connection</label>
+          <label style="font-size:0.8rem;font-weight:700;color:var(--accent);display:block;margin-bottom:5px;">🔐 Secure AI Connection</label>
           <div class="status-line" id="apiStatus">Checking secure server connection…</div>
           <p class="small-muted" style="margin-top:6px;">API keys are never entered or stored in this browser. Add GEMINI_API_KEY in Netlify → Site configuration → Environment variables, then redeploy.</p>
         </div>
@@ -445,11 +538,11 @@
         <div class="model-select-box">
           <label>🍌 Image Generation Model</label>
           <select id="imageModelSelect" class="styled-select" onchange="saveSelectedImageModel()">
-            <option value="gemini-3.1-flash-lite-image" selected>⚡ Nano Banana 2 Lite — fastest / lowest cost</option>
-            <option value="gemini-3.1-flash-image">✨ Nano Banana 2 — balanced quality</option>
-            <option value="gemini-nano-banana-3">👑 Nano Banana 3 — advanced edits</option>
+            <option value="gemini-3.1-flash-lite-image" selected>⚡ AI Tasveer 2 Lite — fastest / lowest cost</option>
+            <option value="gemini-3.1-flash-image">✨ AI Tasveer 2 — balanced quality</option>
+            <option value="gemini-nano-banana-3">👑 AI Tasveer 3 — advanced edits</option>
           </select>
-          <p class="small-muted" style="margin-top:5px;">Image requests may have no free-tier quota on some Google AI Studio projects. The app will show the actual provider error instead of fabricating an image.</p>
+          <p class="small-muted" style="margin-top:5px;">Image requests may have no free-tier quota on some Google Emmo ki Duniya projects. The app will show the actual provider error instead of fabricating an image.</p>
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
           <button class="btn-glass" onclick="refreshApiStatus()">Test Connection</button>
@@ -488,8 +581,8 @@
       <h3 id="lightboxTitle" style="font-family:'Outfit',sans-serif; font-size:1.1rem; margin-bottom:4px;"></h3>
       <p id="lightboxCaption" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;"></p>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn-luxury" id="lightboxEditBtn">🎨 Sticker Studio Mein Edit</button>
-        <button class="btn-glass" id="lightboxRemixBtn">🍌 Nano Banana Remix</button>
+        <button class="btn-luxury" id="lightboxEditBtn">🎨 Tasveer ke Corner mein Edit</button>
+        <button class="btn-glass" id="lightboxRemixBtn">✨ AI se Photo Badlo</button>
         <button class="btn-glass" onclick="closeModal('lightboxModal')">Close</button>
       </div>
     </div>
@@ -501,6 +594,9 @@
   <script src="/assets/gallery-data.js" defer></script>
   <script src="/assets/skills.js" defer></script>
   <script src="/assets/response-library.js" defer></script>
+  <script src="/assets/love-world.js" defer></script>
+  <script src="/assets/mini-games.js" defer></script>
   <script src="/assets/app.js" defer></script>
+<style>#settingsModal{display:none!important}.technical-option{display:none!important}</style>
 </body>
 </html>
