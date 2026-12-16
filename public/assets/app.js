@@ -309,13 +309,13 @@
       state.model = document.getElementById("modelSelect").value;
       localStorage.setItem("emmo_model", state.model);
       updateModelLabel();
-      showToast(`Text model: ${state.model} ⚡`);
+      showToast('Settings save ho gayi.');
     }
 
     function saveSelectedImageModel() {
       state.imageModel = document.getElementById("imageModelSelect").value;
       localStorage.setItem("emmo_image_model", state.imageModel);
-      showToast(`Image model: ${state.imageModel} 🍌`);
+      showToast('Tasveer ki settings save ho gayi.');
     }
 
     function updateModelLabel() {
@@ -393,10 +393,10 @@
        ========================================================= */
     function addWelcomeMessage() {
       const welcomeHtml = `
-        <strong>Assalam-o-Alaikum! Emmo ki pyari duniya mein khush aamdeed ✨</strong><br><br>
-        Main ek <strong>general-purpose AI assistant</strong> hoon. Aap mujh se science, history, studies, English, coding, writing, planning, everyday questions aur creative ideas ke baare mein kuch bhi pooch sakte hain.<br><br>
-        🍌 <strong>Nano Banana</strong> se image generate ya uploaded photo edit karein. 🎨 Local Photo Studio mein filters aur stickers use karein. 🤲 Dua Library mein Qur’anic duas references ke sath dekhein.<br><br>
-        <em>Roman Urdu + English mein baat karein — ya jis language mein comfortable hon. Aaj kya explore karein?</em>
+        <strong>Assalam-o-Alaikum, Emmo! 💗</strong><br><br>
+        Yeh tumhari apni pyari si jagah hai. Jo baat poochhni ho likho — padhai, English, ideas, writing ya rozmarra ki madad, sab ke liye main yahan hoon.<br><br>
+        🎨 Tasveer ko naya andaaz do, 🎀 stickers banao, 🤲 duaein parho aur apni choti choti yaadein sambhalo.<br><br>
+        <em>Chalo, aaj kya karna hai?</em>
       `;
       appendMessage("ai", welcomeHtml, GALLERY_DATA[5]?.src || null, "Welcome ✨");
     }
@@ -423,7 +423,7 @@
         showToast("Tasveer Mode ON 🎨");
       } else {
         pill.classList.remove("img-active");
-        pill.textContent = "🍌 Generate / Edit Image (Nano Banana)";
+        pill.textContent = "🍌 Tasveer Banao / Photo Badlo";
         headerBtn.classList.remove("active");
         headerBtn.textContent = "🍌 Tasveer Mode: OFF";
         input.placeholder = "Emmo ya Ahmad bhai kuch bhi likhein... (Roman Urdu / English ya image prompt)";
@@ -616,12 +616,12 @@
         }
       } catch (err) {
         removeTyping();
-        appendMessage(
-          "ai",
-          `<strong>Request complete nahi hui. 😕</strong><br>
-          <code>${formatMarkdown(err.message || "Unknown error")}</code><br><br>
-          Netlify par <strong>GEMINI_API_KEY</strong> environment variable check karein. Quota/rate-limit error ho to Google AI Studio usage limits check karein. API key browser ya chat mein paste na karein.`
-        );
+        const message = /quota|rate.?limit|429|resource.?exhausted/i.test(String(err && err.message || ""))
+          ? "Aaj ka istemaal thora zyada ho gaya lagta hai. Kuch dair baad dobara koshish karo. 💗"
+          : (wantsImage
+            ? "Abhi tasveer tayyar nahi ho saki. Internet check karke dobara koshish karo. 🎨"
+            : "Abhi jawab nahi aa saka. Internet check karke thori dair baad dobara koshish karo. 💗");
+        appendMessage("ai", message);
       }
     }
 
@@ -681,13 +681,13 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         image: attachment ? { mimeType: attachment.mimeType, base64: attachment.base64 } : null
       };
       const result = await postStudioApi("/api/chat", payload);
-      if (!result.text) throw new Error("Gemini returned an empty response. Please try again.");
+      if (!result.text) throw new Error("Abhi jawab tayyar nahi ho saka. Dobara koshish karo.");
       state.chatHistory.push({ role: "user", text: userText || "Please inspect the attached image." });
       state.chatHistory.push({ role: "model", text: result.text });
       if (state.chatHistory.length > 20) state.chatHistory = state.chatHistory.slice(-20);
       removeTyping();
       const activeLabel = document.getElementById("activeModelLabel");
-      if (activeLabel) activeLabel.textContent = `Replied with ${result.modelUsed} • secure server ✅`;
+      if (activeLabel) activeLabel.textContent = 'Jawab mil gaya 💗';
       appendMessage("ai", formatMarkdown(result.text));
     }
 
@@ -698,12 +698,12 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         image: attachment ? { mimeType: attachment.mimeType, base64: attachment.base64 } : null
       });
       if (!result.image || !result.image.data) {
-        throw new Error("Gemini did not return an image. No substitute/fake image was shown.");
+        throw new Error("Abhi tasveer nahi ban saki. Photo ya likha hua prompt check karke dobara koshish karo.");
       }
       const imageUrl = `data:${result.image.mimeType || "image/png"};base64,${result.image.data}`;
       removeTyping();
       const activeLabel = document.getElementById("activeModelLabel");
-      if (activeLabel) activeLabel.textContent = `Image created with ${result.modelUsed} • secure server ✅`;
+      if (activeLabel) activeLabel.textContent = 'Tasveer tayyar hai 🎀';
       appendMessage(
         "ai",
         formatMarkdown(result.text || "Tumhari tasveer tayyar hai! ✨"),
@@ -718,7 +718,7 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
     function startVoiceInput() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
-        showToast("Voice input is not supported in this browser 😅");
+        showToast("Is browser mein awaaz se likhne ka option available nahi 😅");
         return;
       }
       const rec = new SpeechRecognition();
