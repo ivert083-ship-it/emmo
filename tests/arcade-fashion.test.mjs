@@ -60,7 +60,7 @@ test("free Mint CC0 girl models are available through a touch-enabled GLB viewer
   assert.ok(models.includes("cdn.mint.gg/owned-artifacts/68376ea22b9880b52afd7a991cc0af3f35b7007103191b0fa9f9814c8a7228a4"));
   assert.ok(models.includes("cdn.mint.gg/owned-artifacts/c0e5e79b79bcb5195b1208714b651f77d74533fd27b554b35d79d1ec17f17b50"));
   assert.ok(html.includes("camera-controls"));
-  assert.ok(html.includes("Load Pink Guriya"));
+  assert.ok(html.includes("Load Animated Guriya"));
   assert.ok(app.includes('tabId === "dollTab"'),"Opening Guriya tab should trigger model loading");
   assert.ok(css.includes(".doll-model-column>.doll-stage-card:not(.doll-original-model-card){order:1}"),"Wearable doll must appear before external 3D preview");
   assert.ok(html.includes('touch-action="pan-y"'));
