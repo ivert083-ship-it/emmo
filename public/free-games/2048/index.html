@@ -28,7 +28,7 @@
 
     <div class="above-game">
       <p class="game-intro">Join the numbers and get to the <strong>2048 tile!</strong></p>
-      <a class="restart-button">New Game</a>
+      <div class="restart-actions"><a class="restart-button">New Game</a><button class="game-fullscreen" type="button" onclick="EMMO_GAMEPLAY.toggle(document.querySelector(&quot;.container&quot;),true)">⛶ Fullscreen</button></div>
     </div>
 
     <div class="game-container">
@@ -85,6 +85,7 @@
     </p>
   </div>
 
+  <script src="../../assets/gameplay-mobile.js"></script>
   <script src="js/bind_polyfill.js"></script>
   <script src="js/classlist_polyfill.js"></script>
   <script src="js/animframe_polyfill.js"></script>
