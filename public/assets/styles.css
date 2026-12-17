@@ -1554,3 +1554,42 @@ body.hd-arcade-playing{overflow:hidden}
 .story-chapter p{font-size:clamp(1rem,1.55vw,1.13rem);line-height:2.05;margin:0 0 1.35em;text-wrap:pretty}
 .story-chapter:last-child{border-bottom:0}
 .story-result small{font-weight:600}
+
+/* Guriya 3D animation studio: mobile-first motion and camera controls */
+.doll-3d-camera-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0}
+.doll-3d-camera-bar button{min-width:0;min-height:42px;padding:7px 4px;font-size:.72rem;touch-action:manipulation}
+#doll3DAnimationPanel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(130px,.8fr);gap:10px;align-items:end;padding:12px;border:1px solid var(--border);border-radius:15px;background:var(--surface-elevated)}
+#doll3DAnimationPanel[hidden],#doll3DNoClips[hidden]{display:none!important}
+.doll-3d-speed,.doll-3d-timeline{display:grid;gap:5px;min-width:0;font-size:.78rem;color:var(--text-muted)}
+.doll-3d-speed strong{color:var(--accent)}
+.doll-3d-speed input,.doll-3d-timeline input{width:100%;accent-color:var(--accent);min-height:30px}
+.doll-3d-loop{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--text-main);min-height:42px}
+.doll-3d-loop input{width:20px;height:20px;accent-color:var(--accent)}
+.doll-3d-timeline{grid-column:1/-1}
+.doll-3d-timeline small{font-variant-numeric:tabular-nums}
+.doll-rigging-resource{margin-top:12px;padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--surface-elevated);font-size:.82rem;line-height:1.55}
+.doll-rigging-resource p{margin:5px 0}
+.doll-rigging-resource a{font-weight:800;color:var(--accent)}
+.doll-stage-fullscreen{position:fixed!important;inset:0!important;z-index:99999!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;border-radius:0!important;overflow:auto!important;background:var(--bg-base)!important}
+.doll-stage-fullscreen model-viewer{height:65dvh!important;min-height:0!important}
+.doll-original-model-card model-viewer{height:clamp(390px,58svh,720px)!important;min-height:390px;touch-action:pan-y;overscroll-behavior:contain}
+.doll-model-choice,.doll-3d-camera-bar button,.doll-model-load-actions button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:700px){
+ .doll-original-model-card{padding:10px;border-radius:16px}
+ .doll-original-model-card model-viewer{height:56svh!important;min-height:360px;max-height:620px}
+ .doll-3d-camera-bar{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .doll-3d-camera-bar button{min-height:46px;font-size:.76rem}
+ #doll3DAnimationPanel{grid-template-columns:1fr;gap:9px}
+ .doll-3d-timeline{grid-column:auto}
+ .doll-model-choices{grid-template-columns:1fr 1fr}
+ .doll-model-choice{min-height:58px;text-align:center}
+ .doll-stage-fullscreen model-viewer{height:70dvh!important}
+}
+@media(max-width:380px){
+ .doll-model-choices{grid-template-columns:1fr}
+ .doll-3d-camera-bar{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .doll-original-model-card model-viewer{min-height:330px}
+}
+@media(prefers-reduced-motion:reduce){
+ .doll-original-model-card model-viewer{animation:none!important}
+}
