@@ -82,6 +82,8 @@
     if (!TARGETS[name]) return;
     const angle = Math.max(-65, Math.min(85, Number(value) || 0));
     angles[name] = angle;
+    const stage = $("dollStage");
+    if (stage) stage.classList.remove("pose-walk","pose-twirl","pose-pose","pose-dance","pose-wave","pose-arms-up");
     TARGETS[name].forEach(id => {
       const node = $(id);
       if (node) { node.style.transformBox = "view-box"; node.style.transformOrigin = ORIGINS[name]; node.style.transform = "rotate(" + angle + "deg)"; }
@@ -91,7 +93,10 @@
   }
   window.setDollLimbAngle = setAngle;
   window.resetDollLimbAngles = () => {
-    Object.keys(TARGETS).forEach(name => setAngle(name, 0));
+    Object.keys(TARGETS).forEach(name => {
+      angles[name] = 0;
+      TARGETS[name].forEach(id => $(id)?.style.removeProperty("transform"));
+    });
     document.querySelectorAll(".doll-limb-controls input").forEach(input => input.value = "0");
     const status = $("dollMotionStatus");
     if (status) status.textContent = "All limbs reset to the standing pose.";
