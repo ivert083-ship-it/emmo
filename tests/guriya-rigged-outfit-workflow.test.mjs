@@ -34,5 +34,5 @@ test("3D outfit styles stay modest and expose animation-aware fitting status", a
  for (const style of ["shalwar","peshwas","gharara","abaya","kurti","winter"]) assert.ok(js.includes(style));
  assert.match(js,/opaque basewear enabled/);
  assert.match(js,/weighted 3D garment parts/);
- assert.match(js,/missing limb mappings/);
+ assert.match(js,/some limb mappings missing/);
 });
