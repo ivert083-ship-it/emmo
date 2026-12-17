@@ -10,7 +10,11 @@ test("Guriya wardrobe builds over ten thousand mix-and-match looks", async () =>
  assert.match(source,/OUTFITS\.push\(\.\.\.EXTRA_OUTFITS,\.\.\.BASE_LAYER_OUTFITS,\.\.\.INNERWEAR_OUTFITS\)/);
  assert.match(source,/category:"Base Layers"/);
  assert.match(source,/Lahore Organza Peshwas/);
- assert.match(source,/Deep Sapphire/);\n assert.match(source,/const INNERWEAR_STYLES = \[/);\n assert.match(source,/const INNERWEAR_PALETTE = \[/);\n assert.match(source,/category:"Innerwear"/);\n assert.match(source,/Opaque, non-sheer adult fashion basewear/);
+ assert.match(source,/Deep Sapphire/);
+ assert.match(source,/const INNERWEAR_STYLES = \[/);
+ assert.match(source,/const INNERWEAR_PALETTE = \[/);
+ assert.match(source,/category:"Innerwear"/);
+ assert.match(source,/Opaque, non-sheer adult fashion basewear/);
 });
 test("modest basewear preview is full coverage and reversible", async () => {
  const [source,html,css]=await Promise.all([read("../public/assets/fashion-doll.js"),read("../public/index.html"),read("../public/assets/styles.css")]);
