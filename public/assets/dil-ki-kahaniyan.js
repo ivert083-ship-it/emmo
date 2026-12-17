@@ -42,8 +42,13 @@
       .dil-story-number{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#d99b68,#a94f69);font-weight:900;color:#25182b}.dil-story-card-copy{display:grid;gap:4px;min-width:0}.dil-story-card-copy small{font-size:.67rem;color:#e8bc86}.dil-story-card-copy strong{font-size:.88rem;line-height:1.35}.dil-story-card-copy em{font-style:normal;color:#d5c7d4;font-size:.72rem}.dil-story-card-copy em b{color:#f2c58d}
       .dil-story-reader{margin-top:18px;padding:clamp(15px,3vw,28px);border-radius:18px;background:#fff;color:#302638;box-shadow:0 12px 36px #0002;scroll-margin-top:18px}.dil-reader-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid #eee5eb;padding-bottom:14px}.dil-reader-top span{font-size:.75rem;color:#a45e75;font-weight:800}.dil-reader-top h3{font-family:Georgia,serif;font-size:clamp(1.25rem,3vw,1.8rem);margin:5px 0}.dil-reader-actions,.dil-reader-bottom{display:flex;gap:8px;flex-wrap:wrap}.dil-reader-actions button,.dil-reader-bottom button{border:1px solid #e7dbe3;border-radius:10px;background:#fff;padding:9px 12px;color:#493747;cursor:pointer;font:inherit;font-size:.82rem}
       .dil-reader-content{max-width:850px;margin:18px auto;font-family:Georgia,serif;font-size:1.04rem;line-height:1.95}.dil-reader-content section{margin:0 0 18px}.dil-reader-content h4{font-family:inherit;color:#a45e75;font-size:1.05rem;margin:0 0 7px}.dil-reader-content p{margin:0;white-space:pre-wrap}.dil-reader-bottom{justify-content:space-between;align-items:center;border-top:1px solid #eee5eb;padding-top:14px}.dil-reader-bottom span{font-size:.8rem;color:#796c77}.dil-book-note,.dil-empty{color:#d9cbd8;font-size:.8rem;margin:14px 2px 0}
+      .dil-extra-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0;padding:14px;border:1px solid rgba(225,177,112,.2);border-radius:18px;background:#ffffff09}
+      .dil-extra-book{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid #ffffff24;border-radius:14px;background:#ffffff0b;color:inherit;text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+      .dil-extra-book:hover{transform:translateY(-2px);border-color:#e8bc86}
+      .dil-extra-icon{flex:0 0 42px;height:46px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#d99b68,#a94f69);font-size:1.45rem}
+      .dil-extra-book span:nth-child(2){display:grid;gap:4px;min-width:0}.dil-extra-book b{font-size:.88rem;line-height:1.35}.dil-extra-book small{font-size:.72rem;color:#e8bc86}.dil-extra-arrow{margin-left:auto;color:#e8bc86;font-size:1.2rem}
       @media(max-width:760px){.dil-book-hero{grid-template-columns:100px 1fr;gap:14px}.dil-book-cover{min-height:145px;padding:11px 7px}.dil-book-cover b{font-size:1rem}.dil-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dil-reader-top{flex-direction:column}.dil-reader-content{font-size:1rem;line-height:1.85}}
-      @media(max-width:480px){.dil-book-hero{grid-template-columns:1fr}.dil-book-cover{width:118px;min-height:150px}.dil-book-tools{align-items:stretch;flex-direction:column}.dil-story-grid{grid-template-columns:1fr}.dil-story-card{padding:12px}.dil-reader-actions button{padding:8px 10px}}
+      @media(max-width:480px){.dil-extra-books{grid-template-columns:1fr}.dil-book-hero{grid-template-columns:1fr}.dil-book-cover{width:118px;min-height:150px}.dil-book-tools{align-items:stretch;flex-direction:column}.dil-story-grid{grid-template-columns:1fr}.dil-story-card{padding:12px}.dil-reader-actions button{padding:8px 10px}}
     `;
     document.head.appendChild(style);
     const section = document.createElement("section");
@@ -57,6 +62,14 @@
           <p>15 mukammal emotional kahaniyan — family, mohabbat, dosti, qurbani aur zindagi ke yaadgar lamhe. Har kahani ko alag se khol kar parhein.</p>
           <div class="dil-book-pills"><span>15 Stories</span><span>39-page source</span><span>Mobile friendly</span></div>
         </div>
+      </div>
+      <div class="dil-extra-books" aria-label="Mazeed kitaabein">
+        <a class="dil-extra-book" href="/Dil-Ki-Kahaniyan-Jild-2.pdf" target="_blank" rel="noopener" download>
+          <span class="dil-extra-icon" aria-hidden="true">📕</span><span><b>Dil Ki Kahaniyan — Jild 2</b><small>PDF kitaab · Open / Download</small></span><span class="dil-extra-arrow">↗</span>
+        </a>
+        <a class="dil-extra-book" href="/Dil-Ki-Kahaniyan-Kitaab-Poori.pdf" target="_blank" rel="noopener" download>
+          <span class="dil-extra-icon" aria-hidden="true">📚</span><span><b>Dil Ki Kahaniyan — Poori Kitaab</b><small>Complete book PDF · Open / Download</small></span><span class="dil-extra-arrow">↗</span>
+        </a>
       </div>
       <div class="dil-book-tools"><label for="dilStorySearch">Kahani dhoondein</label><input id="dilStorySearch" type="search" placeholder="Naam ya topic likhein…"></div>
       <div class="dil-story-grid" id="dilStoryGrid"></div>
