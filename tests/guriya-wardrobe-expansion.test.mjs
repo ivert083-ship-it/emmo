@@ -17,5 +17,5 @@ test("modest basewear preview is full coverage and reversible", async () => {
  assert.match(source,/dollBasewearGroup/);assert.match(source,/dollBasewearLegs/);assert.match(source,/dollBasewearSleeveL/);
  assert.match(source,/window\.toggleDollBasewear/);assert.match(source,/Back to selected suit/);
  assert.match(html,/10,200\+ mix-and-match looks/);assert.match(html,/59 CC0 shirts, pants &amp; dresses/);
- assert.match(html,/custom Pakistani 3D suit fitting abhi pending hai/);assert.match(css,/doll-innerwear-studio/);
+ assert.match(html,/Custom Pakistani 3D suit fitting abhi pending hai/i);assert.match(css,/doll-innerwear-studio/);
 });
