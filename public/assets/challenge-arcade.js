@@ -86,7 +86,7 @@
   document.head.append(style);
 
   function renderStats() {
-    const best = Object.values(data.records || {}).reduce((sum, row) => sum + (Number(row?.best) || 0), 0);
+    const best = Object.keys(data.records || {}).length;
     $("caPlayed").textContent = String(data.played || 0);
     $("caBest").textContent = String(best);
     $("caDailyStatus").textContent = data.daily?.[dayKey()] === dailyId() ? "Aaj ka challenge complete! 🎉" : "Aaj ka mission: " + GAMES.find(g => g.id === dailyId()).name;
@@ -157,7 +157,7 @@
       let sequence = [], step = 0, showing = false, best = 0;
       const flash = i => { cells[i].classList.add("lit"); later(() => cells[i].classList.remove("lit"), 260); };
       const playSequence = () => { showing = true; step = 0; feedback.textContent = "Pattern dekho…"; sequence.forEach((v, i) => later(() => { flash(v); if (i === sequence.length - 1) later(() => { showing = false; feedback.textContent = "Ab wahi pattern repeat karo."; }, 360); }, i * 520 + 250)); };
-      const start = () => { sequence = []; best = 0; level.textContent = "Level 0"; sequence.push(Math.floor(Math.random() * 9)); playSequence(); };
+      const start = () => { stopTimers(); sequence = []; best = 0; level.textContent = "Level 0"; sequence.push(Math.floor(Math.random() * 9)); playSequence(); };
       cells.forEach((cell, i) => cell.addEventListener("click", () => { if (showing || !sequence.length) return; flash(i); if (sequence[step] !== i) { const reached = Math.max(0, sequence.length - 1); feedback.textContent = "Game over · Level " + reached; finish(id, reached); sequence = []; button("Try again", start, true); return; } step++; if (step === sequence.length) { best = sequence.length; level.textContent = "Level " + best; sequence.push(Math.floor(Math.random() * 9)); playSequence(); } }));
       button("Start pattern", start);
     }
@@ -166,7 +166,7 @@
   function init() {
     const host = $("gamesTab"); if (!host || $("challengeArcade")) return;
     const section = el("section", { id: "challengeArcade", "aria-labelledby": "caTitle" });
-    section.innerHTML = '<div class="ca-head"><div><span class="pill-tag">EMMO • DAILY BRAIN CLUB</span><h2 id="caTitle">🧩 Brain & Reflex Challenge</h2><p class="ca-muted">4 extra original games — offline, touch-friendly aur har device par local records ke saath.</p></div><span class="pill-tag">NO ADS • NO DOWNLOADS</span></div><div class="ca-stats"><div class="ca-stat"><b id="caPlayed">0</b><small>Total rounds</small></div><div class="ca-stat"><b id="caBest">0</b><small>Combined best records</small></div><div class="ca-stat"><b>4</b><small>New mini games</small></div></div><div class="ca-daily"><small>AAJ KA DAILY MISSION</small><strong id="caDailyStatus">Loading…</strong></div><div class="ca-grid" id="caGrid"></div><div class="ca-play" id="caPlay"><h3>Apni game select karo</h3><p class="ca-muted">Math Sprint, Word Scramble, Reflex Lab ya Pattern Memory mein se koi ek chuno.</p></div>';
+    section.innerHTML = '<div class="ca-head"><div><span class="pill-tag">EMMO • DAILY BRAIN CLUB</span><h2 id="caTitle">🧩 Brain & Reflex Challenge</h2><p class="ca-muted">4 extra original games — offline, touch-friendly aur har device par local records ke saath.</p></div><span class="pill-tag">NO ADS • NO DOWNLOADS</span></div><div class="ca-stats"><div class="ca-stat"><b id="caPlayed">0</b><small>Total rounds</small></div><div class="ca-stat"><b id="caBest">0</b><small>Games with saved records</small></div><div class="ca-stat"><b>4</b><small>New mini games</small></div></div><div class="ca-daily"><small>AAJ KA DAILY MISSION</small><strong id="caDailyStatus">Loading…</strong></div><div class="ca-grid" id="caGrid"></div><div class="ca-play" id="caPlay"><h3>Apni game select karo</h3><p class="ca-muted">Math Sprint, Word Scramble, Reflex Lab ya Pattern Memory mein se koi ek chuno.</p></div>';
     host.append(section);
     const grid = $("caGrid");
     GAMES.forEach(game => { const card = el("button", { className: "ca-card", type: "button" }); card.dataset.id = game.id; card.innerHTML = '<span class="ca-icon">' + game.icon + '</span><strong>' + game.name + '</strong><small>' + game.note + '</small><small class="ca-record">Abhi record nahi</small>'; card.addEventListener("click", () => setGame(game.id)); grid.append(card); });
