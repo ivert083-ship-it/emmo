@@ -477,21 +477,27 @@
     <button type="button" class="btn-glass" onclick="toggleEmmo3DFullscreen()">⛶ Fullscreen</button>
   </div>
   <div class="doll-panel doll-import-panel">
-    <div class="doll-panel-title"><h3>🧵 Apna Rigged 3D Model</h3><span>GLB / glTF import</span></div>
-    <p class="small-muted">3D creator se export ki hui .glb ya .gltf file select karo. Model browser mein hi rahega, server par upload nahi hota. Rigged model mein animation clips hon to play bhi kar sakte ho.</p>
+    <div class="doll-panel-title"><h3>🧵 Apna Rigged 3D Model</h3><span>Rigged GLB / glTF import</span></div>
+    <p class="small-muted">Character Mixer ya Blender se export ki hui .glb ya .gltf file select karo. Skinned clothing aur skeleton ek hi file mein hon to kapray body ke saath move karenge. File browser mein hi rahegi; rigged animation clips auto-detect honge.</p>
     <div class="doll-model-load-actions">
       <label class="btn-luxury doll-file-label">📂 Import 3D Model<input id="emmo3DFileInput" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" onchange="importEmmo3DModel(event)" /></label>
       <button class="btn-glass" type="button" onclick="resetEmmo3DModel()">↺ Original Model</button>
       
     </div>
     <small id="emmo3DImportStatus" class="small-muted" aria-live="polite">Maximum 30 MB. GLB recommended.</small>
-    <a class="btn-glass doll-creator-link" href="https://avatars.somanyrooms.com/" target="_blank" rel="noopener noreferrer">✨ Open Rigged Clothing Creator ↗</a>
+    <div class="doll-rigged-outfit-guide">
+    <div class="doll-panel-title"><h3>👗 Real 3D Fitted Outfit Builder</h3><span>Skinned GLB workflow</span></div>
+    <p>Actual 3D kapray character ke skeleton ke saath export karne ke liye Grab3D Character Mixer use karo. Is mein top, bottom, shoes aur accessories ke modular parts hain; final GLB ek rigged character hota hai jiske kapray body ke saath move karte hain.</p>
+    <ol><li>Character Mixer open karo aur female/cozy style preset choose karo.</li><li>Top, bottom, shoes aur back/accessory slots se outfit select karo; colours customize karo.</li><li>GLB export karo aur neeche Import 3D Model se file load karo.</li></ol>
+    <a class="btn-luxury doll-creator-link" href="https://grab3d.com/tools/character-mixer/" target="_blank" rel="noopener noreferrer">✨ Open CC0 Rigged Character &amp; Clothing Mixer ↗</a>
+    <small>Important: Is tool ka export apne 19-bone rig aur apni animations use karta hai; ye current Grab3D 24-bone Guriya par kapray attach nahi karta. Import karne par viewer mein poora exported character replace hota hai. Pakistani shalwar kameez, dupatta aur bridal garments ki custom fitting abhi Blender skin-weighting pipeline ka next step hai.</small>
+  </div>
   </div>
   <div class="doll-reference-meta">
     <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
     <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
   </div>
-  <p class="small-muted">Important: Grab3D GLB ka real 24-bone rig Walk/Run clips chalata hai. 10,200+ outfits editable full-body SVG fashion avatar par apply hotay hain. Free GLB garment downloads abhi standalone meshes hain; original animated GLB par automatic skinned garment fitting abhi supported nahi. Basewear preview opaque aur full-coverage hai.</p>
+  <p class="small-muted">Important: Current Grab3D Guriya ka 24-bone rig Walk/Run clips chalata hai. 10,200+ outfits editable full-body SVG fashion avatar par apply hotay hain. Real fitted 3D garments ke liye same character ke skeleton par skin-weighted GLB chahiye; Character Mixer se exported dressed character import ho sakta hai, lekin woh current Guriya ko replace karega. Custom Pakistani 3D suit fitting abhi pending hai.</p>
   <div class="doll-rigging-resource"><strong>✨ Aur free character movements</strong><p>Apne kisi humanoid model ko browser mein rig karke 12 animations wala GLB export kar sakte ho. Imported rigged GLB ke clips yahan auto-detect honge.</p><a href="https://evonx.ai/tools/auto-rigger" target="_blank" rel="noopener noreferrer">Open free CC0 Auto-Rigger ↗</a> · <a href="https://quaternius.com/packs/animatedwomen.html" target="_blank" rel="noopener noreferrer">4 CC0 Animated Women ↗</a></div>
 </article>          <div class="doll-stage-card">
             <div class="doll-model-toolbar"><span class="model-status-pill">✨ Editable Outfit Preview</span><span id="dollViewLabel">Front view</span></div>
