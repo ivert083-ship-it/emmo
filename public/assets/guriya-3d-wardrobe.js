@@ -155,7 +155,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       if(shoulder.length&&elbow.length)addLimb("Guriya.Basewear."+side+"Sleeve",shoulder[0],elbow[0],width*.047,baseMat,bones,armPattern,side);
       if(elbow.length&&hand.length)addLimb("Guriya.Basewear."+side+"ForeSleeve",elbow[0],hand[0],width*.04,baseMat,bones,armPattern,side);
     }
-    makeTunic("Guriya.PakistaniSuit",bounds,bones,clothMat,{top:.69,bottom:.69-style.length,flare:style.flare});
+    makeTunic("Guriya.PakistaniSuit",bounds,bones,clothMat,{top:.69,bottom:.69-style.length*.72,flare:style.flare});
     const trouserRadius=width*.06*style.wide;
     if(leftLeg.length&&leftKnee.length)addLimb("Guriya.Shalwar.Left",leftLeg[0],leftKnee[0],trouserRadius,clothMat,bones,limbPattern,"left");
     if(leftKnee.length&&leftFoot.length)addLimb("Guriya.Shalwar.LeftLower",leftKnee[0],leftFoot[0],trouserRadius*.82,clothMat,bones,limbPattern,"left");
@@ -216,11 +216,9 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     state.skeleton=skinned.skeleton;state.root.scale.setScalar(1);
     const box=new THREE.Box3().setFromObject(state.root),size=box.getSize(new THREE.Vector3());
     const center=box.getCenter(new THREE.Vector3());
-    state.root.position.x-=center.x;state.root.position.z-=center.z;state.root.position.y-=box.min.y;
+    const scale=1.72/Math.max(.1,size.y);state.root.scale.setScalar(scale);state.root.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
     state.root.updateMatrixWorld(true);
     state.scene.add(state.root);
-    const normalizedBox=new THREE.Box3().setFromObject(state.root),normalizedSize=normalizedBox.getSize(new THREE.Vector3());
-    const scale=1.72/Math.max(.1,normalizedSize.y);state.root.scale.setScalar(scale);state.root.position.y=0;state.root.updateMatrixWorld(true);
     state.camera.position.set(0,.85,3.2);state.camera.lookAt(0,.85,0);
     state.clips=gltf.animations||[];
     if(state.clips.length){state.mixer=new THREE.AnimationMixer(state.root);const preferred=state.clips.find(c=>/walk/i.test(c.name))||state.clips.find(c=>/idle|stand/i.test(c.name))||state.clips[0];state.mixer.clipAction(preferred).reset().play();const sel=$("guriya3DAnimation");sel.replaceChildren();state.clips.forEach((clip,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=clip.name||("Animation "+(i+1));sel.append(o);});sel.value=String(state.clips.indexOf(preferred));}
