@@ -166,7 +166,35 @@
     ["Modest Sports Base Layer","#343b4b","#c9d3e4"],["Breathable Modal Inner Set","#d9a0ad","#fff0e4"],
     ["Ivory Full-Length Basewear","#e9dfce","#b58a62"],["Pista Cotton Inner Co-ord","#9ab8a0","#edf5e6"]
   ].map((x,i)=>({id:"base-layer-"+i,name:x[0],category:"Base Layers",cut:"coord",color:x[1],accent:x[2],print:"minimal",dup:false,wide:false,detail:"Opaque, modest full-coverage layer designed to sit under everyday outfits."}));
-  OUTFITS.push(...EXTRA_OUTFITS,...BASE_LAYER_OUTFITS);
+  const INNERWEAR_STYLES = [
+    ["Cotton Full-Cover Underlayer","cotton","Opaque breathable cotton base layer."],
+    ["Seamless Longline Base Set","seamless","Smooth full-coverage layering set."],
+    ["Soft Modal Lounge Underlayer","modal","Soft modal top and relaxed leggings."],
+    ["Thermal Winter Base Set","thermal","Warm full-length winter layering."],
+    ["Sport Support Base Set","sport","Supportive athletic base top and leggings."],
+    ["Ribbed Everyday Base Set","ribbed","Textured everyday full-coverage basewear."],
+    ["Microfibre Smooth Base Set","microfibre","Lightweight smooth full-coverage layer."],
+    ["Cotton Sleepwear Base Set","sleep","Comfort-first full-coverage sleep layer."]
+  ];
+  const INNERWEAR_PALETTE = [
+    ["Ivory","#e9dfce","#b58a62"],["Charcoal","#34313b","#c9a4b5"],["Pista","#9ab8a0","#edf5e6"],
+    ["Sky","#8bbde5","#e6f5ff"],["Rose","#d9a0ad","#fff0e4"],["Emerald","#287c65","#c5e8d7"],
+    ["Navy","#263b71","#d8e2ff"],["Mauve","#a97891","#f2dce8"],["Sand","#c8b08c","#fff1d8"],
+    ["Plum","#633b70","#e8d5ef"],["Teal","#187d83","#f3d7a0"],["Black","#20232d","#d7b879"]
+  ];
+  const INNERWEAR_OUTFITS = INNERWEAR_STYLES.flatMap((style,si)=>INNERWEAR_PALETTE.map((colour,ci)=>({
+    id:"innerwear-"+si+"-"+ci,
+    name:colour[0]+" "+style[0],
+    category:"Innerwear",
+    cut:"coord",
+    color:colour[1],
+    accent:colour[2],
+    print:"minimal",
+    dup:false,
+    wide:false,
+    detail:style[2]+" Opaque, non-sheer adult fashion basewear; designed for non-sexual styling preview."
+  })));
+  OUTFITS.push(...EXTRA_OUTFITS,...BASE_LAYER_OUTFITS,...INNERWEAR_OUTFITS);
 
   const WEB_REFERENCES = [
     {title:"Blue embroidered shalwar kameez",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/elegant-fashion-model-in-traditional-pakistani-outfit-31323178/",image:"https://images.pexels.com/photos/31323178/pexels-photo-31323178.jpeg?auto=compress&cs=tinysrgb&w=640"},
@@ -295,6 +323,12 @@
     const shirt=$("dollShirt"),left=$("dollSleeveLeft"),right=$("dollSleeveRight");
     const pants=$("dollPants"),pantsLeft=$("dollPantsLeft"),pantsRight=$("dollPantsRight"),dupatta=$("dollDupatta"),pattern=$("dollFabricPattern");
     if(!shirt||!left||!right||(!pants&&!pantsLeft&&!pantsRight)||!dupatta)return;
+    // Permanent opaque basewear remains between the body and every outer outfit.
+    const basewear=document.getElementById("dollBasewearGroup");
+    if(basewear)basewear.style.display="";
+    const outer=document.getElementById("dollGarment"),trouserGroup=document.getElementById("dollPantsGroup");
+    if(outer)outer.style.display=dollBasewearActive?"none":"";
+    if(trouserGroup)trouserGroup.style.display=dollBasewearActive?"none":"";
     shirt.setAttribute("d",shape.shirt);
     left.setAttribute("d",shape.sleeveL);
     right.setAttribute("d",shape.sleeveR);
@@ -426,10 +460,11 @@
   window.toggleDollBasewear=function(){
     dollBasewearActive=!dollBasewearActive;
     const group=document.getElementById("dollBasewearGroup"),garment=document.getElementById("dollGarment"),pants=document.getElementById("dollPantsGroup");
-    if(group)group.style.display=dollBasewearActive?"":"none";if(garment)garment.style.display=dollBasewearActive?"none":"";if(pants)pants.style.display=dollBasewearActive?"none":"";
+    // Preview may hide outer clothes, but it must never hide the opaque base layer.
+    if(group)group.style.display="";if(garment)garment.style.display=dollBasewearActive?"none":"";if(pants)pants.style.display=dollBasewearActive?"none":"";
     const scarf=document.getElementById("dollScarfFront");if(scarf)scarf.style.display=dollBasewearActive?"none":"";
-    const button=document.getElementById("dollBasewearToggle");if(button){button.setAttribute("aria-pressed",String(dollBasewearActive));button.textContent=dollBasewearActive?"↩ Back to selected suit":"👕 Preview basewear";}
-    const status=document.getElementById("dollBasewearStatus");if(status)status.textContent=dollBasewearActive?"Basewear preview on. Tap again to return to your selected Pakistani outfit.":"Selected suit restored.";
+    const button=document.getElementById("dollBasewearToggle");if(button){button.setAttribute("aria-pressed",String(dollBasewearActive));button.textContent=dollBasewearActive?"↩ Wear selected suit":"👕 Preview basewear";}
+    const status=document.getElementById("dollBasewearStatus");if(status)status.textContent=dollBasewearActive?"Full-coverage basewear preview on. Base layer remains on; outer suit is hidden.":"Selected suit restored over permanent basewear.";
     if(dollBasewearActive)setDollBasewear();
   };
   window.setDollBeauty=function(){
@@ -453,13 +488,13 @@
   };
   document.addEventListener("DOMContentLoaded",function(){
     const category=$("dollCategory");
-    if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter","Base Layers"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+    if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter","Base Layers","Innerwear"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
 
     const stageActions=document.querySelector(".doll-stage-actions");
     if(stageActions&&!document.getElementById("dollInnerwearStudio")){
-      stageActions.insertAdjacentHTML("afterend",'<div class="doll-innerwear-studio" id="dollInnerwearStudio"><div><strong>🧵 Modest Innerwear Studio</strong><small>Opaque, full-coverage base layers · styling preview</small></div><div class="doll-innerwear-controls"><label>Basewear style<select id="dollBasewearStyle" class="styled-select" onchange="setDollBasewear()"><option value="cotton">Cotton full-cover</option><option value="thermal">Thermal long-sleeve</option><option value="sport">Sports base layer</option><option value="modal">Soft modal co-ord</option></select></label><label>Basewear colour<select id="dollBasewearColour" class="styled-select" onchange="setDollBasewear()"><option value="#e9dfce">Ivory</option><option value="#34313b">Charcoal</option><option value="#9ab8a0">Pista</option><option value="#8bbde5">Sky blue</option><option value="#d9a0ad">Rose</option><option value="#287c65">Emerald</option></select></label></div><button class="btn-glass" id="dollBasewearToggle" type="button" aria-pressed="false" onclick="toggleDollBasewear()">👕 Preview basewear</button><p id="dollBasewearStatus" class="small-muted" aria-live="polite">Full-coverage top, sleeves aur leggings; selected suit remains saved.</p></div>');
+      stageActions.insertAdjacentHTML("afterend",'<div class="doll-innerwear-studio" id="dollInnerwearStudio"><div><strong>🧵 Modest Innerwear Studio</strong><small>Permanent opaque basewear under every suit · full-coverage preview</small></div><div class="doll-innerwear-controls"><label>Basewear style<select id="dollBasewearStyle" class="styled-select" onchange="setDollBasewear()"><option value="cotton">Cotton full-cover</option><option value="thermal">Thermal long-sleeve</option><option value="sport">Sports base layer</option><option value="modal">Soft modal co-ord</option></select></label><label>Basewear colour<select id="dollBasewearColour" class="styled-select" onchange="setDollBasewear()"><option value="#e9dfce">Ivory</option><option value="#34313b">Charcoal</option><option value="#9ab8a0">Pista</option><option value="#8bbde5">Sky blue</option><option value="#d9a0ad">Rose</option><option value="#287c65">Emerald</option></select></label></div><button class="btn-glass" id="dollBasewearToggle" type="button" aria-pressed="false" onclick="toggleDollBasewear()">👕 Preview basewear</button><p id="dollBasewearStatus" class="small-muted" aria-live="polite">Permanent full-coverage top, sleeves aur leggings har suit ke neeche rehte hain.</p></div>');
       const svg=$("fashionDollSvg"),body=$("dollBodyBase");
-      if(svg&&body&&!$("dollBasewearGroup"))body.insertAdjacentHTML("afterend",'<g id="dollBasewearGroup" style="display:none" stroke-linejoin="round"><path id="dollBasewearLegs" d="M137 353 Q158 365 180 362 Q202 365 223 353 L224 458 Q216 488 211 548 L190 552 L180 466 L170 552 L149 548 Q144 488 136 458 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearTop" d="M137 158 Q180 145 223 158 L245 205 Q252 272 258 386 Q180 402 102 386 Q108 272 115 205 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearSleeveL" d="M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearSleeveR" d="M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/></g>');
+      if(svg&&body&&!$("dollBasewearGroup"))body.insertAdjacentHTML("afterend",'<g id="dollBasewearGroup" stroke-linejoin="round"><path id="dollBasewearLegs" d="M137 353 Q158 365 180 362 Q202 365 223 353 L224 458 Q216 488 211 548 L190 552 L180 466 L170 552 L149 548 Q144 488 136 458 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearTop" d="M137 158 Q180 145 223 158 L245 205 Q252 272 258 386 Q180 402 102 386 Q108 272 115 205 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearSleeveL" d="M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearSleeveR" d="M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/></g>');
     }
     const beautyAnchor=document.querySelector(".doll-colour-panel");
     if(beautyAnchor&&!document.getElementById("dollBeautyPanel")){
