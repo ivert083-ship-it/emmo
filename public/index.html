@@ -455,11 +455,26 @@
     <small id="doll3DPaletteStatus" class="small-muted">3D tint works only where the GLB includes separate named clothing materials.</small>
   </div>
   <div class="doll-model-load-actions">
-    <button class="btn-luxury" type="button" onclick="loadEmmo3DModel('pink-girl')">🎀 Load Pink Guriya</button>
+    <button class="btn-luxury" type="button" onclick="loadEmmo3DModel('rigged-woman')">💃 Load Animated Guriya</button>
+    <button class="btn-glass" type="button" onclick="loadEmmo3DModel('pink-girl')">🎀 Static Pink Preview</button>
     <button class="btn-glass" type="button" onclick="loadEmmo3DModel('red-haired')">🌷 Load Red-haired Model</button>
   </div>
   <div class="doll-model-load-actions" id="doll3DAnimationPanel" hidden>
-    <label class="doll-3d-palette-label">Animation<select id="doll3DAnimationSelect" class="styled-select" onchange="playEmmo3DClip(this.value)"><option value="0">Walk</option></select></label>
+    <label class="doll-3d-palette-label">🎬 Real body animation<select id="doll3DAnimationSelect" class="styled-select" onchange="playEmmo3DClip(this.value)"></select></label>
+    <button class="btn-luxury" type="button" id="emmo3DAnimationButton" onclick="toggleEmmo3DAnimation()">Ⅱ Pause Animation</button>
+    <label class="doll-3d-speed">Speed <strong id="doll3DSpeedValue">1.00×</strong><input id="doll3DSpeed" type="range" min="0.25" max="2" step="0.05" value="1" oninput="setEmmo3DPlaybackSpeed(this.value)"></label>
+    <label class="doll-3d-loop"><input id="doll3DLoop" type="checkbox" checked onchange="setEmmo3DLoop()"> Loop animation</label>
+    <label class="doll-3d-timeline">Animation timeline <input id="doll3DTimeline" type="range" min="0" max="1" step="0.01" value="0" oninput="seekEmmo3DAnimation(this.value)"><small id="doll3DTime">0.0s / 0.0s</small></label>
+  </div>
+  <small id="doll3DNoClips" class="small-muted" hidden>Static model: animation clips nahi hain. Rigged Fashion Doll ya animated GLB use karo.</small>
+  <div class="doll-3d-camera-bar" aria-label="3D camera controls">
+    <button type="button" class="btn-glass" onclick="setEmmo3DCamera('front')">Front</button>
+    <button type="button" class="btn-glass" onclick="setEmmo3DCamera('side')">Side</button>
+    <button type="button" class="btn-glass" onclick="setEmmo3DCamera('back')">Back</button>
+    <button type="button" class="btn-glass" onclick="setEmmo3DCamera('full')">Fit</button>
+    <button type="button" class="btn-glass" onclick="zoomEmmo3D(1)">＋</button>
+    <button type="button" class="btn-glass" onclick="zoomEmmo3D(-1)">－</button>
+    <button type="button" class="btn-glass" onclick="toggleEmmo3DFullscreen()">⛶ Fullscreen</button>
   </div>
   <div class="doll-panel doll-import-panel">
     <div class="doll-panel-title"><h3>🧵 Apna Rigged 3D Model</h3><span>GLB / glTF import</span></div>
@@ -467,7 +482,7 @@
     <div class="doll-model-load-actions">
       <label class="btn-luxury doll-file-label">📂 Import 3D Model<input id="emmo3DFileInput" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" onchange="importEmmo3DModel(event)" /></label>
       <button class="btn-glass" type="button" onclick="resetEmmo3DModel()">↺ Original Model</button>
-      <button class="btn-glass" type="button" onclick="toggleEmmo3DAnimation()" id="emmo3DAnimationButton">▶ Play Animation</button>
+      
     </div>
     <small id="emmo3DImportStatus" class="small-muted" aria-live="polite">Maximum 30 MB. GLB recommended.</small>
     <a class="btn-glass doll-creator-link" href="https://avatars.somanyrooms.com/" target="_blank" rel="noopener noreferrer">✨ Open Rigged Clothing Creator ↗</a>
@@ -476,7 +491,8 @@
     <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
     <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
   </div>
-  <p class="small-muted">Teen 3D models available hain: do stylized static models aur ek real humanoid rigged model jisme Walk/Run animation clips hain. Pakistani SVG wardrobe abhi editable 2D dress-up hai; rigged 3D clothes ko same skeleton par fit karna alag asset-fitting step hai.</p>
+  <p class="small-muted">Important: Pink aur red Mint previews static hain. Animated Guriya Grab3D ke real 24-bone humanoid rig par based hai; is version mein Walk aur Run clips hain. Is rig mein individual finger bones nahi hain. Pakistani SVG wardrobe abhi separate editable 2D dress-up hai, 3D clothing fitting abhi available nahi.</p>
+  <div class="doll-rigging-resource"><strong>✨ Aur free character movements</strong><p>Apne kisi humanoid model ko browser mein rig karke 12 animations wala GLB export kar sakte ho. Imported rigged GLB ke clips yahan auto-detect honge.</p><a href="https://evonx.ai/tools/auto-rigger" target="_blank" rel="noopener noreferrer">Open free CC0 Auto-Rigger ↗</a> · <a href="https://quaternius.com/packs/animatedwomen.html" target="_blank" rel="noopener noreferrer">4 CC0 Animated Women ↗</a></div>
 </article>          <div class="doll-stage-card">
             <div class="doll-model-toolbar"><span class="model-status-pill">✨ Editable Outfit Preview</span><span id="dollViewLabel">Front view</span></div>
             <div class="doll-stage doll-stage-pro" id="dollStage">
