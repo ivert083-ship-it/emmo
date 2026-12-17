@@ -1660,3 +1660,21 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .doll-innerwear-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.doll-innerwear-controls label{display:grid;gap:5px;font-size:.76rem;font-weight:700}
 #dollBasewearToggle{min-height:44px;touch-action:manipulation}
 @media(max-width:520px){.doll-innerwear-controls{grid-template-columns:1fr}.doll-innerwear-studio{padding:11px}}
+
+/* PROCEDURAL SKELETAL 3D WARDROBE STUDIO */
+.guriya-3d-wardrobe-card{margin:14px 0;min-width:0}
+.guriya-3d-wardrobe-card h3{font:800 1.05rem 'Outfit',sans-serif;margin:8px 0;color:var(--text-main)}
+.guriya-3d-stage{position:relative;width:100%;height:clamp(340px,54vw,560px);overflow:hidden;border:1px solid var(--border);border-radius:18px;background:radial-gradient(circle at 50% 28%,#fff8fd,#ead9ee 70%,#d7c4df);touch-action:none}
+.guriya-3d-stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.guriya-3d-stage-hint{position:absolute;inset:auto 12px 12px;text-align:center;color:#6b4a69;font-size:.75rem;pointer-events:none}
+.guriya-3d-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.guriya-3d-controls>label{display:grid;gap:5px;min-width:0;color:var(--text-muted);font-size:.74rem;font-weight:700}
+.guriya-3d-controls input[type=range]{width:100%;accent-color:var(--accent)}
+.guriya-3d-controls .guriya-3d-check{display:flex;align-items:center;gap:8px;min-height:42px}
+.guriya-3d-controls input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+#guriya3DWardrobeStatus{display:block;margin-top:8px;line-height:1.55}
+#guriya3DWardrobeStatus[data-state=success]{color:#28c98a}
+#guriya3DWardrobeStatus[data-state=warning]{color:#e7b85b}
+#guriya3DWardrobeStatus[data-state=error]{color:#ff8c9a}
+.guriya-3d-footnote{font-size:.7rem;line-height:1.6;color:var(--text-muted);margin:10px 0 0}
+@media(max-width:720px){.guriya-3d-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.guriya-3d-stage{height:420px}.guriya-3d-wardrobe-card{padding:11px}}
