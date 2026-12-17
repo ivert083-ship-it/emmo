@@ -120,6 +120,7 @@
     panel.append(feedback);
     const actions = el("div", { className: "ca-actions" }); panel.append(actions);
     const button = (label, fn, secondary = false) => { const b = el("button", { className: "ca-btn" + (secondary ? " secondary" : ""), type: "button" }, label); b.addEventListener("click", fn); actions.append(b); return b; };
+    button("⛶ Fullscreen", () => window.EMMO_GAMEPLAY?.toggle(panel, false), true);
     if (id === "math") {
       const question = el("div", { className: "ca-question", "aria-live": "polite" }, "Ready?");
       const options = el("div", { className: "ca-options" }); panel.insertBefore(question, feedback); panel.insertBefore(options, feedback);
