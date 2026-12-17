@@ -12,5 +12,5 @@ test("rigged clothing workflow explains skeleton compatibility and imports clips
  assert.match(html,/96 full-coverage innerwear colourways/);
  assert.match(js,/Skinned garments move only if they are weighted to this GLB skeleton/);
  assert.match(js,/no animation clips detected/);
- assert.match(sw,/emmo-family-world-v47/);
+ assert.match(sw,/emmo-family-world-v48/);
 });
