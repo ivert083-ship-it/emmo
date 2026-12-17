@@ -21,5 +21,5 @@ test("Guriya motion studio exposes independent limb controls and wearable wardro
   assert.match(fashion, /pantsLeft/);
   assert.match(fashion, /pantsRight/);
   assert.match(sw, /\/assets\/guriya-motion\.js/);
-  assert.match(sw, /emmo-family-world-v40/);
+  assert.match(sw, /emmo-family-world-v42/);
 });
