@@ -266,15 +266,15 @@
     const outfit=currentOutfit(), shape=SHAPES[outfit.cut]||SHAPES.straight;
     const colors=colorsFor(outfit);
     const shirt=$("dollShirt"),left=$("dollSleeveLeft"),right=$("dollSleeveRight");
-    const pants=$("dollPants"),dupatta=$("dollDupatta"),pattern=$("dollFabricPattern");
-    if(!shirt||!left||!right||!pants||!dupatta)return;
+    const pants=$("dollPants"),pantsLeft=$("dollPantsLeft"),pantsRight=$("dollPantsRight"),dupatta=$("dollDupatta"),pattern=$("dollFabricPattern");
+    if(!shirt||!left||!right||(!pants&&!pantsLeft&&!pantsRight)||!dupatta)return;
     shirt.setAttribute("d",shape.shirt);
     left.setAttribute("d",shape.sleeveL);
     right.setAttribute("d",shape.sleeveR);
-    pants.setAttribute("d",shape.pants);
-    shirt.setAttribute("fill",colors.base);left.setAttribute("fill",colors.base);right.setAttribute("fill",colors.base);pants.setAttribute("fill",colors.base);
-    shirt.setAttribute("stroke",colors.accent);left.setAttribute("stroke",colors.accent);right.setAttribute("stroke",colors.accent);pants.setAttribute("stroke",colors.accent);
-    shirt.setAttribute("stroke-width","2.2");left.setAttribute("stroke-width","2");right.setAttribute("stroke-width","2");pants.setAttribute("stroke-width","2");
+    if(pants)pants.setAttribute("d",shape.pants);else{const split=shape.pants.split(/(?=M\\s*[-+\\d.])/).filter(Boolean);if(pantsLeft)pantsLeft.setAttribute("d",split[0]||"");if(pantsRight)pantsRight.setAttribute("d",split[1]||split[0]||"");}
+    shirt.setAttribute("fill",colors.base);left.setAttribute("fill",colors.base);right.setAttribute("fill",colors.base);if(pants)pants.setAttribute("fill",colors.base);if(pantsLeft)pantsLeft.setAttribute("fill",colors.base);if(pantsRight)pantsRight.setAttribute("fill",colors.base);
+    shirt.setAttribute("stroke",colors.accent);left.setAttribute("stroke",colors.accent);right.setAttribute("stroke",colors.accent);if(pants)pants.setAttribute("stroke",colors.accent);if(pantsLeft)pantsLeft.setAttribute("stroke",colors.accent);if(pantsRight)pantsRight.setAttribute("stroke",colors.accent);
+    shirt.setAttribute("stroke-width","2.2");left.setAttribute("stroke-width","2");right.setAttribute("stroke-width","2");if(pants)pants.setAttribute("stroke-width","2");if(pantsLeft)pantsLeft.setAttribute("stroke-width","2");if(pantsRight)pantsRight.setAttribute("stroke-width","2");
     const dupShape=outfit.dup
       ?"M218 171 Q251 181 264 230 Q291 300 324 410 Q306 430 286 415 Q262 341 228 300 Q216 259 218 171 Z"
       :"M211 166 Q242 178 253 215 L276 270 Q261 282 248 264 L218 219 Z";
