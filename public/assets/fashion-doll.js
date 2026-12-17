@@ -166,7 +166,35 @@
     ["Modest Sports Base Layer","#343b4b","#c9d3e4"],["Breathable Modal Inner Set","#d9a0ad","#fff0e4"],
     ["Ivory Full-Length Basewear","#e9dfce","#b58a62"],["Pista Cotton Inner Co-ord","#9ab8a0","#edf5e6"]
   ].map((x,i)=>({id:"base-layer-"+i,name:x[0],category:"Base Layers",cut:"coord",color:x[1],accent:x[2],print:"minimal",dup:false,wide:false,detail:"Opaque, modest full-coverage layer designed to sit under everyday outfits."}));
-  OUTFITS.push(...EXTRA_OUTFITS,...BASE_LAYER_OUTFITS);
+  const INNERWEAR_STYLES = [
+    ["Cotton Full-Cover Underlayer","cotton","Opaque breathable cotton base layer."],
+    ["Seamless Longline Base Set","seamless","Smooth full-coverage layering set."],
+    ["Soft Modal Lounge Underlayer","modal","Soft modal top and relaxed leggings."],
+    ["Thermal Winter Base Set","thermal","Warm full-length winter layering."],
+    ["Sport Support Base Set","sport","Supportive athletic base top and leggings."],
+    ["Ribbed Everyday Base Set","ribbed","Textured everyday full-coverage basewear."],
+    ["Microfibre Smooth Base Set","microfibre","Lightweight smooth full-coverage layer."],
+    ["Cotton Sleepwear Base Set","sleep","Comfort-first full-coverage sleep layer."]
+  ];
+  const INNERWEAR_PALETTE = [
+    ["Ivory","#e9dfce","#b58a62"],["Charcoal","#34313b","#c9a4b5"],["Pista","#9ab8a0","#edf5e6"],
+    ["Sky","#8bbde5","#e6f5ff"],["Rose","#d9a0ad","#fff0e4"],["Emerald","#287c65","#c5e8d7"],
+    ["Navy","#263b71","#d8e2ff"],["Mauve","#a97891","#f2dce8"],["Sand","#c8b08c","#fff1d8"],
+    ["Plum","#633b70","#e8d5ef"],["Teal","#187d83","#f3d7a0"],["Black","#20232d","#d7b879"]
+  ];
+  const INNERWEAR_OUTFITS = INNERWEAR_STYLES.flatMap((style,si)=>INNERWEAR_PALETTE.map((colour,ci)=>({
+    id:"innerwear-"+si+"-"+ci,
+    name:colour[0]+" "+style[0],
+    category:"Innerwear",
+    cut:"coord",
+    color:colour[1],
+    accent:colour[2],
+    print:"minimal",
+    dup:false,
+    wide:false,
+    detail:style[2]+" Opaque, non-sheer adult fashion basewear; designed for non-sexual styling preview."
+  })));
+  OUTFITS.push(...EXTRA_OUTFITS,...BASE_LAYER_OUTFITS,...INNERWEAR_OUTFITS);
 
   const WEB_REFERENCES = [
     {title:"Blue embroidered shalwar kameez",author:"Muneeb Malhotra · Pexels",url:"https://www.pexels.com/photo/elegant-fashion-model-in-traditional-pakistani-outfit-31323178/",image:"https://images.pexels.com/photos/31323178/pexels-photo-31323178.jpeg?auto=compress&cs=tinysrgb&w=640"},
@@ -453,7 +481,7 @@
   };
   document.addEventListener("DOMContentLoaded",function(){
     const category=$("dollCategory");
-    if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter","Base Layers"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+    if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter","Base Layers","Innerwear"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
 
     const stageActions=document.querySelector(".doll-stage-actions");
     if(stageActions&&!document.getElementById("dollInnerwearStudio")){
