@@ -73,3 +73,13 @@ test("free Mint CC0 girl models are available through a touch-enabled GLB viewer
   assert.ok(models.includes("window.toggleEmmo3DAnimation"));
   assert.ok(html.includes("avatars.somanyrooms.com"));
 });
+
+test("Guriya 3D rig has real clip discovery, speed, seek, loop, camera and fullscreen controls",()=>{
+  for(const token of ["availableAnimations","timeScale","currentTime","animationCrossfadeDuration","setEmmo3DPlaybackSpeed","seekEmmo3DAnimation","setEmmo3DCamera","toggleEmmo3DFullscreen","requestFullscreen"])assert.ok(models.includes(token),"Missing 3D control "+token);
+  for(const id of ["doll3DAnimationSelect","doll3DSpeed","doll3DLoop","doll3DTimeline","doll3DTime","doll3DNoClips"])assert.ok(html.includes('id="'+id+'"'),"Missing UI "+id);
+  assert.ok(css.includes("56svh"),"3D viewer needs mobile dynamic viewport sizing");
+  assert.ok(html.includes("evonx.ai/tools/auto-rigger"));
+  assert.ok(html.includes("quaternius.com/packs/animatedwomen.html"));
+  assert.ok(models.includes("Rigged Fashion Doll"));
+  assert.ok(app.includes('tabId === "dollTab"'));
+});
