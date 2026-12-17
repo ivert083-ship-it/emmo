@@ -1617,3 +1617,30 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 #hiddenObjectCanvas,.hd-stage-wrap canvas,.paint-engine-canvas{touch-action:none;overscroll-behavior:contain}
 @media(max-width:700px){.app-shell{padding-bottom:calc(24px + env(safe-area-inset-bottom))}.doll-stage-actions,.game-actions{gap:9px}.doll-stage-actions button,.game-actions button{min-height:46px}}
 @media(prefers-reduced-motion:reduce){.emmo-touch-pressed{transition:none}}
+
+/* Fullscreen and landscape gameplay shell */
+.emmo-game-fallback-fullscreen{position:fixed!important;inset:0!important;z-index:120000!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;overflow:hidden!important}
+.emmo-game-fallback-fullscreen .arcade-play-shell,.emmo-game-fallback-fullscreen .hd-arcade-shell{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+.emmo-game-session{overscroll-behavior:none;touch-action:manipulation}
+.emmo-game-session:fullscreen{width:100vw;height:100vh;height:100dvh;max-width:none!important;border-radius:0!important}
+.emmo-game-fullscreen-active .hd-stage-wrap,.emmo-game-fullscreen-active .arcade-play-stage{min-height:0}
+.emmo-game-fullscreen-active .hd-arcade-shell{max-width:none;width:100%;height:100dvh}
+.emmo-game-fullscreen-active .hd-stage-wrap canvas{max-height:calc(100dvh - 142px);width:min(100%,calc((100dvh - 142px)*1.7778))}
+.emmo-game-fullscreen-active .arcade-play-shell{max-width:none;width:100%;height:100dvh}
+.emmo-game-fullscreen-active .arcade-play-stage #snakeCanvas{width:min(86vw,calc(100dvh - 190px),560px);max-height:calc(100dvh - 190px)}
+.emmo-game-fullscreen-active .arcade-play-stage #ballCanvas{width:min(78vw,calc((100dvh - 190px)*.82),480px);max-height:calc(100dvh - 190px)}
+.emmo-game-fullscreen-active #relaxStage{justify-content:center;overflow:auto}
+.emmo-game-fullscreen-active #relaxStage canvas{max-height:calc(100dvh - 180px);max-width:min(94vw,900px)}
+.emmo-game-fullscreen-active .emmo-game-fullscreen-button{background:#6849a5;border-color:#c4b5fd}
+.emmo-game-fullscreen-button{min-width:42px;min-height:42px;padding:8px 11px;border:1px solid rgba(255,255,255,.18);border-radius:11px;background:#1b2948;color:#fff;font-weight:900;touch-action:manipulation}
+@media(orientation:landscape) and (max-height:560px){
+ .hd-arcade-top{min-height:46px;padding:4px 10px}.hd-arcade-bottom{min-height:48px;padding:4px 10px}.hd-stage-wrap{padding:2px}
+ .arcade-play-header{height:44px;min-height:44px;padding:3px 10px}.arcade-play-dock{padding-top:4px;padding-bottom:max(5px,env(safe-area-inset-bottom));gap:4px}
+ .arcade-play-stage{padding:3px 8px;gap:3px}.arcade-play-stage #snakeCanvas{width:min(43dvh,390px);max-height:43dvh}.arcade-play-stage #ballCanvas{width:min(36dvh,320px);max-height:36dvh}.arcade-play-stage #tttBoard{width:min(40dvh,300px)}
+ #relaxPlay header{height:46px;min-height:46px}#relaxStage{padding:4px;gap:6px}
+}
+@media(max-width:700px){
+ .emmo-game-fullscreen-button{min-width:46px;min-height:46px}
+ .arcade-play-header-actions{gap:5px}.arcade-play-header-actions .emmo-game-fullscreen-button{width:44px;height:44px;padding:0}
+}
+@media(prefers-reduced-motion:reduce){.emmo-game-session *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
