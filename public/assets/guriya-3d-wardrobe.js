@@ -117,11 +117,11 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const w=bounds.max.x-bounds.min.x,d=bounds.max.z-bounds.min.z;
     const geometry=new THREE.SphereGeometry(w*.055,14,10);
     const pos=geometry.attributes.position;
-    for(let i=0;i<pos.count;i++){pos.setXYZ(i,pos.getX(i)*1.35,pos.getY(i)*.55,pos.getZ(i)*1.9);}
+    for(let i=0;i<pos.count;i++){pos.setXYZ(i,pos.getX(i)*1.35+foot.p.x,pos.getY(i)*.55+foot.p.y,pos.getZ(i)*1.9+foot.p.z);}
     geometry.computeVertexNormals();
     const skin=new THREE.SkinnedMesh(geometry,material);skin.name=name;
     const arr=[],weights=[];const candidates=candidatesFor(bones,/foot|ankle|toe/,side);
-    for(let i=0;i<pos.count;i++){const p=new THREE.Vector3(pos.getX(i)+foot.p.x,pos.getY(i)+foot.p.y,pos.getZ(i)+foot.p.z),sw=nearestWeights(p,candidates);arr.push(...sw.idx);weights.push(...sw.w);}
+    for(let i=0;i<pos.count;i++){const p=new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i)),sw=nearestWeights(p,candidates);arr.push(...sw.idx);weights.push(...sw.w);}
     geometry.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(arr,4));geometry.setAttribute("skinWeight",new THREE.Float32BufferAttribute(weights,4));
     skin.bind(state.skeleton,state.root.matrixWorld);state.root.add(skin);state.garments.push(skin);
   }
