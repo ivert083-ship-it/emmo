@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const splitPaths = d => String(d || "").trim().split(/(?=M\\s*[-+\\d.])/).filter(Boolean);
+  const splitPaths = d => String(d || "").trim().split(/(?=M\s*[-+\d.])/).filter(Boolean);
   const wrap = (parent, id, className, nodes, origin) => {
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
     group.id = id; group.setAttribute("class", "doll-articulated-limb " + className);
@@ -21,8 +21,12 @@
     const [neck, leftArm, rightArm, hands, oldLegs] = bodyPaths;
     const handParts = splitPaths(hands.getAttribute("d"));
     body.replaceChildren(neck);
-    wrap(body, "dollArmLeftRig", "arm-left", [leftArm, Object.assign(document.createElementNS("http://www.w3.org/2000/svg", "path"), { d: handParts[0] || "" })], "140px 164px");
-    wrap(body, "dollArmRightRig", "arm-right", [rightArm, Object.assign(document.createElementNS("http://www.w3.org/2000/svg", "path"), { d: handParts[1] || "" })], "220px 164px");
+    const leftHand = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const rightHand = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    leftHand.setAttribute("d", handParts[0] || "");
+    rightHand.setAttribute("d", handParts[1] || "");
+    wrap(body, "dollArmLeftRig", "arm-left", [leftArm, leftHand], "140px 164px");
+    wrap(body, "dollArmRightRig", "arm-right", [rightArm, rightHand], "220px 164px");
     oldLegs.remove();
     const makePath = d => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); p.setAttribute("fill", "url(#skinGradient)"); return p; };
     wrap(body, "dollLegLeftRig", "leg-left", [makePath("M137 353 Q158 365 180 362 L170 552 L149 548 Q144 488 136 458 Z")], "155px 365px");
@@ -89,7 +93,6 @@
   window.resetDollLimbAngles = () => {
     Object.keys(TARGETS).forEach(name => setAngle(name, 0));
     document.querySelectorAll(".doll-limb-controls input").forEach(input => input.value = "0");
-    window.setDollPose?.("still");
     const status = $("dollMotionStatus");
     if (status) status.textContent = "All limbs reset to the standing pose.";
   };
