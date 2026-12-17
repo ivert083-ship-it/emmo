@@ -37,7 +37,12 @@
    b.addEventListener("pointerdown",e=>{e.preventDefault();keys[action]=true;});
    ["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>keys[action]=false));
   });
-  canvas.addEventListener("pointermove",onPointerMove);canvas.addEventListener("pointerdown",onPointerDown);
+  canvas.addEventListener("pointermove",onPointerMove);
+  canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;try{canvas.setPointerCapture(e.pointerId);}catch(_){}onPointerDown(e);});
+  const releaseCanvasPointer=e=>{try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);}catch(_){}};
+  canvas.addEventListener("pointerup",releaseCanvasPointer);
+  canvas.addEventListener("pointercancel",releaseCanvasPointer);
+  canvas.addEventListener("lostpointercapture",()=>{keys.left=false;keys.right=false;keys.action=false;});
   document.addEventListener("keydown",e=>{if(!current)return;if(["ArrowLeft","ArrowRight"," ","a","d","A","D"].includes(e.key)){keys[e.key==="ArrowLeft"||e.key.toLowerCase()==="a"?"left":e.key==="ArrowRight"||e.key.toLowerCase()==="d"?"right":"action"]=true;if(e.key===" ")e.preventDefault();}});
   document.addEventListener("keyup",e=>{if(["ArrowLeft","ArrowRight"," ","a","d","A","D"].includes(e.key))keys[e.key==="ArrowLeft"||e.key.toLowerCase()==="a"?"left":e.key==="ArrowRight"||e.key.toLowerCase()==="d"?"right":"action"]=false;});
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&current&&!state?.over)pauseGame(true);});
