@@ -271,7 +271,7 @@
     shirt.setAttribute("d",shape.shirt);
     left.setAttribute("d",shape.sleeveL);
     right.setAttribute("d",shape.sleeveR);
-    if(pants)pants.setAttribute("d",shape.pants);else{const split=shape.pants.split(/(?=M\\s*[-+\\d.])/).filter(Boolean);if(pantsLeft)pantsLeft.setAttribute("d",split[0]||"");if(pantsRight)pantsRight.setAttribute("d",split[1]||split[0]||"");}
+    if(pants)pants.setAttribute("d",shape.pants);else{const split=shape.pants.split(/(?=M\s*[-+\d.])/).filter(Boolean);if(pantsLeft)pantsLeft.setAttribute("d",split[0]||"");if(pantsRight)pantsRight.setAttribute("d",split[1]||split[0]||"");}
     shirt.setAttribute("fill",colors.base);left.setAttribute("fill",colors.base);right.setAttribute("fill",colors.base);if(pants)pants.setAttribute("fill",colors.base);if(pantsLeft)pantsLeft.setAttribute("fill",colors.base);if(pantsRight)pantsRight.setAttribute("fill",colors.base);
     shirt.setAttribute("stroke",colors.accent);left.setAttribute("stroke",colors.accent);right.setAttribute("stroke",colors.accent);if(pants)pants.setAttribute("stroke",colors.accent);if(pantsLeft)pantsLeft.setAttribute("stroke",colors.accent);if(pantsRight)pantsRight.setAttribute("stroke",colors.accent);
     shirt.setAttribute("stroke-width","2.2");left.setAttribute("stroke-width","2");right.setAttribute("stroke-width","2");if(pants)pants.setAttribute("stroke-width","2");if(pantsLeft)pantsLeft.setAttribute("stroke-width","2");if(pantsRight)pantsRight.setAttribute("stroke-width","2");
