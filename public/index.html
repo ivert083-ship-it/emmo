@@ -493,6 +493,23 @@
     <small>Important: Is tool ka export apne 19-bone rig aur apni animations use karta hai; ye current Grab3D 24-bone Guriya par kapray attach nahi karta. Import karne par viewer mein poora exported character replace hota hai. Pakistani shalwar kameez, dupatta aur bridal garments ki custom fitting abhi Blender skin-weighting pipeline ka next step hai.</small>
   </div>
   </div>
+  <section class="doll-stage-card guriya-3d-wardrobe-card" aria-labelledby="guriya3DTitle">
+    <div class="doll-model-toolbar"><span class="model-status-pill">🧵 LIVE SKELETAL 3D WARDROBE</span><span>Drag to rotate · pinch/scroll to zoom</span></div>
+    <h3 id="guriya3DTitle">Pakistani 3D Suit Studio</h3>
+    <p class="small-muted">Yahan suit, sleeves, shalwar, opaque basewear, dupatta aur shoes runtime par 3D mesh ki surat mein bante hain. Har garment ke vertex weights loaded character ke skeleton se bind hotay hain; available animation clips unhein move karte hain.</p>
+    <div class="guriya-3d-stage" id="guriya3DStage"><canvas id="guriya3DCanvas" aria-label="Interactive 3D Guriya wearing fitted Pakistani outfit"></canvas><span class="guriya-3d-stage-hint">Load 3D Guriya dabao</span></div>
+    <div class="guriya-3d-controls">
+      <label>Suit style<select id="guriya3DStyle" class="styled-select"><option value="shalwar">Pakistani Shalwar Kameez</option><option value="peshwas">Anarkali / Peshwas</option><option value="gharara">Gharara Formal</option><option value="abaya">Full-length Abaya</option><option value="kurti">Long Kurti &amp; Trousers</option><option value="winter">Winter Pheran Set</option></select></label>
+      <label>Fabric colour<select id="guriya3DPalette" class="styled-select"><option value="ruby">Ruby &amp; Gold</option><option value="emerald">Emerald</option><option value="cobalt">Royal Blue</option><option value="blush">Blush Pink</option><option value="aubergine">Aubergine</option><option value="pearl">Pearl Ivory</option><option value="teal">Teal</option><option value="blackgold">Black &amp; Gold</option></select></label>
+      <label class="guriya-3d-check"><input id="guriya3DDupatta" type="checkbox" checked> Dupatta</label>
+      <label class="guriya-3d-check"><input id="guriya3DShoes" type="checkbox" checked> Shoes</label>
+      <label>Animation<select id="guriya3DAnimation" class="styled-select"><option value="0">Auto select</option></select></label>
+      <label>Zoom <input type="range" min="1.8" max="5" step=".1" value="3.2" oninput="setGuriya3DZoom(this.value)"></label>
+    </div>
+    <div class="doll-model-load-actions"><button class="btn-luxury" type="button" onclick="loadGuriya3DWardrobe()">✨ Load 3D Guriya + Build Outfit</button><button class="btn-glass" type="button" onclick="applyGuriya3DOutfit()">↻ Apply Outfit</button><button class="btn-glass" type="button" onclick="playGuriya3DAnimation()">▶ Play Selected Animation</button></div>
+    <small id="guriya3DWardrobeStatus" class="small-muted" role="status" aria-live="polite">Ready: Load button se animated 3D rig aur weighted Pakistani outfit generate hoga. Internet required for first model/module load.</small>
+    <p class="guriya-3d-footnote">Technical note: garments are procedural skinned meshes with automatic bone weighting, not hand-authored cloth simulations. Exact tailoring/collision fit depends on the source model's bone naming and proportions. The studio reports missing limb mappings rather than pretending an incomplete rig is fully fitted.</p>
+  </section>
   <div class="doll-reference-meta">
     <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
     <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
@@ -948,6 +965,7 @@
   <script src="/assets/challenge-arcade.js" defer></script>
   <script src="/assets/fashion-doll.js" defer></script>
   <script src="/assets/guriya-motion.js" defer></script>
+  <script type="module" src="/assets/guriya-3d-wardrobe.js"></script>
   <script src="/assets/islamic-companion.js" defer></script>
   <script src="/assets/vendor/paint-engine.js" defer></script>
   <script src="/assets/painting-studio.js" defer></script>
