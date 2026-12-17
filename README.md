@@ -115,7 +115,7 @@ Scores, favourites and saved looks remain on the current browser/device only.
 - Canvas/board and controls temporarily move into the play layer and return to their original cards on close.
 - Controls stay in a bottom dock with mobile safe-area padding. Snake uses captured pointer swipes; Ball supports captured pointer drag and press-and-hold controls.
 - A local game-guide file provides objectives, controls, strategies, stages and researched free asset-source references for all three games.
-- Guriya includes two Mint original CC0 GLB previews: a 1.6 MB pink-haired stylized girl and a 1.4 MB red-haired stylized female. Both are static; clothing/rig animations are not implied. The editable SVG outfit wardrobe remains available.
+- Guriya includes two Mint original CC0 GLB static previews and a separate Grab3D CC0 24-bone rigged woman with Walk/Run clips. The 3D player discovers embedded clips, supports speed, loop/one-shot, timeline seeking, camera presets, zoom and fullscreen; the SVG outfit wardrobe remains a separate editable dress-up system.
 - See docs/ARCADE_AND_MODEL_SOURCES.md for licences and sources.
 
 ## Hidden Treasures mini-game
@@ -187,3 +187,5 @@ The HD arcade is built in-house with Canvas 2D; it does not require a game CDN, 
 - **Relax Arcade:** twelve additional offline mini-games, including Zen Doodle, Star Catcher, Color Match, Lights Out, Sliding Tiles, Rock Paper Scissors, Whack-a-Mole, Simon Memory, 2048 Calm, Breathing Garden and Number Garden.
 - **AI Settings:** accessible from the header and mobile sidebar. Text and image model choices, backend health status and secure server-side key configuration are shown in one place.
 - **PWA integrity checks:** CI parses the service worker, verifies every precache path and checks local script references and install manifest settings. API routes are intentionally excluded from offline caching.
+
+- The Guriya mobile 3D stage uses responsive dynamic viewport sizing and touch-friendly camera, playback and import controls. Static preview models are explicitly labelled; they are not falsely presented as rigged.
