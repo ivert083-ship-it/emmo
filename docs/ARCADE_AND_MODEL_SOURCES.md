@@ -36,3 +36,11 @@ Free sources researched for future original assets:
 - The editable full-body SVG fashion doll is promoted above the optional external GLB viewer. It renders locally and keeps all 39 outfit designs available if a third-party model CDN is blocked.
 - The 3D GLB viewer now loads when the Guriya tab opens, with explicit retry buttons for both CC0 models and a fallback CDN.
 - The two Mint models are static characters, not rigged clothing mannequins. Do not claim the SVG wardrobe is physically fitted to their meshes.
+
+## December 17, 2026 — Guriya 3D animation and mobile studio
+- The rigged CC0 Grab3D woman model is the animated default when opening Guriya; the two Mint models remain explicitly identified as static preview models.
+- Animation clips are discovered from the loaded GLB instead of assuming one fixed Walk clip. The player supports clip selection, loop/one-shot playback, playback speed, timeline seeking, and smooth animation crossfade.
+- Camera presets include front, side, back and fit, plus zoom and fullscreen controls. Mobile layouts use dynamic viewport sizing, large touch targets and safe touch handling.
+- Imported GLB/glTF files are checked for actual embedded clips. Static models are never presented as if their limbs can move.
+- The Grab3D rig is a 24-bone humanoid with Walk and Run; it does not include individual finger bones. The 3D wardrobe is not yet fitted to this rig.
+- Additional CC0 resources: [Quaternius Animated Women Pack](https://quaternius.com/packs/animatedwomen.html) (4 animated female models, FBX/OBJ/Blend) and [EvonX Auto Rigger](https://evonx.ai/tools/auto-rigger) (browser-based humanoid rigging and 12-clip GLB export). These are external resources; no third-party binary pack is silently bundled.
