@@ -330,12 +330,17 @@
   };
   window.setDollPose=function(pose){
     currentPose=pose;
+    window.resetDollLimbAngles?.();
     const stage=$("dollStage");if(!stage)return;
-    stage.classList.remove("pose-walk","pose-twirl","pose-pose");
+    stage.classList.remove("pose-walk","pose-twirl","pose-pose","pose-dance","pose-wave","pose-arms-up");
     if(pose==="walk")stage.classList.add("pose-walk");
     if(pose==="twirl")stage.classList.add("pose-twirl");
     if(pose==="pose")stage.classList.add("pose-pose");
-    const label=$("dollPoseLabel");if(label)label.textContent=pose==="walk"?"Walk mode":pose==="twirl"?"Twirl mode":pose==="pose"?"Photo pose":"Standing";
+    if(pose==="dance")stage.classList.add("pose-dance");
+    if(pose==="wave")stage.classList.add("pose-wave");
+    if(pose==="arms-up")stage.classList.add("pose-arms-up");
+    const labels={walk:"Walk mode",twirl:"Twirl mode",pose:"Photo pose",dance:"Dance mode",wave:"Wave mode","arms-up":"Arms up pose",still:"Standing"};
+    const label=$("dollPoseLabel");if(label)label.textContent=labels[pose]||"Standing";
   };
   window.turnDoll=function(){
     currentView=currentView==="front"?"back":"front";
