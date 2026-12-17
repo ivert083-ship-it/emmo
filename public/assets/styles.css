@@ -1602,3 +1602,18 @@ body.hd-arcade-playing{overflow:hidden}
 .doll-limb-controls input{width:100%;accent-color:var(--accent);touch-action:pan-x}
 .doll-limb-studio .small-muted{margin-top:7px}
 @media(max-width:420px){.doll-limb-controls{gap:7px}.doll-limb-studio{padding:10px}}
+
+
+/* Universal phone/tablet interaction polish */
+:root{--emmo-touch-min:44px}
+button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"]{touch-action:manipulation}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent,#8b5cf6) 65%,white);outline-offset:3px}
+.emmo-touch-pressed{filter:brightness(.94);transform:scale(.985);transition:transform .08s ease,filter .08s ease}
+.emmo-coarse-pointer button,.emmo-coarse-pointer [role="button"]{min-height:max(42px,var(--emmo-touch-min))}
+.emmo-coarse-pointer input:not([type="checkbox"]):not([type="radio"]),.emmo-coarse-pointer select{min-height:44px}
+.emmo-coarse-pointer .nav-tabs{overflow-x:auto;overflow-y:hidden;white-space:nowrap;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.emmo-coarse-pointer .hd-arcade-bottom button,.emmo-coarse-pointer .doll-limb-controls input,.emmo-coarse-pointer .game-pad button{min-height:48px}
+#hiddenObjectCanvas,.hd-stage-wrap canvas,.paint-engine-canvas{touch-action:none;overscroll-behavior:contain}
+@media(max-width:700px){.app-shell{padding-bottom:calc(24px + env(safe-area-inset-bottom))}.doll-stage-actions,.game-actions{gap:9px}.doll-stage-actions button,.game-actions button{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.emmo-touch-pressed{transition:none}}
