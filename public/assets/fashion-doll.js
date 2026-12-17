@@ -108,7 +108,7 @@
     ["Sporty Tracksuit Set","Modern","coord","minimal",false,false,"Comfortable modest sports co-ord."],
     ["Eid Lehenga Ensemble","Festive","kalidar","royal",true,true,"Festive lehenga-inspired flared outfit."],
     ["College Modest Uniform","Daily","straight","minimal",false,false,"Neat modest everyday uniform styling."],
-    ["Modest Jilbab & Tunic Set","Modern","abaya","minimal",false,true,"Full-coverage jilbab-inspired layered tunic look."]
+    ["Modest Jilbab & Tunic Set","Modern","abaya","minimal",false,true,"Full-coverage jilbab-inspired layered tunic look."],
     ["Lahore Organza Peshwas","Formal","kalidar","royal",true,true,"Layered organza peshwas with delicate border."],
     ["Karachi Sea-Glass Lawn","Daily","straight","floral",true,false,"Breezy coastal lawn with fine printed motifs."],
     ["Islamabad Pearl Co-ord","Modern","coord","minimal",false,false,"Clean tailored modest two-piece."],
