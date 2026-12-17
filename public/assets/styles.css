@@ -1644,3 +1644,13 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
  .arcade-play-header-actions{gap:5px}.arcade-play-header-actions .emmo-game-fullscreen-button{width:44px;height:44px;padding:0}
 }
 @media(prefers-reduced-motion:reduce){.emmo-game-session *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+.relax-header-actions{display:flex;align-items:center;gap:7px}
+#relaxPlay .emmo-game-fullscreen-button{min-width:44px;min-height:44px}
+#challengeArcade .ca-play.emmo-game-fallback-fullscreen{box-sizing:border-box;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:#101b2d;color:#f8fafc;z-index:120010;overflow:auto}
+#challengeArcade .ca-play:fullscreen{box-sizing:border-box;padding:16px;overflow:auto;background:#101b2d;color:#f8fafc}
+#challengeArcade .ca-play:fullscreen .ca-muted{color:#d0d9ea}
+#challengeArcade .ca-play:fullscreen .ca-stat{background:#1d2c45}
+@media(max-width:600px){#challengeArcade .ca-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#challengeArcade .ca-card{min-height:116px;padding:11px}#challengeArcade .ca-play{padding:12px}#relaxPlay header{padding:6px 10px}#relaxStage .relax-mole{grid-template-columns:repeat(3,minmax(0,76px));gap:8px}#relaxStage .relax-mole button{height:68px}}
+@media(orientation:landscape) and (max-height:560px){#relaxStage .relax-mole{grid-template-columns:repeat(3,58px);gap:5px}#relaxStage .relax-mole button{height:48px}#relaxStage .relax-bubble{width:48px;height:48px}#relaxStage .relax-colour{height:58px}}
