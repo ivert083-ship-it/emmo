@@ -109,6 +109,21 @@
     ["Eid Lehenga Ensemble","Festive","kalidar","royal",true,true,"Festive lehenga-inspired flared outfit."],
     ["College Modest Uniform","Daily","straight","minimal",false,false,"Neat modest everyday uniform styling."],
     ["Modest Jilbab & Tunic Set","Modern","abaya","minimal",false,true,"Full-coverage jilbab-inspired layered tunic look."]
+    ["Lahore Organza Peshwas","Formal","kalidar","royal",true,true,"Layered organza peshwas with delicate border."],
+    ["Karachi Sea-Glass Lawn","Daily","straight","floral",true,false,"Breezy coastal lawn with fine printed motifs."],
+    ["Islamabad Pearl Co-ord","Modern","coord","minimal",false,false,"Clean tailored modest two-piece."],
+    ["Quetta Balochi Panel Suit","Traditional","kalidar","geometric",true,true,"Panelled regional embroidery-inspired suit."],
+    ["Hyderabad Mirror Sharara","Festive","gharara","sparkle",true,true,"Mirrorwork-inspired sharara with short shirt."],
+    ["Swat Wool Pheran","Winter","abaya","geometric",true,true,"Warm full-length pheran-inspired layer."],
+    ["Sialkot Sport Modest Set","Modern","coord","minimal",false,false,"Sport-ready long top and relaxed trousers."],
+    ["Bahawalpur Chunri Suit","Traditional","straight","geometric",true,false,"Chunri-inspired heritage print."],
+    ["Rawalpindi Office Kurta","Daily","straight","minimal",false,false,"Smart everyday long kurta and trousers."],
+    ["Murree Velvet Cape Set","Winter","formal","royal",true,false,"Velvet-look cape with matching formal base."],
+    ["Faisalabad Cotton Angrakha","Daily","angrakha","floral",true,true,"Soft cotton wrap-front silhouette."],
+    ["Multan Blue Pottery Peshwas","Festive","kalidar","floral",true,true,"Blue pottery-inspired festive flare."],
+    ["Peshawar Heritage Farshi","Traditional","farshi","ornate",true,true,"Wide farshi trousers and embroidered shirt."],
+    ["Gujranwala Gota Gharara","Festive","gharara","sparkle",true,true,"Gota-inspired trim and flared gharara."],
+    ["Lahore Bridal Long Shirt","Formal","formal","royal",true,false,"Long formal shirt with ornate hem and dupatta."]
   ];
   const DESIGNER_COLOURS = [
     ["Ruby","#a51f42","#f4d18a"],["Moss","#66764a","#e8dcb4"],["Cobalt","#244f91","#f1d18a"],
@@ -125,7 +140,15 @@
     ["Copper Rose","#b96e5e","#f2d2b6"],["Glacier","#b8dce8","#4b7f8a"],["Mango","#efad45","#8c4c25"],["Jade","#25836b","#f0dfad"],
     ["Orchid","#a65db5","#f1d6ed"],["Stone","#85858a","#f1e8df"],["Crimson","#a91f3d","#f6d18a"],["Lavender Grey","#aaa4c5","#f3edf7"],
     ["Cocoa","#76513f","#f1d7bf"],["Aqua Pearl","#8dd4cf","#286d76"],["Rosewood","#7f3e50","#e6c1bb"],["Apricot","#f4b28b","#915b43"],
-    ["Royal Purple","#583b8c","#e7d0a0"]
+    ["Royal Purple","#583b8c","#e7d0a0"],
+    ["Moonstone","#d9dce8","#6b7189"],["Rosewood Pink","#bd758c","#f6dce2"],["Indigo Ink","#263b71","#e2c99c"],
+    ["Pomegranate","#9d2448","#f3c7a3"],["Olive Gold","#77713c","#ead7a1"],["Seafoam","#a6d9c8","#397e75"],
+    ["Dusty Teal","#568b91","#e5d9c7"],["Cranberry","#8f3154","#f4d2d8"],["Vanilla Cream","#f2e6c9","#ad8950"],
+    ["Bluebell","#7e91c9","#f1e7f5"],["Terracotta","#bd654e","#f2d1b1"],["Pine Green","#245846","#d8c79a"],
+    ["Mauve Taupe","#a58b91","#f1e4df"],["Electric Fuchsia","#c51b83","#ffe0f0"],["Saffron Silk","#d99a24","#fff0c7"],
+    ["Glazed Azure","#397fa8","#e7d8b6"],["Charcoal Pearl","#41434d","#d8c6a4"],["Orchid Bloom","#b47db8","#f7e4ed"],
+    ["Mint Cream","#d4e9d8","#668e75"],["Brick Rose","#a94e58","#f1c9b7"],["Antique Bronze","#82603c","#f0d6a5"],
+    ["Icy Lavender","#d4cdea","#796a9a"],["Pistachio Silk","#b8c98d","#5e7649"],["Deep Sapphire","#123d78","#e8d7a6"]
   ];
   const ALL_COLOURS = DESIGNER_COLOURS.concat(EXTRA_COLOURS);
   const MOTIF_VARIANTS = [["Classic Floral","floral"],["Geometric Heritage","geometric"],["Royal Embroidery","royal"],["Minimal Luxe","minimal"]];
@@ -137,7 +160,11 @@
     ["Cotton Full-Cover Base Set","#e9dfce","#a78b62"],["Long-Sleeve Inner Top & Leggings","#34313b","#c9a4b5"],
     ["Winter Thermal Layer Set","#9ba4b2","#f1f3f7"],["Soft Modal Base Co-ord","#d9a0ad","#fff0e4"],
     ["Everyday Modest Inner Suit","#287c65","#c5e8d7"],["Seamless Full-Cover Layer","#8bbde5","#e6f5ff"],
-    ["Ivory Cotton Slip & Trousers","#e9dfce","#d8bd91"],["Pista Lounge Base Set","#9ab8a0","#edf5e6"]
+    ["Ivory Cotton Slip & Trousers","#e9dfce","#d8bd91"],["Pista Lounge Base Set","#9ab8a0","#edf5e6"],
+    ["Cotton Long-Sleeve Innerwear","#f0e8dc","#a78b62"],["Full-Cover Seamless Set","#d7c7bc","#8d6d65"],
+    ["Soft Jersey Base Co-ord","#8bbde5","#e6f5ff"],["Thermal Winter Inner Set","#6c7181","#dce1ec"],
+    ["Modest Sports Base Layer","#343b4b","#c9d3e4"],["Breathable Modal Inner Set","#d9a0ad","#fff0e4"],
+    ["Ivory Full-Length Basewear","#e9dfce","#b58a62"],["Pista Cotton Inner Co-ord","#9ab8a0","#edf5e6"]
   ].map((x,i)=>({id:"base-layer-"+i,name:x[0],category:"Base Layers",cut:"coord",color:x[1],accent:x[2],print:"minimal",dup:false,wide:false,detail:"Opaque, modest full-coverage layer designed to sit under everyday outfits."}));
   OUTFITS.push(...EXTRA_OUTFITS,...BASE_LAYER_OUTFITS);
 
@@ -388,6 +415,23 @@
     updateDollSummary();
   }
 
+  let dollBasewearActive=false;
+  window.setDollBasewear=function(){
+    const colour=document.getElementById("dollBasewearColour")?.value||"#e9dfce";
+    const style=document.getElementById("dollBasewearStyle")?.value||"cotton";
+    const accent=style==="sport"?"#65748a":style==="thermal"?"#9ba4b2":style==="modal"?"#c78391":"#b58a62";
+    ["dollBasewearLegs","dollBasewearTop","dollBasewearSleeveL","dollBasewearSleeveR"].forEach(id=>{const node=document.getElementById(id);if(node){node.setAttribute("fill",colour);node.setAttribute("stroke",accent);}});
+    const status=document.getElementById("dollBasewearStatus");if(status)status.textContent="Selected "+style+" base layer · opaque full-coverage top, sleeves and leggings.";
+  };
+  window.toggleDollBasewear=function(){
+    dollBasewearActive=!dollBasewearActive;
+    const group=document.getElementById("dollBasewearGroup"),garment=document.getElementById("dollGarment"),pants=document.getElementById("dollPantsGroup");
+    if(group)group.style.display=dollBasewearActive?"":"none";if(garment)garment.style.display=dollBasewearActive?"none":"";if(pants)pants.style.display=dollBasewearActive?"none":"";
+    const scarf=document.getElementById("dollScarfFront");if(scarf)scarf.style.display=dollBasewearActive?"none":"";
+    const button=document.getElementById("dollBasewearToggle");if(button){button.setAttribute("aria-pressed",String(dollBasewearActive));button.textContent=dollBasewearActive?"↩ Back to selected suit":"👕 Preview basewear";}
+    const status=document.getElementById("dollBasewearStatus");if(status)status.textContent=dollBasewearActive?"Basewear preview on. Tap again to return to your selected Pakistani outfit.":"Selected suit restored.";
+    if(dollBasewearActive)setDollBasewear();
+  };
   window.setDollBeauty=function(){
     const lip=document.getElementById("dollLipChoice")?.value||"#b84d68";
     const eye=document.getElementById("dollEyeChoice")?.value||"#b58a9c";
@@ -411,6 +455,12 @@
     const category=$("dollCategory");
     if(category)category.innerHTML='<option value="">Saare styles</option>'+["Daily","Frocks","Traditional","Festive","Formal","Modern","Winter","Base Layers"].map(x=>'<option value="'+x+'">'+x+'</option>').join("");
 
+    const stageActions=document.querySelector(".doll-stage-actions");
+    if(stageActions&&!document.getElementById("dollInnerwearStudio")){
+      stageActions.insertAdjacentHTML("afterend",'<div class="doll-innerwear-studio" id="dollInnerwearStudio"><div><strong>🧵 Modest Innerwear Studio</strong><small>Opaque, full-coverage base layers · styling preview</small></div><div class="doll-innerwear-controls"><label>Basewear style<select id="dollBasewearStyle" class="styled-select" onchange="setDollBasewear()"><option value="cotton">Cotton full-cover</option><option value="thermal">Thermal long-sleeve</option><option value="sport">Sports base layer</option><option value="modal">Soft modal co-ord</option></select></label><label>Basewear colour<select id="dollBasewearColour" class="styled-select" onchange="setDollBasewear()"><option value="#e9dfce">Ivory</option><option value="#34313b">Charcoal</option><option value="#9ab8a0">Pista</option><option value="#8bbde5">Sky blue</option><option value="#d9a0ad">Rose</option><option value="#287c65">Emerald</option></select></label></div><button class="btn-glass" id="dollBasewearToggle" type="button" aria-pressed="false" onclick="toggleDollBasewear()">👕 Preview basewear</button><p id="dollBasewearStatus" class="small-muted" aria-live="polite">Full-coverage top, sleeves aur leggings; selected suit remains saved.</p></div>');
+      const svg=$("fashionDollSvg"),body=$("dollBodyBase");
+      if(svg&&body&&!$("dollBasewearGroup"))body.insertAdjacentHTML("afterend",'<g id="dollBasewearGroup" style="display:none" stroke-linejoin="round"><path id="dollBasewearLegs" d="M137 353 Q158 365 180 362 Q202 365 223 353 L224 458 Q216 488 211 548 L190 552 L180 466 L170 552 L149 548 Q144 488 136 458 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearTop" d="M137 158 Q180 145 223 158 L245 205 Q252 272 258 386 Q180 402 102 386 Q108 272 115 205 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearSleeveL" d="M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/><path id="dollBasewearSleeveR" d="M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z" fill="#e9dfce" stroke="#b58a62" stroke-width="2"/></g>');
+    }
     const beautyAnchor=document.querySelector(".doll-colour-panel");
     if(beautyAnchor&&!document.getElementById("dollBeautyPanel")){
       beautyAnchor.insertAdjacentHTML("afterend",'<div class="doll-panel doll-beauty-panel" id="dollBeautyPanel"><div class="doll-panel-title"><h3>💄 Beauty & Styling Studio</h3><span>Adult fashion avatar</span></div><div class="beauty-control-grid"><label>Lip colour<select id="dollLipChoice" class="styled-select" onchange="setDollBeauty()"><option value="#b84d68">Rose</option><option value="#9f2445">Ruby</option><option value="#c66b75">Peach</option><option value="#813c68">Berry</option><option value="#a65d45">Nude</option></select></label><label>Eye shadow<select id="dollEyeChoice" class="styled-select" onchange="setDollBeauty()"><option value="#b58a9c">Mauve</option><option value="#c69b59">Gold</option><option value="#9277aa">Lilac</option><option value="#6e806a">Olive</option></select></label><label>Blush<select id="dollBlushChoice" class="styled-select" onchange="setDollBeauty()"><option value="#e88f9b">Soft pink</option><option value="#d98270">Peach</option><option value="#c66a82">Rose</option></select></label><label>Shoes<select id="dollShoeChoice" class="styled-select" onchange="setDollAccessories()"><option value="#6c4258">Berry heels</option><option value="#b58a36">Gold khussa</option><option value="#202333">Black heels</option><option value="#c78391">Blush flats</option><option value="#287c65">Emerald khussa</option></select></label><label>Jewellery<select id="dollJewelleryChoice" class="styled-select" onchange="setDollAccessories()"><option value="#e8bd6f">Gold jhumkay</option><option value="#c7d2df">Silver set</option><option value="#b76e79">Pearl & rose</option><option value="#287f8b">Turquoise</option></select></label><label>Inner layer<select id="dollInnerChoice" class="styled-select" onchange="setDollAccessories()"><option value="#f0dfd2">Ivory camisole</option><option value="#d9a0ad">Rose inner top</option><option value="#34313b">Black inner top</option></select></label></div><div class="beauty-actions"><button class="btn-luxury" type="button" onclick="setDollBeauty()">✨ Apply makeup</button><button class="btn-glass" type="button" onclick="resetDollBeauty()">Reset</button></div><p class="small-muted">Makeup, shoes, jewellery aur modest inner-layer styling.</p></div>');
