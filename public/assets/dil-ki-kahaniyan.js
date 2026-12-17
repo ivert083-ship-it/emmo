@@ -22,6 +22,24 @@
   function init(text) {
     const tab = document.getElementById("storiesTab");
     if (!tab || document.getElementById("dilJild1")) return;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      .dil-book-shelf{margin:22px 0 30px;padding:clamp(14px,2.5vw,26px);border:1px solid rgba(225,177,112,.24);border-radius:24px;background:linear-gradient(145deg,rgba(38,26,48,.96),rgba(20,31,49,.97));box-shadow:0 18px 55px rgba(0,0,0,.18);color:#fff}
+      .dil-book-hero{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+      .dil-book-cover{min-height:190px;padding:16px 12px;border-radius:15px;background:linear-gradient(145deg,#3d1e36,#9c5269 55%,#e0a66b);box-shadow:0 12px 28px #0005;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border:1px solid #f4d5b477}
+      .dil-book-cover span,.dil-book-cover small{font-size:.58rem;letter-spacing:.13em;font-weight:800}.dil-book-cover b{font-family:Georgia,serif;font-size:1.25rem;line-height:1.1}.dil-book-cover i{font-size:1.8rem;font-style:normal}
+      .dil-book-kicker{color:#e8bc86;font-size:.7rem;font-weight:800;letter-spacing:.14em}.dil-book-intro h2{font-size:clamp(1.25rem,3vw,2rem);margin:8px 0}.dil-book-intro p{color:#e6dce5;line-height:1.75;margin:0;max-width:760px}
+      .dil-book-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.dil-book-pills span{border:1px solid #ffffff2c;border-radius:99px;padding:5px 10px;font-size:.72rem;color:#f4d7b5}
+      .dil-book-tools{display:flex;align-items:center;gap:12px;margin:22px 0 14px}.dil-book-tools label{font-weight:700;font-size:.9rem}.dil-book-tools input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff12;color:inherit;font:inherit}
+      .dil-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.dil-story-card{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff0b;color:inherit;cursor:pointer;min-width:0;transition:transform .18s,border-color .18s,background .18s}.dil-story-card:hover{transform:translateY(-2px);border-color:#e6b77b99;background:#ffffff15}
+      .dil-story-number{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#d99b68,#a94f69);font-weight:900;color:#25182b}.dil-story-card-copy{display:grid;gap:4px;min-width:0}.dil-story-card-copy small{font-size:.67rem;color:#e8bc86}.dil-story-card-copy strong{font-size:.88rem;line-height:1.35}.dil-story-card-copy em{font-style:normal;color:#d5c7d4;font-size:.72rem}.dil-story-card-copy em b{color:#f2c58d}
+      .dil-story-reader{margin-top:18px;padding:clamp(15px,3vw,28px);border-radius:18px;background:#fff;color:#302638;box-shadow:0 12px 36px #0002;scroll-margin-top:18px}.dil-reader-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid #eee5eb;padding-bottom:14px}.dil-reader-top span{font-size:.75rem;color:#a45e75;font-weight:800}.dil-reader-top h3{font-family:Georgia,serif;font-size:clamp(1.25rem,3vw,1.8rem);margin:5px 0}.dil-reader-actions,.dil-reader-bottom{display:flex;gap:8px;flex-wrap:wrap}.dil-reader-actions button,.dil-reader-bottom button{border:1px solid #e7dbe3;border-radius:10px;background:#fff;padding:9px 12px;color:#493747;cursor:pointer;font:inherit;font-size:.82rem}
+      .dil-reader-content{max-width:850px;margin:18px auto;font-family:Georgia,serif;font-size:1.04rem;line-height:1.95}.dil-reader-content section{margin:0 0 18px}.dil-reader-content h4{font-family:inherit;color:#a45e75;font-size:1.05rem;margin:0 0 7px}.dil-reader-content p{margin:0;white-space:pre-wrap}.dil-reader-bottom{justify-content:space-between;align-items:center;border-top:1px solid #eee5eb;padding-top:14px}.dil-reader-bottom span{font-size:.8rem;color:#796c77}.dil-book-note,.dil-empty{color:#d9cbd8;font-size:.8rem;margin:14px 2px 0}
+      @media(max-width:760px){.dil-book-hero{grid-template-columns:100px 1fr;gap:14px}.dil-book-cover{min-height:145px;padding:11px 7px}.dil-book-cover b{font-size:1rem}.dil-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dil-reader-top{flex-direction:column}.dil-reader-content{font-size:1rem;line-height:1.85}}
+      @media(max-width:480px){.dil-book-hero{grid-template-columns:1fr}.dil-book-cover{width:118px;min-height:150px}.dil-book-tools{align-items:stretch;flex-direction:column}.dil-story-grid{grid-template-columns:1fr}.dil-story-card{padding:12px}.dil-reader-actions button{padding:8px 10px}}
+    `;
+    document.head.appendChild(style);
     const section = document.createElement("section");
     section.id = "dilJild1";
     section.className = "dil-book-shelf";
