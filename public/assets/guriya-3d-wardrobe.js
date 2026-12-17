@@ -8,7 +8,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   "use strict";
   const MODEL_URL = "https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
-  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, garments:[], clips:[], dragging:false, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
+  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
   const palettes = {
     ruby:{main:"#a51f42",trim:"#f4d18a"}, emerald:{main:"#176b55",trim:"#d9c79a"},
     cobalt:{main:"#244f91",trim:"#f1d18a"}, blush:{main:"#d98da4",trim:"#fff0e4"},
@@ -197,9 +197,28 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const floor=new THREE.Mesh(new THREE.CircleGeometry(1.4,48),new THREE.MeshStandardMaterial({color:"#ead8e8",roughness:1}));
     floor.rotation.x=-Math.PI/2;floor.position.y=-.03;state.scene.add(floor);
     resize();new ResizeObserver(resize).observe($("guriya3DStage"));
-    canvas.addEventListener("pointerdown",e=>{state.dragging=true;state.lastX=e.clientX;state.lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
-    canvas.addEventListener("pointermove",e=>{if(!state.dragging)return;state.yaw+=(e.clientX-state.lastX)*.009;state.pitch=Math.max(-.45,Math.min(.65,state.pitch+(e.clientY-state.lastY)*.006));state.lastX=e.clientX;state.lastY=e.clientY;});
-    canvas.addEventListener("pointerup",()=>state.dragging=false);canvas.addEventListener("pointercancel",()=>state.dragging=false);
+    canvas.addEventListener("pointerdown",e=>{
+      state.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      canvas.setPointerCapture(e.pointerId);
+      if(state.pointers.size===2){const p=[...state.pointers.values()];state.pinchDistance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);state.dragging=false;}
+      else{state.dragging=true;state.lastX=e.clientX;state.lastY=e.clientY;}
+    });
+    canvas.addEventListener("pointermove",e=>{
+      if(!state.pointers.has(e.pointerId))return;
+      state.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(state.pointers.size===2){
+        const p=[...state.pointers.values()],distance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+        if(state.pinchDistance)state.distance=Math.max(1.8,Math.min(5,state.distance-(distance-state.pinchDistance)*.008));
+        state.pinchDistance=distance;return;
+      }
+      if(!state.dragging)return;
+      state.yaw+=(e.clientX-state.lastX)*.009;state.pitch=Math.max(-.45,Math.min(.65,state.pitch+(e.clientY-state.lastY)*.006));state.lastX=e.clientX;state.lastY=e.clientY;
+    });
+    const endPointer=e=>{
+      state.pointers.delete(e.pointerId);state.pinchDistance=0;state.dragging=false;
+      if(state.pointers.size===1){const p=[...state.pointers.values()][0];state.lastX=p.x;state.lastY=p.y;state.dragging=true;}
+    };
+    canvas.addEventListener("pointerup",endPointer);canvas.addEventListener("pointercancel",endPointer);
     canvas.addEventListener("wheel",e=>{e.preventDefault();state.distance=Math.max(1.8,Math.min(5,state.distance+e.deltaY*.002));},{passive:false});
     frame();
   }
