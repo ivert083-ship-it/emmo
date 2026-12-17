@@ -10,5 +10,5 @@ test("rigged clothing workflow explains skeleton compatibility and imports clips
  assert.match(html,/Custom Pakistani 3D suit fitting abhi pending hai/i);
  assert.match(js,/Skinned garments move only if they are weighted to this GLB skeleton/);
  assert.match(js,/no animation clips detected/);
- assert.match(sw,/emmo-family-world-v45/);
+ assert.match(sw,/emmo-family-world-v46/);
 });
