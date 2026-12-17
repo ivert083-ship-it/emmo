@@ -7,7 +7,7 @@ test("rigged clothing workflow explains skeleton compatibility and imports clips
  assert.match(html,/Real 3D Fitted Outfit Builder/);
  assert.match(html,/grab3d\.com\/tools\/character-mixer/);
  assert.match(html,/19-bone rig/);
- assert.match(html,/custom Pakistani 3D suit fitting abhi pending nahi/);
+ assert.match(html,/custom Pakistani 3D suit fitting abhi pending hai/);
  assert.match(js,/Skinned garments move only if they are weighted to this GLB skeleton/);
  assert.match(js,/no animation clips detected/);
  assert.match(sw,/emmo-family-world-v44/);
