@@ -189,3 +189,10 @@ The HD arcade is built in-house with Canvas 2D; it does not require a game CDN, 
 - **PWA integrity checks:** CI parses the service worker, verifies every precache path and checks local script references and install manifest settings. API routes are intentionally excluded from offline caching.
 
 - The Guriya mobile 3D stage uses responsive dynamic viewport sizing and touch-friendly camera, playback and import controls. Static preview models are explicitly labelled; they are not falsely presented as rigged.
+
+
+## Brain & Reflex Challenge
+- Four original offline mini-games: Math Sprint, Word Scramble, Reflex Lab and Pattern Memory.
+- Daily mission rotates locally by date; scores, play counts and best records stay in the current browser/device.
+- Touch-first controls, keyboard-friendly word entry, accessible status feedback and reduced-motion support.
+- No external game engine, remote asset, account, ad network or API request is needed for these games.
