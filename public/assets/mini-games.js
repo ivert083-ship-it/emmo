@@ -175,12 +175,7 @@
     document.body.classList.add("arcade-play-active");
     arcadeCurrentGame=id;
     renderArcadeGuide(id);
-    try{
-      if(!document.fullscreenElement&&overlay.requestFullscreen){
-        const promise=overlay.requestFullscreen({navigationUI:"hide"});
-        if(promise&&typeof promise.catch==="function")promise.catch(()=>{});
-      }
-    }catch(_){}
+    window.EMMO_GAMEPLAY?.enter(overlay,true);
     if(startNow&&id==="snake")window.startSnake();
     if(startNow&&id==="ball")window.startBallGame();
     return true;
@@ -194,9 +189,7 @@
     }
     if(arcadeCurrentGame==="hidden"&&window.pauseHiddenObjectGame)window.pauseHiddenObjectGame();
     if(arcadeCurrentGame==="memory"&&window.pauseMemoryGame)window.pauseMemoryGame();
-    if(document.fullscreenElement===overlay&&document.exitFullscreen){
-      try{const promise=document.exitFullscreen();if(promise&&typeof promise.catch==="function")promise.catch(()=>{});}catch(_){}
-    }
+    window.EMMO_GAMEPLAY?.exit(overlay);
     for(let i=arcadeMovedNodes.length-1;i>=0;i--){
       const item=arcadeMovedNodes[i];
       if(item.marker.parentNode)item.marker.parentNode.insertBefore(item.node,item.marker);
