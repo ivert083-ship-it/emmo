@@ -52,7 +52,7 @@
   function giveHint(){const i=scenes[level].items.findIndex((it)=>it[3]&&!found.has(it[3]));if(i<0){$("hiddenStatus").textContent="Saare objects mil gaye!";return;}hint=i;draw();$("hiddenStatus").textContent="💡 Hint: "+scenes[level].items[i][3]+" ke aas paas golden ring dekho.";setTimeout(()=>{hint=-1;draw();},1800);}
   function next(){if(found.size!==scenes[level].targets.length){$("hiddenStatus").textContent="Pehle current scene complete karo.";return;}stop();level=(level+1)%scenes.length;found=new Set();elapsed=0;points=0;hint=-1;draw();render();$("hiddenStatus").textContent="Nayi jagah! Start dabao aur chhupi cheezein dhoondo.";}
   function reset(){stop();level=0;found=new Set();elapsed=0;points=0;hint=-1;draw();render();$("hiddenStatus").textContent="Naya adventure ready hai. Start dabao!";}
-  if(canvas)canvas.addEventListener("pointerdown",click);
+  if(canvas){canvas.style.touchAction="none";let lastPointer=null;canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;lastPointer=e.pointerId;try{canvas.setPointerCapture(e.pointerId);}catch(_){}click(e);e.preventDefault();});canvas.addEventListener("pointerup",e=>{if(e.pointerId===lastPointer)lastPointer=null;});canvas.addEventListener("pointercancel",e=>{if(e.pointerId===lastPointer)lastPointer=null;});canvas.addEventListener("lostpointercapture",()=>{lastPointer=null;});}
   window.startHiddenObjectGame=start;window.pauseHiddenObjectGame=stop;window.hintHiddenObject=giveHint;window.nextHiddenScene=next;window.resetHiddenObjectGame=reset;
   document.addEventListener("DOMContentLoaded",()=>{draw();render();});
 })();
