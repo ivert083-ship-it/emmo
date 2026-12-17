@@ -209,3 +209,9 @@ The HD arcade is built in-house with Canvas 2D; it does not require a game CDN, 
 - A dependency-free mobile input layer adapts hit targets and pressed feedback for coarse pointers, keeps navigation swipe-scrollable, and preserves keyboard focus visibility.
 - Canvas games use Pointer Events with pointer capture/cancel handling; Relax Arcade 2048 supports swipe with touch, mouse or pen.
 - Touch support research references: [Hammer.js](https://github.com/hammerjs/hammer.js), [Interact.js](https://github.com/taye/interact.js), [Swiper](https://github.com/nolimits4web/swiper), and [nubs](https://github.com/benev-gg/nubs). No third-party runtime dependency was added for these improvements.
+
+
+## Fullscreen mobile gameplay
+- Shared native fullscreen/orientation manager with browser fallback, safe exit and mobile landscape-lock request.
+- Fullscreen controls across core arcade, HD Arcade, Relax Arcade, Brain & Reflex Challenge and standalone 2048.
+- Pointer-capture cleanup for held touch controls; short-landscape layouts and safe-area padding.
