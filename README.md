@@ -203,3 +203,9 @@ The HD arcade is built in-house with Canvas 2D; it does not require a game CDN, 
 - Independent left/right arm and leg sliders; pose presets include Walk, Twirl, Dance, Wave and Arms-up.
 - Pakistani outfits remain wearable on this articulated SVG avatar, with saved looks, colours, dupatta, embroidery and accessories.
 - The separate Grab3D GLB model uses its embedded Walk/Run clips. The static Mint GLBs remain static. True skinned 3D clothing fitting is still a future asset/rigging task and is not claimed as complete.
+
+
+## Mobile and touch support
+- A dependency-free mobile input layer adapts hit targets and pressed feedback for coarse pointers, keeps navigation swipe-scrollable, and preserves keyboard focus visibility.
+- Canvas games use Pointer Events with pointer capture/cancel handling; Relax Arcade 2048 supports swipe with touch, mouse or pen.
+- Touch support research references: [Hammer.js](https://github.com/hammerjs/hammer.js), [Interact.js](https://github.com/taye/interact.js), [Swiper](https://github.com/nolimits4web/swiper), and [nubs](https://github.com/benev-gg/nubs). No third-party runtime dependency was added for these improvements.
