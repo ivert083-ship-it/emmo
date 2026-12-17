@@ -30,7 +30,7 @@ test("all arcade families expose fullscreen session controls", async () => {
   assert.match(hd, /EMMO_GAMEPLAY\?\.toggle\(overlay,true\)/);
   assert.match(relax, /relaxFullscreen/);
   assert.match(relax, /EMMO_GAMEPLAY\?\.enter\(ov,true\)/);
-  assert.match(challenge, /EMMO_GAMEPLAY\?\.toggle\(panel,false\)/);
+  assert.match(challenge, /EMMO_GAMEPLAY\?\.toggle\(panel,\\s*false\)/);
 });
 test("standalone 2048 keeps original tile positions at phone sizes", async () => {
   const css = await read("../public/free-games/2048/style/main.css");
