@@ -51,3 +51,13 @@ Free sources researched for future original assets:
 - Added independent left/right arm and leg sliders, plus Walk, Twirl, Dance, Wave and Arms-up poses. Outfit selection continues to update the worn shirt, sleeves, dupatta, embroidery and split trouser legs.
 - The motion module is included in the PWA precache and has a dedicated automated integrity test. Motion controls support reduced-motion preferences and touch-friendly range inputs.
 - Important limitation: this articulated wardrobe avatar is the editable 2D/SVG character. The external 3D GLB characters are separate; the Grab3D rig still plays only the animation clips embedded in that GLB. Real skinned 3D Pakistani garment meshes have not yet been fitted to either GLB.
+
+
+
+## December 17, 2026 — Mobile Touch Audit and Enhancements
+- Audited the app's game, painting, hidden-object, 3D fashion and navigation input paths.
+- Added a dependency-free coarse-pointer enhancement layer with pressed feedback, larger touch targets, visible keyboard focus and horizontal mobile navigation.
+- Upgraded HD Arcade and Hidden Object canvas input to use pointer capture and pointer-cancel cleanup; changed Relax Arcade 2048 from touch-only handlers to unified Pointer Events, supporting mouse, pen and touch.
+- Added the new mobile layer to the PWA precache and bumped the shell cache to v40.
+- Reference research: [Hammer.js](https://github.com/hammerjs/hammer.js), [Interact.js](https://github.com/taye/interact.js), [Swiper](https://github.com/nolimits4web/swiper), [touch-support topic](https://github.com/topics/touch-support), and [mobile game joystick patterns](https://github.com/benev-gg/nubs). EMMO's implementation is lightweight native Pointer Events; these projects informed the interaction audit, not bundled dependencies.
+- Validation: automated Node tests cover script loading, cache inclusion, syntax-check wiring and pointer-capture behavior. Physical Android/iOS device testing remains a separate verification step.
