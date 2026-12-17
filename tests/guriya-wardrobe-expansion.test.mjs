@@ -16,10 +16,10 @@ test("Guriya wardrobe builds over ten thousand mix-and-match looks", async () =>
  assert.match(source,/category:"Innerwear"/);
  assert.match(source,/Opaque, non-sheer adult fashion basewear/);
 });
-test("modest basewear preview is full coverage and reversible", async () => {
+test("modest basewear is permanent, full coverage and stays under every outfit", async () => {
  const [source,html,css]=await Promise.all([read("../public/assets/fashion-doll.js"),read("../public/index.html"),read("../public/assets/styles.css")]);
  assert.match(source,/dollBasewearGroup/);assert.match(source,/dollBasewearLegs/);assert.match(source,/dollBasewearSleeveL/);
- assert.match(source,/window\.toggleDollBasewear/);assert.match(source,/Back to selected suit/);
+ assert.match(source,/window\.toggleDollBasewear/);assert.match(source,/permanent basewear/i);assert.match(source,/basewear\.style\.display=""/);assert.match(source,/if\(group\)group\.style\.display=""/);assert.match(source,/Wear selected suit/);
  assert.match(html,/10,200\+ fashion looks \+ 96 innerwear colourways/);assert.match(html,/59 CC0 shirts, pants &amp; dresses/);
  assert.match(html,/independent skinned 3D garments nahi hain/i);assert.match(css,/doll-innerwear-studio/);
 });
