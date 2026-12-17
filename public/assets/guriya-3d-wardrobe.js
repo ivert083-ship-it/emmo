@@ -169,7 +169,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     if($("guriya3DShoes")?.checked){if(leftFoot.length)addFoot("Guriya.Shoes.Left",leftFoot[0],bounds,trimMat,bones,"left");if(rightFoot.length)addFoot("Guriya.Shoes.Right",rightFoot[0],bounds,trimMat,bones,"right");}
     const boneNames=bones.map(b=>b.name);
     const limbCount=[leftLeg.length,leftKnee.length,leftFoot.length,rightLeg.length,rightKnee.length,rightFoot.length,leftShoulder.length,leftElbow.length,leftHand.length,rightShoulder.length,rightElbow.length,rightHand.length].filter(Boolean).length;
-    if(limbCount<8)setStatus("3D suit create hua, lekin is rig ke kuch limb bones detect nahi huay. Bone names: "+boneNames.slice(0,18).join(", "),"warning");
+    if(limbCount<8)setStatus("3D suit create hua, lekin is rig par some limb mappings missing hain; kuch limb bones detect nahi huay. Bone names: "+boneNames.slice(0,18).join(", "),"warning");
     else setStatus(style.name+" fitted: "+state.garments.length+" weighted 3D garment parts · "+bones.length+" rig bones · Walk/Run clips ready. Permanent opaque basewear enabled.","success");
     clothMat.needsUpdate=true;
   }
