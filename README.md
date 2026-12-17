@@ -196,3 +196,10 @@ The HD arcade is built in-house with Canvas 2D; it does not require a game CDN, 
 - Daily mission rotates locally by date; scores, play counts and best records stay in the current browser/device.
 - Touch-first controls, keyboard-friendly word entry, accessible status feedback and reduced-motion support.
 - No external game engine, remote asset, account, ad network or API request is needed for these games.
+
+
+## Articulated Guriya Fashion Studio
+- The editable full-body fashion avatar now has separate arm, sleeve, leg, trouser-leg and shoe motion groups.
+- Independent left/right arm and leg sliders; pose presets include Walk, Twirl, Dance, Wave and Arms-up.
+- Pakistani outfits remain wearable on this articulated SVG avatar, with saved looks, colours, dupatta, embroidery and accessories.
+- The separate Grab3D GLB model uses its embedded Walk/Run clips. The static Mint GLBs remain static. True skinned 3D clothing fitting is still a future asset/rigging task and is not claimed as complete.
