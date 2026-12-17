@@ -71,3 +71,10 @@ Free sources researched for future original assets:
 - Refined short-landscape layouts, safe-area padding and game-stage sizing. Standalone 2048 remains on its original 280px mobile tile geometry so its legacy animated tile coordinates do not drift.
 - PWA cache bumped to `emmo-family-world-v42`; shared gameplay manager included in offline shell.
 - Validation: GitHub Actions syntax and automated tests are the acceptance gate. Real-device Android/iOS fullscreen and orientation-lock behavior depends on browser support and still needs physical device verification.
+
+
+## December 17, 2026 — Rigged 3D outfit import workflow
+- Added a guided link to Grab3D Character Mixer, which offers modular character parts (including tops, bottoms and shoes) and exports one rigged GLB with its own skeleton and animation clips.
+- Clarified that importing such a character replaces the currently selected model; it does not transfer clothing onto the existing 24-bone Grab3D woman rig. The Character Mixer uses a different 19-bone skeleton.
+- Improved imported GLB status text to report embedded animation clip count and explain that garments only follow motion when skinned/weighted to that GLB's skeleton.
+- Current 10,240+ editable Pakistani-inspired wardrobe remains on the 2D SVG fashion avatar. Custom shalwar kameez, dupatta and bridal 3D garments skinned to the existing 24-bone woman model are not yet implemented; this requires Blender garment fitting, weight painting and export.
