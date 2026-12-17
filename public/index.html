@@ -547,7 +547,21 @@
               <button class="btn-glass" onclick="setDollPose('still')">Stand</button>
               <button class="btn-glass" onclick="setDollPose('walk')">🚶 Walk</button>
               <button class="btn-glass" onclick="setDollPose('twirl')">✨ Twirl</button>
+              <button class="btn-glass" onclick="setDollPose('dance')">💃 Dance</button>
+              <button class="btn-glass" onclick="setDollPose('wave')">👋 Wave</button>
+              <button class="btn-glass" onclick="setDollPose('arms-up')">🙌 Arms up</button>
               <button class="btn-glass" onclick="turnDoll()">↻ Front / Back</button>
+            </div>
+            <div class="doll-limb-studio">
+              <div class="doll-panel-title"><h3>🦾 Motion Studio</h3><span>Independent limb controls</span></div>
+              <div class="doll-limb-controls">
+                <label>Left arm <input type="range" min="-65" max="85" value="0" oninput="setDollLimbAngle('armLeft',this.value)"></label>
+                <label>Right arm <input type="range" min="-65" max="85" value="0" oninput="setDollLimbAngle('armRight',this.value)"></label>
+                <label>Left leg <input type="range" min="-35" max="35" value="0" oninput="setDollLimbAngle('legLeft',this.value)"></label>
+                <label>Right leg <input type="range" min="-35" max="35" value="0" oninput="setDollLimbAngle('legRight',this.value)"></label>
+              </div>
+              <button class="btn-glass" type="button" onclick="resetDollLimbAngles()">↺ Reset limbs</button>
+              <p class="small-muted" id="dollMotionStatus" aria-live="polite">Move each arm and leg independently with the sliders.</p>
             </div>
             <div class="doll-main-actions">
               <button class="btn-luxury" onclick="saveDollLook()">💗 Save Look</button>
