@@ -65,7 +65,10 @@
     if(file.size>30*1024*1024){if(note)note.textContent="File 30 MB se bari hai. Optimized GLB export karo.";event.target.value="";return;}
     try{
       await ensureViewer();if(localModelUrl)URL.revokeObjectURL(localModelUrl);
-      localModelUrl=URL.createObjectURL(file);activeId="local";viewer.removeAttribute("src");viewer.dataset.loadedModel="local";viewer.src=localModelUrl;viewer.alt="Imported model "+file.name;viewer.setAttribute("loading","eager");
+      localModelUrl=URL.createObjectURL(file);activeId="local";viewer.removeAttribute("src");viewer.dataset.loadedModel="local";
+      viewer.addEventListener("load",function(){populateEmmo3DAnimations(viewer);},{once:true});
+      viewer.addEventListener("error",function(){animationNote("Imported model load nahi hua. Self-contained GLB file try karo.");},{once:true});
+      viewer.src=localModelUrl;viewer.alt="Imported model "+file.name;viewer.setAttribute("loading","eager");
       const name=document.getElementById("doll3DModelName"),facts=document.getElementById("doll3DModelFacts");
       if(name)name.textContent=file.name;if(facts)facts.textContent=(file.size/1048576).toFixed(2)+" MB · Local browser preview";
       if(note)note.textContent="Imported: "+file.name+". Embedded rigged animation clips detect ho rahi hain…";
