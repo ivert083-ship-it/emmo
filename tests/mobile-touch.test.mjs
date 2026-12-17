@@ -15,7 +15,7 @@ test("mobile touch layer is loaded, cached and syntax checked", async () => {
   assert.match(css, /min-height:44px/);
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(sw, /mobile-touch\.js/);
-  assert.match(sw, /emmo-family-world-v48/);
+  assert.match(sw, /emmo-family-world-v49/);
   assert.match(pkg, /node --check public\/assets\/mobile-touch\.js/);
 });
 test("HD Arcade, Hidden Object and 2048 use unified pointer gestures", async () => {

@@ -21,5 +21,5 @@ test("modest basewear is permanent, full coverage and stays under every outfit",
  assert.match(source,/dollBasewearGroup/);assert.match(source,/dollBasewearLegs/);assert.match(source,/dollBasewearSleeveL/);
  assert.match(source,/window\.toggleDollBasewear/);assert.match(source,/permanent basewear/i);assert.match(source,/basewear\.style\.display=""/);assert.match(source,/if\(group\)group\.style\.display=""/);assert.match(source,/Wear selected suit/);
  assert.match(html,/10,200\+ fashion looks/);assert.match(html,/96 full-coverage innerwear colourways/);assert.match(html,/59 CC0 shirts, pants &amp; dresses/);
- assert.match(html,/Custom Pakistani 3D suit fitting abhi pending hai/i);assert.match(css,/doll-innerwear-studio/);
+ assert.match(html,/Live 3D Suit Studio/);assert.match(css,/doll-innerwear-studio/);
 });

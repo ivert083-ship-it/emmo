@@ -428,7 +428,7 @@
       <div class="love-hero doll-hero">
         <span class="pill-tag">EMMO KI FASHION ALMARI 🎀</span>
         <h2>👗 Guriya ka Fashion Ghar</h2>
-        <p class="section-intro">Adult 18+ fashion character ko rotate aur real clips play karo; full-body fashion avatar par 10,200+ Pakistani-inspired looks, dupatta, shoes aur permanent full-coverage innerwear/basewear ke 96 colourways try karo. Har limb ko alag move karo.</p>
+        <p class="section-intro">Adult 18+ fashion character ko rotate aur real clips play karo; full-body fashion avatar par 10,200+ Pakistani-inspired looks, dupatta, shoes aur 96 full-coverage innerwear colourways aur permanent basewear try karo. Har limb ko alag move karo.</p>
       </div>
 
       <div class="doll-workspace">
@@ -487,17 +487,34 @@
     <small id="emmo3DImportStatus" class="small-muted" aria-live="polite">Maximum 30 MB. GLB recommended.</small>
     <div class="doll-rigged-outfit-guide">
     <div class="doll-panel-title"><h3>👗 Real 3D Fitted Outfit Builder</h3><span>Skinned GLB workflow</span></div>
-    <p>Actual 3D kapray character ke skeleton ke saath export karne ke liye Grab3D Character Mixer use karo. Is mein top, bottom, shoes aur accessories ke modular parts hain; final GLB ek rigged character hota hai jiske kapray body ke saath move karte hain.</p>
+    <p>Agar apna external dressed GLB import karna ho to Grab3D Character Mixer use kar sakte ho. Is ka export apna character aur skeleton laata hai; neeche wala Live 3D Suit Studio current rig par runtime skinned garments banata hai.</p>
     <ol><li>Character Mixer open karo aur female/cozy style preset choose karo.</li><li>Top, bottom, shoes aur back/accessory slots se outfit select karo; colours customize karo.</li><li>GLB export karo aur neeche Import 3D Model se file load karo.</li></ol>
     <a class="btn-luxury doll-creator-link" href="https://grab3d.com/tools/character-mixer/" target="_blank" rel="noopener noreferrer">✨ Open CC0 Rigged Character &amp; Clothing Mixer ↗</a>
-    <small>Important: Is tool ka export apne 19-bone rig aur apni animations use karta hai; ye current Grab3D 24-bone Guriya par kapray attach nahi karta. Import karne par viewer mein poora exported character replace hota hai. Pakistani shalwar kameez, dupatta aur bridal garments ki custom fitting abhi Blender skin-weighting pipeline ka next step hai.</small>
+    <small>Important: Character Mixer ka export apne skeleton ke saath poora character replace karta hai. Current Live 3D Suit Studio loaded avatar ke detected bones par opaque basewear, suit, sleeves, shalwar, dupatta aur shoes ki weighted meshes generate karta hai. Exact fit source model ke proportions aur bone naming par depend karta hai; hand-authored cloth simulation included nahi.</small>
   </div>
   </div>
+  <section class="doll-stage-card guriya-3d-wardrobe-card" aria-labelledby="guriya3DTitle">
+    <div class="doll-model-toolbar"><span class="model-status-pill">🧵 LIVE SKELETAL 3D WARDROBE</span><span>Drag to rotate · pinch/scroll to zoom</span></div>
+    <h3 id="guriya3DTitle">Pakistani 3D Suit Studio</h3>
+    <p class="small-muted">Yahan suit, sleeves, shalwar, opaque basewear, dupatta aur shoes runtime par 3D mesh ki surat mein bante hain. Har garment ke vertex weights loaded character ke skeleton se bind hotay hain; available animation clips unhein move karte hain.</p>
+    <div class="guriya-3d-stage" id="guriya3DStage"><canvas id="guriya3DCanvas" aria-label="Interactive 3D Guriya wearing fitted Pakistani outfit"></canvas><span class="guriya-3d-stage-hint">Load 3D Guriya dabao</span></div>
+    <div class="guriya-3d-controls">
+      <label>Suit style<select id="guriya3DStyle" class="styled-select"><option value="shalwar">Pakistani Shalwar Kameez</option><option value="peshwas">Anarkali / Peshwas</option><option value="gharara">Gharara Formal</option><option value="abaya">Full-length Abaya</option><option value="kurti">Long Kurti &amp; Trousers</option><option value="winter">Winter Pheran Set</option></select></label>
+      <label>Fabric colour<select id="guriya3DPalette" class="styled-select"><option value="ruby">Ruby &amp; Gold</option><option value="emerald">Emerald</option><option value="cobalt">Royal Blue</option><option value="blush">Blush Pink</option><option value="aubergine">Aubergine</option><option value="pearl">Pearl Ivory</option><option value="teal">Teal</option><option value="blackgold">Black &amp; Gold</option></select></label>
+      <label class="guriya-3d-check"><input id="guriya3DDupatta" type="checkbox" checked> Dupatta</label>
+      <label class="guriya-3d-check"><input id="guriya3DShoes" type="checkbox" checked> Shoes</label>
+      <label>Animation<select id="guriya3DAnimation" class="styled-select"><option value="0">Auto select</option></select></label>
+      <label>Zoom <input type="range" min="1.8" max="5" step=".1" value="3.2" oninput="setGuriya3DZoom(this.value)"></label>
+    </div>
+    <div class="doll-model-load-actions"><button class="btn-luxury" type="button" onclick="loadGuriya3DWardrobe()">✨ Load 3D Guriya + Build Outfit</button><button class="btn-glass" type="button" onclick="applyGuriya3DOutfit()">↻ Apply Outfit</button><button class="btn-glass" type="button" onclick="playGuriya3DAnimation()">▶ Play Selected Animation</button></div>
+    <small id="guriya3DWardrobeStatus" class="small-muted" role="status" aria-live="polite">Ready: Load button se animated 3D rig aur weighted Pakistani outfit generate hoga. Internet required for first model/module load.</small>
+    <p class="guriya-3d-footnote">Technical note: garments are procedural skinned meshes with automatic bone weighting, not hand-authored cloth simulations. Exact tailoring/collision fit depends on the source model's bone naming and proportions. The studio reports missing limb mappings rather than pretending an incomplete rig is fully fitted.</p>
+  </section>
   <div class="doll-reference-meta">
     <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
     <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
   </div>
-  <p class="small-muted">Important: Current Grab3D Guriya ka 24-bone rig Walk/Run clips chalata hai. 10,200+ outfits aur 96 full-coverage innerwear colourways editable full-body SVG fashion avatar par apply hotay hain; opaque basewear har suit ke neeche permanent rehta hai. Ye wardrobe abhi independently skinned 3D garments nahi hai. Real fitted 3D suits ke liye same character skeleton par weight kiye huay GLB garments chahiye; Character Mixer se exported dressed character import ho sakta hai, lekin woh current Guriya ko replace karega. Custom Pakistani 3D suit fitting abhi pending hai.</p>
+  <p class="small-muted">Important: Original animated GLB ke embedded clips aur editable SVG wardrobe apni jagah available hain. Live 3D Suit Studio alag Three.js stage mein loaded humanoid skeleton par opaque full-coverage basewear aur Pakistani-inspired procedural garments ke weighted meshes banata hai; Walk/Run ya available clips same skeleton ko animate karte hain. Garments runtime-generated hain, manually sculpted cloth assets ya cloth physics nahi.</p>
   <div class="doll-rigging-resource"><strong>✨ Aur free character movements</strong><p>Apne kisi humanoid model ko browser mein rig karke 12 animations wala GLB export kar sakte ho. Imported rigged GLB ke clips yahan auto-detect honge.</p><a href="https://evonx.ai/tools/auto-rigger" target="_blank" rel="noopener noreferrer">Open free CC0 Auto-Rigger ↗</a> · <a href="https://quaternius.com/packs/animatedwomen.html" target="_blank" rel="noopener noreferrer">4 CC0 Animated Women ↗</a></div>
 </article>          <div class="doll-stage-card">
             <div class="doll-model-toolbar"><span class="model-status-pill">✨ Editable Outfit Preview</span><span id="dollViewLabel">Front view</span></div>
@@ -948,6 +965,7 @@
   <script src="/assets/challenge-arcade.js" defer></script>
   <script src="/assets/fashion-doll.js" defer></script>
   <script src="/assets/guriya-motion.js" defer></script>
+  <script type="module" src="/assets/guriya-3d-wardrobe.js"></script>
   <script src="/assets/islamic-companion.js" defer></script>
   <script src="/assets/vendor/paint-engine.js" defer></script>
   <script src="/assets/painting-studio.js" defer></script>
