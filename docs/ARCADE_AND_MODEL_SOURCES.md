@@ -61,3 +61,13 @@ Free sources researched for future original assets:
 - Added the new mobile layer to the PWA precache and bumped the shell cache to v40.
 - Reference research: [Hammer.js](https://github.com/hammerjs/hammer.js), [Interact.js](https://github.com/taye/interact.js), [Swiper](https://github.com/nolimits4web/swiper), [touch-support topic](https://github.com/topics/touch-support), and [mobile game joystick patterns](https://github.com/benev-gg/nubs). EMMO's implementation is lightweight native Pointer Events; these projects informed the interaction audit, not bundled dependencies.
 - Validation: automated Node tests cover script loading, cache inclusion, syntax-check wiring and pointer-capture behavior. Physical Android/iOS device testing remains a separate verification step.
+
+
+## December 17, 2026 — Full Mobile Gameplay Pass
+- Added `public/assets/gameplay-mobile.js`, a shared fullscreen session manager that requests native Fullscreen API, attempts landscape orientation lock on mobile, unlocks on exit, and falls back to a fixed full-viewport session when browser fullscreen is unavailable.
+- Integrated the shared manager into Snake, Tic-Tac-Toe, Ball Bounce, Hidden Treasures and Memory Garden's common arcade overlay; HD Arcade; all Relax Arcade mini-games; and Brain & Reflex Challenge.
+- Added visible fullscreen controls to the shared arcade header, HD Arcade, Relax Arcade, Brain & Reflex Challenge, and the standalone bundled 2048 page.
+- Improved held HD Arcade touch controls with pointer capture and cancellation cleanup; added cancel handling to Zen Doodle drawing.
+- Refined short-landscape layouts, safe-area padding and game-stage sizing. Standalone 2048 remains on its original 280px mobile tile geometry so its legacy animated tile coordinates do not drift.
+- PWA cache bumped to `emmo-family-world-v42`; shared gameplay manager included in offline shell.
+- Validation: GitHub Actions syntax and automated tests are the acceptance gate. Real-device Android/iOS fullscreen and orientation-lock behavior depends on browser support and still needs physical device verification.
