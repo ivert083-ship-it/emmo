@@ -44,3 +44,10 @@ Free sources researched for future original assets:
 - Imported GLB/glTF files are checked for actual embedded clips. Static models are never presented as if their limbs can move.
 - The Grab3D rig is a 24-bone humanoid with Walk and Run; it does not include individual finger bones. The 3D wardrobe is not yet fitted to this rig.
 - Additional CC0 resources: [Quaternius Animated Women Pack](https://quaternius.com/packs/animatedwomen.html) (4 animated female models, FBX/OBJ/Blend) and [EvonX Auto Rigger](https://evonx.ai/tools/auto-rigger) (browser-based humanoid rigging and 12-clip GLB export). These are external resources; no third-party binary pack is silently bundled.
+
+
+## December 17, 2026 — Articulated Guriya Fashion Studio
+- Added a local articulated SVG puppet rig for the full-body fashion avatar. Arms, sleeves, legs, trouser legs and shoes are separated into independently transformable groups.
+- Added independent left/right arm and leg sliders, plus Walk, Twirl, Dance, Wave and Arms-up poses. Outfit selection continues to update the worn shirt, sleeves, dupatta, embroidery and split trouser legs.
+- The motion module is included in the PWA precache and has a dedicated automated integrity test. Motion controls support reduced-motion preferences and touch-friendly range inputs.
+- Important limitation: this articulated wardrobe avatar is the editable 2D/SVG character. The external 3D GLB characters are separate; the Grab3D rig still plays only the animation clips embedded in that GLB. Real skinned 3D Pakistani garment meshes have not yet been fitted to either GLB.
