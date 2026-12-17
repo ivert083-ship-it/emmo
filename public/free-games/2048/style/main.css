@@ -756,3 +756,5 @@ hr {
     margin-top: 90px !important; }
   .game-message .lower {
     margin-top: 30px !important; } }
+
+html,body{min-height:100%;overscroll-behavior:none}.container{width:min(100%,500px);padding:0 12px;box-sizing:border-box}.game-container{width:min(100%,500px);height:auto;aspect-ratio:1;margin:24px auto 18px;padding:3%;touch-action:none}.grid-container,.tile-container{width:94%;height:94%;top:3%;left:3%}.grid-row{height:22%;margin-bottom:3%}.grid-cell{width:22.75%;height:100%;margin-right:3%}@media(max-width:520px){.container{width:100%;padding:0 10px}.game-container{width:min(100%,calc(100vw - 28px));height:auto;aspect-ratio:1;margin:18px auto 14px;padding:3%}.game-message p{margin-top:24%!important}.game-message .lower{margin-top:8%!important}.heading{margin-bottom:10px}.game-intro{font-size:15px}.game-container .game-message a{min-height:42px;line-height:42px;padding:0 14px}}@media(orientation:landscape) and (max-height:560px){.container{width:min(68vw,520px)}.game-container{width:min(64vh,460px);margin:8px auto}.game-message p{margin-top:20%!important}}
