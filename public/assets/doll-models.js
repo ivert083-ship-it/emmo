@@ -34,6 +34,7 @@
     if(poster){poster.textContent=message;poster.style.display="grid";}
   }
   window.loadEmmo3DModel=async function(id){
+    bindAnimationControls();
     const item=models[id],viewer=document.getElementById("emmoOriginalGirlModel");
     if(!item||!viewer)return;
     activeId=id;const token=++loadToken;
@@ -42,7 +43,7 @@
     document.getElementById("dollModelChoiceGirl")?.classList.toggle("active",id==="pink-girl");
     document.getElementById("dollModelChoiceWoman")?.classList.toggle("active",id==="red-haired");
     document.getElementById("dollModelChoiceRigged")?.classList.toggle("active",id==="rigged-woman");
-    const clipPanel=document.getElementById("doll3DAnimationPanel");if(clipPanel)clipPanel.hidden=id!=="rigged-woman";
+    const clipPanel=document.getElementById("doll3DAnimationPanel");if(clipPanel)clipPanel.hidden=true;
     if(viewer.dataset.loadedModel===id&&viewer.getAttribute("src")){if(id==="rigged-woman"&&viewer.model)populateEmmo3DAnimations(viewer);return;}
     status(viewer,"🌸 3D viewer tayyar ho raha hai…");
     try{
@@ -67,29 +68,87 @@
       localModelUrl=URL.createObjectURL(file);activeId="local";viewer.removeAttribute("src");viewer.dataset.loadedModel="local";viewer.src=localModelUrl;viewer.alt="Imported model "+file.name;viewer.setAttribute("loading","eager");
       const name=document.getElementById("doll3DModelName"),facts=document.getElementById("doll3DModelFacts");
       if(name)name.textContent=file.name;if(facts)facts.textContent=(file.size/1048576).toFixed(2)+" MB · Local browser preview";
-      if(note)note.textContent="Imported: "+file.name+". Embedded animation clips hon to Play Animation dabao.";
+      if(note)note.textContent="Imported: "+file.name+". Embedded rigged animation clips detect ho rahi hain…";
     }catch(error){console.error(error);if(note)note.textContent="3D viewer load nahi hua. Internet/CDN check karo.";}
   };
+  let timelineFrame=0;
+  let cameraFov=35;
+  function animationNote(message){const node=document.getElementById("emmo3DImportStatus");if(node)node.textContent=message;}
+  function updateAnimationButton(){const button=document.getElementById("emmo3DAnimationButton"),viewer=document.getElementById("emmoOriginalGirlModel");if(button&&viewer)button.textContent=viewer.paused?"▶ Play Animation":"Ⅱ Pause Animation";}
+  function syncAnimationTimeline(){
+    const viewer=document.getElementById("emmoOriginalGirlModel"),range=document.getElementById("doll3DTimeline"),clock=document.getElementById("doll3DTime");
+    if(!viewer||!range)return;
+    const duration=Number(viewer.duration)||0,now=Number(viewer.currentTime)||0;
+    range.max=String(Math.max(duration,.01));range.value=String(Math.min(now,duration||0));
+    if(clock)clock.textContent=now.toFixed(1)+"s / "+duration.toFixed(1)+"s";
+    if(!viewer.paused&&!document.hidden)timelineFrame=requestAnimationFrame(syncAnimationTimeline);
+    else timelineFrame=0;
+  }
+  function startTimeline(){if(!timelineFrame)timelineFrame=requestAnimationFrame(syncAnimationTimeline);}
   function populateEmmo3DAnimations(viewer){
     const select=document.getElementById("doll3DAnimationSelect");if(!select)return;
     const clips=viewer.availableAnimations||[];
-    select.innerHTML=clips.map((clip,i)=>'<option value="'+i+'">'+clip.replace(/[-_]/g," ")+"</option>").join("");
-    const panel=document.getElementById("doll3DAnimationPanel");if(panel)panel.hidden=activeId!=="rigged-woman"||!clips.length;
-    if(clips.length){viewer.animationName=clips[0];viewer.play({repetitions:Infinity});const btn=document.getElementById("emmo3DAnimationButton");if(btn)btn.textContent="Ⅱ Pause Animation";}
+    select.replaceChildren();
+    clips.forEach((clip,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=clip.replace(/[-_]/g," ");select.appendChild(option);});
+    const panel=document.getElementById("doll3DAnimationPanel");if(panel)panel.hidden=!clips.length;
+    const empty=document.getElementById("doll3DNoClips");if(empty)empty.hidden=!!clips.length;
+    if(clips.length){
+      const preferred=clips.findIndex(name=>/idle|stand/i.test(name));
+      select.value=String(preferred>=0?preferred:0);
+      viewer.animationCrossfadeDuration=420;
+      viewer.animationName=clips[Number(select.value)];
+      viewer.timeScale=Number(document.getElementById("doll3DSpeed")?.value||1);
+      viewer.play({repetitions:document.getElementById("doll3DLoop")?.checked===false?1:Infinity});
+      updateAnimationButton();startTimeline();
+      animationNote(clips.length+" real embedded animation clip(s) detected. Character ki rigged bones actual GLB se move ho rahi hain.");
+    }else{
+      if(panel)panel.hidden=true;
+      if(empty)empty.hidden=false;
+      animationNote("Is model mein embedded skeletal animation nahi mili. Static model ko fake movement nahi di ja rahi.");
+    }
   }
-  window.playEmmo3DClip=function(index){const viewer=document.getElementById("emmoOriginalGirlModel");if(!viewer||!viewer.model)return;const clips=viewer.availableAnimations||[];const clip=clips[Number(index)];if(!clip)return;viewer.animationName=clip;viewer.play({repetitions:Infinity});const btn=document.getElementById("emmo3DAnimationButton");if(btn)btn.textContent="Ⅱ Pause Animation";};
-  window.toggleEmmo3DAnimation=function(){
-    const viewer=document.getElementById("emmoOriginalGirlModel"),button=document.getElementById("emmo3DAnimationButton");
-    if(!viewer||!viewer.model)return;const clips=viewer.availableAnimations||[];
-    if(!clips.length){if(button)button.textContent="No animation clips";const note=document.getElementById("emmo3DImportStatus");if(note)note.textContent="Is model mein embedded animation clips nahi milin.";return;}
-    if(viewer.paused){const select=document.getElementById("doll3DAnimationSelect");if(select&&viewer.availableAnimations?.[Number(select.value)])viewer.animationName=viewer.availableAnimations[Number(select.value)];viewer.play({repetitions:Infinity});if(button)button.textContent="Ⅱ Pause Animation";}
-    else{viewer.pause();if(button)button.textContent="▶ Play Animation";}
+  window.playEmmo3DClip=function(index){
+    const viewer=document.getElementById("emmoOriginalGirlModel");if(!viewer||!viewer.model)return;
+    const clips=viewer.availableAnimations||[],clip=clips[Number(index)];if(!clip)return;
+    viewer.animationName=clip;viewer.timeScale=Number(document.getElementById("doll3DSpeed")?.value||1);
+    viewer.currentTime=0;viewer.play({repetitions:document.getElementById("doll3DLoop")?.checked===false?1:Infinity});
+    updateAnimationButton();startTimeline();
   };
+  window.toggleEmmo3DAnimation=function(){
+    const viewer=document.getElementById("emmoOriginalGirlModel");if(!viewer||!viewer.model)return;
+    if(!(viewer.availableAnimations||[]).length){animationNote("Is model mein animation clips nahi hain. Rigged Fashion Doll select karo ya apna rigged GLB import karo.");return;}
+    if(viewer.paused){viewer.timeScale=Number(document.getElementById("doll3DSpeed")?.value||1);viewer.play({repetitions:document.getElementById("doll3DLoop")?.checked===false?1:Infinity});startTimeline();}
+    else{viewer.pause();if(timelineFrame)cancelAnimationFrame(timelineFrame);timelineFrame=0;}
+    updateAnimationButton();
+  };
+  window.setEmmo3DPlaybackSpeed=function(value){const viewer=document.getElementById("emmoOriginalGirlModel"),label=document.getElementById("doll3DSpeedValue");if(label)label.textContent=Number(value).toFixed(2)+"×";if(viewer)viewer.timeScale=Number(value);};
+  window.seekEmmo3DAnimation=function(value){const viewer=document.getElementById("emmoOriginalGirlModel");if(!viewer||!viewer.model)return;viewer.currentTime=Number(value);const clock=document.getElementById("doll3DTime");if(clock)clock.textContent=Number(value).toFixed(1)+"s / "+Number(viewer.duration||0).toFixed(1)+"s";};
+  window.setEmmo3DLoop=function(){const viewer=document.getElementById("emmoOriginalGirlModel");if(!viewer||!viewer.model||!viewer.animationName)return;const selected=document.getElementById("doll3DAnimationSelect");window.playEmmo3DClip(selected?.value||0);};
+  window.setEmmo3DCamera=function(mode){
+    const viewer=document.getElementById("emmoOriginalGirlModel");if(!viewer)return;
+    const presets={front:["0deg 75deg 2.5m","0m 0.9m 0m"],side:["90deg 75deg 2.5m","0m 0.9m 0m"],back:["180deg 75deg 2.5m","0m 0.9m 0m"],full:["0deg 75deg 3.1m","0m 0.85m 0m"]};
+    const preset=presets[mode]||presets.front;viewer.cameraOrbit=preset[0];viewer.cameraTarget=preset[1];viewer.fieldOfView=mode==="full"?"42deg":"35deg";viewer.jumpCameraToGoal?.();
+  };
+  window.zoomEmmo3D=function(direction){const viewer=document.getElementById("emmoOriginalGirlModel");if(!viewer)return;cameraFov=Math.max(20,Math.min(55,cameraFov+(direction>0?-4:4)));viewer.fieldOfView=cameraFov+"deg";};
+  window.toggleEmmo3DFullscreen=async function(){
+    const stage=document.querySelector(".doll-original-model-card"),viewer=document.getElementById("emmoOriginalGirlModel");if(!stage)return;
+    try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();else stage.classList.toggle("doll-stage-fullscreen");}
+    catch(_){stage.classList.toggle("doll-stage-fullscreen");}
+    if(viewer)viewer.jumpCameraToGoal?.();
+  };
+  function bindAnimationControls(){
+    const viewer=document.getElementById("emmoOriginalGirlModel");if(!viewer||viewer.dataset.controlsBound)return;viewer.dataset.controlsBound="1";
+    viewer.addEventListener("finished",()=>{updateAnimationButton();if(timelineFrame)cancelAnimationFrame(timelineFrame);timelineFrame=0;syncAnimationTimeline();});
+    viewer.addEventListener("play",()=>{updateAnimationButton();startTimeline();});
+    viewer.addEventListener("pause",()=>{updateAnimationButton();if(timelineFrame)cancelAnimationFrame(timelineFrame);timelineFrame=0;syncAnimationTimeline();});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden){if(timelineFrame)cancelAnimationFrame(timelineFrame);timelineFrame=0;}else if(!viewer.paused)startTimeline();});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindAnimationControls,{once:true});else bindAnimationControls();
   window.resetEmmo3DModel=function(){
     if(localModelUrl){URL.revokeObjectURL(localModelUrl);localModelUrl="";}
     const input=document.getElementById("emmo3DFileInput");if(input)input.value="";
     const note=document.getElementById("emmo3DImportStatus");if(note)note.textContent="Original model selected.";
-    window.loadEmmo3DModel("pink-girl");
+    window.loadEmmo3DModel("rigged-woman");
   };
   window.switchEmmo3DModel=window.loadEmmo3DModel;
 })();
