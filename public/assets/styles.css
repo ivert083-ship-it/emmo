@@ -1593,3 +1593,12 @@ body.hd-arcade-playing{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .doll-original-model-card model-viewer{animation:none!important}
 }
+
+
+/* Articulated fashion avatar motion studio */
+.doll-limb-studio{margin-top:12px;padding:13px;border:1px solid var(--border);border-radius:15px;background:var(--surface-elevated)}
+.doll-limb-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.doll-limb-controls label{display:grid;gap:5px;font-size:.72rem;font-weight:800;color:var(--text-main)}
+.doll-limb-controls input{width:100%;accent-color:var(--accent);touch-action:pan-x}
+.doll-limb-studio .small-muted{margin-top:7px}
+@media(max-width:420px){.doll-limb-controls{gap:7px}.doll-limb-studio{padding:10px}}
