@@ -1654,3 +1654,9 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 #challengeArcade .ca-play:fullscreen .ca-stat{background:#1d2c45}
 @media(max-width:600px){#challengeArcade .ca-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#challengeArcade .ca-card{min-height:116px;padding:11px}#challengeArcade .ca-play{padding:12px}#relaxPlay header{padding:6px 10px}#relaxStage .relax-mole{grid-template-columns:repeat(3,minmax(0,76px));gap:8px}#relaxStage .relax-mole button{height:68px}}
 @media(orientation:landscape) and (max-height:560px){#relaxStage .relax-mole{grid-template-columns:repeat(3,58px);gap:5px}#relaxStage .relax-mole button{height:48px}#relaxStage .relax-bubble{width:48px;height:48px}#relaxStage .relax-colour{height:58px}}
+
+.doll-innerwear-studio{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(135deg,rgba(217,107,145,.09),rgba(152,122,185,.08));margin:10px 0}
+.doll-innerwear-studio>div:first-child{display:grid;gap:3px}.doll-innerwear-studio strong{font:800 .92rem 'Outfit',sans-serif}.doll-innerwear-studio small{font-size:.72rem;color:var(--text-muted)}
+.doll-innerwear-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.doll-innerwear-controls label{display:grid;gap:5px;font-size:.76rem;font-weight:700}
+#dollBasewearToggle{min-height:44px;touch-action:manipulation}
+@media(max-width:520px){.doll-innerwear-controls{grid-template-columns:1fr}.doll-innerwear-studio{padding:11px}}
