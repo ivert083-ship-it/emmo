@@ -34,11 +34,12 @@
   $("hdPauseBtn").addEventListener("click",togglePause);$("hdCloseBtn").addEventListener("click",closeGame);$("hdFullscreenBtn").addEventListener("click",()=>window.EMMO_GAMEPLAY?.toggle(overlay,true));
   overlay.querySelectorAll("[data-hd-action]").forEach(b=>{
    const action=b.dataset.hdAction;
-   b.addEventListener("pointerdown",e=>{e.preventDefault();keys[action]=true;});
-   ["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>keys[action]=false));
+   b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}keys[action]=true;});
+   ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys[action]=false));
   });
   canvas.addEventListener("pointermove",onPointerMove);
   canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;try{canvas.setPointerCapture(e.pointerId);}catch(_){}onPointerDown(e);});
+  canvas.addEventListener("contextmenu",e=>e.preventDefault());
   const releaseCanvasPointer=e=>{try{if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);}catch(_){}};
   canvas.addEventListener("pointerup",releaseCanvasPointer);
   canvas.addEventListener("pointercancel",releaseCanvasPointer);
