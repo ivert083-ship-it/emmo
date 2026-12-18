@@ -535,6 +535,67 @@
         ],
         "productionReady": false
       }
+    },
+    "referenceAssets": [
+      {
+        "id": "reference-pakistani-woman-shalwar-kameez",
+        "name": "Pakistani Woman in Shalwar Kameez",
+        "source": "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
+        "downloadUrl": "https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd",
+        "license": "CC0-1.0",
+        "format": "GLB",
+        "fileSizeBytes": 1398016,
+        "triangles": 19636,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "rigged": false,
+        "animations": 0,
+        "status": "external-static-reference-only",
+        "allowedUse": "visual reference and silhouette study; not a wearable asset and not a canonical Guriya rig",
+        "integration": "do-not-load-as-avatar-or-wearable"
+      },
+      {
+        "id": "reference-pakistani-man-shalwar-kameez",
+        "name": "Pakistani Man in Shalwar Kameez",
+        "source": "https://mint.gg/free-3d-models/pakistani-man-in-shalwar-kameez",
+        "downloadUrl": "https://cdn.mint.gg/owned-artifacts/REQUIRES_SOURCE_PAGE_DOWNLOAD",
+        "license": "CC0-1.0",
+        "format": "GLB",
+        "fileSizeBytes": 1851248,
+        "triangles": 19292,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "rigged": false,
+        "animations": 0,
+        "status": "external-static-reference-only",
+        "allowedUse": "visual reference only; male full-character reference, not a Guriya garment",
+        "integration": "do-not-load-as-avatar-or-wearable"
+      },
+      {
+        "id": "reference-turbosquid-kurta-shalwar-base",
+        "name": "Kurta Shalwar Base Mesh",
+        "source": "https://www.turbosquid.com/3d-models/3d-kurta-shalwar-1454560",
+        "license": "TurboSquid Standard License (review terms before redistribution)",
+        "formats": [
+          "FBX",
+          "OBJ",
+          "3ds Max",
+          "Marvelous Designer"
+        ],
+        "polygons": 172592,
+        "vertices": 179277,
+        "rigged": false,
+        "includesCharacter": false,
+        "status": "external-license-review-required",
+        "allowedUse": "candidate tailoring reference; do not redistribute in repository without checking license and download terms"
+      }
+    ],
+    "assetResearch": {
+      "checkedOn": "2026-12-18",
+      "summary": "Web research found relevant Pakistani outfit references, but not a verified female canonical-rig wearable garment set. Static full-character GLBs are references only; no external binary was copied into the repository in this change.",
+      "policy": "Only redistribute binaries after verifying source terms and obtaining the actual file. Never mark static full-character scans as skinned Guriya wearables."
     }
   }
 }
