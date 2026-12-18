@@ -124,8 +124,7 @@ test("Uploaded Guriya source files are organized and the 12.66 MB GLB is not mis
   assert.equal(gltf.meshes.length, 1);
   assert.equal((gltf.skins || []).length, 0);
   assert.equal((gltf.animations || []).length, 0);
-  const decodedBlend = Buffer.from(blend.toString("ascii"), "base64");
-  assert.equal(decodedBlend.readUInt32LE(0), 0xfd2fb528, "Base64-decoded Zstandard Blender source signature");
+  assert.equal(blend.readUInt32LE(0), 0xfd2fb528, "raw Zstandard Blender source signature");
   assert.equal(zip.toString("ascii", 0, 2), "PK");
   const data = JSON.parse(manifest);
   const source = data.wardrobePipeline.sourceAssetInventory.find(x => x.id === "uploaded-woman-base-character-source");
