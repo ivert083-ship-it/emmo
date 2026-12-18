@@ -685,6 +685,7 @@
       }, 1800);
 
       try {
+        if (navigator.onLine === false) throw new Error("Internet connection offline hai; local Reply Vault use ho raha hai.");
         if (wantsImage) {
           await generateOrEditWithNanoBanana(text || "Make this super cute 3D pastel sticker with sparkles", currentAttachment);
         } else {
