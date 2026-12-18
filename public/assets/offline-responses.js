@@ -393,6 +393,6 @@
     build,
     variantCount: VARIANT_COUNT,
     categoryCount: Object.keys(BANKS).length,
-    description: "10M+ locally composed Roman Urdu response combinations. Prepared phrase banks, not a live AI model."
+    description: "3M+ locally composed Roman Urdu response combinations. Prepared phrase banks, not a live AI model."
   });
 })();
