@@ -345,10 +345,6 @@
     return hash >>> 0;
   }
 
-  function choose(list, seed, salt) {
-    return list[(seed + Math.imul(salt, 2654435761)) >>> 0 % list.length];
-  }
-
   function pick(list, seed, salt) {
     const mixed = (seed + Math.imul(salt + 1, 2654435761)) >>> 0;
     return list[mixed % list.length];
@@ -394,5 +390,9 @@
     variantCount: VARIANT_COUNT,
     categoryCount: Object.keys(BANKS).length,
     description: "3M+ locally composed Roman Urdu response combinations. Prepared phrase banks, not a live AI model."
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    const status = document.getElementById("offlineVaultStatus");
+    if (status) status.textContent = "Offline Reply Vault ready • " + VARIANT_COUNT.toLocaleString() + " local combinations";
   });
 })();
