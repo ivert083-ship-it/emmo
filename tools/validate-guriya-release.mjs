@@ -16,6 +16,7 @@ function parseGlb(b, label) {
 for (const item of manifest.models || []) {
   try {
     const relative=item.file.startsWith("/") ? item.file.slice(1) : item.file;
+    const path=resolve(root,"public",relative);
     const bytes=await readFile(path), gltf=parseGlb(bytes,item.id);
     const skins=(gltf.skins||[]).length, animations=(gltf.animations||[]).length;
     if(bytes.length>4*1024*1024) errors.push(item.id+": exceeds 4 MiB budget");
