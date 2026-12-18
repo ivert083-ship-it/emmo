@@ -143,3 +143,24 @@ test("Uploaded Ice Skater authoring files are preserved outside the Guriya wardr
   assert.equal(blend.readUInt32LE(0), 0xfd2fb528);
   assert.equal(zip.toString("ascii", 0, 2), "PK");
 });
+
+
+test("Guriya external research is clearly separated from verified runtime wardrobe assets", async () => {
+  const [manifestText, research, inspector] = await Promise.all([
+    read("../public/assets/guriya/wardrobe/manifest.json"),
+    read("../docs/GURIYA_EXTERNAL_ASSET_RESEARCH_2.md"),
+    read("../tools/blender/inspect_guriya_blend_scene.py")
+  ]);
+  const manifest = JSON.parse(manifestText);
+  const candidates = manifest.wardrobePipeline.externalResearchCandidates;
+  assert.ok(candidates.length >= 6);
+  assert.ok(candidates.every(item => item.status === "not-downloaded-not-verified"));
+  assert.ok(candidates.some(item => item.license === "MIT"));
+  assert.ok(candidates.some(item => item.license === "CC0-1.0"));
+  assert.equal(manifest.wardrobePipeline.sourcePolicy.runtimeOnlyVerifiedAssets, true);
+  assert.ok(research.includes("not a clothing mesh"));
+  assert.ok(research.includes("canonical Guriya"));
+  assert.ok(inspector.includes("import bpy"));
+  assert.ok(inspector.includes("armatureModifiers"));
+  assert.ok(inspector.includes("weightedVertexCount"));
+});
