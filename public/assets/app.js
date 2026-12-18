@@ -75,7 +75,7 @@
     let responseVisibleCount = 18;
 
     let state = {
-      model: localStorage.getItem("emmo_model") === "gemini-3.5-flash-lite" ? "gemini-3.1-flash-lite" : (localStorage.getItem("emmo_model") || "gemini-3.1-flash-lite"),
+      model: localStorage.getItem("emmo_model") === "gemini-3.1-flash-lite" ? "gemini-3.5-flash-lite" : (localStorage.getItem("emmo_model") || "gemini-3.5-flash-lite"),
       imageModel: localStorage.getItem("emmo_image_model") || "gemini-3.1-flash-lite-image",
       apiConfigured: false,
       context: localStorage.getItem("emmo_context") || DEFAULT_CONTEXT,
