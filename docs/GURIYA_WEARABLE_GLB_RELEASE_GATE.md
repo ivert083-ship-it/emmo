@@ -99,3 +99,24 @@ project/source and confirm the body-only model and derivative-use permission.
 The GLB validator's binary-chunk reader recognizes the GLB BIN chunk. A
 structural pass is still only one release gate; visual fitting, deformation
 and mobile runtime checks remain mandatory.
+
+## Manifest and asset-source QA
+
+Run the metadata gate from the repository root:
+
+    python tools/blender/validate_guriya_wardrobe_manifest.py \
+      --manifest public/assets/guriya/wardrobe/manifest.json \
+      --repo-root .
+
+This checks required garment slots, duplicate IDs, reference-only asset labels,
+catalog file presence and byte counts, and prevents a blocked canonical rig
+from being marked production-ready. It does not replace the GLB structural
+validator or Blender visual/animation review.
+
+External Pakistani outfit research is recorded in
+\`docs/GURIYA_PAKISTANI_ASSET_RESEARCH.md\` and
+\`wardrobePipeline.referenceAssets\`. The Mint Pakistani woman GLB is a static
+full-character reference (no skeleton, weights or animations); the male Mint
+model is also static. The TurboSquid Kurta/Shalwar base has a Standard License
+and is not redistributed by this PR. These sources are not interchangeable
+with the original Guriya rig or final wearable meshes.
