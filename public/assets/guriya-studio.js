@@ -1,4 +1,4 @@
-/* EMMO Guriya Couture Studio.
+/* EMMO Guriya Couture Studio 2.1 — premium camera, lighting and stage controls.
    Uses independently sourced CC0 GLB files. "Character", "garment mannequin",
    and "accessory bust" are deliberately distinct asset types. All assets in
    this catalogue are static meshes: no rig, skin weights, cloth simulation,
