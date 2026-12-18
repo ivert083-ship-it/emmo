@@ -191,6 +191,51 @@
       src: "https://cdn.mint.gg/owned-artifacts/73dd1c4255916bf16d90063248dd644d175dbda7be87f25e4be9f2ba6c2b1136",
       preview: "https://mint.gg/free-3d-models/hijab-headscarf.webp",
       alt: "Teal hijab headscarf displayed on a bust form"
+    },
+    bollywoodDancer: {
+      title: "Fuchsia Lehenga Dance Pose",
+      short: "Pink lehenga · gold border",
+      description: "A complete figure in a deep pink lehenga with a cropped embroidered blouse, wide gold hem and flowing dupatta. The raised-arm dance pose is a single static display pose.",
+      type: "character", typeLabel: "Complete 3D character · static pose",
+      silhouette: "Cropped blouse + full flared lehenga",
+      fabric: "Fuchsia silk-look skirt with sheer flowing dupatta",
+      craft: "Wide gold hem, embroidered blouse and bangle details",
+      occasion: "Mehndi / sangeet inspiration",
+      facts: "2.3 MB · 19,120 triangles · 3 textures · CC0 1.0 · Static",
+      source: "https://mint.gg/free-3d-models/bollywood-dancer",
+      src: "https://cdn.mint.gg/owned-artifacts/642aeb257c9aa8ccd1d20eedee500f6aac82e8815dd7c1f641aaa092af0514a2",
+      preview: "https://mint.gg/free-3d-models/bollywood-dancer.webp",
+      alt: "Static 3D character in fuchsia lehenga with gold border and raised-arm dance pose"
+    },
+    traditionalSari: {
+      title: "Ruby Red Traditional Sari",
+      short: "Red sari · broad gold border",
+      description: "A complete dressed figure wearing a deep red sari with broad gold edging, matching blouse and a long braid.",
+      type: "character", typeLabel: "Complete 3D character",
+      silhouette: "Draped sari + fitted short-sleeve blouse",
+      fabric: "Deep red sari with gold woven-looking border",
+      craft: "Wide gold pallu edge and matching blouse accents",
+      occasion: "Traditional / formal inspiration",
+      facts: "1.8 MB · 18,896 triangles · 3 textures · CC0 1.0 · Static",
+      source: "https://mint.gg/free-3d-models/woman-in-traditional-sari",
+      src: "https://cdn.mint.gg/owned-artifacts/6056a767de1fea74534778be696637a8c2b0c7ec2c7bccd2ec3b4152da38de92",
+      preview: "https://mint.gg/free-3d-models/woman-in-traditional-sari.webp",
+      alt: "Complete 3D character in a deep red sari with wide gold border"
+    },
+    maharani: {
+      title: "Royal Purple Maharani Lehenga",
+      short: "Purple lehenga · royal gold",
+      description: "A complete royal character in a purple lehenga with elaborate gold embroidery, crown, sheer veil and jewellery.",
+      type: "character", typeLabel: "Complete 3D character",
+      silhouette: "Full lehenga + fitted ornate bodice",
+      fabric: "Purple velvet/silk-look bridal fabric with veil",
+      craft: "Gold ornamental bodice and lehenga hem with jewellery",
+      occasion: "Royal / bridal inspiration",
+      facts: "3.0 MB · 19,048 triangles · 3 textures · CC0 1.0 · Static",
+      source: "https://mint.gg/free-3d-models/indian-maharani-queen",
+      src: "https://cdn.mint.gg/owned-artifacts/4db55ab719816ad3283ab4950073269e503d0890af5881215328577744557f2b",
+      preview: "https://mint.gg/free-3d-models/indian-maharani-queen.webp",
+      alt: "Complete royal character in purple lehenga with gold embroidery and crown"
     }
   };
 
