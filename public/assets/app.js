@@ -288,7 +288,7 @@
     function goToStudioTab(tabId) {
       const button = document.querySelector('.nav-tab[data-tab="' + tabId + '"]');
       switchTab(tabId, button);
-      if (tabId === "dollTab" && typeof window.loadEmmo3DModel === "function") window.loadEmmo3DModel("rigged-woman");
+      if (tabId === "dollTab" && typeof window.loadGuriyaLookGallery === "function") window.loadGuriyaLookGallery();
       if (typeof toggleAppMenu === "function") toggleAppMenu(false);
     }
 
