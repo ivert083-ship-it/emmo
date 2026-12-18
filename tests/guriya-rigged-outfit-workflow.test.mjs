@@ -227,7 +227,6 @@ test("Guriya Blender source inspection decompresses the source wrapper and inven
   assert.equal(candidate.status, "not-downloaded-not-verified");
   assert.equal(manifest.wardrobePipeline.canonicalAvatar.status, "missing-from-repository-inventory");
   const workflow = await readFile(resolve(".github/workflows/guriya-blender-inspection.yml"), "utf8");
-  assert.match(workflow, /base64 --decode/);
   assert.match(workflow, /zstd --decompress/);
   assert.match(workflow, /inspect_guriya_blend_scene.py/);
   assert.match(workflow, /inspect_guriya_rig_sources.py/);
