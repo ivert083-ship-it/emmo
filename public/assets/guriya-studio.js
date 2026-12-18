@@ -1,4 +1,4 @@
-/* EMMO Guriya Couture Studio 2.2 — premium camera, lighting and stage controls.
+/* EMMO Guriya Couture Studio 2.3 — premium camera, lighting and stage controls.
    Uses independently sourced CC0 GLB files. "Character", "garment mannequin",
    and "accessory bust" are deliberately distinct asset types. All assets in
    this catalogue are static meshes: no rig, skin weights, cloth simulation,
@@ -788,6 +788,8 @@
       viewer.addEventListener("load", onLoad, { once:true });
       viewer.addEventListener("error", onError, { once:true });
       viewer.alt = model.alt;
+      viewer.autoplay = false;
+      updateAnimationControls([]);
       viewer.removeAttribute("src");
       viewer.dataset.loadedLook = "";
       viewer.src = modelUrl;
@@ -803,6 +805,100 @@
       setPoster(model, "3D viewer connect nahi hua. Internet connection check karo.");
       setStatus("3D viewer CDN load nahi hui. Page refresh karke retry karo.", "error");
     }
+  }
+
+  const RIGGED_DEMO = {
+    src: "https://models.codelove.in/library/q-animated-characters/suit-female.glb",
+    source: "https://models.codelove.in/models/q-animated-characters-suit-female/",
+    title: "CC0 Suit Female · Rig Test"
+  };
+  function updateAnimationControls(clips = []) {
+    const select = $("guriyaAnimationSelect");
+    const play = $("guriyaAnimationPlay");
+    const pause = $("guriyaAnimationPause");
+    const status = $("guriyaAnimationStatus");
+    if (!select) return;
+    select.replaceChildren();
+    if (!clips.length) {
+      const option = document.createElement("option");
+      option.textContent = "No animation clips in this model";
+      select.append(option);
+      select.disabled = true;
+      if (play) play.disabled = true;
+      if (pause) pause.disabled = true;
+      if (status) status.textContent = "Selected GLB mein embedded skeletal animation clips nahi mile.";
+      return;
+    }
+    clips.forEach(name => {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      select.append(option);
+    });
+    select.disabled = false;
+    if (play) play.disabled = false;
+    if (pause) pause.disabled = false;
+    const preferred = clips.find(name => /idle/i.test(name)) || clips.find(name => /walk/i.test(name)) || clips[0];
+    select.value = preferred;
+    const viewer = $("guriyaLookViewer");
+    if (viewer) {
+      viewer.animationName = preferred;
+      viewer.autoplay = false;
+    }
+    if (status) status.textContent = clips.length + " embedded animation clip(s) found: " + clips.slice(0, 5).join(", ") + (clips.length > 5 ? "…" : "");
+  }
+  async function loadRiggedDemo() {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer) return;
+    const generation = ++state.generation;
+    setStatus("CC0 rigged demo download ho raha hai…", "info");
+    const poster = $("guriyaLookPoster");
+    if (poster) poster.style.display = "grid";
+    const posterText = $("guriyaLookPosterText");
+    if (posterText) posterText.textContent = "Rigged animation demo load ho raha hai…";
+    try {
+      await ensureViewer();
+      if (generation !== state.generation) return;
+      viewer.autoplay = false;
+      viewer.removeAttribute("src");
+      viewer.addEventListener("load", () => {
+        if (generation !== state.generation) return;
+        if (poster) poster.style.display = "none";
+        const clips = Array.from(viewer.availableAnimations || []);
+        updateAnimationControls(clips);
+        $("guriyaLookTitle").textContent = RIGGED_DEMO.title;
+        $("guriyaLookType").textContent = "Rigged humanoid · CC0 1.0 · 10 animation clips";
+        $("guriyaLookSource").href = RIGGED_DEMO.source;
+        $("guriyaLookSource").textContent = "Original rigged model + CC0 licence ↗";
+        setStatus("Rigged demo ready · " + clips.length + " animation clips detected.", "success");
+        if (clips.length) {
+          viewer.autoplay = true;
+          viewer.play();
+        }
+      }, { once: true });
+      viewer.addEventListener("error", () => {
+        if (generation !== state.generation) return;
+        setStatus("Rigged demo load nahi hua. Source page se GLB download karke retry karo.", "error");
+        const status = $("guriyaAnimationStatus");
+        if (status) status.textContent = "Direct GLB source unavailable. Original download page open karo.";
+      }, { once: true });
+      viewer.src = RIGGED_DEMO.src;
+    } catch (error) {
+      console.error("Guriya rigged demo error:", error);
+      if (generation === state.generation) setStatus("3D viewer load nahi hua. Page refresh karke retry karo.", "error");
+    }
+  }
+  function playSelectedAnimation() {
+    const viewer = $("guriyaLookViewer");
+    const name = $("guriyaAnimationSelect")?.value;
+    if (!viewer || !name) return;
+    viewer.animationName = name;
+    viewer.autoplay = true;
+    viewer.play();
+  }
+  function pauseSelectedAnimation() {
+    const viewer = $("guriyaLookViewer");
+    if (viewer) viewer.pause();
   }
 
   // Material Lab: recolours one actual GLB material at a time. It never
@@ -948,6 +1044,10 @@
     });
     $("guriyaLighting")?.addEventListener("change", event => applyLighting(event.target.value));
     $("guriyaFullscreen")?.addEventListener("click", toggleFullscreen);
+    $("guriyaRiggedDemoLoad")?.addEventListener("click", loadRiggedDemo);
+    $("guriyaAnimationSelect")?.addEventListener("change", playSelectedAnimation);
+    $("guriyaAnimationPlay")?.addEventListener("click", playSelectedAnimation);
+    $("guriyaAnimationPause")?.addEventListener("click", pauseSelectedAnimation);
     $("guriyaMaterialColor")?.addEventListener("input", event => recolorSelectedMaterial(event.target.value));
     $("guriyaMaterialReset")?.addEventListener("click", resetSelectedMaterial);
     document.querySelectorAll("[data-guriya-material-color]").forEach(button => {
@@ -995,7 +1095,7 @@
   window.EMMO_GURIYA_COUTURE = Object.freeze({
     models: Object.keys(MODELS).length,
     designBriefs: DESIGNS.length,
-    version: "2.2.0",
+    version: "2.3.0",
     getModel: id => MODELS[id] ? { ...MODELS[id] } : null,
     getDesignBrief: id => {
       const design = DESIGNS.find(x => x.id === id);
