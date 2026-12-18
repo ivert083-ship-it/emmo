@@ -252,7 +252,213 @@
     { id:"peach-pishwas", name:"Peach Chiffon Pishwas", category:"Festive", palette:["#e5a78f","#f8e2d4","#b9946b"], fabric:"Peach chiffon over a smooth satin lining.", silhouette:"Fitted waist and long gathered pishwas skirt.", embroidery:"Scalloped floral daman, light sleeve motifs and a narrow neck border.", dupatta:"Peach net with corner motifs and a fine edge.", trouser:"Straight matching trouser.", finish:"Peach, warm ivory and brushed champagne.", note:"Keep the chiffon light and transparent over the lining; use low-density motifs." },
     { id:"maroon-lehenga", name:"Maroon Bridal Lehenga", category:"Bridal", palette:["#651c32","#c49a50","#ead9c3"], fabric:"Raw silk or velvet lehenga with net dupatta.", silhouette:"Fitted choli, full circular lehenga and draped dupatta.", embroidery:"Zari floral jaal on skirt panels, broad hem border and embellished blouse neckline.", dupatta:"Net with heavy two-side border and lighter center.", trouser:"No separate trouser; lehenga skirt is the lower garment.", finish:"Maroon, antique gold and champagne.", note:"Keep the hem embroidery heavier than the upper skirt to create a balanced bridal silhouette." },
     { id:"black-abaya", name:"Black Abaya with Gold Edge", category:"Modest", palette:["#20252a","#bb9a59","#d9d3c7"], fabric:"Matte nida-style outer fabric with a smooth drape.", silhouette:"Floor-length open abaya with wide sleeves and a modest inner layer.", embroidery:"Tonal front piping with restrained gold cuff and sleeve-edge accents.", dupatta:"Matching black chiffon or modal hijab.", trouser:"Straight modest trouser underneath.", finish:"Charcoal black, antique gold and soft stone.", note:"The abaya should read as an outer layer; keep the sleeve opening and front fall clear." },
-    { id:"indigo-festive", name:"Indigo Festive Suit", category:"Formal", palette:["#233b73","#d6b56a","#f2e9d7"], fabric:"Indigo silk-blend shirt with organza dupatta.", silhouette:"Long straight shirt with side slits and relaxed palazzo trouser.", embroidery:"Gold and ivory resham neckline, sleeve cuffs and a vertical front panel.", dupatta:"Indigo organza with a fine metallic edge.", trouser:"Wide palazzo with a clean hem.", finish:"Indigo, warm ivory and brushed gold.", note:"Use the front vertical panel to create length; let the dupatta remain sheer." }
+    { id:"indigo-festive", name:"Indigo Festive Suit", category:"Formal", palette:["#233b73","#d6b56a","#f2e9d7"], fabric:"Indigo silk-blend shirt with organza dupatta.", silhouette:"Long straight shirt with side slits and relaxed palazzo trouser.", embroidery:"Gold and ivory resham neckline, sleeve cuffs and a vertical front panel.", dupatta:"Indigo organza with a fine metallic edge.", trouser:"Wide palazzo with a clean hem.", finish:"Indigo, warm ivory and brushed gold.", note:"Use the front vertical panel to create length; let the dupatta remain sheer." },
+
+  {
+    "id": "dusty-rose-angrakha",
+    "name": "Dusty Rose Gota Angrakha",
+    "category": "Wedding Guest",
+    "palette": [
+      "#c88991",
+      "#d5b168",
+      "#f0dfd7"
+    ],
+    "fabric": "Dusty rose raw silk with a light organza dupatta.",
+    "silhouette": "Cross-over angrakha front with side ties and straight trouser.",
+    "embroidery": "Gota-patti floral appliqué focused on the diagonal overlap, cuffs and daman.",
+    "dupatta": "Rose organza with narrow gota kinari and corner motifs.",
+    "trouser": "Straight raw-silk trouser with a slim hem.",
+    "finish": "Dusty rose, antique gold and pearl blush.",
+    "note": "Keep the wrap overlap secure with inner ties and a modest inner panel; the diagonal line is the signature."
+  },
+  {
+    "id": "sapphire-chikankari",
+    "name": "Sapphire Chikankari Kurta Set",
+    "category": "Day Formal",
+    "palette": [
+      "#315a89",
+      "#e7e3d6",
+      "#b8a16a"
+    ],
+    "fabric": "Light cotton voile or lawn with breathable lining.",
+    "silhouette": "Straight mid-calf kurta with side slits and tapered trouser.",
+    "embroidery": "Fine tonal floral chikankari concentrated at neckline, sleeves and front sprigs.",
+    "dupatta": "Soft ivory voile with delicate scalloped edge.",
+    "trouser": "Slim straight cotton trouser.",
+    "finish": "Sapphire blue, ivory and muted champagne.",
+    "note": "Keep stitchwork airy and low-relief; use negative space so delicate white-on-blue detailing stays visible."
+  },
+  {
+    "id": "phulkari-cotton",
+    "name": "Punjab Phulkari Dupatta Suit",
+    "category": "Cultural Festive",
+    "palette": [
+      "#b83d48",
+      "#f0b64f",
+      "#2e5f57"
+    ],
+    "fabric": "Hand-spun cotton or khaddar base with a soft cotton dupatta.",
+    "silhouette": "Relaxed straight kameez with side slits and comfortable shalwar.",
+    "embroidery": "Bright silk-floss geometric and floral phulkari motifs placed mainly on the dupatta.",
+    "dupatta": "Statement phulkari odhni with dense counted-thread patterning.",
+    "trouser": "Relaxed Punjabi shalwar with gathered ankle.",
+    "finish": "Crimson, marigold, bottle green and natural cotton.",
+    "note": "Let the dupatta carry the dense embroidery; keep the shirt restrained so the handwork remains the focal point."
+  },
+  {
+    "id": "sindhi-sheesha",
+    "name": "Sindhi Sheesha Mirrorwork Set",
+    "category": "Regional Festive",
+    "palette": [
+      "#a72d42",
+      "#e7a63e",
+      "#1f6c60"
+    ],
+    "fabric": "Cotton-silk or lightweight raw silk with a breathable lining.",
+    "silhouette": "Hip-length embroidered tunic with a wide sharara.",
+    "embroidery": "Small framed mirror-work motifs with dense multicolour thread around the neckline, cuffs and hem.",
+    "dupatta": "Plain warm-cream dupatta with a narrow mirror-work edge.",
+    "trouser": "Two-panel sharara with a clear flare seam.",
+    "finish": "Deep red, turquoise, marigold and warm ivory.",
+    "note": "Space mirrors evenly and secure each one with stitched frames; avoid hard embellishment where fabric must bend."
+  },
+  {
+    "id": "multani-tilla-farshi",
+    "name": "Multani Tilla Farshi Shalwar",
+    "category": "Formal",
+    "palette": [
+      "#174f55",
+      "#c9a35d",
+      "#efe2c8"
+    ],
+    "fabric": "Deep teal jamawar-style shirt with soft silk farshi shalwar.",
+    "silhouette": "Short-to-mid kameez with a dramatic wide farshi shalwar spread.",
+    "embroidery": "Fine tilla metallic outlines along neckline, sleeve cuffs and shirt hem; restrained motifs on the lower panel.",
+    "dupatta": "Sheer ivory organza with teal and gold four-side border.",
+    "trouser": "Wide farshi shalwar with generous volume and a clean floor-skimming drape.",
+    "finish": "Deep teal, aged gold and ivory.",
+    "note": "Preserve generous lower-leg width and enough fabric volume for the farshi spread; do not cut it like a narrow straight trouser."
+  },
+  {
+    "id": "ivory-mukesh-peshwas",
+    "name": "Ivory Mukesh Nikkah Peshwas",
+    "category": "Bridal",
+    "palette": [
+      "#efe5d2",
+      "#c7a96a",
+      "#d6c0b3"
+    ],
+    "fabric": "Ivory chiffon or organza overlay over silk lining.",
+    "silhouette": "Fitted waist with multi-panel ankle-length peshwas flare.",
+    "embroidery": "Light mukesh/badla shimmer with delicate floral resham at bodice and hem.",
+    "dupatta": "Ivory net with a fine pearl and mukaish edge.",
+    "trouser": "Straight ivory trouser with a soft narrow hem.",
+    "finish": "Ivory, champagne and muted rose.",
+    "note": "Distribute shimmer lightly and retain visible gaps between motifs for a soft nikkah finish."
+  },
+  {
+    "id": "plum-velvet-peshwas",
+    "name": "Plum Velvet Royal Peshwas",
+    "category": "Winter Formal",
+    "palette": [
+      "#482342",
+      "#b18a51",
+      "#dfd1c2"
+    ],
+    "fabric": "Plum velvet bodice and skirt panels with a lighter chiffon dupatta.",
+    "silhouette": "Long fitted upper bodice with a wide gathered peshwas skirt.",
+    "embroidery": "Dabka and tilla accents around neckline, cuffs and hem border; sparse central motifs.",
+    "dupatta": "Soft mauve chiffon with a thin velvet-and-gold edge.",
+    "trouser": "Slim straight trouser in matching plum.",
+    "finish": "Royal plum, antique gold and muted mauve.",
+    "note": "Limit raised metallic work to high-impact borders because velvet and dense embellishment add weight."
+  },
+  {
+    "id": "ajrak-heritage",
+    "name": "Sindhi Ajrak Print Kurta Set",
+    "category": "Everyday Heritage",
+    "palette": [
+      "#173e52",
+      "#a83a36",
+      "#f0e2c9"
+    ],
+    "fabric": "Breathable cotton or lawn with a matte block-print finish.",
+    "silhouette": "Straight kurta with side slits and a relaxed straight shalwar.",
+    "embroidery": "Minimal tonal stitchwork; let the ajrak-inspired repeating block-print geometry carry the surface design.",
+    "dupatta": "Matching or contrast ajrak-inspired cotton dupatta with a narrow border.",
+    "trouser": "Relaxed cotton shalwar with soft gathers.",
+    "finish": "Indigo, madder red, cream and charcoal.",
+    "note": "Keep repeat scale consistent across panels and align borders at side seams; avoid random scattered motifs."
+  },
+  {
+    "id": "sozni-winter",
+    "name": "Kashmiri Sozni Shawl Set",
+    "category": "Winter Formal",
+    "palette": [
+      "#263e5b",
+      "#c2a16b",
+      "#e9e0ce"
+    ],
+    "fabric": "Warm wool-blend or pashmina-style shawl with a smooth silk kurta.",
+    "silhouette": "Straight long kurta with narrow trouser and a generous shoulder shawl.",
+    "embroidery": "Fine needle-work floral vines along shawl corners and a slim edge border.",
+    "dupatta": "Statement shawl with restrained sozni-inspired needlework and open central field.",
+    "trouser": "Straight narrow trouser.",
+    "finish": "Midnight blue, warm ivory and muted gold.",
+    "note": "Keep the shawl pattern fine and continuous; the central field should remain quiet so the border can frame the wearer."
+  },
+  {
+    "id": "seafoam-angrakha",
+    "name": "Seafoam Organza Angrakha Sharara",
+    "category": "Mehndi",
+    "palette": [
+      "#8abeb0",
+      "#e6c981",
+      "#f5e8d9"
+    ],
+    "fabric": "Seafoam organza over a soft silk lining.",
+    "silhouette": "Angrakha wrap shirt with side ties and a two-tier flared sharara.",
+    "embroidery": "Gota patti vines on the cross-over neckline, sleeve ends and scalloped daman.",
+    "dupatta": "Sheer seafoam organza with a fine scalloped gold border.",
+    "trouser": "Two-tier sharara with clear knee join and lower flare.",
+    "finish": "Seafoam, soft gold and ivory.",
+    "note": "Keep the wrap seam visible and maintain two separate sharara flare sections; those construction lines define the outfit."
+  },
+  {
+    "id": "champagne-tissue-lehenga",
+    "name": "Champagne Tissue Bridal Lehenga",
+    "category": "Bridal",
+    "palette": [
+      "#d8c29b",
+      "#a9824a",
+      "#f4e9d5"
+    ],
+    "fabric": "Champagne tissue or silk tissue lehenga with a structured silk blouse.",
+    "silhouette": "Fitted blouse with a full circular lehenga and long draped dupatta.",
+    "embroidery": "Gold zari jaal on skirt panels, denser hem border, and delicate blouse neckline work.",
+    "dupatta": "Light champagne net with a heavier two-side border and small corner motifs.",
+    "trouser": "No separate trouser; full lehenga skirt is the lower garment.",
+    "finish": "Champagne, antique gold and warm ivory.",
+    "note": "Keep the blouse comparatively clean and move the heaviest embroidery toward the lower skirt border to balance circular volume."
+  },
+  {
+    "id": "black-tilla-abaya",
+    "name": "Black Tilla Modest Abaya Set",
+    "category": "Modest Formal",
+    "palette": [
+      "#171c22",
+      "#a98952",
+      "#d6d0c4"
+    ],
+    "fabric": "Matte nida-style abaya with a soft modal hijab.",
+    "silhouette": "Open-front floor-length abaya with broad sleeves over a simple inner dress.",
+    "embroidery": "Fine tonal tilla lines and minimal metallic edging at cuffs and front opening.",
+    "dupatta": "Matching modal hijab with a clean wrapped fall.",
+    "trouser": "Simple straight inner trouser under the inner dress.",
+    "finish": "Black, soft charcoal and aged gold.",
+    "note": "Prioritise coverage, sleeve mobility and a clean outer drape; metallic work should remain narrow and light."
+  }
+
   ];
 
   const state = {
