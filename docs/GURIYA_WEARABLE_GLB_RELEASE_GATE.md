@@ -81,3 +81,21 @@ approving fitted wearables.
 ### Current honest progress
 
 The source audit did not find the original body-only Guriya asset. Consequently all four meshes, weight painting, animation QA and final GLB exports remain pending. The procedural garment generator is only a blockout tool and is not a completed garment deliverable. The next dependency is the original Guriya source file and permission to create derivatives.
+
+## Canonical rig source discovery
+
+Before selecting the original avatar, scan all available candidate GLBs:
+
+    python tools/blender/inspect_guriya_rig_sources.py \
+      public/assets/guriya public/models assets \
+      --output artifacts/guriya-rig-source-inventory.json
+
+Pass only directories that exist in the checkout. The scanner records each
+candidate's skin count, joint names and parent names, skeleton root, mesh nodes,
+animation names, file size and GLTF extensions. It does **not** automatically
+declare a candidate canonical. Compare the report with the original Guriya
+project/source and confirm the body-only model and derivative-use permission.
+
+The GLB validator's binary-chunk reader recognizes the GLB BIN chunk. A
+structural pass is still only one release gate; visual fitting, deformation
+and mobile runtime checks remain mandatory.
