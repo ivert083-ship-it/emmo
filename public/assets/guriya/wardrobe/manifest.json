@@ -447,7 +447,7 @@
     "projectStatus": {
       "updatedOn": "2026-12-18",
       "overall": "blocked-awaiting-original-guriya-source",
-      "note": "Original Guriya body-only source remains missing. The viewer now has a bounded 100 MiB/32-entry persistent cache and releases unused in-memory model URLs; browser runtime and mobile memory verification remain pending. Grab3D rigged female base is catalogued as an alternate-rig evaluation candidate only.",
+      "note": "Uploaded source files have been organized under source-assets/. The 12.66 MB woman-base-character.glb is a valid glTF 2.0 static mesh with one node/mesh, no skin and no animation; its Blender source is preserved but still needs Blender scene inspection. The Ice Skater files are separate game assets. Neither package is the original Guriya 24-bone source.",
       "milestones": [
         {
           "id": "original-rig-identification",
@@ -642,6 +642,75 @@
       "checkedOn": "2026-12-18",
       "summary": "Web research found relevant Pakistani outfit references, but not a verified female canonical-rig wearable garment set. Static full-character GLBs are references only; no external binary was copied into the repository in this change.",
       "policy": "Only redistribute binaries after verifying source terms and obtaining the actual file. Never mark static full-character scans as skinned Guriya wearables."
-    }
+    },
+    "sourceAssetInventory": [
+      {
+        "id": "uploaded-woman-base-character-source",
+        "name": "Woman Base Character — uploaded source package",
+        "sourcePath": "source-assets/guriya/woman-base-character/",
+        "license": "review-required-from-bundled-license-file",
+        "files": [
+          {
+            "path": "source-assets/guriya/woman-base-character/woman-base-character.glb",
+            "format": "GLB",
+            "sizeBytes": 13261824,
+            "sha256": null,
+            "structuralInspection": {
+              "validGlb2": true,
+              "nodes": 1,
+              "meshes": 1,
+              "skins": 0,
+              "animations": 0,
+              "materials": 1
+            },
+            "status": "static-mesh-only-not-rigged"
+          },
+          {
+            "path": "source-assets/guriya/woman-base-character/woman-base-character.blend",
+            "format": "Blender",
+            "sizeBytes": 15728937,
+            "inspection": "binary source retained; Blender scene objects/armature not yet inspected",
+            "status": "source-file-awaiting-blender-inspection"
+          },
+          {
+            "path": "source-assets/guriya/woman-base-character/woman-base-character-obj.zip",
+            "format": "ZIP",
+            "sizeBytes": 10459811,
+            "contents": [
+              "woman-base-character.obj",
+              "woman-base-character.mtl",
+              "Image_0.jpg",
+              "Image_1_metallic.jpg",
+              "Image_1_roughness.jpg",
+              "Image_2.jpg",
+              "LICENSE.txt"
+            ],
+            "status": "static-geometry-and-texture-source"
+          }
+        ],
+        "role": "alternate visual/modeling reference only; not canonical Guriya rig",
+        "note": "The uploaded GLB named as a rigged fashion doll is structurally a static mesh with no glTF skin or embedded animations. Do not mark it rigged or use it for the Guriya animation test."
+      },
+      {
+        "id": "uploaded-ice-skater-source-package",
+        "name": "Ice Skater source package",
+        "sourcePath": "source-assets/games/ice-skater/",
+        "files": [
+          {
+            "path": "source-assets/games/ice-skater/ice-skater.blend",
+            "format": "Blender",
+            "sizeBytes": 23137153,
+            "status": "separate-game-source-not-Guriya-wardrobe"
+          },
+          {
+            "path": "source-assets/games/ice-skater/ice-skater-obj.zip",
+            "format": "ZIP",
+            "sizeBytes": 15644176,
+            "status": "separate-game-source-not-Guriya-wardrobe"
+          }
+        ],
+        "role": "preserve for the ice-skating game; excluded from Guriya wardrobe"
+      }
+    ]
   }
 }
