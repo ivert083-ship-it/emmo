@@ -95,10 +95,15 @@ Calendar estimates must be checked against Central Ruet-e-Hilal Committee announ
 
 ## Guriya 3D Fashion Gallery
 - The former illustrated SVG mannequin, procedural fake outfit thumbnails and broken Three.js wardrobe demo have been removed from the live Guriya page.
-- The current studio displays five actual CC0 1.0 GLB models: Pakistani shalwar kameez, teal salwar kameez, red bridal lehenga, embroidered dress and black abaya.
-- Each model is a complete dressed character from Mint and can be rotated and zoomed in the browser. Switching an outfit loads a different full 3D character.
-- These supplied CC0 files are static models: they do not currently support Walk/Run, skeletal clothing try-on, or live garment recolouring. Those features must not be advertised until suitable rigged model and garment assets are added.
-- The model viewer is loaded only when the Guriya tab is opened and uses a secondary CDN fallback if the primary viewer CDN fails. The GLB model files are fetched from their original CC0 asset host, so internet access is needed.
+- The current studio displays five actual CC0 1.0 GLB models: Pakistani shalwar kameez, teal salwar kameez, red bridal lehenga, embroidered dress and black abaya. Each is a complete dressed character that can be rotated and zoomed.
+- The first Pakistani GLB and model-viewer runtime are warmed as the page starts; the first outfit is preloaded with high fetch priority. After the first successful CORS-readable download, the GLB is stored in Cache Storage so repeat visits are faster and the primary outfit can reopen offline in supported browsers.
+- The other four outfits are cached when selected. A first-ever visit still requires internet to download the model; direct source loading remains as a fallback when CORS/cache is unavailable.
+- These supplied CC0 files are static models: they do not support Walk/Run, skeletal clothing try-on, or live garment recolouring. Those features must not be advertised until suitable rigged model and garment assets are added.
+
+## Offline Replies and Arcade Career
+- The offline Reply Vault composes Roman Urdu answers from local phrase banks across general, funny, emotional, study, tech, gaming and Islamic topics. It supports short, detailed and long modes and computes more than 3 million possible combinations; this is prepared text, not a downloadable local AI model or a source of live facts.
+- Offline image requests return a transparent text brief instead of pretending an image was generated. Current news, prices, rules, schedules and religious-source verification still require an internet connection and reliable sources.
+- Arcade Career stores XP, ranks, daily missions, badges, scores and streak progress in the current browser/device. No account or network sync is used.
 
 
 ## Emmo Arcade v3 — Mobile Game Packs

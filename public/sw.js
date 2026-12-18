@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v50";
+const CACHE_NAME = "emmo-family-world-v51";
 const SHELL = [
   "/",
   "/index.html",
@@ -23,12 +23,14 @@ const SHELL = [
   "/assets/game-guides.js",
   "/assets/hidden-object-game.js",
   "/assets/mini-games.js",
+  "/assets/arcade-career.js",
   "/assets/hd-arcade.js",
   "/assets/relax-arcade.js",
   "/assets/challenge-arcade.js",
   "/assets/mobile-touch.js",
   "/assets/gameplay-mobile.js",
   "/assets/guriya-studio.js",
+  "/assets/offline-responses.js",
   "/assets/app.js",
   "/assets/app-tools.js",
   "/manifest.webmanifest",
@@ -53,7 +55,7 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && key !== "emmo-guriya-models-v1").map(key => caches.delete(key)))));
   self.clients.claim();
 });
 

@@ -10,6 +10,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.mint.gg" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd" crossorigin="anonymous" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -163,7 +165,7 @@
             </select>
           </div>
 
-          <div class="model-select-box"><label>📝 Jawab ki tafseel</label><select id="responseDepth" class="styled-select"><option value="auto" selected>✨ Baat ke mutabiq</option><option value="detailed">📖 Detailed</option><option value="long">🧠 Bohat tafseeli</option></select></div>
+          <div class="model-select-box"><label>📝 Jawab ki tafseel</label><select id="responseDepth" class="styled-select"><option value="auto" selected>✨ Baat ke mutabiq</option><option value="detailed">📖 Detailed</option><option value="long">🧠 Bohat tafseeli</option></select><small id="offlineVaultStatus" class="offline-vault-status">Offline Reply Vault load ho raha hai…</small></div>
           <div>
             <div style="font-size:0.76rem; font-weight:700; color:var(--accent); margin-bottom:7px; text-transform:uppercase; letter-spacing:0.6px;">
               🎀 Quick Sticker Send (Click to Attach)
@@ -808,10 +810,12 @@
   <script src="/assets/hd-arcade.js" defer></script>
   <script src="/assets/relax-arcade.js" defer></script>
   <script src="/assets/challenge-arcade.js" defer></script>
+  <script src="/assets/arcade-career.js" defer></script>
   <script src="/assets/guriya-studio.js" defer></script>
   <script src="/assets/islamic-companion.js" defer></script>
   <script src="/assets/vendor/paint-engine.js" defer></script>
   <script src="/assets/painting-studio.js" defer></script>
+  <script src="/assets/offline-responses.js" defer></script>
   <script src="/assets/app.js" defer></script>
   <script src="/assets/app-tools.js" defer></script>
   <script src="/assets/mobile-touch.js" defer></script>
