@@ -9,7 +9,7 @@ const css = await readFile(new URL("../public/assets/styles.css", import.meta.ur
 test("single-avatar builder edits the existing Guriya viewer, not a second character", () => {
   assert.match(html, /id="guriyaLookViewer"/);
   assert.match(html, /One Guriya · Mix & Match Wardrobe/);
-  assert.match(js, /const viewer = () => $\("guriyaLookViewer"\)/);
+  assert.ok(js.includes("const viewer = () => $(\"guriyaLookViewer\")"));
   assert.doesNotMatch(js, /createElement\(["']model-viewer/);
 });
 
