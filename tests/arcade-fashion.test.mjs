@@ -47,6 +47,10 @@ test("the five original CC0 GLB outfit models have source links and load recover
   assert.ok(studio.includes("addEventListener(\"error\""),"Model errors should be reported");
   assert.ok(studio.includes("guriyaLookRetry"));
   assert.ok(studio.includes("35000"),"Slow model loads should time out with a retry message");
+  assert.ok(studio.includes("emmo-guriya-models-v1"),"3D GLB files should persist in browser cache");
+  assert.ok(studio.includes("warmPrimaryModel()"),"The first outfit should warm before opening the Guriya tab");
+  assert.ok(studio.includes("URL.createObjectURL"),"Cached GLB should load from a local object URL");
+  assert.ok(html.includes('fetchpriority="high"'),"The first outfit should be preloaded with high fetch priority");
   assert.ok(studio.includes("window.loadGuriyaLookGallery"));
 });
 
@@ -56,7 +60,7 @@ test("the mobile layout and PWA cache include the real Guriya gallery",()=>{
   assert.ok(css.includes("@media (max-width: 560px)"));
   assert.ok(sw.includes("/assets/guriya-studio.js"));
   assert.ok(sw.includes("/assets/mini-games.js"));
-  assert.match(sw,/emmo-family-world-v50/);
+  assert.match(sw,/emmo-family-world-v51/);
   assert.doesNotMatch(sw,/fashion-doll\.js|doll-models\.js|guriya-3d-wardrobe\.js|guriya-motion\.js/);
   assert.match(pkg,/node --check public\/assets\/guriya-studio\.js/);
 });
