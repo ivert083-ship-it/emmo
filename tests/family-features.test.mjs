@@ -69,5 +69,5 @@ test("painting studio uses the bundled MIT acrylic engine offline", () => {
   assert.match(painting, /paint\.flush\(\)/);
   assert.match(paintEngine, /Paint Engine v1\.0\.2/);
   assert.match(sw, /assets\/vendor\/paint-engine\.js/);
-  assert.match(sw, /emmo-family-world-v52/);
+  assert.match(sw, /emmo-family-world-v53/);
 });
