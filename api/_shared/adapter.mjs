@@ -11,22 +11,34 @@ export async function runNetlifyHandler(req, res, handler) {
     const method = String(req.method || "GET").toUpperCase();
     let body;
     if (!["GET", "HEAD"].includes(method)) {
-      const chunks = [];
-      let size = 0;
-      for await (const chunk of req) {
-        const part = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-        size += part.length;
-        if (size > 5_900_000) {
-          res.statusCode = 413;
-          res.setHeader("Content-Type", "application/json; charset=utf-8");
-          res.setHeader("Cache-Control", "no-store");
-          res.end(JSON.stringify({ error: true, message: "Request is too large. Reduce the attached image size." }));
-          return;
+      if (req.body !== undefined) {
+        const parsed = req.body;
+        body = Buffer.from(Buffer.isBuffer(parsed) ? parsed : typeof parsed === "string" ? parsed : JSON.stringify(parsed));
+      } else {
+        const chunks = [];
+        let size = 0;
+        for await (const chunk of req) {
+          const part = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+          size += part.length;
+          if (size > 5_900_000) {
+            res.statusCode = 413;
+            res.setHeader("Content-Type", "application/json; charset=utf-8");
+            res.setHeader("Cache-Control", "no-store");
+            res.end(JSON.stringify({ error: true, message: "Request is too large. Reduce the attached image size." }));
+            return;
+          }
+          chunks.push(part);
         }
-        chunks.push(part);
+        const raw = Buffer.concat(chunks);
+        if (raw.length) body = raw;
       }
-      const raw = Buffer.concat(chunks);
-      if (raw.length) body = raw;
+      if (body?.length > 5_900_000) {
+        res.statusCode = 413;
+        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.setHeader("Cache-Control", "no-store");
+        res.end(JSON.stringify({ error: true, message: "Request is too large. Reduce the attached image size." }));
+        return;
+      }
     }
 
     const host = req.headers?.host || "localhost";
