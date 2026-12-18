@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v51";
+const CACHE_NAME = "emmo-family-world-v52";
 const SHELL = [
   "/",
   "/index.html",
@@ -55,7 +55,7 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && key !== "emmo-guriya-models-v1").map(key => caches.delete(key)))));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && key !== "emmo-guriya-models-v1" && key !== "emmo-guriya-models-v2").map(key => caches.delete(key)))));
   self.clients.claim();
 });
 

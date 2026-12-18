@@ -2089,3 +2089,257 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
   .career-xp-top { align-items: flex-start; flex-direction: column; }
   .career-xp-top span { text-align: left; }
 }
+
+
+/* ==========================================================
+   GURIYA COUTURE HOUSE — real GLB collection + design book
+   ========================================================== */
+.guriya-couture-hero { position: relative; overflow: hidden; }
+.guriya-couture-hero::after {
+  content:""; position:absolute; right:-38px; top:-56px; width:230px; height:230px;
+  border:1px solid rgba(227,191,104,.18); border-radius:50%;
+  box-shadow:0 0 0 22px rgba(227,191,104,.035),0 0 0 44px rgba(227,191,104,.025);
+  pointer-events:none;
+}
+.guriya-couture-stats {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; max-width:780px; margin-top:20px;
+}
+.guriya-couture-stats > div {
+  display:grid; gap:3px; padding:11px 13px; border:1px solid rgba(234,204,132,.2);
+  border-radius:13px; background:rgba(3,25,20,.3);
+}
+.guriya-couture-stats strong { color:#f2d27a; font:800 1.12rem Outfit,sans-serif; }
+.guriya-couture-stats span { color:rgba(237,245,237,.72); font-size:.72rem; }
+.guriya-studio-shell {
+  display:grid; grid-template-columns:minmax(0,1.5fr) minmax(270px,.75fr);
+  gap:16px; align-items:stretch; margin:22px 0 30px;
+}
+.guriya-gallery-viewer,.guriya-look-details {
+  min-width:0; border:1px solid rgba(232,198,111,.27); border-radius:22px;
+  background:linear-gradient(155deg,rgba(12,43,35,.97),rgba(5,28,23,.99));
+  box-shadow:0 18px 45px rgba(0,0,0,.18); padding:16px;
+}
+.guriya-gallery-viewer-head {
+  display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;
+}
+.guriya-gallery-viewer-head > div { display:grid; gap:6px; }
+.guriya-gallery-viewer-head strong { color:#fff9eb; font-size:1.12rem; line-height:1.3; }
+.guriya-gallery-viewer-head small { color:#a9c5b6; font-size:.75rem; }
+.guriya-gallery-hint { color:#a9c5b6; font-size:.75rem; text-align:right; }
+.guriya-gallery-viewer model-viewer {
+  overflow:hidden; border:1px solid rgba(80,65,73,.12); background:#f2edf0;
+}
+.guriya-look-poster {
+  width:100%; height:100%; position:relative; overflow:hidden;
+  display:grid; place-items:center; padding:14px; text-align:center;
+  color:#31433c; background:radial-gradient(circle at 50% 36%,#fff 0,#f4edf2 72%,#e8dfe7 100%);
+}
+.guriya-look-poster img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:.84;
+}
+.guriya-look-poster span {
+  position:relative; z-index:1; align-self:end; margin-bottom:14px; padding:9px 14px;
+  border:1px solid rgba(255,255,255,.8); border-radius:999px; background:rgba(255,255,255,.86);
+  color:#34463f; font-size:.8rem; font-weight:800; box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+.guriya-camera-toolbar {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-top:11px;
+}
+.guriya-camera-presets { display:flex; flex-wrap:wrap; gap:6px; }
+.guriya-camera-presets button {
+  min-height:33px; padding:6px 10px; border:1px solid rgba(232,198,111,.25); border-radius:9px;
+  background:rgba(255,255,255,.045); color:#dce9df; cursor:pointer; font-size:.72rem; font-weight:700;
+}
+.guriya-camera-presets button.active,.guriya-camera-presets button:hover {
+  border-color:#e7c46c; background:rgba(220,177,79,.14); color:#f6d887;
+}
+.guriya-spin-toggle { display:flex; align-items:center; gap:7px; color:#a9c5b6; font-size:.75rem; cursor:pointer; }
+.guriya-spin-toggle input { accent-color:#dcb653; }
+.guriya-gallery-viewer-foot {
+  display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:45px; padding-top:11px;
+}
+#guriyaLookStatus { color:#a9c5b6; font-size:.78rem; line-height:1.4; }
+#guriyaLookStatus[data-state="success"] { color:#92ddb1; }
+#guriyaLookStatus[data-state="error"],#guriyaLookStatus[data-state="warning"] { color:#ffd17b; }
+.guriya-viewer-actions { display:flex; gap:7px; flex-wrap:wrap; }
+.guriya-viewer-actions button { white-space:nowrap; }
+.guriya-look-details { display:flex; flex-direction:column; gap:14px; }
+.guriya-detail-eyebrow,.guriya-section-kicker {
+  color:#e5c36e; font-size:.65rem; font-weight:900; letter-spacing:.15em; text-transform:uppercase;
+}
+.guriya-look-details h3 {
+  color:#fff7e8; margin:0; font-size:1.02rem; line-height:1.5; font-weight:650;
+}
+.guriya-detail-facts { display:grid; gap:0; }
+.guriya-detail-facts > div {
+  display:grid; gap:4px; padding:11px 0; border-top:1px solid rgba(255,255,255,.075);
+}
+.guriya-detail-facts span { color:#91ad9f; font-size:.7rem; }
+.guriya-detail-facts strong { color:#eff5eb; font-size:.81rem; line-height:1.45; }
+.guriya-look-license {
+  margin-top:auto; padding:13px; border:1px solid rgba(225,190,105,.2);
+  border-radius:14px; background:rgba(255,255,255,.04);
+}
+.guriya-look-license strong { color:#f1d37f; font-size:.78rem; }
+.guriya-look-license p { color:#9db7a9; font-size:.72rem; line-height:1.5; margin:8px 0; }
+.guriya-look-license a { color:#a4e2be; font-size:.78rem; font-weight:800; }
+.guriya-catalog-section,.guriya-design-house { margin:30px 0; }
+.guriya-section-heading {
+  display:flex; justify-content:space-between; align-items:flex-end; gap:15px; margin-bottom:15px;
+}
+.guriya-section-heading h3 { color:#fff7e8; font-size:1.25rem; margin:4px 0 3px; }
+.guriya-section-heading p { color:#a6bdb0; font-size:.8rem; margin:0; line-height:1.5; }
+.guriya-section-heading > strong { color:#e9cd81; white-space:nowrap; font-size:.76rem; }
+.guriya-catalog-tools {
+  display:grid; gap:11px; margin-bottom:14px; padding:13px;
+  border:1px solid rgba(225,190,105,.16); border-radius:15px;
+  background:rgba(7,34,27,.75);
+}
+.guriya-search {
+  display:flex; align-items:center; gap:9px; min-height:42px; padding:0 12px;
+  border:1px solid rgba(225,190,105,.24); border-radius:11px; background:rgba(255,255,255,.045);
+}
+.guriya-search span { color:#e8c970; font-size:1.2rem; }
+.guriya-search input {
+  min-width:0; flex:1; border:0; outline:0; background:transparent; color:#f7f2e8;
+  font:inherit; font-size:.83rem;
+}
+.guriya-search input::placeholder { color:#85a294; }
+.guriya-filter-tabs { display:flex; flex-wrap:wrap; gap:7px; }
+.guriya-filter-tabs button {
+  min-height:34px; padding:7px 11px; border:1px solid rgba(225,190,105,.2);
+  border-radius:999px; background:rgba(255,255,255,.035); color:#bad0c4;
+  font-size:.72rem; font-weight:750; cursor:pointer;
+}
+.guriya-filter-tabs button.active,.guriya-filter-tabs button:hover {
+  border-color:#d8b65f; background:rgba(221,178,75,.14); color:#f2d47f;
+}
+.guriya-model-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.guriya-model-tile {
+  position:relative; min-width:0; overflow:hidden; border:1px solid rgba(225,190,105,.2);
+  border-radius:16px; background:linear-gradient(155deg,rgba(12,43,35,.96),rgba(5,28,23,.98));
+  box-shadow:0 8px 24px rgba(0,0,0,.12); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.guriya-model-tile:hover { transform:translateY(-2px); border-color:rgba(231,196,108,.6); box-shadow:0 14px 30px rgba(0,0,0,.2); }
+.guriya-model-tile.is-selected { border-color:#e8c76e; box-shadow:0 0 0 1px rgba(232,199,110,.2),0 10px 28px rgba(0,0,0,.18); }
+.guriya-model-open {
+  width:100%; display:block; padding:9px; text-align:left; border:0; background:transparent; color:inherit; cursor:pointer;
+}
+.guriya-model-image {
+  display:block; position:relative; aspect-ratio:1 / 1; overflow:hidden; border-radius:11px;
+  background:radial-gradient(circle at 50% 34%,#fff 0,#f6f1f3 75%,#e6dfe5 100%);
+}
+.guriya-model-image img { width:100%; height:100%; display:block; object-fit:contain; }
+.guriya-model-image.image-unavailable::after {
+  content:"3D preview"; position:absolute; inset:0; display:grid; place-items:center;
+  color:#635d64; font-weight:800; font-size:.85rem;
+}
+.guriya-model-kind {
+  position:absolute; left:7px; bottom:7px; max-width:calc(100% - 14px);
+  padding:5px 8px; border:1px solid rgba(255,255,255,.72); border-radius:999px;
+  background:rgba(255,255,255,.9); color:#34463e; font-size:.59rem; font-weight:850;
+}
+.guriya-model-copy { display:grid; gap:5px; padding:9px 2px 3px; }
+.guriya-model-copy strong { color:#f5f3e9; font-size:.82rem; line-height:1.3; padding-right:24px; }
+.guriya-model-copy small { color:#a9c3b5; font-size:.7rem; line-height:1.35; }
+.guriya-model-copy em { color:#e1c579; font-size:.62rem; line-height:1.35; font-style:normal; }
+.guriya-model-heart {
+  position:absolute; top:14px; right:14px; z-index:2; width:30px; height:30px;
+  border:1px solid rgba(16,52,41,.2); border-radius:50%; background:rgba(255,255,255,.91);
+  color:#365b4b; font-size:1rem; line-height:1; cursor:pointer;
+}
+.guriya-model-heart.is-favorite { color:#bd4264; }
+.guriya-empty-state {
+  grid-column:1 / -1; padding:26px; text-align:center; border:1px dashed rgba(225,190,105,.3);
+  border-radius:15px; color:#afc7ba; font-size:.84rem;
+}
+.guriya-asset-note,.guriya-gallery-note {
+  margin:12px 3px 0; color:#96b1a3; font-size:.73rem; line-height:1.6;
+}
+.guriya-design-house {
+  padding:clamp(14px,2vw,22px); border:1px solid rgba(225,190,105,.24); border-radius:22px;
+  background:radial-gradient(circle at 100% 0%,rgba(35,127,89,.15),transparent 34%),linear-gradient(145deg,rgba(11,41,33,.96),rgba(5,25,21,.98));
+}
+.guriya-design-book-stamp {
+  flex:0 0 auto; display:grid; place-items:center; width:65px; height:65px; border:1px solid #b89d5d;
+  border-radius:50%; color:#e8cb7c; text-align:center; font:800 .58rem/1.35 Outfit,sans-serif; letter-spacing:.1em;
+}
+.guriya-design-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr); gap:14px; align-items:start; }
+.guriya-design-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.guriya-design-card {
+  min-width:0; display:flex; align-items:center; gap:10px; padding:10px;
+  border:1px solid rgba(225,190,105,.18); border-radius:13px; background:rgba(255,255,255,.035);
+  color:#eff5eb; text-align:left; cursor:pointer;
+}
+.guriya-design-card:hover,.guriya-design-card.is-selected {
+  border-color:#dabb6a; background:rgba(215,174,79,.11);
+}
+.guriya-design-colors { display:flex; flex:0 0 42px; flex-direction:column; gap:3px; }
+.guriya-design-colors i { display:block; width:38px; height:10px; border-radius:5px; background:var(--swatch); border:1px solid rgba(255,255,255,.15); }
+.guriya-design-card-copy { min-width:0; display:grid; gap:3px; }
+.guriya-design-card-copy strong { color:#fff5e3; font-size:.73rem; line-height:1.3; }
+.guriya-design-card-copy small { color:#e3c576; font-size:.62rem; }
+.guriya-design-card-copy em { color:#9eb7aa; font-size:.62rem; line-height:1.35; font-style:normal; }
+.guriya-design-detail {
+  position:sticky; top:12px; padding:15px; border:1px solid rgba(225,190,105,.23);
+  border-radius:15px; background:rgba(255,255,255,.045);
+}
+.guriya-design-detail h4 { margin:5px 0 10px; color:#fff4dc; font-size:1.06rem; }
+.guriya-design-palette { display:flex; gap:7px; margin-bottom:12px; }
+.guriya-design-palette span {
+  width:35px; height:35px; border:2px solid rgba(255,255,255,.22); border-radius:50%;
+  background:var(--swatch); box-shadow:0 2px 10px rgba(0,0,0,.16);
+}
+.guriya-design-spec { padding:8px 0; border-top:1px solid rgba(255,255,255,.075); }
+.guriya-design-spec span { display:block; color:#e1c579; font-size:.65rem; font-weight:800; margin-bottom:3px; }
+.guriya-design-spec p { color:#c2d3c9; font-size:.73rem; line-height:1.45; margin:0; }
+.guriya-design-note {
+  margin:8px 0 12px; padding:10px; border-left:3px solid #d6b761;
+  background:rgba(222,183,87,.08); border-radius:0 9px 9px 0; color:#e4d8b4;
+  font-size:.72rem; line-height:1.5;
+}
+.guriya-design-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.guriya-design-actions button { font-size:.74rem; }
+.guriya-design-detail > small { display:block; margin-top:10px; color:#92aa9e; font-size:.64rem; line-height:1.45; }
+@media (max-width:1100px) {
+  .guriya-model-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:900px) {
+  .guriya-studio-shell { grid-template-columns:minmax(0,1fr); }
+  .guriya-look-details { display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+  .guriya-look-details .guriya-detail-eyebrow,.guriya-look-details h3 { grid-column:1 / -1; }
+  .guriya-design-layout { grid-template-columns:minmax(0,1fr); }
+  .guriya-design-detail { position:static; }
+}
+@media (max-width:620px) {
+  .guriya-couture-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .guriya-gallery-viewer,.guriya-look-details { padding:11px; border-radius:17px; }
+  .guriya-gallery-viewer-head { flex-direction:column; }
+  .guriya-gallery-hint { text-align:left; }
+  .guriya-gallery-viewer model-viewer { height:min(66vh,520px) !important; min-height:370px; }
+  .guriya-gallery-viewer-foot { align-items:flex-start; flex-direction:column; }
+  .guriya-viewer-actions { width:100%; }
+  .guriya-model-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .guriya-model-open { padding:6px; }
+  .guriya-model-copy strong { font-size:.76rem; }
+  .guriya-model-kind { font-size:.53rem; }
+  .guriya-look-details { grid-template-columns:minmax(0,1fr); }
+  .guriya-look-details .guriya-detail-eyebrow,.guriya-look-details h3 { grid-column:auto; }
+  .guriya-design-grid { grid-template-columns:minmax(0,1fr); }
+  .guriya-section-heading { align-items:flex-start; flex-direction:column; }
+  .guriya-section-heading > strong { align-self:flex-start; }
+  .guriya-design-book-stamp { width:52px; height:52px; font-size:.5rem; }
+  .guriya-camera-toolbar { align-items:flex-start; flex-direction:column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guriya-model-tile,.guriya-model-image img,.guriya-camera-presets button { transition:none !important; }
+}
+
+
+.guriya-model-image.image-unavailable img { display:none; }
+.guriya-model-image.image-unavailable::after { content:"3D model preview"; }
+.guriya-gallery-viewer .guriya-gallery-viewer-foot button:focus-visible,
+.guriya-model-open:focus-visible,.guriya-model-heart:focus-visible,
+.guriya-filter-tabs button:focus-visible,.guriya-design-card:focus-visible {
+  outline:2px solid #f0cf78; outline-offset:3px;
+}

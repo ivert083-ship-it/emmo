@@ -3,21 +3,35 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Guriya outfit choices load complete CC0 3D characters and state the current limits", async () => {
-  const [html, studio] = await Promise.all([
+test("Guriya viewer has camera controls, retry, source links and a truthful static-mesh boundary", async () => {
+  const [html, studio, docs] = await Promise.all([
     read("../public/index.html"),
-    read("../public/assets/guriya-studio.js")
+    read("../public/assets/guriya-studio.js"),
+    read("../docs/GURIYA_COUTURE_LIBRARY.md")
   ]);
-  assert.ok(html.includes("models static hain"));
-  assert.ok(html.includes("Walk/Run animation"));
   assert.ok(html.includes("camera-controls"));
-  assert.ok(html.includes("touch-action=\"pan-y\""));
-  for (const model of ["Pakistani Shalwar Kameez", "Teal Salwar Kameez", "Bridal Red Lehenga", "Embroidered Dress", "Black Abaya"]) {
-    assert.ok(studio.includes(model), "Missing model: " + model);
-  }
+  assert.ok(html.includes('touch-action="pan-y"'));
+  assert.ok(html.includes('data-guriya-camera="front"'));
+  assert.ok(html.includes('data-guriya-camera="threeQuarter"'));
+  assert.ok(html.includes('data-guriya-camera="side"'));
+  assert.ok(html.includes('data-guriya-camera="back"'));
+  assert.ok(html.includes('id="guriyaLookRetry"'));
   assert.ok(studio.includes("CC0 1.0"));
-  assert.ok(studio.includes("addEventListener(\"load\""));
-  assert.ok(studio.includes("addEventListener(\"error\""));
-  assert.ok(studio.includes("Retry"));
-  assert.doesNotMatch(studio, /SkinnedMesh|AnimationMixer|procedural garment/);
+  assert.ok(studio.includes("unpkg.com/@google/model-viewer"));
+  assert.ok(studio.includes("viewer.addEventListener(\"load\""));
+  assert.ok(studio.includes("viewer.addEventListener(\"error\""));
+  assert.ok(studio.includes("No skeleton") || docs.includes("skeletal rigging"));
+  assert.ok(docs.includes("shared base avatar"));
+  assert.ok(docs.includes("walk/run clips"));
+  assert.ok(docs.includes("cloth simulation"));
+  assert.doesNotMatch(studio, /AnimationMixer|SkinnedMesh|fabricPhysics/);
+});
+
+test("Guriya design briefs include Pakistani garment construction details", async () => {
+  const studio = await read("../public/assets/guriya-studio.js");
+  for (const term of ["zardozi", "gharara", "sharara", "Anarkali", "dupatta", "raw silk", "lawn"]) {
+    assert.ok(studio.toLowerCase().includes(term.toLowerCase()), "Missing design detail " + term);
+  }
+  assert.ok(studio.includes("Copy design brief") || studio.includes("guriyaCopyDesign"));
+  assert.ok(studio.includes("guriyaDownloadDesign"));
 });

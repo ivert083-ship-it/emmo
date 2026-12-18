@@ -55,7 +55,7 @@ test("each local game content pack stays below the 2MB per-game budget",async()=
 
 test("all game packs are included in the PWA cache and syntax checks",()=>{
   for(const path of ["/assets/game-packs/snake-pack.js","/assets/game-packs/ttt-pack.js","/assets/game-packs/ball-pack.js","/assets/game-packs/memory-pack.js","/assets/memory-game.js"])assert.ok(sw.includes(path));
-  assert.match(sw,/emmo-family-world-v51/);
+  assert.match(sw,/emmo-family-world-v52/);
   for(const path of ["snake-pack","ttt-pack","ball-pack","memory-pack"])assert.ok(pkg.includes(path+".js"));
 });
 
@@ -81,15 +81,18 @@ test("snake and ball use captured pointer events for mobile touch input",()=>{
   assert.ok(css.includes("#snakeCanvas,#ballCanvas{touch-action:none!important"));
 });
 
-test("game guides and real Guriya 3D model gallery are included",async()=>{
+test("game guides and the searchable Guriya couture library are included",async()=>{
   const studio=await read("../public/assets/guriya-studio.js");
   assert.ok(html.includes("game-guides.js"));
-  assert.equal((hidden.match(/\{name:/g)||[]).length,10);
+  assert.equal((hidden.match(/name:"/g)||[]).length,10);
   assert.ok(html.includes("guriya-studio.js"));
   assert.ok(html.includes('id="guriyaLookViewer"'));
-  assert.ok(html.includes('data-guriya-look="pakistani"'));
-  assert.ok(studio.includes("model-viewer"));
-  assert.equal((html.match(/data-guriya-look="/g)||[]).length,5);
+  assert.ok(html.includes('id="guriyaModelGrid"'));
+  assert.ok(html.includes('id="guriyaDesignGrid"'));
+  assert.ok(studio.includes("pakistani:"));
+  assert.ok(studio.includes("hijabForm:"));
+  assert.ok(studio.includes("models: Object.keys(MODELS).length"));
+  assert.ok(studio.includes("designBriefs: DESIGNS.length"));
 });
 
 
@@ -110,6 +113,6 @@ test("HD Arcade ships four original canvas games with touch controls and offline
  assert.match(css,/\.hd-arcade-overlay\.is-open/);
  assert.match(css,/safe-area-inset-bottom/);
  assert.match(sw,/\/assets\/hd-arcade\.js/);
- assert.match(sw,/emmo-family-world-v51/);
+ assert.match(sw,/emmo-family-world-v52/);
  assert.match(pkg,/node --check public\/assets\/hd-arcade\.js/);
 });

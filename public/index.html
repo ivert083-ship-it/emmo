@@ -427,68 +427,125 @@
     </section>
 
     <section id="dollTab" class="tab-panel">
-  <div class="love-hero doll-hero">
-    <span class="pill-tag">EMMO KI FASHION ALMARI</span>
+  <div class="love-hero doll-hero guriya-couture-hero">
+    <span class="pill-tag">EMMO · GURIYA COUTURE HOUSE</span>
     <h2>Guriya ka 3D Fashion Studio</h2>
-    <p class="section-intro">Apna pasand ka real 3D outfit chuno. Model ko ungli ya mouse se ghumao aur har taraf se dekho.</p>
+    <p class="section-intro">Real 3D looks, garment studies aur Pakistani couture design book — har asset ka type aur licence clear diya gaya hai.</p>
+    <div class="guriya-couture-stats">
+      <div><strong>15</strong><span>3D assets</span></div>
+      <div><strong>25</strong><span>Couture briefs</span></div>
+      <div><strong>CC0</strong><span>Open model assets</span></div>
+      <div><strong>360°</strong><span>Rotate &amp; zoom</span></div>
+    </div>
   </div>
 
-  <div class="guriya-gallery">
+  <section class="guriya-studio-shell" aria-label="3D outfit viewer">
     <div class="guriya-gallery-viewer">
       <div class="guriya-gallery-viewer-head">
-        <div><span class="model-status-pill">REAL 3D MODEL</span><strong id="guriyaLookTitle">Pakistani Shalwar Kameez</strong></div>
-        <span class="guriya-gallery-hint">Drag to rotate · pinch to zoom</span>
+        <div>
+          <span class="model-status-pill">LIVE 3D VIEWER</span>
+          <strong id="guriyaLookTitle">Burgundy Pakistani Shalwar Kameez</strong>
+          <small id="guriyaLookType">Complete 3D character</small>
+        </div>
+        <span class="guriya-gallery-hint">Drag to rotate · wheel or pinch to zoom</span>
       </div>
       <model-viewer id="guriyaLookViewer"
-        alt="Pakistani woman wearing a shalwar kameez"
-        camera-controls auto-rotate rotation-per-second="12deg"
-        interaction-prompt="auto" loading="eager" reveal="auto"
-        touch-action="pan-y" shadow-intensity="0.8" exposure="1.05"
-        camera-orbit="0deg 75deg auto"
-        style="width:100%;height:540px;display:block;background:#f4f0ee;border-radius:18px;">
-        <div slot="poster" id="guriyaLookPoster" class="guriya-look-poster">3D outfit tayyar ho raha hai…</div>
+        alt="Real 3D Pakistani shalwar kameez model"
+        camera-controls interaction-prompt="auto" loading="eager" reveal="auto"
+        touch-action="pan-y" shadow-intensity="0.9" exposure="1.05"
+        camera-orbit="35deg 75deg auto" field-of-view="30deg"
+        style="width:100%;height:560px;display:block;background:#f4f0ee;border-radius:18px;">
+        <div slot="poster" id="guriyaLookPoster" class="guriya-look-poster">
+          <img id="guriyaLookPosterImage" src="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez.webp" alt="3D outfit preview">
+          <span id="guriyaLookPosterText">3D outfit download ho raha hai…</span>
+        </div>
       </model-viewer>
+      <div class="guriya-camera-toolbar">
+        <div class="guriya-camera-presets" aria-label="Camera angle">
+          <button type="button" data-guriya-camera="front">Front</button>
+          <button type="button" data-guriya-camera="threeQuarter" class="active">3/4 View</button>
+          <button type="button" data-guriya-camera="side">Side</button>
+          <button type="button" data-guriya-camera="back">Back</button>
+        </div>
+        <label class="guriya-spin-toggle"><input id="guriyaAutoRotate" type="checkbox"> Auto rotate</label>
+      </div>
       <div class="guriya-gallery-viewer-foot">
-        <span id="guriyaLookStatus" role="status" aria-live="polite">Model load ho raha hai…</span>
-        <button class="btn-glass" type="button" id="guriyaLookRetry">↻ Dobara load karo</button>
+        <span id="guriyaLookStatus" role="status" aria-live="polite">First outfit warm-up ho raha hai…</span>
+        <div class="guriya-viewer-actions">
+          <button class="btn-glass" type="button" id="guriyaCurrentFavorite" aria-pressed="false">♡ Save look</button>
+          <button class="btn-glass" type="button" id="guriyaLookRetry">↻ Retry</button>
+        </div>
       </div>
     </div>
 
-    <aside class="guriya-gallery-side">
-      <div class="guriya-gallery-side-title">
-        <h3>Outfit chuno</h3>
-        <p>Sirf ek tap se model badlo.</p>
+    <aside class="guriya-look-details">
+      <div class="guriya-detail-eyebrow">SELECTED LOOK · PRODUCT NOTES</div>
+      <h3 id="guriyaLookDescription">Long burgundy kameez with matching loose trousers, cream dupatta and traditional flats.</h3>
+      <div class="guriya-detail-facts">
+        <div><span>Silhouette</span><strong id="guriyaLookSilhouette">Long kameez + loose shalwar</strong></div>
+        <div><span>Fabric / finish</span><strong id="guriyaLookFabric">Matte woven suit with a soft dupatta</strong></div>
+        <div><span>Craft detail</span><strong id="guriyaLookCraft">Clean neckline and coordinated dupatta drape</strong></div>
+        <div><span>Best for</span><strong id="guriyaLookOccasion">Everyday / cultural look</strong></div>
       </div>
-      <div class="guriya-look-list" role="group" aria-label="3D outfits">
-        <button class="guriya-look-choice active" type="button" data-guriya-look="pakistani">
-          <span class="guriya-look-choice-icon">🌸</span><span><strong>Pakistani Shalwar Kameez</strong><small>Burgundy · Cream dupatta</small></span>
-        </button>
-        <button class="guriya-look-choice" type="button" data-guriya-look="teal">
-          <span class="guriya-look-choice-icon">🩵</span><span><strong>Teal Salwar Kameez</strong><small>Gold neckline · Dupatta</small></span>
-        </button>
-        <button class="guriya-look-choice" type="button" data-guriya-look="bridal">
-          <span class="guriya-look-choice-icon">👑</span><span><strong>Bridal Red Lehenga</strong><small>Red · Gold embroidery</small></span>
-        </button>
-        <button class="guriya-look-choice" type="button" data-guriya-look="embroidered">
-          <span class="guriya-look-choice-icon">🧵</span><span><strong>Embroidered Dress</strong><small>Dark dress · Red detailing</small></span>
-        </button>
-        <button class="guriya-look-choice" type="button" data-guriya-look="abaya">
-          <span class="guriya-look-choice-icon">🖤</span><span><strong>Black Abaya</strong><small>Gold cuffs · Matching hijab</small></span>
-        </button>
-      </div>
-      <div class="guriya-look-info">
-        <strong id="guriyaLookFacts">1.4 MB · 19,636 triangles · CC0 1.0</strong>
-        <p>Real downloaded 3D geometry with textures. Har model ko rotate aur zoom kar sakti ho.</p>
-        <a id="guriyaLookSource" href="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez" target="_blank" rel="noopener noreferrer">Model source &amp; licence ↗</a>
+      <div class="guriya-look-license">
+        <strong id="guriyaLookFacts">1.4 MB · 19,636 triangles · 3 textures · CC0 1.0</strong>
+        <p>Official GLB render aur source link. Character, mannequin garment aur accessory bust ko alag identify kiya gaya hai.</p>
+        <a id="guriyaLookSource" href="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez" target="_blank" rel="noopener noreferrer">Original model + CC0 licence ↗</a>
       </div>
     </aside>
-  </div>
-  <p class="guriya-gallery-note">Yeh original 3D models hain, cartoon/SVG drawings nahi. Current free models static hain: outfit badalne par doosra 3D model load hota hai; har model par Walk/Run animation ya kapron ki live re-colouring available nahi.</p>
+  </section>
+
+  <section class="guriya-catalog-section">
+    <div class="guriya-section-heading">
+      <div><span class="guriya-section-kicker">THE 3D COLLECTION</span><h3>Outfit &amp; Garment Library</h3><p>Thumbnails original GLB renders hain — illustration ya fake dress previews nahi.</p></div>
+      <strong id="guriyaModelCount">15 real 3D assets</strong>
+    </div>
+    <div class="guriya-catalog-tools">
+      <label class="guriya-search"><span>⌕</span><input id="guriyaModelSearch" type="search" placeholder="Suit, lehenga, kurti, abaya search karo…" autocomplete="off"></label>
+      <div class="guriya-filter-tabs" role="group" aria-label="Filter 3D models">
+        <button type="button" data-guriya-filter="all" class="active" aria-pressed="true">All looks</button>
+        <button type="button" data-guriya-filter="character" aria-pressed="false">Full characters</button>
+        <button type="button" data-guriya-filter="garment" aria-pressed="false">Garment studies</button>
+        <button type="button" data-guriya-filter="accessory" aria-pressed="false">Accessories</button>
+        <button type="button" data-guriya-filter="favorites" aria-pressed="false">♥ Favourites</button>
+      </div>
+    </div>
+    <div id="guriyaModelGrid" class="guriya-model-grid" aria-live="polite"></div>
+    <p class="guriya-asset-note">Full character = complete dressed figure. Garment study = separate outfit shown on a display mannequin or as a garment-only mesh. Accessory = standalone headwear reference. In assets mein abhi shared-avatar fitting, skin weights ya walk/run animation nahi.</p>
+  </section>
+
+  <section class="guriya-design-house">
+    <div class="guriya-section-heading">
+      <div><span class="guriya-section-kicker">PAKISTANI SILHOUETTES · FABRIC · HANDWORK</span><h3>Pakistani Couture Design Book</h3><p>25 detailed outfit concepts: fabric, cutting, embroidery placement, dupatta aur lower-garment notes.</p></div>
+      <span class="guriya-design-book-stamp">DESIGN<br>BOOK · 01</span>
+    </div>
+    <div class="guriya-design-layout">
+      <div id="guriyaDesignGrid" class="guriya-design-grid"></div>
+      <article id="guriyaDesignDetail" class="guriya-design-detail">
+        <span class="guriya-detail-eyebrow" id="guriyaDesignCategory">Festive · design brief</span>
+        <h4 id="guriyaDesignTitle">Mehndi Emerald Peshwas</h4>
+        <div id="guriyaDesignPalette" class="guriya-design-palette"></div>
+        <div class="guriya-design-spec"><span>Fabric</span><p id="guriyaDesignFabric"></p></div>
+        <div class="guriya-design-spec"><span>Cut &amp; silhouette</span><p id="guriyaDesignSilhouette"></p></div>
+        <div class="guriya-design-spec"><span>Embroidery / handwork</span><p id="guriyaDesignEmbroidery"></p></div>
+        <div class="guriya-design-spec"><span>Dupatta</span><p id="guriyaDesignDupatta"></p></div>
+        <div class="guriya-design-spec"><span>Shalwar / trouser</span><p id="guriyaDesignTrouser"></p></div>
+        <div class="guriya-design-spec"><span>Colour finish</span><p id="guriyaDesignFinish"></p></div>
+        <div class="guriya-design-note" id="guriyaDesignNote"></div>
+        <div class="guriya-design-actions">
+          <button type="button" class="btn-luxury" id="guriyaCopyDesign">Copy design brief</button>
+          <button type="button" class="btn-glass" id="guriyaDownloadDesign">Download TXT</button>
+        </div>
+        <small>Design book = construction/inspiration brief. Yeh selected GLB ko automatically redye ya stitch nahi karta.</small>
+      </article>
+    </div>
+  </section>
+
+  <p class="guriya-gallery-note">All listed Mint originals are CC0 1.0 static GLB references. First visit needs internet; after a successful download the selected models are stored in browser cache for quicker repeat viewing and offline opening where browser storage permits. Source and licence links stay attached to each model.</p>
 </section>
 
 
-
-    <section id="gamesTab" class="tab-panel">
+<section id="gamesTab" class="tab-panel">
       <div class="love-hero game-hero">
         <span class="pill-tag">EMMO ARCADE • MOBILE GAME ZONE</span>
         <h2>🎮 Apna Game Khelo, Record Banao!</h2>
