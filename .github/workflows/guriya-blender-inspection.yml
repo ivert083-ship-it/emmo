@@ -20,20 +20,29 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Install Blender and Python
+      - name: Install Blender and Zstandard
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender python3
+          sudo apt-get install -y blender zstd python3
           blender --version
-      - name: Inspect uploaded woman base Blender scene
+          zstd --version
+      - name: Decompress and inspect uploaded woman base Blender source
         run: |
-          mkdir -p reports/external-candidates
-          blender --background source-assets/guriya/woman-base-character/woman-base-character.blend --python tools/blender/inspect_guriya_blend_scene.py -- --output reports/guriya-blend-inspection.json
+          mkdir -p reports
+          SOURCE='source-assets/guriya/woman-base-character/woman-base-character.blend'
+          if [ "$(head -c 4 "$SOURCE")" = 'KLUv' ]; then
+            echo 'Detected Zstandard-compressed source; decompressing without modifying the repository copy.'
+            zstd --decompress --force "$SOURCE" --output reports/woman-base-character.unpacked.blend
+          else
+            cp "$SOURCE" reports/woman-base-character.unpacked.blend
+          fi
+          printf 'Decompressed header: '; head -c 7 reports/woman-base-character.unpacked.blend
+          blender --background reports/woman-base-character.unpacked.blend --python tools/blender/inspect_guriya_blend_scene.py -- --output reports/guriya-blend-inspection.json
       - name: Acquire publisher CC0 rigged female base candidate for inspection
         continue-on-error: true
         run: |
-          curl --fail --location --retry 3 --max-time 120 'https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download' --output reports/external-candidates/innerscene-female-base.glb
-          python3 tools/blender/inspect_guriya_rig_sources.py reports/external-candidates/innerscene-female-base.glb --output reports/external-candidates/innerscene-rig-inspection.json
+          curl --fail --location --retry 3 --max-time 120 'https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download' --output reports/innerscene-female-base.glb
+          python3 tools/blender/inspect_guriya_rig_sources.py reports/innerscene-female-base.glb --output reports/innerscene-rig-inspection.json
       - name: Scan all repository GLB rigs
         run: |
           python3 tools/blender/inspect_guriya_rig_sources.py public/assets/guriya/wardrobe source-assets/guriya --output reports/repository-rig-inventory.json
