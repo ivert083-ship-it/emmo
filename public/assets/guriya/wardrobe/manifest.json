@@ -786,7 +786,7 @@
         "reportedBones": 163,
         "reportedTriangles": 109000,
         "role": "alternate-rig-base-body-candidate",
-        "status": "publisher-described-not-downloaded-not-verified",
+        "status": "not-downloaded-not-verified",
         "notes": "Publisher describes a neutral A-pose female base with 163-bone skin weights, approximately 109k triangles and CC0 dedication. This is not the original Guriya body or 24-bone rig; download bytes and inspect actual joint hierarchy before any use."
       }
     ],
