@@ -32,3 +32,18 @@ Research checked on 18 December 2026. Links below are acquisition leads, not pro
 ## What is still missing
 
 No candidate listed above is an independently fitted Pakistani kameez, shalwar, gharara or sharara for the canonical Guriya skeleton. No source in this list is marked downloaded or verified. The actual uploaded Woman Base GLB remains static; the Blender scene needs inspection on a Blender-enabled runner.
+
+
+## Verified publisher reference models added to the Guriya Studio
+
+The following publisher pages were checked and the models are now represented in the wardrobe manifest and the in-app Reference Outfit Gallery. Their preview GLBs are loaded from the publisher CDN only after user interaction; they are not copied into the repository's runtime folder.
+
+| Reference | Published GLB | Mesh facts | License | Use |
+|---|---:|---|---|---|
+| [Pakistani Woman in Shalwar Kameez](https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez) | 1,398,016 bytes | 19,636 triangles, 1 mesh, 1 material, 3 textures | CC0 1.0 | Burgundy kameez, matching trousers, cream dupatta, footwear reference |
+| [Women's Salwar Kameez](https://mint.gg/free-3d-models/womens-salwar-kameez) | 1,649,228 bytes | 19,320 triangles, 1 mesh, 1 material, 3 textures | CC0 1.0 | Teal tunic/trouser, gold trim and dupatta reference |
+| [Men's Shalwar Kameez](https://mint.gg/free-3d-models/mens-shalwar-kameez) | 1,019,296 bytes | 18,944 triangles, 1 mesh, 1 material, 3 textures | CC0 1.0 | Navy kurta and loose trouser cultural reference |
+
+### Important technical boundary
+
+The publisher identifies all three GLBs as static single-mesh models. They are complete dressed figures/outfit references, not separate clothing parts, and have no verified Guriya-compatible skin or animation. The Studio gallery loads them on interaction from the publisher CDN and does not preload them during app boot. They must not be inserted into the production wearable slots until separate clothing geometry is extracted, cleaned, fitted and skinned to the canonical Guriya rig.
