@@ -47,7 +47,61 @@
     }
   };
 
-  const state = { viewerPromise: null, currentId: "pakistani", loadedSrc: "", generation: 0, timeout: 0 };
+  const MODEL_CACHE = "emmo-guriya-models-v1";
+  const state = { viewerPromise: null, currentId: "pakistani", loadedSrc: "", generation: 0, timeout: 0, objectUrls: Object.create(null), prefetch: Object.create(null) };
+  const offlineModelKey = id => new Request(new URL("/offline-models/guriya-" + id + ".glb", location.origin).href);
+  async function fetchModelUrl(id) {
+    if (state.objectUrls[id]) return state.objectUrls[id];
+    if (state.prefetch[id]) return state.prefetch[id];
+    const model = MODELS[id];
+    if (!model) throw new Error("Unknown Guriya outfit.");
+    state.prefetch[id] = (async () => {
+      try {
+        if ("caches" in window) {
+          const cache = await caches.open(MODEL_CACHE);
+          const cached = await cache.match(offlineModelKey(id));
+          if (cached) {
+            const url = URL.createObjectURL(await cached.blob());
+            state.objectUrls[id] = url;
+            return url;
+          }
+        }
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 18000);
+        let response;
+        try {
+          response = await fetch(model.src, { mode: "cors", credentials: "omit", cache: "force-cache", signal: controller.signal });
+        } finally {
+          window.clearTimeout(timeout);
+        }
+        if (!response.ok || response.type === "opaque") throw new Error("Model CDN response was not readable.");
+        if ("caches" in window) {
+          try {
+            const cache = await caches.open(MODEL_CACHE);
+            await cache.put(offlineModelKey(id), response.clone());
+          } catch (cacheError) {
+            console.warn("Guriya model could not be stored for offline use:", cacheError);
+          }
+        }
+        const url = URL.createObjectURL(await response.blob());
+        state.objectUrls[id] = url;
+        return url;
+      } catch (error) {
+        if (error?.name === "AbortError") throw new Error("Model download timed out. Retry on a faster connection.");
+        throw error;
+      } finally {
+        delete state.prefetch[id];
+      }
+    })();
+    return state.prefetch[id];
+  }
+  function warmPrimaryModel() {
+    ensureViewer().catch(error => console.warn("3D viewer warm-up will retry when Guriya opens:", error));
+    fetchModelUrl("pakistani").then(() => {
+      const status = $("guriyaLookStatus");
+      if (status && !state.loadedSrc) status.textContent = "First 3D outfit cached on this device — Guriya opens faster next time.";
+    }).catch(error => console.warn("Primary Guriya model warm-up skipped:", error));
+  }
   const $ = id => document.getElementById(id);
 
   function setStatus(message, kind = "info") {
@@ -144,6 +198,14 @@
     try {
       await ensureViewer();
       if (generation !== state.generation) return;
+      let modelUrl;
+      try {
+        modelUrl = await fetchModelUrl(id);
+      } catch (cacheError) {
+        console.warn("Using direct model URL fallback:", cacheError);
+        modelUrl = model.src;
+      }
+      if (generation !== state.generation) return;
 
       window.clearTimeout(state.timeout);
       const onLoad = () => {
@@ -167,7 +229,7 @@
       viewer.alt = model.alt;
       viewer.removeAttribute("src");
       viewer.dataset.loadedLook = "";
-      viewer.src = model.src;
+      viewer.src = modelUrl;
       viewer.dataset.loadedLook = id;
 
       state.timeout = window.setTimeout(() => {
@@ -192,6 +254,7 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
+    warmPrimaryModel();
     document.querySelectorAll("[data-guriya-look]").forEach(button => {
       button.addEventListener("click", () => window.loadGuriyaLook(button.dataset.guriyaLook));
     });
