@@ -7,6 +7,8 @@
 
   const MODEL_CACHE = "emmo-guriya-models-v2";
   const LEGACY_MODEL_CACHE = "emmo-guriya-models-v1";
+  const MAX_MODEL_CACHE_BYTES = 100 * 1024 * 1024;
+  const MAX_MODEL_CACHE_ENTRIES = 32;
   const FAVORITES_KEY = "emmo_guriya_favorites_v2";
   const HISTORY_KEY = "emmo_guriya_history_v1";
 
@@ -629,6 +631,40 @@
   const $ = id => document.getElementById(id);
   const offlineModelKey = id => new Request(new URL("/offline-models/guriya-" + id + ".glb", location.origin).href);
 
+  async function trimModelCache(cache, keepRequest) {
+    try {
+      const keys = await cache.keys();
+      const records = await Promise.all(keys.map(async request => {
+        const response = await cache.match(request);
+        const headerSize = Number(response?.headers?.get("content-length") || 0);
+        const bytes = headerSize || (response ? (await response.clone().blob()).size : 0);
+        return { request, bytes };
+      }));
+      let totalBytes = records.reduce((sum, item) => sum + item.bytes, 0);
+      let remaining = records.length;
+      for (const item of records) {
+        if (totalBytes <= MAX_MODEL_CACHE_BYTES && remaining <= MAX_MODEL_CACHE_ENTRIES) break;
+        if (item.request.url === keepRequest.url) continue;
+        if (await cache.delete(item.request)) {
+          totalBytes -= item.bytes;
+          remaining -= 1;
+        }
+      }
+    } catch (error) {
+      console.warn("Guriya cache cleanup skipped:", error);
+    }
+  }
+
+  function releaseUnusedModelUrls(keepId) {
+    const viewer = $("guriyaLookViewer");
+    const activeUrl = viewer?.getAttribute("src") || "";
+    Object.entries(state.objectUrls).forEach(([id, url]) => {
+      if (id === keepId || url === activeUrl) return;
+      URL.revokeObjectURL(url);
+      delete state.objectUrls[id];
+    });
+  }
+
   function readJSON(key, fallback) {
     try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value == null ? fallback : value; }
     catch (_) { return fallback; }
@@ -669,7 +705,11 @@
             const legacy = await caches.open(LEGACY_MODEL_CACHE);
             cached = await legacy.match(offlineModelKey(id));
             if (cached) {
-              try { await cache.put(offlineModelKey(id), cached.clone()); } catch (_) {}
+              try {
+                const migratedKey = offlineModelKey(id);
+                await cache.put(migratedKey, cached.clone());
+                await trimModelCache(cache, migratedKey);
+              } catch (_) {}
             }
           }
           if (cached) {
@@ -688,7 +728,9 @@
         if ("caches" in window) {
           try {
             const cache = await caches.open(MODEL_CACHE);
-            await cache.put(offlineModelKey(id), response.clone());
+            const cacheKey = offlineModelKey(id);
+            await cache.put(cacheKey, response.clone());
+            await trimModelCache(cache, cacheKey);
           } catch (cacheError) {
             console.warn("Guriya model persistent cache unavailable:", cacheError);
           }
@@ -917,6 +959,7 @@
       const onLoad = () => {
         if (generation !== state.generation) return;
         window.clearTimeout(state.timeout);
+        releaseUnusedModelUrls(id);
         state.loadedSrc = model.src;
         const poster = $("guriyaLookPoster");
         if (poster) poster.style.display = "none";
