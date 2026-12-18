@@ -201,7 +201,14 @@
         document.body.dataset.arcadeCareerGame = id;
         dispatch("start", id);
       }
-      if (!result && current === id) delete document.body.dataset.arcadeCareerGame;
+      return result;
+    };
+  }
+  if (typeof window.closeArcadePlay === "function") {
+    const originalClose = window.closeArcadePlay;
+    window.closeArcadePlay = function () {
+      const result = originalClose.apply(this, arguments);
+      delete document.body.dataset.arcadeCareerGame;
       return result;
     };
   }
