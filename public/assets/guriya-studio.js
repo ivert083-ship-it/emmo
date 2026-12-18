@@ -7,6 +7,7 @@
   "use strict";
 
   const MODEL_CACHE = "emmo-guriya-models-v2";
+  const LEGACY_MODEL_CACHE = "emmo-guriya-models-v1";
   const FAVORITES_KEY = "emmo_guriya_favorites_v2";
   const HISTORY_KEY = "emmo_guriya_history_v1";
 
@@ -253,7 +254,14 @@
       try {
         if ("caches" in window) {
           const cache = await caches.open(MODEL_CACHE);
-          const cached = await cache.match(offlineModelKey(id));
+          let cached = await cache.match(offlineModelKey(id));
+          if (!cached) {
+            const legacy = await caches.open(LEGACY_MODEL_CACHE);
+            cached = await legacy.match(offlineModelKey(id));
+            if (cached) {
+              try { await cache.put(offlineModelKey(id), cached.clone()); } catch (_) {}
+            }
+          }
           if (cached) {
             const url = URL.createObjectURL(await cached.blob());
             state.objectUrls[id] = url;
@@ -350,6 +358,9 @@
     if (!rows.length) grid.innerHTML = '<div class="guriya-empty-state">Is filter mein koi outfit match nahi hua. Search badal kar dekho.</div>';
     grid.querySelectorAll("[data-guriya-look]").forEach(button => button.addEventListener("click", () => loadLook(button.dataset.guriyaLook)));
     grid.querySelectorAll("[data-guriya-favorite]").forEach(button => button.addEventListener("click", () => toggleFavorite(button.dataset.guriyaFavorite)));
+    grid.querySelectorAll(".guriya-model-image img").forEach(image => {
+      image.addEventListener("error", () => image.closest(".guriya-model-image")?.classList.add("image-unavailable"), { once:true });
+    });
     const count = $("guriyaModelCount");
     if (count) count.textContent = rows.length + " real 3D assets";
     document.querySelectorAll("[data-guriya-filter]").forEach(button => {
