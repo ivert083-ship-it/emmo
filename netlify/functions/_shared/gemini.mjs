@@ -53,7 +53,7 @@ function cleanImage(image) {
 
 function statusMessage(status, detail) {
   const text = String(detail || "").slice(0, 500);
-  if (status === 401 || status === 403) return "Google rejected the API key or its permissions. Check both Netlify key variables and rotate any exposed keys.";
+  if (status === 401 || status === 403) return "Google rejected the API key or its permissions. Check both deployment environment variables and rotate any exposed keys.";
   if (status === 404) return "The selected Gemini model is unavailable for this Google project. Try another model from the selector.";
   if (status === 429) return "This Google project has reached its quota or rate limit. The backup key was also tried (when configured). Check AI Studio usage and limits.";
   if (status >= 500) return "Google Gemini is temporarily unavailable. Please retry shortly.";
@@ -92,7 +92,7 @@ async function callProvider(apiKey, body) {
       throw timeoutError;
     }
     if (error instanceof TypeError) {
-      const networkError = new Error("Could not connect to Google Gemini. Check the Netlify Function logs and network status.");
+      const networkError = new Error("Could not connect to Google Gemini. Check the serverless function logs and network status.");
       networkError.providerStatus = 503;
       throw networkError;
     }
@@ -105,7 +105,7 @@ async function callProvider(apiKey, body) {
 async function callWithKeyFallback(body) {
   const keys = getApiKeys();
   if (!keys.length) {
-    throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY in Netlify environment variables; optionally add GEMINI_API_KEY_BACKUP for a second Google AI Studio project.");
+    throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY in your hosting provider's environment variables; optionally add GEMINI_API_KEY_BACKUP for a second Google AI Studio project.");
   }
   let lastError;
   for (let index = 0; index < keys.length; index += 1) {
@@ -121,7 +121,7 @@ async function callWithKeyFallback(body) {
   const status = lastError?.providerStatus || 502;
   throw new HttpError(status >= 400 && status <= 599 ? status : 502, lastError?.message || "Gemini request failed.", {
     providerStatus: status,
-    note: "No API key or raw credential is returned to the browser. Check Netlify Function logs for details."
+    note: "No API key or raw credential is returned to the browser. Check serverless function logs for details."
   });
 }
 
