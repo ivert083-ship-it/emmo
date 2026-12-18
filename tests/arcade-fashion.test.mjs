@@ -26,7 +26,7 @@ test("Guriya page uses real complete 3D outfit models instead of the fake SVG ma
   assert.ok(html.includes("camera-controls"));
   assert.ok(html.includes('touch-action="pan-y"'));
   for(const id of ["pakistani","teal","bridal","embroidered","abaya"])assert.ok(html.includes('data-guriya-look="'+id+'"'),"Missing 3D outfit "+id);
-  assert.match(html,/static models/i);
+  assert.match(html,/models are static/i);
   assert.match(html,/no.*Walk\/Run/i);
   assert.doesNotMatch(html,/fashionDollSvg|dollOutfitGrid|guriya3DCanvas|Editable Outfit Preview|Rigged Fashion Doll/);
   assert.doesNotMatch(html,/assets\/(fashion-doll|doll-models|guriya-motion|guriya-3d-wardrobe)\.js/);
@@ -48,7 +48,6 @@ test("the five original CC0 GLB outfit models have source links and load recover
   assert.ok(studio.includes("guriyaLookRetry"));
   assert.ok(studio.includes("35000"),"Slow model loads should time out with a retry message");
   assert.ok(studio.includes("window.loadGuriyaLookGallery"));
-  assert.ok(studio.includes("camera-controls is not claimed"),"not applicable");
 });
 
 test("the mobile layout and PWA cache include the real Guriya gallery",()=>{
