@@ -50,6 +50,7 @@ download URL in memory indefinitely. Cache Storage availability and quota are
 browser-managed, so this policy is a best-effort application cap rather than a
 guarantee of device storage reservation.
 
-The first hero look remains a single lightweight warm-up (unless Save-Data is
-enabled); other GLBs remain on-demand. This is runtime cache hardening, not a
+The main app boot does not fetch the 3D viewer or any GLB. The first GLB is fetched
+only after the user selects a look; all remaining GLBs stay on-demand. This avoids
+spending mobile bandwidth and main-thread work on a hidden fashion tab. This is runtime cache hardening, not a
 claim that the pending Pakistani wearable GLBs have been produced.
