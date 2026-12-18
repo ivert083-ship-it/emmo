@@ -10,8 +10,6 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.mint.gg" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" crossorigin="anonymous">
-  <link rel="preload" as="fetch" href="https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd" crossorigin="anonymous" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -550,6 +548,43 @@
         </div>
         <p id="guriyaMaterialStatus" role="status" aria-live="polite">3D model load hone par editable material surfaces yahan appear hongi. Yeh colour preview hai, stitched/fitted garment replacement nahi.</p>
       </section>
+      <section class="guriya-look-builder" aria-label="Single avatar outfit and beauty customizer">
+        <div class="guriya-material-heading"><div><strong>👗 One Guriya · Mix & Match Wardrobe</strong><small>Ek hi loaded character par available 3D materials ko customize karo</small></div><span>SAME AVATAR</span></div>
+        <p class="guriya-builder-note">Neeche kisi category par click karo, phir colour/preset chuno. Changes isi viewer ke current character par apply hongi. Sirf GLB mein maujood aur naam se pehchani ja sakne wali material surfaces edit hoti hain; missing garment meshes ko fake fitted outfit nahi dikhaya jayega.</p>
+        <div class="guriya-builder-slots" role="group" aria-label="Wardrobe categories">
+          <button type="button" data-guriya-slot="dress" aria-pressed="true">👗 Suit / Kameez</button>
+          <button type="button" data-guriya-slot="lower">👖 Shalwar / Trouser</button>
+          <button type="button" data-guriya-slot="dupatta">🧣 Dupatta</button>
+          <button type="button" data-guriya-slot="base">🩱 Modest base layer</button>
+          <button type="button" data-guriya-slot="accessory">💎 Jewellery / Accessories</button>
+          <button type="button" data-guriya-slot="shoes">👠 Shoes</button>
+          <button type="button" data-guriya-slot="hair">💇 Hair</button>
+          <button type="button" data-guriya-slot="makeup">💄 Makeup / Face</button>
+        </div>
+        <div class="guriya-builder-tools">
+          <label>Selected surface <select id="guriyaSlotMaterial" disabled><option>Load the same avatar first…</option></select></label>
+          <label>Custom colour <input id="guriyaSlotColor" type="color" value="#9b2454" disabled></label>
+          <button type="button" class="btn-glass" id="guriyaSlotApply" disabled>Apply to this model</button>
+          <button type="button" class="btn-glass" id="guriyaSlotReset" disabled>Reset surface</button>
+        </div>
+        <div class="guriya-builder-swatches" aria-label="Outfit colour presets">
+          <button type="button" data-guriya-slot-color="#9b2454" style="--swatch:#9b2454" aria-label="Rani pink"></button>
+          <button type="button" data-guriya-slot-color="#0f766e" style="--swatch:#0f766e" aria-label="Teal"></button>
+          <button type="button" data-guriya-slot-color="#14532d" style="--swatch:#14532d" aria-label="Emerald"></button>
+          <button type="button" data-guriya-slot-color="#d6b56d" style="--swatch:#d6b56d" aria-label="Champagne"></button>
+          <button type="button" data-guriya-slot-color="#eee0cf" style="--swatch:#eee0cf" aria-label="Ivory"></button>
+          <button type="button" data-guriya-slot-color="#6d4aa1" style="--swatch:#6d4aa1" aria-label="Royal purple"></button>
+          <button type="button" data-guriya-slot-color="#172554" style="--swatch:#172554" aria-label="Navy"></button>
+          <button type="button" data-guriya-slot-color="#d97791" style="--swatch:#d97791" aria-label="Rose"></button>
+        </div>
+        <div class="guriya-face-tools">
+          <button type="button" id="guriyaFaceZoom">🔎 Face / Makeup close-up</button>
+          <button type="button" id="guriyaFullBodyView">↕ Full body view</button>
+          <label>Makeup tint <input id="guriyaMakeupTint" type="color" value="#d8899e" disabled></label>
+          <button type="button" id="guriyaMakeupApply" disabled>Apply face tint</button>
+        </div>
+        <p id="guriyaLookBuilderStatus" role="status" aria-live="polite">Pehle upar “Load 24-clip character” dabao. Same model load hone ke baad material slots detect honge. Agar GLB mein separate base-layer ya accessory mesh/material nahi hai to app usay missing batayegi — geometry invent nahi karegi.</p>
+      </section>
       <div class="guriya-gallery-viewer-foot">
         <span id="guriyaLookStatus" role="status" aria-live="polite">First outfit warm-up ho raha hai…</span>
         <div class="guriya-viewer-actions">
@@ -963,6 +998,7 @@
   <script src="/assets/challenge-arcade.js" defer></script>
   <script src="/assets/arcade-career.js" defer></script>
   <script src="/assets/guriya-studio.js" defer></script>
+  <script src="/assets/guriya-look-builder.js" defer></script>
   <script src="/assets/islamic-companion.js" defer></script>
   <script src="/assets/vendor/paint-engine.js" defer></script>
   <script src="/assets/painting-studio.js" defer></script>
