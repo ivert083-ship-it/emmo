@@ -3,12 +3,12 @@ import { HttpError } from "./http.mjs";
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
 
-export const DEFAULT_TEXT_MODEL = "gemini-3.1-flash-lite";
+export const DEFAULT_TEXT_MODEL = "gemini-3.5-flash-lite";
 export const DEFAULT_IMAGE_MODEL = "gemini-3.1-flash-lite-image";
 
 const TEXT_MODELS = new Set([
-  "gemini-3.1-flash-lite",
   "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
   "gemini-3.8-flash"
 ]);
 const IMAGE_MODELS = new Set([
@@ -146,7 +146,7 @@ export function extractText(data) {
 function modelTextFallbacks(requested) {
   // Automatic model substitution is reserved for 404/model-unavailable errors;
   // quota errors try the second user-supplied Google project, not a pricier model.
-  return [...new Set([requested, DEFAULT_TEXT_MODEL, "gemini-3.5-flash-lite", "gemini-3.8-flash"].filter(name => TEXT_MODELS.has(name)))];
+  return [...new Set([requested, DEFAULT_TEXT_MODEL, "gemini-3.1-flash-lite", "gemini-3.8-flash"].filter(name => TEXT_MODELS.has(name)))];
 }
 
 function modelImageFallbacks(requested) {
@@ -193,7 +193,7 @@ export async function generateChat(body) {
     system_instruction: systemInstruction,
     input,
     store: false,
-    generation_config: { max_output_tokens: 8192 }
+    generation_config: { max_output_tokens: 8192, thinking_level: "low" }
   }));
   const text = extractText(result.data);
   if (!text) throw new HttpError(502, "Gemini returned no text output. Please retry the message.");
