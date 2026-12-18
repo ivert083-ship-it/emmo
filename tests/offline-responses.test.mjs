@@ -24,7 +24,7 @@ test("offline long replies are category-aware and substantial", () => {
   const tech = vault.build("Vercel deployment ka API error debug karna hai", { sequence: 3, depth: "long" });
   for (const reply of [fun, study, tech]) {
     assert.ok(reply.length > 500, "long offline reply should have several useful sections");
-    assert.ok(reply.split("\\n\\n").length >= 6, "long reply should be structured");
+    assert.ok(reply.split("\n\n").length >= 6, "long reply should be structured");
   }
   assert.match(fun, /joke|roast|funny|mazak|punchline/i);
   assert.match(study, /parhai|topic|practice|revision|study/i);
