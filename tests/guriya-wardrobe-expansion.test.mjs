@@ -15,7 +15,8 @@ test("Guriya couture library contains 15 real GLB catalogue entries and 25 desig
   assert.ok(html.includes('id="guriyaModelGrid"'));
   assert.ok(html.includes('id="guriyaDesignGrid"'));
   assert.equal((studio.match(/type: "(?:character|garment|accessory)"/g) || []).length, 15);
-  assert.equal((studio.match(/\\{ id:"/g) || []).length + (studio.match(/"id": "/g) || []).length, 25);
+  const designIds = ["mehndi-emerald","ivory-nikah","velvet-burgundy","lilac-peshwas","teal-lawn","rose-sharara","mustard-kurti","royal-anarkali","seafoam-gharara","peach-pishwas","maroon-lehenga","black-abaya","indigo-festive","dusty-rose-angrakha","sapphire-chikankari","phulkari-cotton","sindhi-sheesha","multani-tilla-farshi","ivory-mukesh-peshwas","plum-velvet-peshwas","ajrak-heritage","sozni-winter","seafoam-angrakha","champagne-tissue-lehenga","black-tilla-abaya"];
+  for (const id of designIds) assert.ok(studio.includes(id), "Missing couture brief " + id);
   assert.ok(studio.includes("models: Object.keys(MODELS).length"));
   assert.ok(studio.includes("designBriefs: DESIGNS.length"));
   for (const id of ["dusty-rose-angrakha","sapphire-chikankari","phulkari-cotton","sindhi-sheesha","multani-tilla-farshi","ivory-mukesh-peshwas","plum-velvet-peshwas","ajrak-heritage","sozni-winter","seafoam-angrakha","champagne-tissue-lehenga","black-tilla-abaya"]) assert.ok(studio.includes('id": "' + id + '"'), "Missing couture brief " + id);
