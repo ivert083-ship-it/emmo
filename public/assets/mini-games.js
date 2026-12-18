@@ -29,6 +29,10 @@
   let daily = read(DAILY_KEY,{date:"",done:[]});
   if(daily.date!==todayKey){daily={date:todayKey,done:[]};write(DAILY_KEY,daily);}
   let audioContext = null;
+  function careerEvent(type, detail = {}) {
+    try { window.dispatchEvent(new CustomEvent("emmo:arcade", { detail: Object.assign({ type }, detail) })); }
+    catch (_) {}
+  }
 
   function persistRecords(){write(STORE_KEY,records);renderRecords();}
   function gameStat(id){return records[id]||{};}
@@ -45,10 +49,12 @@
       if(extra.draw)row.draws=(row.draws||0)+1;
     }
     persistRecords();
+    careerEvent("finish", { game: id, score: Number(score) || 0, won: Boolean(won), extra: extra || {} });
   }
   function unlockBadge(id,title,icon){
     if(badges[id])return;
     badges[id]={title:title,icon:icon||"🏅",date:todayKey};
+    careerEvent("badge", { id, title, icon: icon || "🏅" });
     write(ACHIEVEMENT_KEY,badges);
     renderBadges();
     sound("badge");
@@ -66,6 +72,7 @@
   }
   function markDaily(id){
     if(!daily.done.includes(id)){daily.done.push(id);write(DAILY_KEY,daily);}
+    careerEvent("daily", { game: id });
     const node=$("dailyChallengeProgress");if(node)node.textContent=daily.done.length+" / 3 games completed";
   }
   function renderRecords(){
@@ -502,6 +509,7 @@
       if(won&&tttFormat()==="best5")unlockBadge("ttt-five","Match Master","🏆");
       if(row.streak>=3)unlockBadge("ttt-streak3","Hat-trick","🔥");
       records.ttt=row;persistRecords();
+      careerEvent("finish", { game: "ttt", score: series.you * 100 + series.draw * 25, won, extra: { wins: series.you, draws: series.draw } });
     }
     return true;
   }
