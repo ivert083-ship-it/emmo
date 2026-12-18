@@ -92,7 +92,7 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(sw.includes("/assets/guriya-studio.js"));
   assert.ok(sw.includes("emmo-guriya-models-v1"));
   assert.ok(sw.includes("emmo-guriya-models-v2"));
-  assert.match(sw,/emmo-family-world-v52/);
+  assert.match(sw,/emmo-family-world-v53/);
   assert.match(pkg,/node --check public\/assets\/guriya-studio\.js/);
 });
 
