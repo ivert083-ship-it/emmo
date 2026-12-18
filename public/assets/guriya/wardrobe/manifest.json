@@ -98,5 +98,351 @@
       "joints": 62,
       "animations": 24
     }
-  ]
+  ],
+  "wardrobePipeline": {
+    "schemaVersion": 1,
+    "canonicalAvatar": {
+      "id": "guriya-base-v1",
+      "path": null,
+      "skeletonId": "unverified-canonical-guriya-rig",
+      "status": "missing-from-repository-inventory"
+    },
+    "deliveryPolicy": {
+      "cacheName": "emmo-guriya-wearables-v1",
+      "lazyLoad": true,
+      "preloadAll": false,
+      "firstLoad": "avatar-plus-one-selected-outfit",
+      "mobileItemTargetBytes": 4000000,
+      "starterOutfitTargetBytes": 5000000,
+      "totalOptionalLibraryTargetBytes": 100000000
+    },
+    "categories": [
+      "tops",
+      "bottoms",
+      "dupattas",
+      "sleeves",
+      "footwear",
+      "accessories"
+    ],
+    "wearableSlots": [
+      {
+        "id": "top-straight-kameez",
+        "name": "Straight Kameez",
+        "category": "tops",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "top-anarkali",
+        "name": "Anarkali",
+        "category": "tops",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "top-peshwas",
+        "name": "Peshwas",
+        "category": "tops",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "top-angrakha",
+        "name": "Angrakha",
+        "category": "tops",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "bottom-shalwar",
+        "name": "Shalwar",
+        "category": "bottoms",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "bottom-farshi",
+        "name": "Farshi Shalwar",
+        "category": "bottoms",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "bottom-gharara",
+        "name": "Gharara",
+        "category": "bottoms",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "bottom-sharara",
+        "name": "Sharara",
+        "category": "bottoms",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "bottom-lehenga",
+        "name": "Lehenga",
+        "category": "bottoms",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "dupatta-two-shoulder",
+        "name": "Two-Shoulder Dupatta",
+        "category": "dupattas",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "dupatta-one-shoulder",
+        "name": "One-Shoulder Dupatta",
+        "category": "dupattas",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "dupatta-head-drape",
+        "name": "Head-Drape Dupatta",
+        "category": "dupattas",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "sleeves-bell",
+        "name": "Bell Sleeves",
+        "category": "sleeves",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "sleeves-bishop",
+        "name": "Bishop Sleeves",
+        "category": "sleeves",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "shoes-khussa",
+        "name": "Khussa",
+        "category": "footwear",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "shoes-sandal",
+        "name": "Festive Sandals",
+        "category": "footwear",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "accessory-jhumka",
+        "name": "Jhumka",
+        "category": "accessories",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      },
+      {
+        "id": "accessory-bangles",
+        "name": "Bangles",
+        "category": "accessories",
+        "status": "awaiting-fitted-glb",
+        "file": null,
+        "bytes": null,
+        "triangles": null,
+        "license": null,
+        "sourceUrl": null,
+        "skeletonId": "unverified-canonical-guriya-rig",
+        "skinned": false,
+        "verifiedAnimations": []
+      }
+    ],
+    "approvalRules": [
+      "verified-source-and-license",
+      "canonical-skeleton-match",
+      "normalized-vertex-weights",
+      "mobile-lod-and-texture-budget",
+      "idle-walk-run-twirl-dance-tested",
+      "front-back-side-clipping-review"
+    ],
+    "pakistaniStarterMeshes": {
+      "generator": "tools/blender/generate_guriya_pakistani_starters.py",
+      "documentation": "docs/GURIYA_PAKISTANI_GARMENT_STARTERS.md",
+      "status": "generator-added-canonical-avatar-not-found",
+      "requiresCanonicalAvatar": true,
+      "outputDirectory": "/assets/guriya/wardrobe/pakistani-starters/",
+      "outputs": [
+        {
+          "id": "starter-straight-kameez",
+          "name": "Straight Kameez",
+          "file": "straight-kameez.glb",
+          "status": "blocked-missing-canonical-avatar",
+          "skinned": false,
+          "verifiedAnimations": []
+        },
+        {
+          "id": "starter-shalwar",
+          "name": "Shalwar",
+          "file": "shalwar.glb",
+          "status": "blocked-missing-canonical-avatar",
+          "skinned": false,
+          "verifiedAnimations": []
+        },
+        {
+          "id": "starter-gharara",
+          "name": "Gharara",
+          "file": "gharara.glb",
+          "status": "blocked-missing-canonical-avatar",
+          "skinned": false,
+          "verifiedAnimations": []
+        },
+        {
+          "id": "starter-sharara",
+          "name": "Sharara",
+          "file": "sharara.glb",
+          "status": "blocked-missing-canonical-avatar",
+          "skinned": false,
+          "verifiedAnimations": []
+        }
+      ],
+      "qualityGate": [
+        "artist-refinement",
+        "weight-validation",
+        "idle",
+        "walk",
+        "run",
+        "dance",
+        "twirl",
+        "mobile-size-and-load-test"
+      ]
+    },
+    "audit": {
+      "checkedRef": "main",
+      "checkedOn": "2026-12-18",
+      "foundRiggedAssets": "10 Quaternius complete-character GLBs; each documented as a full dressed character with 62-bone CharacterArmature and 24 clips",
+      "canonicalGuriyaBodyFound": false,
+      "note": "Do not treat the Quaternius full-character variants or Mint static dressed-character references as the canonical Guriya body. Confirm the actual Guriya base GLB and its bone hierarchy before generating fitted clothing."
+    }
+  }
 }
