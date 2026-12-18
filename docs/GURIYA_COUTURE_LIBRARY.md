@@ -4,11 +4,11 @@
 
 The Guriya tab now has one searchable 3D catalogue with three explicit asset types:
 
-- **6 complete characters** — fully dressed static figures. They are not editable clothing layers.
+- **9 complete characters** — fully dressed static figures. They are not editable clothing layers.
 - **5 garment studies** — separate clothing meshes shown on a mannequin form or as garment-only meshes.
 - **1 accessory study** — a hijab mesh on a display bust.
 
-There are **12 GLB references** in total. The cards use each source model's own rendered preview image; the 3D viewer loads the matching GLB when selected.
+There are **15 GLB references** in total. The cards use each source model's own rendered preview image; the 3D viewer loads the matching GLB when selected.
 
 ## 3D model source register
 
@@ -28,6 +28,9 @@ All listed assets are from Mint pages that identify the published GLB as **CC0 1
 | cottonKurti | Women's Cotton Kurti | Garment study | https://mint.gg/free-3d-models/womens-cotton-kurti |
 | abayaForm | Black Abaya | Garment-only study | https://mint.gg/free-3d-models/black-abaya |
 | hijabForm | Hijab Headscarf | Accessory on bust | https://mint.gg/free-3d-models/hijab-headscarf |
+| bollywoodDancer | Bollywood Dancer in Pink Lehenga | Complete character · static dance pose | https://mint.gg/free-3d-models/bollywood-dancer |
+| traditionalSari | Woman in Traditional Sari | Complete character | https://mint.gg/free-3d-models/woman-in-traditional-sari |
+| maharani | Indian Maharani Queen in Purple Lehenga | Complete character | https://mint.gg/free-3d-models/indian-maharani-queen |
 
 ## Design book contents
 
