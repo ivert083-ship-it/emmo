@@ -93,12 +93,12 @@ Calendar estimates must be checked against Central Ruet-e-Hilal Committee announ
 - Ball Bounce: ten-level arcade challenge, three starting lives, three speed modes, stronger brick stages and random power-ups.
 - A local leaderboard keeps scores on the current browser/device. No accounts or online competition are used.
 
-## Fashion Doll upgrade
-- A full-body, fully clothed original SVG fashion figure; selecting an outfit applies the complete shirt/frock, sleeves, trousers and dupatta.
-- 39 Pakistani-inspired outfit styles and 33 colour palettes; instant local fashion doll above optional retryable 3D models, animated walk/twirl, front/back turn, favourites, saved looks and SVG download.
-- Fashion inspiration photos link to Pexels and credit photographer Muneeb Malhotra: [photo 31323178](https://www.pexels.com/photo/elegant-fashion-model-in-traditional-pakistani-outfit-31323178/), [photo 25184999](https://www.pexels.com/photo/model-in-traditional-embroidered-salwar-kameez-dress-and-scarf-25184999/), [photo 20777203](https://www.pexels.com/photo/model-in-blue-embroidered-shalwar-kameez-dress-with-scarf-20777203/), and [photo 31874434](https://www.pexels.com/photo/elegant-pakistani-fashion-portrait-in-lahore-31874434/). Wardrobe artwork itself is original SVG.
- 
-Scores, favourites and saved looks remain on the current browser/device only.
+## Guriya 3D Fashion Gallery
+- The former illustrated SVG mannequin, procedural fake outfit thumbnails and broken Three.js wardrobe demo have been removed from the live Guriya page.
+- The current studio displays five actual CC0 1.0 GLB models: Pakistani shalwar kameez, teal salwar kameez, red bridal lehenga, embroidered dress and black abaya.
+- Each model is a complete dressed character from Mint and can be rotated and zoomed in the browser. Switching an outfit loads a different full 3D character.
+- These supplied CC0 files are static models: they do not currently support Walk/Run, skeletal clothing try-on, or live garment recolouring. Those features must not be advertised until suitable rigged model and garment assets are added.
+- The model viewer is loaded only when the Guriya tab is opened and uses a secondary CDN fallback if the primary viewer CDN fails. The GLB model files are fetched from their original CC0 asset host, so internet access is needed.
 
 
 ## Emmo Arcade v3 — Mobile Game Packs
@@ -115,7 +115,7 @@ Scores, favourites and saved looks remain on the current browser/device only.
 - Canvas/board and controls temporarily move into the play layer and return to their original cards on close.
 - Controls stay in a bottom dock with mobile safe-area padding. Snake uses captured pointer swipes; Ball supports captured pointer drag and press-and-hold controls.
 - A local game-guide file provides objectives, controls, strategies, stages and researched free asset-source references for all three games.
-- Guriya includes two Mint original CC0 GLB static previews and a separate Grab3D CC0 24-bone rigged woman with Walk/Run clips. The 3D player discovers embedded clips, supports speed, loop/one-shot, timeline seeking, camera presets, zoom and fullscreen; the SVG outfit wardrobe remains a separate editable dress-up system.
+- Guriya now uses a real-GLB gallery of five fully dressed CC0 static models. Rotate and zoom are supported; no rigged animation or live clothing try-on is claimed.
 - See docs/ARCADE_AND_MODEL_SOURCES.md for licences and sources.
 
 ## Hidden Treasures mini-game
