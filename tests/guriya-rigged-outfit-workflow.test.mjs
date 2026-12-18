@@ -215,3 +215,19 @@ test("Guriya release audit validates GLBs and keeps unverified garments blocked"
   assert.equal(report.fittedWearables, 0);
   assert.ok(report.warnings.some(x => x.includes("Canonical Guriya body/rig is not verified")));
 });
+
+test("Guriya Blender source inspection decompresses the source wrapper and inventories alternate rigs", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { resolve } = await import("node:path");
+  const manifest = JSON.parse(await readFile(resolve("public/assets/guriya/wardrobe/manifest.json"), "utf8"));
+  const candidate = manifest.wardrobePipeline.externalResearchCandidates.find(x => x.id === "innerscene-cc0-female-base-163");
+  assert.ok(candidate);
+  assert.equal(candidate.license, "CC0-1.0");
+  assert.equal(candidate.reportedBones, 163);
+  assert.equal(candidate.status, "publisher-described-not-downloaded-not-verified");
+  assert.equal(manifest.wardrobePipeline.canonicalAvatar.status, "missing-from-repository-inventory");
+  const workflow = await readFile(resolve(".github/workflows/guriya-blender-inspection.yml"), "utf8");
+  assert.match(workflow, /zstd --decompress/);
+  assert.match(workflow, /inspect_guriya_blend_scene.py/);
+  assert.match(workflow, /inspect_guriya_rig_sources.py/);
+});
