@@ -104,8 +104,8 @@
     "canonicalAvatar": {
       "id": "guriya-base-v1",
       "path": null,
-      "skeletonId": "guriya-armature-v1",
-      "status": "audit-required"
+      "skeletonId": "unverified-canonical-guriya-rig",
+      "status": "missing-from-repository-inventory"
     },
     "deliveryPolicy": {
       "cacheName": "emmo-guriya-wearables-v1",
@@ -135,7 +135,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -149,7 +149,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -163,7 +163,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -177,7 +177,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -191,7 +191,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -205,7 +205,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -219,7 +219,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -233,7 +233,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -247,7 +247,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -261,7 +261,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -275,7 +275,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -289,7 +289,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -303,7 +303,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -317,7 +317,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -331,7 +331,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -345,7 +345,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -359,7 +359,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       },
@@ -373,7 +373,7 @@
         "triangles": null,
         "license": null,
         "sourceUrl": null,
-        "skeletonId": "guriya-armature-v1",
+        "skeletonId": "unverified-canonical-guriya-rig",
         "skinned": false,
         "verifiedAnimations": []
       }
@@ -389,7 +389,7 @@
     "pakistaniStarterMeshes": {
       "generator": "tools/blender/generate_guriya_pakistani_starters.py",
       "documentation": "docs/GURIYA_PAKISTANI_GARMENT_STARTERS.md",
-      "status": "generator-added-output-not-yet-built",
+      "status": "generator-added-canonical-avatar-not-found",
       "requiresCanonicalAvatar": true,
       "outputDirectory": "/assets/guriya/wardrobe/pakistani-starters/",
       "outputs": [
@@ -397,7 +397,7 @@
           "id": "starter-straight-kameez",
           "name": "Straight Kameez",
           "file": "straight-kameez.glb",
-          "status": "not-generated",
+          "status": "blocked-missing-canonical-avatar",
           "skinned": false,
           "verifiedAnimations": []
         },
@@ -405,7 +405,7 @@
           "id": "starter-shalwar",
           "name": "Shalwar",
           "file": "shalwar.glb",
-          "status": "not-generated",
+          "status": "blocked-missing-canonical-avatar",
           "skinned": false,
           "verifiedAnimations": []
         },
@@ -413,7 +413,7 @@
           "id": "starter-gharara",
           "name": "Gharara",
           "file": "gharara.glb",
-          "status": "not-generated",
+          "status": "blocked-missing-canonical-avatar",
           "skinned": false,
           "verifiedAnimations": []
         },
@@ -421,7 +421,7 @@
           "id": "starter-sharara",
           "name": "Sharara",
           "file": "sharara.glb",
-          "status": "not-generated",
+          "status": "blocked-missing-canonical-avatar",
           "skinned": false,
           "verifiedAnimations": []
         }
@@ -436,6 +436,13 @@
         "twirl",
         "mobile-size-and-load-test"
       ]
+    },
+    "audit": {
+      "checkedRef": "main",
+      "checkedOn": "2026-12-18",
+      "foundRiggedAssets": "10 Quaternius complete-character GLBs; each documented as a full dressed character with 62-bone CharacterArmature and 24 clips",
+      "canonicalGuriyaBodyFound": false,
+      "note": "Do not treat the Quaternius full-character variants or Mint static dressed-character references as the canonical Guriya body. Confirm the actual Guriya base GLB and its bone hierarchy before generating fitted clothing."
     }
   }
 }
