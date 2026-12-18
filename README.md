@@ -94,8 +94,8 @@ Calendar estimates must be checked against Central Ruet-e-Hilal Committee announ
 - A local leaderboard keeps scores on the current browser/device. No accounts or online competition are used.
 
 ## Guriya Couture House — 3D Fashion Library
-- The Guriya tab is now a searchable, filterable 3D couture catalogue with **12 real CC0 GLB references**: 6 complete dressed characters, 5 garment studies and 1 hijab accessory bust.
-- It includes Pakistani shalwar kameez, teal salwar kameez, red bridal lehenga character, embroidered dress character, black abaya character, woman in hijab, Indian salwar kameez character, red bridal lehenga mannequin, green Anarkali mannequin, mustard cotton kurti mannequin, charcoal abaya garment and teal hijab bust.
+- The Guriya tab is now a searchable, filterable 3D couture catalogue with **15 real CC0 GLB references**: 9 complete dressed characters, 5 garment studies and 1 hijab accessory bust.
+- It includes Pakistani shalwar kameez, teal salwar kameez, red bridal lehenga character, embroidered dress character, black abaya character, woman in hijab, Indian salwar kameez character, fuchsia lehenga dancer in a static pose, red sari character, purple Maharani lehenga character, red bridal lehenga mannequin, green Anarkali mannequin, mustard cotton kurti mannequin, charcoal abaya garment and teal hijab bust.
 - Catalogue cards use the original Mint GLB rendered preview images. Favourites are saved locally. Search and filters separate full characters, garment-only meshes and accessory studies.
 - The viewer has front / three-quarter / side / back camera presets, optional auto-rotate, retry, model facts, fabric/silhouette notes and per-model source/licence links.
 - A **13-look Pakistani couture design book** adds fabric, cut/silhouette, embroidery placement, dupatta, shalwar/trouser, palette and construction notes for Peshwas, gharara, sharara, Anarkali, lawn day suits, kurtis, abayas and bridal looks. Each design brief can be copied or downloaded as a TXT file.
