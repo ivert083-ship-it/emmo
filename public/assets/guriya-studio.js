@@ -326,16 +326,16 @@
   function typeIcon(type) {
     return type === "character" ? "👗" : type === "accessory" ? "🧕" : "🪡";
   }
-  function modelMatches(model, filter, query) {
+  function modelMatches(id, model, filter, query) {
     const text = (model.title + " " + model.short + " " + model.description + " " + model.occasion + " " + model.silhouette).toLowerCase();
     const matchesSearch = !query || text.includes(query);
-    const matchesFilter = filter === "all" || (filter === "favorites" ? state.favorites.includes(model.id) : model.type === filter);
+    const matchesFilter = filter === "all" || (filter === "favorites" ? state.favorites.includes(id) : model.type === filter);
     return matchesSearch && matchesFilter;
   }
   function renderModels() {
     const grid = $("guriyaModelGrid");
     if (!grid) return;
-    const rows = Object.entries(MODELS).filter(([,model]) => modelMatches(model, state.activeFilter, state.search));
+    const rows = Object.entries(MODELS).filter(([id,model]) => modelMatches(id, model, state.activeFilter, state.search));
     grid.innerHTML = rows.map(([id, model]) => {
       const favorite = state.favorites.includes(id);
       const selected = state.currentId === id;
