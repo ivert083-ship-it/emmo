@@ -26,8 +26,8 @@ test("Guriya page uses real complete 3D outfit models instead of the fake SVG ma
   assert.ok(html.includes("camera-controls"));
   assert.ok(html.includes('touch-action="pan-y"'));
   for(const id of ["pakistani","teal","bridal","embroidered","abaya"])assert.ok(html.includes('data-guriya-look="'+id+'"'),"Missing 3D outfit "+id);
-  assert.match(html,/models are static/i);
-  assert.match(html,/no.*Walk\/Run/i);
+  assert.match(html,/models static hain/i);
+  assert.match(html,/Walk\/Run.*nahi/i);
   assert.doesNotMatch(html,/fashionDollSvg|dollOutfitGrid|guriya3DCanvas|Editable Outfit Preview|Rigged Fashion Doll/);
   assert.doesNotMatch(html,/assets\/(fashion-doll|doll-models|guriya-motion|guriya-3d-wardrobe)\.js/);
   assert.ok(app.includes('tabId === "dollTab"'));
