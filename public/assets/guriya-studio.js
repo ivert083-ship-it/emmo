@@ -1,4 +1,4 @@
-/* EMMO Guriya Couture Studio 2.1 — premium camera, lighting and stage controls.
+/* EMMO Guriya Couture Studio 2.2 — premium camera, lighting and stage controls.
    Uses independently sourced CC0 GLB files. "Character", "garment mannequin",
    and "accessory bust" are deliberately distinct asset types. All assets in
    this catalogue are static meshes: no rig, skin weights, cloth simulation,
@@ -763,6 +763,7 @@
         if (poster) poster.style.display = "none";
         setStatus("3D ready · " + model.typeLabel + " · CC0 1.0 · drag/pinch to explore.", "success");
         setCamera("threeQuarter");
+        refreshMaterialLab();
       };
       const onError = async () => {
         if (generation !== state.generation) return;
@@ -801,6 +802,72 @@
       if (generation !== state.generation) return;
       setPoster(model, "3D viewer connect nahi hua. Internet connection check karo.");
       setStatus("3D viewer CDN load nahi hui. Page refresh karke retry karo.", "error");
+    }
+  }
+
+  // Material Lab: recolours one actual GLB material at a time. It never
+  // pretends that a static garment mesh has been fitted to a different body.
+  let materialSnapshots = new WeakMap();
+  let activeMaterials = [];
+  function refreshMaterialLab() {
+    const viewer = $("guriyaLookViewer");
+    const select = $("guriyaMaterialSelect");
+    const color = $("guriyaMaterialColor");
+    const status = $("guriyaMaterialStatus");
+    if (!viewer || !select) return;
+    const materials = viewer.model?.materials || [];
+    activeMaterials = materials.map((material, index) => {
+      const pbr = material.pbrMetallicRoughness;
+      if (pbr && !materialSnapshots.has(material)) {
+        const factor = pbr.baseColorFactor;
+        materialSnapshots.set(material, Array.isArray(factor) ? [...factor] : [1,1,1,1]);
+      }
+      return { material, index, name: material.name || ("Material " + (index + 1)) };
+    }).filter(entry => !!entry.material.pbrMetallicRoughness);
+    select.replaceChildren();
+    if (!activeMaterials.length) {
+      const option = document.createElement("option");
+      option.textContent = "No editable materials";
+      select.append(option);
+      select.disabled = true;
+      if (color) color.disabled = true;
+      if (status) status.textContent = "Is GLB mein editable PBR material expose nahi hua.";
+      return;
+    }
+    select.disabled = false;
+    if (color) color.disabled = false;
+    activeMaterials.forEach((entry, index) => {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = entry.name;
+      select.append(option);
+    });
+    const suggested = activeMaterials.findIndex(entry => /cloth|fabric|dress|garment|shirt|skirt|trouser|scarf|suit|textile|abaya|kameez/i.test(entry.name));
+    select.value = String(suggested >= 0 ? suggested : 0);
+    if (status) status.textContent = activeMaterials.length + " editable material(s). Select a surface, then choose a colour.";
+  }
+  function recolorSelectedMaterial(hex) {
+    const select = $("guriyaMaterialSelect");
+    const entry = activeMaterials[Number(select?.value)];
+    if (!entry || !/^#[0-9a-f]{6}$/i.test(hex)) return;
+    const rgb = [1,3,5].map(offset => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+    const pbr = entry.material.pbrMetallicRoughness;
+    pbr.setBaseColorFactor?.([rgb[0], rgb[1], rgb[2], 1]);
+    if (!pbr.setBaseColorFactor) pbr.baseColorFactor = [rgb[0], rgb[1], rgb[2], 1];
+    const status = $("guriyaMaterialStatus");
+    if (status) status.textContent = entry.name + " recoloured. Original model file remains unchanged.";
+  }
+  function resetSelectedMaterial() {
+    const select = $("guriyaMaterialSelect");
+    const entry = activeMaterials[Number(select?.value)];
+    if (!entry) return;
+    const original = materialSnapshots.get(entry.material);
+    if (original) {
+      const pbr = entry.material.pbrMetallicRoughness;
+      pbr.setBaseColorFactor?.([...original]);
+      if (!pbr.setBaseColorFactor) pbr.baseColorFactor = [...original];
+      const status = $("guriyaMaterialStatus");
+      if (status) status.textContent = entry.name + " restored to its original GLB colour.";
     }
   }
 
@@ -881,6 +948,16 @@
     });
     $("guriyaLighting")?.addEventListener("change", event => applyLighting(event.target.value));
     $("guriyaFullscreen")?.addEventListener("click", toggleFullscreen);
+    $("guriyaMaterialColor")?.addEventListener("input", event => recolorSelectedMaterial(event.target.value));
+    $("guriyaMaterialReset")?.addEventListener("click", resetSelectedMaterial);
+    document.querySelectorAll("[data-guriya-material-color]").forEach(button => {
+      button.addEventListener("click", () => {
+        const color = button.dataset.guriyaMaterialColor;
+        const picker = $("guriyaMaterialColor");
+        if (picker) picker.value = color;
+        recolorSelectedMaterial(color);
+      });
+    });
     const spin = $("guriyaAutoRotate");
     spin?.addEventListener("change", () => {
       const viewer = $("guriyaLookViewer");
@@ -918,7 +995,7 @@
   window.EMMO_GURIYA_COUTURE = Object.freeze({
     models: Object.keys(MODELS).length,
     designBriefs: DESIGNS.length,
-    version: "2.1.0",
+    version: "2.2.0",
     getModel: id => MODELS[id] ? { ...MODELS[id] } : null,
     getDesignBrief: id => {
       const design = DESIGNS.find(x => x.id === id);
