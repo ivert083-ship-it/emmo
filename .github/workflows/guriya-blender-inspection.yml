@@ -41,7 +41,7 @@ jobs:
           curl --fail --location --retry 3 --max-time 600 'https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz' --output /tmp/blender-5.3.0-linux-x64.tar.xz
           tar -xJf /tmp/blender-5.3.0-linux-x64.tar.xz -C /opt
           echo "BLENDER_BIN=/opt/blender-5.3.0-linux-x64/blender" >> "$GITHUB_ENV"
-          "$BLENDER_BIN" --version
+          /opt/blender-5.3.0-linux-x64/blender --version
           zstd --version
       - name: Decompress and inspect uploaded woman base Blender source
         run: |
