@@ -37,3 +37,20 @@ The manifest sets a 100 MB total optional-library target, not a first-load budge
 ## Current status (truthful)
 
 The manifest entries are placeholders marked `awaiting-fitted-glb`. No new binary garment is claimed to be wearable yet. The existing static Mint garment studies and complete-character GLBs remain reference assets; the Quaternius variants remain complete rigged characters, not separate Pakistani clothes. The actual Guriya base mesh and canonical skeleton must be audited before fitting garments.
+
+
+## Runtime cache lifecycle hardening
+
+The Guriya viewer now bounds its persistent model cache to a 100 MiB budget and
+32 entries, trimming older entries while preserving the asset most recently
+written. The browser keeps the currently displayed object URL and revokes
+unused in-memory GLB object URLs after the next model finishes loading. This
+prevents browsing many full-character variants from retaining every decoded
+download URL in memory indefinitely. Cache Storage availability and quota are
+browser-managed, so this policy is a best-effort application cap rather than a
+guarantee of device storage reservation.
+
+The main app boot does not fetch the 3D viewer or any GLB. The first GLB is fetched
+only after the user selects a look; all remaining GLBs stay on-demand. This avoids
+spending mobile bandwidth and main-thread work on a hidden fashion tab. This is runtime cache hardening, not a
+claim that the pending Pakistani wearable GLBs have been produced.

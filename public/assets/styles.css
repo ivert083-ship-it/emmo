@@ -2424,3 +2424,24 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .guriya-animation-lab p { margin:9px 0 5px; color:#afc7d8; font-size:.69rem; line-height:1.5; }
 .guriya-animation-lab > a { color:#e4ca87; font-size:.68rem; font-weight:750; text-decoration:underline; text-underline-offset:3px; }
 @media(max-width:720px) { .guriya-animation-controls { grid-template-columns:1fr 1fr; } .guriya-animation-controls label { grid-column:1 / -1; } }
+
+
+/* Guriya single-avatar mix & match + face studio */
+.guriya-look-builder{margin-top:14px;padding:16px;border:1px solid rgba(211,153,187,.34);border-radius:18px;background:linear-gradient(145deg,#fffafd,#f6edf5);color:#4b3150}
+.guriya-builder-note{margin:9px 0 13px;color:#765f78;font-size:.78rem;line-height:1.55}
+.guriya-builder-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.guriya-builder-slots button,.guriya-face-tools button{min-height:42px;padding:9px;border:1px solid #e4cddd;border-radius:11px;background:#fff;color:#593b58;font-size:.76rem;font-weight:800;cursor:pointer}
+.guriya-builder-slots button[aria-pressed="true"]{border-color:#bd5c91;background:#fbe6f1;box-shadow:0 0 0 2px #bd5c9122}
+.guriya-builder-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.7fr) auto auto;gap:8px;align-items:end;margin-top:12px}
+.guriya-builder-tools label,.guriya-face-tools label{display:grid;gap:5px;font-size:.72rem;font-weight:800;color:#684d68}
+.guriya-builder-tools select,.guriya-builder-tools input,.guriya-face-tools input{width:100%;min-height:39px;border:1px solid #dec9dc;border-radius:9px;background:#fff;color:#4b3150;padding:6px}
+.guriya-builder-tools button{min-height:39px;font-size:.72rem}
+.guriya-builder-swatches{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.guriya-builder-swatches button{width:34px;height:34px;border:3px solid #fff;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #c9b4c7;cursor:pointer}
+.guriya-face-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding-top:10px;border-top:1px solid #ead9e7}
+.guriya-face-tools label{min-width:130px;flex:1}
+.guriya-face-tools button{min-height:39px}
+#guriyaLookBuilderStatus{display:block;min-height:38px;margin:11px 0 0;padding:10px;border-radius:10px;background:#fff;color:#715b72;font-size:.73rem;line-height:1.5}
+@media(max-width:760px){.guriya-builder-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.guriya-builder-tools{grid-template-columns:1fr 1fr}.guriya-builder-tools button{width:100%}.guriya-face-tools>*{flex:1 1 42%}}
+
+.guriya-reference-details{margin:14px 0;border:1px solid rgba(148,163,184,.3);border-radius:14px;background:rgba(255,255,255,.7);padding:10px 14px}.guriya-reference-details>summary{cursor:pointer;font-weight:800;color:#526477;padding:7px}.guriya-reference-details[open]>summary{margin-bottom:8px}

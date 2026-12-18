@@ -389,7 +389,7 @@
     "pakistaniStarterMeshes": {
       "generator": "tools/blender/generate_guriya_pakistani_starters.py",
       "documentation": "docs/GURIYA_PAKISTANI_GARMENT_STARTERS.md",
-      "status": "generator-added-canonical-avatar-not-found",
+      "status": "blocked-missing-canonical-avatar",
       "requiresCanonicalAvatar": true,
       "outputDirectory": "/assets/guriya/wardrobe/pakistani-starters/",
       "outputs": [
@@ -443,6 +443,370 @@
       "foundRiggedAssets": "10 Quaternius complete-character GLBs; each documented as a full dressed character with 62-bone CharacterArmature and 24 clips",
       "canonicalGuriyaBodyFound": false,
       "note": "Do not treat the Quaternius full-character variants or Mint static dressed-character references as the canonical Guriya body. Confirm the actual Guriya base GLB and its bone hierarchy before generating fitted clothing."
+    },
+    "projectStatus": {
+      "updatedOn": "2026-12-18",
+      "overall": "blocked-awaiting-original-guriya-source",
+      "note": "Uploaded source files have been organized under source-assets/. The 12.66 MB woman-base-character.glb is a valid glTF 2.0 static mesh with one node/mesh, no skin and no animation; its Blender source is preserved but still needs Blender scene inspection. The Ice Skater files are separate game assets. Neither package is the original Guriya 24-bone source.",
+      "milestones": [
+        {
+          "id": "original-rig-identification",
+          "name": "Identify original Guriya body-only source and exact rig",
+          "status": "blocked",
+          "requiredInput": [
+            "original Guriya .glb/.gltf/.blend",
+            "bone names and parent hierarchy",
+            "neutral rest pose and scale",
+            "ownership/license confirmation"
+          ]
+        },
+        {
+          "id": "kameez-mesh",
+          "name": "Create separate fitted Kameez mesh",
+          "status": "pending"
+        },
+        {
+          "id": "shalwar-mesh",
+          "name": "Create separate fitted Shalwar mesh",
+          "status": "pending"
+        },
+        {
+          "id": "gharara-mesh",
+          "name": "Create separate fitted Gharara mesh",
+          "status": "pending"
+        },
+        {
+          "id": "sharara-mesh",
+          "name": "Create separate fitted Sharara mesh",
+          "status": "pending"
+        },
+        {
+          "id": "weight-painting",
+          "name": "Weight-paint and validate all four wearable meshes",
+          "status": "pending"
+        },
+        {
+          "id": "animation-testing",
+          "name": "Test Idle, Walk, Run, Dance and Twirl on canonical Guriya",
+          "status": "pending"
+        },
+        {
+          "id": "optimized-glbs",
+          "name": "Export, optimize and measure four independent GLBs",
+          "status": "pending"
+        },
+        {
+          "id": "lazy-loading-caching",
+          "name": "Implement and verify lazy loading and cache lifecycle",
+          "status": "implementation-added-verification-pending",
+          "requiredInput": [
+            "runtime loader integration",
+            "cache hit/miss test",
+            "mobile memory test"
+          ],
+          "implementation": {
+            "cacheName": "emmo-guriya-models-v2",
+            "persistentCacheMaxBytes": 104857600,
+            "persistentCacheMaxEntries": 32,
+            "inMemoryObjectUrlPolicy": "retain-current-viewer-model-and-revoke-unused-after-next-load",
+            "sourceFiles": [
+              "public/assets/guriya-studio.js",
+              "tests/guriya-rigged-outfit-workflow.test.mjs"
+            ]
+          }
+        },
+        {
+          "id": "final-quality-verification",
+          "name": "Final visual, animation, performance and mobile quality verification",
+          "status": "pending",
+          "requiredInput": [
+            "front/back/left/right review",
+            "Idle/Walk/Run/Dance/Twirl review",
+            "mobile load and memory measurements"
+          ]
+        }
+      ],
+      "finalTarget": {
+        "garments": [
+          "Kameez",
+          "Shalwar",
+          "Gharara",
+          "Sharara"
+        ],
+        "separateWearableMeshes": true,
+        "canonicalRigCompatibility": "exact joint names and hierarchy; not yet verified",
+        "deformation": "natural skin-weighted deformation with no visible clipping",
+        "animationTests": [
+          "Idle",
+          "Walk",
+          "Run",
+          "Dance",
+          "Twirl"
+        ],
+        "reviewViews": [
+          "front",
+          "back",
+          "left",
+          "right"
+        ],
+        "mobileBudgetBytesPerGarment": 4000000,
+        "delivery": {
+          "lazyLoad": true,
+          "preloadAll": false,
+          "cacheName": "emmo-guriya-wearables-v1"
+        },
+        "releaseRequirements": [
+          "source-and-license-confirmed",
+          "canonical-skeleton-match",
+          "normalized-weights",
+          "visual-clipping-review",
+          "animation-review",
+          "mobile-size-and-load-test"
+        ],
+        "productionReady": false
+      }
+    },
+    "referenceAssets": [
+      {
+        "id": "ref-pakistani-woman-shalwar-kameez",
+        "name": "Pakistani Woman in Shalwar Kameez",
+        "sourceUrl": "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
+        "previewGlbUrl": "https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd",
+        "license": "CC0-1.0",
+        "format": "GLB",
+        "bytes": 1398016,
+        "triangles": 19636,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "rigged": false,
+        "animated": false,
+        "role": "pakistani-style-reference",
+        "runtimeStatus": "external-lazy-preview-only",
+        "notes": "Burgundy kameez, matching trousers, cream dupatta and embroidered flats; complete static model, not separate garments."
+      },
+      {
+        "id": "ref-womens-salwar-kameez",
+        "name": "Women's Salwar Kameez",
+        "sourceUrl": "https://mint.gg/free-3d-models/womens-salwar-kameez",
+        "previewGlbUrl": "https://cdn.mint.gg/owned-artifacts/9bdaace0375da6cd4414280316fad42e66b739cdda1024ac5d5bbdcbb4651439",
+        "license": "CC0-1.0",
+        "format": "GLB",
+        "bytes": 1649228,
+        "triangles": 19320,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "rigged": false,
+        "animated": false,
+        "role": "pakistani-style-reference",
+        "runtimeStatus": "external-lazy-preview-only",
+        "notes": "Teal tunic, loose trousers, gold embroidered trim and dupatta; static one-mesh dressed model."
+      },
+      {
+        "id": "ref-mens-shalwar-kameez",
+        "name": "Men's Shalwar Kameez",
+        "sourceUrl": "https://mint.gg/free-3d-models/mens-shalwar-kameez",
+        "previewGlbUrl": "https://cdn.mint.gg/owned-artifacts/6d3bcf0030aa9750aa69aa43702ebab44f71fbbd802b8de8804cf97baf3109de",
+        "license": "CC0-1.0",
+        "format": "GLB",
+        "bytes": 1019296,
+        "triangles": 18944,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "rigged": false,
+        "animated": false,
+        "role": "cultural-style-reference",
+        "runtimeStatus": "external-lazy-preview-only",
+        "notes": "Navy kurta and loose trousers on a faceless form; static full outfit, not a separate garment."
+      }
+    ],
+    "assetResearch": {
+      "checkedOn": "2026-12-18",
+      "summary": "Web research found relevant Pakistani outfit references, but not a verified female canonical-rig wearable garment set. Static full-character GLBs are references only; no external binary was copied into the repository in this change.",
+      "policy": "Only redistribute binaries after verifying source terms and obtaining the actual file. Never mark static full-character scans as skinned Guriya wearables."
+    },
+    "sourceAssetInventory": [
+      {
+        "id": "uploaded-woman-base-character-source",
+        "name": "Woman Base Character — uploaded source package",
+        "sourcePath": "source-assets/guriya/woman-base-character/",
+        "license": "review-required-from-bundled-license-file",
+        "files": [
+          {
+            "path": "source-assets/guriya/woman-base-character/woman-base-character.glb",
+            "format": "GLB",
+            "sizeBytes": 13261824,
+            "sha256": null,
+            "structuralInspection": {
+              "validGlb2": true,
+              "nodes": 1,
+              "meshes": 1,
+              "skins": 0,
+              "animations": 0,
+              "materials": 1
+            },
+            "status": "static-mesh-only-not-rigged"
+          },
+          {
+            "path": "source-assets/guriya/woman-base-character/woman-base-character.blend",
+            "format": "Blender",
+            "sizeBytes": 15728937,
+            "inspection": "binary source retained; Blender scene objects/armature not yet inspected",
+            "status": "source-file-awaiting-blender-inspection"
+          },
+          {
+            "path": "source-assets/guriya/woman-base-character/woman-base-character-obj.zip",
+            "format": "ZIP",
+            "sizeBytes": 10459811,
+            "contents": [
+              "woman-base-character.obj",
+              "woman-base-character.mtl",
+              "Image_0.jpg",
+              "Image_1_metallic.jpg",
+              "Image_1_roughness.jpg",
+              "Image_2.jpg",
+              "LICENSE.txt"
+            ],
+            "status": "static-geometry-and-texture-source"
+          }
+        ],
+        "role": "alternate visual/modeling reference only; not canonical Guriya rig",
+        "note": "The uploaded GLB named as a rigged fashion doll is structurally a static mesh with no glTF skin or embedded animations. Do not mark it rigged or use it for the Guriya animation test."
+      },
+      {
+        "id": "uploaded-ice-skater-source-package",
+        "name": "Ice Skater source package",
+        "sourcePath": "source-assets/games/ice-skater/",
+        "files": [
+          {
+            "path": "source-assets/games/ice-skater/ice-skater.blend",
+            "format": "Blender",
+            "sizeBytes": 23137153,
+            "status": "separate-game-source-not-Guriya-wardrobe"
+          },
+          {
+            "path": "source-assets/games/ice-skater/ice-skater-obj.zip",
+            "format": "ZIP",
+            "sizeBytes": 15644176,
+            "status": "separate-game-source-not-Guriya-wardrobe"
+          }
+        ],
+        "role": "preserve for the ice-skating game; excluded from Guriya wardrobe"
+      }
+    ],
+    "externalResearchCandidates": [
+      {
+        "id": "female-adult-03-mit",
+        "name": "Female Adult 03",
+        "sourceUrl": "https://models.codelove.in/models/female-adult-03/",
+        "format": "GLB",
+        "reportedBytes": 1000000,
+        "license": "MIT",
+        "reportedBones": 80,
+        "reportedAnimations": [
+          "idle",
+          "talk",
+          "wave",
+          "cheer",
+          "dance",
+          "walk",
+          "run"
+        ],
+        "role": "alternate-rig-test-candidate",
+        "status": "not-downloaded-not-verified",
+        "notes": "Full character, not a wearable garment; preserve embedded MIT license if acquired."
+      },
+      {
+        "id": "cc0-suit-female",
+        "name": "Suit Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-suit-female/",
+        "format": "GLB",
+        "reportedBytes": 215000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 6804,
+        "role": "visual-reference-only",
+        "status": "not-downloaded-not-verified",
+        "notes": "Complete low-poly character outfit, not a separate clothing mesh."
+      },
+      {
+        "id": "cc0-kimono-female",
+        "name": "Kimono Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-kimono-female/",
+        "format": "GLB",
+        "reportedBytes": 237000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 9226,
+        "role": "visual-reference-only",
+        "status": "not-downloaded-not-verified",
+        "notes": "Complete low-poly character, not a standalone garment."
+      },
+      {
+        "id": "cc0-casual-female",
+        "name": "Casual Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-casual-female/",
+        "format": "GLB",
+        "reportedBytes": 213000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 6614,
+        "role": "alternate-character-reference",
+        "status": "not-downloaded-not-verified"
+      },
+      {
+        "id": "cc0-casual2-female",
+        "name": "Casual2 Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-casual2-female/",
+        "format": "GLB",
+        "reportedBytes": 213000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 6746,
+        "role": "alternate-character-reference",
+        "status": "not-downloaded-not-verified"
+      },
+      {
+        "id": "cc0-casual3-female",
+        "name": "Casual3 Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-casual3-female/",
+        "format": "GLB",
+        "reportedBytes": 231000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 8430,
+        "role": "alternate-character-reference",
+        "status": "not-downloaded-not-verified"
+      },
+      {
+        "id": "innerscene-cc0-female-base-163",
+        "name": "Female base mesh — 3D Person, Rigged A-pose",
+        "sourceUrl": "https://www.innerscene.com/tools/library/3d-parts/female-base-mesh-3d-person-rigged-a-pose-dba97ed5",
+        "downloadUrl": "https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download",
+        "format": "GLB",
+        "reportedBytes": 4300000,
+        "license": "CC0-1.0",
+        "reportedBones": 163,
+        "reportedTriangles": 109000,
+        "role": "alternate-rig-base-body-candidate",
+        "status": "not-downloaded-not-verified",
+        "notes": "Publisher describes a neutral A-pose female base with 163-bone skin weights, approximately 109k triangles and CC0 dedication. This is not the original Guriya body or 24-bone rig; download bytes and inspect actual joint hierarchy before any use."
+      }
+    ],
+    "sourcePolicy": {
+      "runtimeOnlyVerifiedAssets": true,
+      "externalResearchIsNotRuntime": true,
+      "licenseFileRequired": true,
+      "canonicalSkeletonMatchRequired": true,
+      "recordDownloadHashAndSourceVersion": true
+    },
+    "referenceGallery": {
+      "enabled": true,
+      "loadStrategy": "lazy-on-interaction",
+      "sourceHosting": "publisher-cdn",
+      "preloadOnAppBoot": false,
+      "items": [
+        "ref-pakistani-woman-shalwar-kameez",
+        "ref-womens-salwar-kameez",
+        "ref-mens-shalwar-kameez"
+      ]
     }
   }
 }

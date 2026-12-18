@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v52";
+const CACHE_NAME = "emmo-family-world-v53";
 const SHELL = [
   "/",
   "/index.html",
@@ -30,6 +30,7 @@ const SHELL = [
   "/assets/mobile-touch.js",
   "/assets/gameplay-mobile.js",
   "/assets/guriya-studio.js",
+  "/assets/guriya-look-builder.js",
   "/assets/offline-responses.js",
   "/assets/app.js",
   "/assets/app-tools.js",

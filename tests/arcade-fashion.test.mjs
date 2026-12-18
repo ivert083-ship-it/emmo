@@ -78,21 +78,21 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(studio.includes("emmo-guriya-models-v2"));
   assert.ok(studio.includes("emmo-guriya-models-v1"),"Legacy offline GLB cache is migrated");
   assert.ok(studio.includes("URL.createObjectURL"));
-  assert.ok(studio.includes("warmPrimaryModel()"));
+  assert.ok(studio.includes("load model-viewer and the first GLB only after"));
   assert.ok(studio.includes("data-guriya-camera"));
   assert.ok(studio.includes("toggleFavorite"));
   assert.ok(studio.includes("modelMatches(id, model"));
   assert.ok(studio.includes("unpkg.com/@google/model-viewer"));
   assert.ok(studio.includes("addEventListener(\"error\""));
   assert.ok(studio.includes("guriyaLookRetry"));
-  assert.ok(html.includes('fetchpriority="high"'));
+  assert.ok(html.includes('guriyaLookPosterImage'));
   assert.ok(css.includes(".guriya-model-grid"));
   assert.ok(css.includes(".guriya-design-detail"));
   assert.ok(css.includes("@media (max-width:620px)"));
   assert.ok(sw.includes("/assets/guriya-studio.js"));
   assert.ok(sw.includes("emmo-guriya-models-v1"));
   assert.ok(sw.includes("emmo-guriya-models-v2"));
-  assert.match(sw,/emmo-family-world-v52/);
+  assert.match(sw,/emmo-family-world-v53/);
   assert.match(pkg,/node --check public\/assets\/guriya-studio\.js/);
 });
 

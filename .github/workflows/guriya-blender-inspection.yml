@@ -1,0 +1,70 @@
+name: Inspect Guriya Blender source
+
+on:
+  push:
+    branches:
+      - 'feat/guriya-rigged-wardrobe-qa'
+    paths:
+      - 'source-assets/guriya/**'
+      - 'tools/blender/**'
+      - 'public/assets/guriya/wardrobe/manifest.json'
+      - 'docs/GURIYA_UPLOADED_ASSET_INVENTORY.md'
+      - 'docs/GURIYA_EXTERNAL_ASSET_RESEARCH_2.md'
+      - 'tests/guriya-rigged-outfit-workflow.test.mjs'
+      - '.github/workflows/guriya-blender-inspection.yml'
+  pull_request:
+    paths:
+      - 'source-assets/guriya/**'
+      - 'tools/blender/inspect_guriya_blend_scene.py'
+      - 'tools/blender/inspect_guriya_rig_sources.py'
+      - 'tests/guriya-rigged-outfit-workflow.test.mjs'
+      - 'public/assets/guriya/wardrobe/manifest.json'
+      - 'docs/GURIYA_UPLOADED_ASSET_INVENTORY.md'
+      - 'docs/GURIYA_EXTERNAL_ASSET_RESEARCH_2.md'
+      - '.github/workflows/guriya-blender-inspection.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-blend-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install Blender and Zstandard
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zstd python3 curl xz-utils
+          curl --fail --location --retry 3 --max-time 600 'https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz' --output /tmp/blender-5.3.0-linux-x64.tar.xz
+          tar -xJf /tmp/blender-5.3.0-linux-x64.tar.xz -C /opt
+          echo "BLENDER_BIN=/opt/blender-5.3.0-linux-x64/blender" >> "$GITHUB_ENV"
+          /opt/blender-5.3.0-linux-x64/blender --version
+          zstd --version
+      - name: Decompress and inspect uploaded woman base Blender source
+        run: |
+          mkdir -p reports
+          SOURCE='source-assets/guriya/woman-base-character/woman-base-character.blend'
+          echo 'Validating and decompressing raw Zstandard Blender source.'
+          zstd --test "$SOURCE"
+          zstd --decompress --force "$SOURCE" -o reports/woman-base-character.unpacked.blend
+          python3 -c "from pathlib import Path; p=Path('reports/woman-base-character.unpacked.blend'); print('Decoded source bytes:',p.stat().st_size,'header:',p.read_bytes()[:12])"
+          "$BLENDER_BIN" --background reports/woman-base-character.unpacked.blend --python tools/blender/inspect_guriya_blend_scene.py -- --output reports/guriya-blend-inspection.json
+      - name: Acquire publisher CC0 rigged female base candidate for inspection
+        continue-on-error: true
+        run: |
+          curl --fail --location --retry 3 --max-time 120 'https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download' --output reports/innerscene-female-base.glb
+          python3 tools/blender/inspect_guriya_rig_sources.py reports/innerscene-female-base.glb --output reports/innerscene-rig-inspection.json
+      - name: Scan all repository GLB rigs
+        run: |
+          python3 tools/blender/inspect_guriya_rig_sources.py public/assets/guriya/wardrobe source-assets/guriya --output reports/repository-rig-inventory.json
+      - name: Upload Blender and rig inspection evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guriya-rig-inspection-evidence
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14

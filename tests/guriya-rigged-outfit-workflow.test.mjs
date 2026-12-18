@@ -73,3 +73,161 @@ test("Guriya local wardrobe pack contains ten valid, lightweight animated GLB va
   assert.ok(docs.includes("62-joint"));
   assert.ok(docs.includes("24 embedded animation clips"));
 });
+
+
+test("Guriya model cache is bounded and unused in-memory GLB URLs are released", async () => {
+  const studio = await read("../public/assets/guriya-studio.js");
+  assert.ok(studio.includes("MAX_MODEL_CACHE_BYTES = 100 * 1024 * 1024"));
+  assert.ok(studio.includes("MAX_MODEL_CACHE_ENTRIES = 32"));
+  assert.ok(studio.includes("async function trimModelCache(cache, keepRequest)"));
+  assert.ok(studio.includes("await trimModelCache(cache, cacheKey)"));
+  assert.ok(studio.includes("function releaseUnusedModelUrls(keepId)"));
+  assert.ok(studio.includes("URL.revokeObjectURL(url)"));
+  assert.ok(studio.includes("releaseUnusedModelUrls(id)"));
+  assert.ok(studio.includes("model-viewer and the first GLB only after"));
+});
+
+
+test("Guriya 3D viewer and first model are not downloaded during main app boot", async () => {
+  const [html, studio] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/guriya-studio.js")
+  ]);
+  assert.match(html, /camera-controls interaction-prompt="auto" loading="lazy"/);
+  assert.match(html, /guriyaLookPosterImage[^>]+loading="lazy"[^>]+decoding="async"/);
+  const bootStart = studio.indexOf('document.addEventListener("DOMContentLoaded"');
+  assert.ok(bootStart >= 0);
+  const boot = studio.slice(bootStart);
+  assert.doesNotMatch(boot, /warmPrimaryModel|fetchModelUrl\(/);
+  assert.ok(studio.includes("await ensureViewer()"));
+  assert.ok(studio.includes("Other GLBs download only when chosen.") === false);
+  assert.ok(boot.includes("model-viewer and the first GLB only after"));
+});
+
+
+test("Uploaded Guriya source files are organized and the 12.66 MB GLB is not mislabelled as rigged", async () => {
+  const root = "../source-assets/guriya/woman-base-character/";
+  const [glb, blend, zip, manifest, inventory] = await Promise.all([
+    readFile(new URL(root + "woman-base-character.glb", import.meta.url)),
+    readFile(new URL(root + "woman-base-character.blend", import.meta.url)),
+    readFile(new URL(root + "woman-base-character-obj.zip", import.meta.url)),
+    read("../public/assets/guriya/wardrobe/manifest.json"),
+    read("../docs/GURIYA_UPLOADED_ASSET_INVENTORY.md")
+  ]);
+  assert.equal(glb.toString("ascii", 0, 4), "glTF");
+  assert.equal(glb.readUInt32LE(4), 2);
+  assert.equal(glb.readUInt32LE(8), glb.length);
+  const jsonLength = glb.readUInt32LE(12);
+  assert.equal(glb.readUInt32LE(16), 0x4e4f534a);
+  const gltf = JSON.parse(glb.toString("utf8", 20, 20 + jsonLength).trim());
+  assert.equal(gltf.nodes.length, 1);
+  assert.equal(gltf.meshes.length, 1);
+  assert.equal((gltf.skins || []).length, 0);
+  assert.equal((gltf.animations || []).length, 0);
+  assert.equal(blend.readUInt32LE(0), 0xfd2fb528, "raw Zstandard Blender source signature");
+  assert.equal(zip.toString("ascii", 0, 2), "PK");
+  const data = JSON.parse(manifest);
+  const source = data.wardrobePipeline.sourceAssetInventory.find(x => x.id === "uploaded-woman-base-character-source");
+  assert.ok(source);
+  assert.equal(source.files.find(x => x.format === "GLB").status, "static-mesh-only-not-rigged");
+  assert.ok(inventory.includes("12.66 MB") || inventory.includes("13,261,824 bytes"));
+  assert.ok(inventory.includes("must be reviewed"));
+});
+
+test("Uploaded Ice Skater authoring files are preserved outside the Guriya wardrobe runtime", async () => {
+  const root = "../source-assets/games/ice-skater/";
+  const [blend, zip] = await Promise.all([
+    readFile(new URL(root + "ice-skater.blend", import.meta.url)),
+    readFile(new URL(root + "ice-skater-obj.zip", import.meta.url))
+  ]);
+  assert.equal(blend.readUInt32LE(0), 0xfd2fb528);
+  assert.equal(zip.toString("ascii", 0, 2), "PK");
+});
+
+
+test("Guriya external research is clearly separated from verified runtime wardrobe assets", async () => {
+  const [manifestText, research, inspector] = await Promise.all([
+    read("../public/assets/guriya/wardrobe/manifest.json"),
+    read("../docs/GURIYA_EXTERNAL_ASSET_RESEARCH_2.md"),
+    read("../tools/blender/inspect_guriya_blend_scene.py")
+  ]);
+  const manifest = JSON.parse(manifestText);
+  const candidates = manifest.wardrobePipeline.externalResearchCandidates;
+  assert.ok(candidates.length >= 6);
+  assert.ok(candidates.every(item => item.status === "not-downloaded-not-verified"));
+  assert.ok(candidates.some(item => item.license === "MIT"));
+  assert.ok(candidates.some(item => item.license === "CC0-1.0"));
+  assert.equal(manifest.wardrobePipeline.sourcePolicy.runtimeOnlyVerifiedAssets, true);
+  assert.ok(research.includes("not a clothing mesh"));
+  assert.ok(research.includes("canonical Guriya"));
+  assert.ok(inspector.includes("import bpy"));
+  assert.ok(inspector.includes("armatureModifiers"));
+  assert.ok(inspector.includes("weightedVertexCount"));
+});
+
+
+test("Guriya Studio includes three lazy publisher-hosted Pakistani outfit reference models", async () => {
+  const [htmlText, manifestText, research] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/guriya/wardrobe/manifest.json"),
+    read("../docs/GURIYA_EXTERNAL_ASSET_RESEARCH_2.md")
+  ]);
+  const manifest = JSON.parse(manifestText);
+  const refs = manifest.wardrobePipeline.referenceAssets;
+  assert.equal(refs.length, 3);
+  assert.ok(refs.every(x => x.license === "CC0-1.0" && x.rigged === false && x.animated === false));
+  assert.ok(refs.every(x => x.runtimeStatus === "external-lazy-preview-only"));
+  assert.ok(htmlText.includes('class="guriya-reference-gallery"'));
+  assert.equal((htmlText.match(/reveal="interaction"/g) || []).length >= 3, true);
+  assert.ok(htmlText.includes("Pakistani Woman — Shalwar Kameez"));
+  assert.ok(htmlText.includes("Women's Salwar Kameez"));
+  assert.ok(htmlText.includes("Men's Shalwar Kameez"));
+  assert.ok(research.includes("publisher CDN"));
+  assert.ok(research.includes("static single-mesh models"));
+});
+
+
+test("Pakistani reference previews initialize the 3D viewer only after explicit selection", async () => {
+  const [htmlText, studio] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/guriya-studio.js")
+  ]);
+  assert.ok(htmlText.includes('data-guriya-ref-load="guriyaRefPakistaniWoman"'));
+  assert.ok(htmlText.includes('data-guriya-ref-load="guriyaRefWomensSalwar"'));
+  assert.ok(htmlText.includes('data-guriya-ref-load="guriyaRefMensShalwar"'));
+  assert.ok(studio.includes('document.querySelectorAll("[data-guriya-ref-load]")'));
+  assert.ok(studio.includes('await ensureViewer()'));
+  assert.ok(studio.includes('viewer.setAttribute("reveal", "auto")'));
+  assert.ok(studio.includes('button.textContent = "Retry 3D preview"'));
+});
+
+test("Guriya release audit validates GLBs and keeps unverified garments blocked", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const result = spawnSync(process.execPath, ["tools/validate-guriya-release.mjs"], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const report = JSON.parse(result.stdout);
+  assert.ok(["PASS", "PASS_WITH_BLOCKERS"].includes(report.status));
+  assert.equal(report.localRiggedModels.length, 10);
+  assert.equal(report.referenceModels.length, 3);
+  assert.equal(report.canonicalGuriyaRig, "missing-from-repository-inventory");
+  assert.equal(report.visualDeformationQA, "NOT_PERFORMED");
+  assert.ok(report.wearableSlots > 0);
+  assert.equal(report.fittedWearables, 0);
+  assert.ok(report.warnings.some(x => x.includes("Canonical Guriya body/rig is not verified")));
+});
+
+test("Guriya Blender source inspection decompresses the source wrapper and inventories alternate rigs", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { resolve } = await import("node:path");
+  const manifest = JSON.parse(await readFile(resolve("public/assets/guriya/wardrobe/manifest.json"), "utf8"));
+  const candidate = manifest.wardrobePipeline.externalResearchCandidates.find(x => x.id === "innerscene-cc0-female-base-163");
+  assert.ok(candidate);
+  assert.equal(candidate.license, "CC0-1.0");
+  assert.equal(candidate.reportedBones, 163);
+  assert.equal(candidate.status, "not-downloaded-not-verified");
+  assert.equal(manifest.wardrobePipeline.canonicalAvatar.status, "missing-from-repository-inventory");
+  const workflow = await readFile(resolve(".github/workflows/guriya-blender-inspection.yml"), "utf8");
+  assert.match(workflow, /zstd --decompress/);
+  assert.match(workflow, /inspect_guriya_blend_scene.py/);
+  assert.match(workflow, /inspect_guriya_rig_sources.py/);
+});

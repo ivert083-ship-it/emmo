@@ -10,8 +10,6 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.mint.gg" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" crossorigin="anonymous">
-  <link rel="preload" as="fetch" href="https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd" crossorigin="anonymous" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -451,12 +449,12 @@
       </div>
       <model-viewer id="guriyaLookViewer"
         alt="Real 3D Pakistani shalwar kameez model"
-        camera-controls interaction-prompt="auto" loading="eager" reveal="auto"
+        camera-controls interaction-prompt="auto" loading="lazy" reveal="auto"
         touch-action="pan-y" shadow-intensity="0.9" exposure="1.05"
         camera-orbit="35deg 75deg auto" field-of-view="30deg"
         style="width:100%;height:560px;display:block;background:#f4f0ee;border-radius:18px;">
         <div slot="poster" id="guriyaLookPoster" class="guriya-look-poster">
-          <img id="guriyaLookPosterImage" src="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez.webp" alt="3D outfit preview">
+          <img id="guriyaLookPosterImage" src="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez.webp" alt="3D outfit preview" loading="lazy" decoding="async">
           <span id="guriyaLookPosterText">3D outfit download ho raha hai…</span>
         </div>
       </model-viewer>
@@ -490,6 +488,76 @@
         </div>
         <label class="guriya-spin-toggle"><input id="guriyaAutoRotate" type="checkbox"> Auto rotate</label>
       </div>
+      <section class="guriya-look-builder" aria-label="Single avatar outfit and beauty customizer">
+        <div class="guriya-material-heading"><div><strong>👗 One Guriya · Mix & Match Wardrobe</strong><small>Ek hi loaded character par available 3D materials ko customize karo</small></div><span>SAME AVATAR</span></div>
+        <p class="guriya-builder-note">Neeche kisi category par click karo, phir colour/preset chuno. Changes isi viewer ke current character par apply hongi. Sirf GLB mein maujood aur naam se pehchani ja sakne wali material surfaces edit hoti hain; missing garment meshes ko fake fitted outfit nahi dikhaya jayega.</p>
+        <div class="guriya-builder-slots" role="group" aria-label="Wardrobe categories">
+          <button type="button" data-guriya-slot="dress" aria-pressed="true">👗 Suit / Kameez</button>
+          <button type="button" data-guriya-slot="lower">👖 Shalwar / Trouser</button>
+          <button type="button" data-guriya-slot="dupatta">🧣 Dupatta</button>
+          <button type="button" data-guriya-slot="base">🩱 Modest base layer</button>
+          <button type="button" data-guriya-slot="accessory">💎 Jewellery / Accessories</button>
+          <button type="button" data-guriya-slot="shoes">👠 Shoes</button>
+          <button type="button" data-guriya-slot="hair">💇 Hair</button>
+          <button type="button" data-guriya-slot="makeup">💄 Makeup / Face</button>
+        </div>
+        <div class="guriya-builder-tools">
+          <label>Selected surface <select id="guriyaSlotMaterial" disabled><option>Load the same avatar first…</option></select></label>
+          <label>Custom colour <input id="guriyaSlotColor" type="color" value="#9b2454" disabled></label>
+          <button type="button" class="btn-glass" id="guriyaSlotApply" disabled>Apply to this model</button>
+          <button type="button" class="btn-glass" id="guriyaSlotReset" disabled>Reset surface</button>
+        </div>
+        <div class="guriya-builder-swatches" aria-label="Outfit colour presets">
+          <button type="button" data-guriya-slot-color="#9b2454" style="--swatch:#9b2454" aria-label="Rani pink"></button>
+          <button type="button" data-guriya-slot-color="#0f766e" style="--swatch:#0f766e" aria-label="Teal"></button>
+          <button type="button" data-guriya-slot-color="#14532d" style="--swatch:#14532d" aria-label="Emerald"></button>
+          <button type="button" data-guriya-slot-color="#d6b56d" style="--swatch:#d6b56d" aria-label="Champagne"></button>
+          <button type="button" data-guriya-slot-color="#eee0cf" style="--swatch:#eee0cf" aria-label="Ivory"></button>
+          <button type="button" data-guriya-slot-color="#6d4aa1" style="--swatch:#6d4aa1" aria-label="Royal purple"></button>
+          <button type="button" data-guriya-slot-color="#172554" style="--swatch:#172554" aria-label="Navy"></button>
+          <button type="button" data-guriya-slot-color="#d97791" style="--swatch:#d97791" aria-label="Rose"></button>
+        </div>
+        <div class="guriya-face-tools">
+          <button type="button" id="guriyaFaceZoom">🔎 Face / Makeup close-up</button>
+          <button type="button" id="guriyaFullBodyView">↕ Full body view</button>
+          <label>Face / makeup material tint <input id="guriyaMakeupTint" type="color" value="#d8899e" disabled></label>
+          <button type="button" id="guriyaMakeupApply" disabled>Apply face tint</button>
+        </div>
+        <p id="guriyaLookBuilderStatus" role="status" aria-live="polite">Pehle upar “Load 24-clip character” dabao. Same model load hone ke baad material slots detect honge. Agar GLB mein separate base-layer ya accessory mesh/material nahi hai to app usay missing batayegi — geometry invent nahi karegi.</p>
+      </section>
+
+      <details class="guriya-reference-details"><summary>Optional external Pakistani design references (not wearable Guriya outfits)</summary>
+      <section class="guriya-reference-gallery" aria-label="Pakistani 3D outfit reference gallery" style="margin:24px 0;padding:20px;border:1px solid rgba(148,163,184,.28);border-radius:20px;background:linear-gradient(145deg,#fffaf6,#f4f7fb);">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <div><strong style="font-size:1.15rem;">🇵🇰 Pakistani Outfit Reference Gallery</strong><p style="margin:5px 0 0;color:#64748b;">CC0 static design references · Tap each model to load its 3D preview</p></div>
+          <span style="font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#0f766e;">REFERENCE ASSETS</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;">
+          <article style="min-width:0;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;">
+            <model-viewer src="https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd" id="guriyaRefPakistaniWoman" alt="Pakistani woman in burgundy shalwar kameez and cream dupatta" loading="lazy" reveal="interaction" camera-controls touch-action="pan-y" shadow-intensity=".7" exposure="1" style="width:100%;height:250px;background:#f7f4f1;border-radius:12px;"></model-viewer>
+            <button type="button" data-guriya-ref-load="guriyaRefPakistaniWoman" style="margin:9px 0;padding:9px 13px;border:0;border-radius:10px;background:#164e63;color:#fff;font-weight:700;">Load 3D preview</button><p data-guriya-ref-status role="status" aria-live="polite" style="min-height:2.5em;margin:0 0 8px;color:#64748b;font-size:.8rem;">Preview abhi load nahi hua. Button dabane par selected model download hoga.</p><br>
+            <strong>Pakistani Woman — Shalwar Kameez</strong>
+            <p style="margin:5px 0;color:#64748b;font-size:.84rem;">1.4 MB · 19,636 triangles · static, single mesh</p>
+            <a href="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez" target="_blank" rel="noopener noreferrer">Source + CC0 licence ↗</a>
+          </article>
+          <article style="min-width:0;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;">
+            <model-viewer src="https://cdn.mint.gg/owned-artifacts/9bdaace0375da6cd4414280316fad42e66b739cdda1024ac5d5bbdcbb4651439" id="guriyaRefWomensSalwar" alt="Women's teal salwar kameez with gold trim and dupatta" loading="lazy" reveal="interaction" camera-controls touch-action="pan-y" shadow-intensity=".7" exposure="1" style="width:100%;height:250px;background:#f7f4f1;border-radius:12px;"></model-viewer>
+            <button type="button" data-guriya-ref-load="guriyaRefWomensSalwar" style="margin:9px 0;padding:9px 13px;border:0;border-radius:10px;background:#164e63;color:#fff;font-weight:700;">Load 3D preview</button><p data-guriya-ref-status role="status" aria-live="polite" style="min-height:2.5em;margin:0 0 8px;color:#64748b;font-size:.8rem;">Preview abhi load nahi hua. Button dabane par selected model download hoga.</p><br>
+            <strong>Women's Salwar Kameez</strong>
+            <p style="margin:5px 0;color:#64748b;font-size:.84rem;">1.6 MB · 19,320 triangles · static, single mesh</p>
+            <a href="https://mint.gg/free-3d-models/womens-salwar-kameez" target="_blank" rel="noopener noreferrer">Source + CC0 licence ↗</a>
+          </article>
+          <article style="min-width:0;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;">
+            <model-viewer src="https://cdn.mint.gg/owned-artifacts/6d3bcf0030aa9750aa69aa43702ebab44f71fbbd802b8de8804cf97baf3109de" id="guriyaRefMensShalwar" alt="Men's navy shalwar kameez reference" loading="lazy" reveal="interaction" camera-controls touch-action="pan-y" shadow-intensity=".7" exposure="1" style="width:100%;height:250px;background:#f7f4f1;border-radius:12px;"></model-viewer>
+            <button type="button" data-guriya-ref-load="guriyaRefMensShalwar" style="margin:9px 0;padding:9px 13px;border:0;border-radius:10px;background:#164e63;color:#fff;font-weight:700;">Load 3D preview</button><p data-guriya-ref-status role="status" aria-live="polite" style="min-height:2.5em;margin:0 0 8px;color:#64748b;font-size:.8rem;">Preview abhi load nahi hua. Button dabane par selected model download hoga.</p><br>
+            <strong>Men's Shalwar Kameez</strong>
+            <p style="margin:5px 0;color:#64748b;font-size:.84rem;">1.0 MB · 18,944 triangles · static, single mesh</p>
+            <a href="https://mint.gg/free-3d-models/mens-shalwar-kameez" target="_blank" rel="noopener noreferrer">Source + CC0 licence ↗</a>
+          </article>
+        </div>
+        <p style="margin:14px 0 0;color:#64748b;font-size:.82rem;">Important: ye complete dressed reference models hain, separate wearable clothing meshes nahi. Inhein Guriya ke original 24-bone rig par fitted ya animated claim nahi kiya ja raha. 3D preview source CDN se interaction par load hota hai; app boot par ye models preload nahi hote.</p>
+      </section>
+      </details>
       <section class="guriya-animation-lab" aria-label="Rigged character animation test">
         <div class="guriya-material-heading"><div><strong>🦴 Rig &amp; Motion Test</strong><small>Local 62-bone character rig · 24 embedded motion clips</small></div><span>CC0 DEMO</span></div>
         <div class="guriya-animation-controls">
@@ -933,6 +1001,7 @@
   <script src="/assets/challenge-arcade.js" defer></script>
   <script src="/assets/arcade-career.js" defer></script>
   <script src="/assets/guriya-studio.js" defer></script>
+  <script src="/assets/guriya-look-builder.js" defer></script>
   <script src="/assets/islamic-companion.js" defer></script>
   <script src="/assets/vendor/paint-engine.js" defer></script>
   <script src="/assets/painting-studio.js" defer></script>
