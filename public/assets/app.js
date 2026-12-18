@@ -626,10 +626,19 @@
       ];
       if (wantsImage) parts[1] = "Tasveer banane wali service abhi connect nahi ho rahi; main jhooti generated image ka dawa nahi karungi. " + OFFLINE_BITS.middle[index % middleN];
       if (/quota|rate.?limit|429|resource.?exhausted/i.test(String(error?.message || error || ""))) parts[1] = "AI service par filhal bohat requests hain. " + OFFLINE_BITS.middle[index % middleN];
+      const offlineEngine = window.EMMO_OFFLINE_RESPONSES;
+      if (offlineEngine && typeof offlineEngine.build === "function") {
+        const depth = document.getElementById("responseDepth")?.value || "auto";
+        return offlineEngine.build(userText, { sequence: offlineReplySequence, error, wantsImage, depth });
+      }
       return parts.join("\n\n");
     }
 
     function showTyping() {
+      const offlineStatus = document.getElementById("offlineVaultStatus");
+      if (offlineStatus && window.EMMO_OFFLINE_RESPONSES) {
+        offlineStatus.textContent = "Offline Reply Vault ready • " + window.EMMO_OFFLINE_RESPONSES.variantCount.toLocaleString() + " local combinations";
+      }
       const container = document.getElementById("chatMessages");
       const row = document.createElement("div");
       row.className = "msg-row ai";
@@ -685,7 +694,7 @@
         removeTyping();
         const message = makeOfflineReply(text, err, wantsImage);
         appendMessage("ai", formatMarkdown(message), null, "",
-          "Chhota local comfort reply • live AI abhi connect nahi hua");
+          "Offline Reply Vault • local Roman Urdu response • internet/live facts unavailable");
       } finally {
         clearTimeout(delayHint);
       }
