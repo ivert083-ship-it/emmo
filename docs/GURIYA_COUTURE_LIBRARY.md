@@ -1,0 +1,85 @@
+# Guriya Couture House — 3D Asset Sources & Build Notes
+
+## What is in the catalogue
+
+The Guriya tab now has one searchable 3D catalogue with three explicit asset types:
+
+- **6 complete characters** — fully dressed static figures. They are not editable clothing layers.
+- **5 garment studies** — separate clothing meshes shown on a mannequin form or as garment-only meshes.
+- **1 accessory study** — a hijab mesh on a display bust.
+
+There are **12 GLB references** in total. The cards use each source model's own rendered preview image; the 3D viewer loads the matching GLB when selected.
+
+## 3D model source register
+
+All listed assets are from Mint pages that identify the published GLB as **CC0 1.0 Universal**. The source page is linked in the app for each entry.
+
+| Studio key | Asset | Type in app | Source |
+|---|---|---|---|
+| pakistani | Pakistani Woman in Shalwar Kameez | Complete character | https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez |
+| teal | Women's Salwar Kameez | Garment study | https://mint.gg/free-3d-models/womens-salwar-kameez |
+| bridal | Indian Bride in Red Lehenga | Complete character | https://mint.gg/free-3d-models/indian-bride-in-red-lehenga |
+| embroidered | Palestinian Woman in Embroidered Dress | Complete character | https://mint.gg/free-3d-models/palestinian-woman-in-embroidered-dress |
+| abaya | Arab Woman in Abaya | Complete character | https://mint.gg/free-3d-models/arab-woman-in-abaya |
+| hijabWoman | Woman in Hijab | Complete character | https://mint.gg/free-3d-models/woman-in-hijab |
+| indianSalwar | Indian Woman in Salwar Kameez | Complete character | https://mint.gg/free-3d-models/indian-woman-in-salwar-kameez |
+| lehengaForm | Red Bridal Lehenga | Garment study | https://mint.gg/free-3d-models/red-bridal-lehenga |
+| anarkali | Indian Anarkali Dress | Garment study | https://mint.gg/free-3d-models/indian-anarkali-dress |
+| cottonKurti | Women's Cotton Kurti | Garment study | https://mint.gg/free-3d-models/womens-cotton-kurti |
+| abayaForm | Black Abaya | Garment-only study | https://mint.gg/free-3d-models/black-abaya |
+| hijabForm | Hijab Headscarf | Accessory on bust | https://mint.gg/free-3d-models/hijab-headscarf |
+
+## Design book contents
+
+The local design book has 13 editable design briefs covering construction, rather than pretending that clicking a brief re-stitches the GLB:
+
+1. Mehndi Emerald Peshwas
+2. Ivory Nikkah Gharara
+3. Burgundy Velvet Formal
+4. Pastel Lilac Peshwas
+5. Teal Lawn Day Suit
+6. Rose Pink Sharara
+7. Mustard Cotton Kurti
+8. Royal Green Anarkali
+9. Seafoam Gharara Set
+10. Peach Chiffon Pishwas
+11. Maroon Bridal Lehenga
+12. Black Abaya with Gold Edge
+13. Indigo Festive Suit
+
+The briefs identify fabric, silhouette, embroidery placement, dupatta, lower garment, palette and a construction note. They can be copied or downloaded as TXT.
+
+Design references used while preparing the brief library:
+- [Karigur — Gharara, Sharara and Lehenga silhouette guide](https://karigur.com/blogs/craft-library/gharara-sharara-lehenga-guide)
+- [Pakistani Designer Dresses — sea-green addawork bridal ensemble](https://pakistanidesignerdresses.com/products/haris-shakeel-sea-green)
+- [Pakistani bridal embroidered component reference](https://www.dressyzone.com/products/embroidered-chiffon-dress-dz18415)
+
+These pages are visual/craft references, not files copied into this repository. The design briefs are original text written for this app.
+
+## Performance and offline behaviour
+
+- The model-viewer 4.4.0 runtime and first Pakistani GLB are warmed early; the first GLB also has high-priority preload in the document head.
+- Other GLBs download only when the user selects them. After a successful CORS-readable download, the file is stored in Cache Storage under emmo-guriya-models-v2.
+- Existing files in emmo-guriya-models-v1 are checked and migrated to v2 when accessed, so the previous offline cache is not discarded.
+- The service worker app-shell version is emmo-family-world-v52; both Guriya model caches survive shell upgrades.
+- The model viewer is loaded from jsDelivr with unpkg fallback. Direct Mint source loading remains as a fallback if the local Blob/cache route fails.
+- First-ever downloads still need a network connection. A successful cache lets that selected model reopen offline on the same browser/device, subject to browser storage policy.
+- Model thumbnails are source GLB renders. They are not fabricated 2D dress drawings.
+
+## Important capability limits
+
+The current 12 GLBs are **static meshes**. They do not provide:
+- a shared base avatar with interchangeable garment layers;
+- skeletal rigging or clothing skin weights;
+- walk/run clips;
+- cloth simulation or cloth physics;
+- automatic fit/size adaptation;
+- live re-colouring of the original model materials.
+
+The app labels complete-character models, garment studies and accessory busts separately. A true avatar dress-up system requires compatible source avatar + individual garment meshes, a common skeleton, correctly painted weights, and in-browser fit/animation testing. Those assets and steps are a separate production phase.
+
+## Model viewer
+
+- Google model-viewer runtime 4.4.0: https://modelviewer.dev/
+- Runtime package is Apache-2.0; each GLB has its own licence noted above.
+- CC0 1.0 Universal deed: https://creativecommons.org/publicdomain/zero/1.0/
