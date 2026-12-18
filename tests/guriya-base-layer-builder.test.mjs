@@ -18,7 +18,7 @@ test("base-layer prototypes are separate GLBs with preserved armature skinning",
   assert.match(script, /"leggings"/);
   assert.match(script, /mod.type == "ARMATURE"/);
   assert.match(script, /export_skins=True/);
-  assert.match(script, /Solidify/);
+  assert.match(script, /SOLIDIFY/);
   assert.match(docs, /not production underwear patterns/);
   assert.match(docs, /canonical skeleton is confirmed/);
 });
