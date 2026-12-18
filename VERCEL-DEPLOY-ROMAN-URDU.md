@@ -25,7 +25,7 @@ Select **Production**, and also Preview/Development only if you want those envir
 ## Deploy
 
 1. Open https://vercel.com/new and import `ivert083-ship-it/emmo`.
-2. Select `main) as the Production Branch.
+2. Select `main` as the Production Branch.
 3. Confirm Framework Preset = Other and Root Directory = `./`.
 4. Confirm Output Directory = `public`; keep Build Command empty.
 5. Add the two environment variables above.
