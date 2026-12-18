@@ -84,7 +84,7 @@ test("Guriya model cache is bounded and unused in-memory GLB URLs are released",
   assert.ok(studio.includes("function releaseUnusedModelUrls(keepId)"));
   assert.ok(studio.includes("URL.revokeObjectURL(url)"));
   assert.ok(studio.includes("releaseUnusedModelUrls(id)"));
-  assert.ok(studio.includes("Other GLBs download only when chosen."));
+  assert.ok(studio.includes("load the first GLB only after"));
 });
 
 
