@@ -389,7 +389,7 @@
     "pakistaniStarterMeshes": {
       "generator": "tools/blender/generate_guriya_pakistani_starters.py",
       "documentation": "docs/GURIYA_PAKISTANI_GARMENT_STARTERS.md",
-      "status": "generator-added-canonical-avatar-not-found",
+      "status": "blocked-missing-canonical-avatar",
       "requiresCanonicalAvatar": true,
       "outputDirectory": "/assets/guriya/wardrobe/pakistani-starters/",
       "outputs": [
@@ -443,6 +443,98 @@
       "foundRiggedAssets": "10 Quaternius complete-character GLBs; each documented as a full dressed character with 62-bone CharacterArmature and 24 clips",
       "canonicalGuriyaBodyFound": false,
       "note": "Do not treat the Quaternius full-character variants or Mint static dressed-character references as the canonical Guriya body. Confirm the actual Guriya base GLB and its bone hierarchy before generating fitted clothing."
+    },
+    "projectStatus": {
+      "updatedOn": "2026-12-18",
+      "overall": "blocked-awaiting-original-guriya-source",
+      "note": "Targets are recorded explicitly. No garment mesh, skinning, animation test, or production-ready claim is implied by this plan.",
+      "milestones": [
+        {
+          "id": "original-rig-identification",
+          "name": "Identify original Guriya body-only source and exact rig",
+          "status": "blocked",
+          "requiredInput": [
+            "original Guriya .glb/.gltf/.blend",
+            "bone names and parent hierarchy",
+            "neutral rest pose and scale",
+            "ownership/license confirmation"
+          ]
+        },
+        {
+          "id": "kameez-mesh",
+          "name": "Create separate fitted Kameez mesh",
+          "status": "pending"
+        },
+        {
+          "id": "shalwar-mesh",
+          "name": "Create separate fitted Shalwar mesh",
+          "status": "pending"
+        },
+        {
+          "id": "gharara-mesh",
+          "name": "Create separate fitted Gharara mesh",
+          "status": "pending"
+        },
+        {
+          "id": "sharara-mesh",
+          "name": "Create separate fitted Sharara mesh",
+          "status": "pending"
+        },
+        {
+          "id": "weight-painting",
+          "name": "Weight-paint and validate all four wearable meshes",
+          "status": "pending"
+        },
+        {
+          "id": "animation-testing",
+          "name": "Test Idle, Walk, Run, Dance and Twirl on canonical Guriya",
+          "status": "pending"
+        },
+        {
+          "id": "optimized-glbs",
+          "name": "Export, optimize and measure four independent GLBs",
+          "status": "pending"
+        }
+      ],
+      "finalTarget": {
+        "garments": [
+          "Kameez",
+          "Shalwar",
+          "Gharara",
+          "Sharara"
+        ],
+        "separateWearableMeshes": true,
+        "canonicalRigCompatibility": "exact joint names and hierarchy; not yet verified",
+        "deformation": "natural skin-weighted deformation with no visible clipping",
+        "animationTests": [
+          "Idle",
+          "Walk",
+          "Run",
+          "Dance",
+          "Twirl"
+        ],
+        "reviewViews": [
+          "front",
+          "back",
+          "left",
+          "right"
+        ],
+        "mobileBudgetBytesPerGarment": 4000000,
+        "delivery": {
+          "lazyLoad": true,
+          "preloadAll": false,
+          "cacheName": "emmo-guriya-wearables-v1"
+        },
+        "releaseRequirements": [
+          "source-and-license-confirmed",
+          "canonical-skeleton-match",
+          "normalized-weights",
+          "visual-clipping-review",
+          "animation-review",
+          "mobile-size-and-load-test"
+        ],
+        "productionReady": false
+      }
     }
   }
 }
