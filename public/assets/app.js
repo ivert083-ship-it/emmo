@@ -75,7 +75,7 @@
     let responseVisibleCount = 18;
 
     let state = {
-      model: localStorage.getItem("emmo_model") || "gemini-3.5-flash-lite",
+      model: localStorage.getItem("emmo_model") === "gemini-3.5-flash-lite" ? "gemini-3.1-flash-lite" : (localStorage.getItem("emmo_model") || "gemini-3.1-flash-lite"),
       imageModel: localStorage.getItem("emmo_image_model") || "gemini-3.1-flash-lite-image",
       apiConfigured: false,
       context: localStorage.getItem("emmo_context") || DEFAULT_CONTEXT,
@@ -739,6 +739,16 @@
       const selectiveContext = familyContextRelevant
         ? state.context
         : "Family-specific personal context is not relevant to this request. Do not mention Ahmad, Imama or Emmo unless the user brings them up.";
+      const variationCues = [
+        "Is dafa jawab ka opening bilkul fresh rakho; purani phrasing repeat na karo.",
+        "Agar mauqa munasib ho to ek chhota clever joke ya playful one-liner shamil karo.",
+        "Is baar practical examples aur natural conversational flow ko tarjeeh do.",
+        "Agar user casual hai to halka sa funny andaaz rakho; serious sawal par serious raho.",
+        "Sentence structure aur examples pichlay jawab se mukhtalif rakho.",
+        "Kabhi concise, kabhi tafseeli: user ke sawal ki zaroorat ke mutabiq natural variation rakho.",
+        "Warm, lively aur thora witty raho, magar zabardasti jokes na banao."
+      ];
+      const turnVariation = variationCues[Math.floor(Math.random() * variationCues.length)];
       const systemPrompt = `${selectiveContext}
 
 General assistant requirements:
@@ -752,6 +762,8 @@ Conversation style:
 - Notice whether the user writes short, playful, emotional or detailed messages and adapt naturally. Do not copy spelling mistakes deliberately.
 - Use Babli naturally when the user uses that affectionate style, but do not force it into every sentence. Keep family jokes affectionate and context-relevant.
 - Vary wording, examples, sentence openings and structure across turns; avoid repeating the same canned intro or conclusion.
+- Make every answer genuinely responsive to the latest message; do not recycle previous answers. Use light humour occasionally when the topic and user mood allow it, never force jokes into serious, sensitive or religious answers.
+- Per-turn creative direction: ${turnVariation}
 - Give a substantial, well-organised answer when the user asks for detail or writes a multi-part request. Use headings, examples and steps where helpful; do not pad simple answers.
 - Continue the current conversation using recent turns and acknowledge the exact point the user is following up on.
 Answer depth: ${document.getElementById("responseDepth")?.value || "auto"}. If Detailed, explain reasoning and examples; if Bohat tafseeli, provide a complete structured answer with practical steps, edge cases and a concise recap. If auto, infer useful length from the request.
