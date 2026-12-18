@@ -37,8 +37,11 @@ jobs:
       - name: Install Blender and Zstandard
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender zstd python3
-          blender --version
+          sudo apt-get install -y zstd python3 curl xz-utils
+          curl --fail --location --retry 3 --max-time 600 'https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz' --output /tmp/blender-5.3.0-linux-x64.tar.xz
+          tar -xJf /tmp/blender-5.3.0-linux-x64.tar.xz -C /opt
+          echo "BLENDER_BIN=/opt/blender-5.3.0-linux-x64/blender" >> "$GITHUB_ENV"
+          "$BLENDER_BIN" --version
           zstd --version
       - name: Decompress and inspect uploaded woman base Blender source
         run: |
@@ -47,8 +50,8 @@ jobs:
           echo 'Validating and decompressing raw Zstandard Blender source.'
           zstd --test "$SOURCE"
           zstd --decompress --force "$SOURCE" -o reports/woman-base-character.unpacked.blend
-          python3 -c "from pathlib import Path; p=Path('reports/woman-base-character.unpacked.blend'); print('Decoded source bytes:',p.stat().st_size,'header:',p.read_bytes()[:7])"
-          blender --background reports/woman-base-character.unpacked.blend --python tools/blender/inspect_guriya_blend_scene.py -- --output reports/guriya-blend-inspection.json
+          python3 -c "from pathlib import Path; p=Path('reports/woman-base-character.unpacked.blend'); print('Decoded source bytes:',p.stat().st_size,'header:',p.read_bytes()[:12])"
+          "$BLENDER_BIN" --background reports/woman-base-character.unpacked.blend --python tools/blender/inspect_guriya_blend_scene.py -- --output reports/guriya-blend-inspection.json
       - name: Acquire publisher CC0 rigged female base candidate for inspection
         continue-on-error: true
         run: |
