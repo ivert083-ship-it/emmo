@@ -16,7 +16,7 @@ test("base-layer prototype builder requires an explicit skinned body and matchin
 test("base-layer prototypes are separate GLBs with preserved armature skinning", () => {
   assert.match(script, /"camisole"/);
   assert.match(script, /"leggings"/);
-  assert.match(script, /type="ARMATURE"/);
+  assert.match(script, /mod.type == "ARMATURE"/);
   assert.match(script, /export_skins=True/);
   assert.match(script, /Solidify/);
   assert.match(docs, /not production underwear patterns/);
