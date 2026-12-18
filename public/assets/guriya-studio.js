@@ -660,10 +660,69 @@
     if (!viewer) return;
     const angles = { front:"0deg 75deg auto", threeQuarter:"35deg 75deg auto", side:"90deg 75deg auto", back:"180deg 75deg auto" };
     viewer.cameraOrbit = angles[preset] || angles.threeQuarter;
+    viewer.fieldOfView = "30deg";
     viewer.jumpCameraToGoal?.();
     document.querySelectorAll("[data-guriya-camera]").forEach(button => {
       button.classList.toggle("active", button.dataset.guriyaCamera === preset);
     });
+    updateZoomLabel();
+  }
+
+  const LIGHTING_PRESETS = {
+    soft: { exposure:"1.05", shadow:"0.9", label:"Soft studio" },
+    editorial: { exposure:"1.25", shadow:"1.1", label:"Editorial" },
+    bright: { exposure:"1.45", shadow:"0.65", label:"Bright showroom" },
+    cinema: { exposure:"0.82", shadow:"1.25", label:"Cinematic" }
+  };
+  const STAGE_PRESETS = {
+    pearl: "radial-gradient(circle at 50% 22%, #ffffff 0%, #f4eff0 58%, #ddd5dc 100%)",
+    midnight: "radial-gradient(circle at 50% 22%, #39415a 0%, #171d2d 58%, #090d18 100%)",
+    warm: "radial-gradient(circle at 50% 22%, #fff0d8 0%, #e8cdb0 58%, #b88c70 100%)"
+  };
+  let zoomLevel = 30;
+
+  function updateZoomLabel() {
+    const label = document.querySelector('[data-guriya-zoom="reset"]');
+    if (label) label.textContent = Math.round(30 / zoomLevel * 100) + "%";
+  }
+  function adjustZoom(direction) {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer) return;
+    if (direction === "reset") zoomLevel = 30;
+    else zoomLevel = Math.max(18, Math.min(45, zoomLevel + (direction === "in" ? -3 : 3)));
+    viewer.fieldOfView = zoomLevel + "deg";
+    viewer.jumpCameraToGoal?.();
+    updateZoomLabel();
+  }
+  function applyLighting(preset) {
+    const viewer = $("guriyaLookViewer");
+    const setting = LIGHTING_PRESETS[preset] || LIGHTING_PRESETS.soft;
+    if (!viewer) return;
+    viewer.exposure = setting.exposure;
+    viewer.shadowIntensity = setting.shadow;
+    const select = $("guriyaLighting");
+    if (select && select.value !== preset) select.value = preset;
+    try { localStorage.setItem("emmo_guriya_lighting", preset); } catch (_) {}
+  }
+  function applyStage(stage) {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer) return;
+    viewer.style.background = STAGE_PRESETS[stage] || STAGE_PRESETS.pearl;
+    document.querySelectorAll("[data-guriya-stage]").forEach(button => {
+      button.classList.toggle("active", button.dataset.guriyaStage === stage);
+      button.setAttribute("aria-pressed", String(button.dataset.guriyaStage === stage));
+    });
+    try { localStorage.setItem("emmo_guriya_stage", stage); } catch (_) {}
+  }
+  async function toggleFullscreen() {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer) return;
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await (viewer.requestFullscreen ? viewer.requestFullscreen() : viewer.parentElement.requestFullscreen());
+    } catch (error) {
+      setStatus("Fullscreen is device/browser par available nahi.", "warning");
+    }
   }
 
   async function loadLook(id, force = false) {
@@ -814,6 +873,14 @@
     document.querySelectorAll("[data-guriya-camera]").forEach(button => {
       button.addEventListener("click", () => setCamera(button.dataset.guriyaCamera));
     });
+    document.querySelectorAll("[data-guriya-zoom]").forEach(button => {
+      button.addEventListener("click", () => adjustZoom(button.dataset.guriyaZoom));
+    });
+    document.querySelectorAll("[data-guriya-stage]").forEach(button => {
+      button.addEventListener("click", () => applyStage(button.dataset.guriyaStage));
+    });
+    $("guriyaLighting")?.addEventListener("change", event => applyLighting(event.target.value));
+    $("guriyaFullscreen")?.addEventListener("click", toggleFullscreen);
     const spin = $("guriyaAutoRotate");
     spin?.addEventListener("change", () => {
       const viewer = $("guriyaLookViewer");
@@ -851,7 +918,7 @@
   window.EMMO_GURIYA_COUTURE = Object.freeze({
     models: Object.keys(MODELS).length,
     designBriefs: DESIGNS.length,
-    version: "2.0.0",
+    version: "2.1.0",
     getModel: id => MODELS[id] ? { ...MODELS[id] } : null,
     getDesignBrief: id => {
       const design = DESIGNS.find(x => x.id === id);
@@ -863,6 +930,8 @@
     renderModels();
     renderDesigns();
     wireControls();
+    applyLighting(localStorage.getItem("emmo_guriya_lighting") || "soft");
+    applyStage(localStorage.getItem("emmo_guriya_stage") || "pearl");
     if (!navigator.connection?.saveData) {
       // Warm one lightweight hero look. Other GLBs download only when chosen.
       warmPrimaryModel();
