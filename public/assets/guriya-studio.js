@@ -775,14 +775,6 @@
     await state.viewerPromise;
   }
 
-  function warmPrimaryModel() {
-    if (navigator.connection?.saveData) return;
-    ensureViewer().catch(error => console.warn("Viewer warm-up will retry when Guriya opens:", error));
-    fetchModelUrl("pakistani").then(() => {
-      if (!state.loadedSrc) setStatus("Pehla outfit is device par cache ho gaya — next opening faster hogi.", "success");
-    }).catch(error => console.warn("Primary Guriya model warm-up skipped:", error));
-  }
-
   function typeIcon(type) {
     return type === "character" ? "👗" : type === "accessory" ? "🧕" : "🪡";
   }
@@ -1312,9 +1304,7 @@
     wireControls();
     applyLighting(localStorage.getItem("emmo_guriya_lighting") || "soft");
     applyStage(localStorage.getItem("emmo_guriya_stage") || "pearl");
-    if (!navigator.connection?.saveData) {
-      // Warm one lightweight hero look. Other GLBs download only when chosen.
-      warmPrimaryModel();
-    }
+    // Keep the main app light: load model-viewer and the first GLB only after
+    // the user opens a look. All remaining GLBs stay strictly on demand.
   });
 })();
