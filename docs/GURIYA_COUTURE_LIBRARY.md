@@ -48,7 +48,18 @@ The local design book has 13 editable design briefs covering construction, rathe
 10. Peach Chiffon Pishwas
 11. Maroon Bridal Lehenga
 12. Black Abaya with Gold Edge
-13. Indigo Festive Suit
+14. Dusty Rose Gota Angrakha
+15. Sapphire Chikankari Kurta Set
+16. Punjab Phulkari Dupatta Suit
+17. Sindhi Sheesha Mirrorwork Set
+18. Multani Tilla Farshi Shalwar
+19. Ivory Mukesh Nikkah Peshwas
+20. Plum Velvet Royal Peshwas
+21. Sindhi Ajrak Print Kurta Set
+22. Kashmiri Sozni Shawl Set
+23. Seafoam Organza Angrakha Sharara
+24. Champagne Tissue Bridal Lehenga
+25. Black Tilla Modest Abaya Set
 
 The briefs identify fabric, silhouette, embroidery placement, dupatta, lower garment, palette and a construction note. They can be copied or downloaded as TXT.
 
@@ -56,6 +67,10 @@ Design references used while preparing the brief library:
 - [Karigur — Gharara, Sharara and Lehenga silhouette guide](https://karigur.com/blogs/craft-library/gharara-sharara-lehenga-guide)
 - [Pakistani Designer Dresses — sea-green addawork bridal ensemble](https://pakistanidesignerdresses.com/products/haris-shakeel-sea-green)
 - [Pakistani bridal embroidered component reference](https://www.dressyzone.com/products/embroidered-chiffon-dress-dz18415)
+- [Embroidery craft notes: zardozi, dabka, tilla, gota and mirrorwork](https://kifat.com/blogs/news/pakistani-designer-embroidery-styles-explained)
+- [Phulkari of Punjab and zardozi techniques — participant handbook](https://www.sscamh.com/public/backend-assets/js/ckfinder/files/PH_Hand%20Embroidrer-Addawala_ENG_V4-compressed.pdf)
+- [South Punjab textile craft research — gota kinari, salma sitara and hand embroidery](https://fid4sa-repository.ub.uni-heidelberg.de/3438/1/Cultural_Expressions%20South%20Punjab.pdf)
+- [Angrakha, peshwas and gharara bridal silhouette notes](https://www.urdupoint.com/women/en/article/apparel/anghra-kurta-lehenga-choli-aur-pashwas-aroosi-joron-mein-maqbool-1929.html)
 
 These pages are visual/craft references, not files copied into this repository. The design briefs are original text written for this app.
 
