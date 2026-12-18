@@ -41,7 +41,7 @@ test("Guriya page is a searchable couture house with a real 3D catalog and desig
   assert.ok(app.includes("loadGuriyaLookGallery"));
 });
 
-test("15 real CC0 GLB entries distinguish full characters, garment mannequins and accessories",()=>{
+test("25 real CC0 GLB entries include local rigged variants plus garment mannequins and accessories",()=>{
   for(const token of [
     "4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd",
     "9bdaace0375da6cd4414280316fad42e66b739cdda1024ac5d5bbdcbb4651439",
@@ -62,6 +62,8 @@ test("15 real CC0 GLB entries distinguish full characters, garment mannequins an
   assert.ok(studio.includes('type: "character"'));
   assert.ok(studio.includes('type: "garment"'));
   assert.ok(studio.includes('type: "accessory"'));
+  for (const name of ["adventurer","casual","formal","medieval","punk","scifi","soldier","suit","witch","worker"]) assert.ok(studio.includes("/assets/guriya/wardrobe/" + name + ".glb"));
+  assert.ok(studio.includes("24 animations"));
   assert.ok(studio.includes("window.EMMO_GURIYA_COUTURE"));
   assert.ok(studio.includes("models: Object.keys(MODELS).length"));
   assert.ok(studio.includes("designBriefs: DESIGNS.length"));
