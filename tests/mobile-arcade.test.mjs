@@ -81,15 +81,18 @@ test("snake and ball use captured pointer events for mobile touch input",()=>{
   assert.ok(css.includes("#snakeCanvas,#ballCanvas{touch-action:none!important"));
 });
 
-test("game guides and real Guriya 3D model gallery are included",async()=>{
+test("game guides and the searchable Guriya couture library are included",async()=>{
   const studio=await read("../public/assets/guriya-studio.js");
   assert.ok(html.includes("game-guides.js"));
-  assert.equal((hidden.match(/\{name:/g)||[]).length,10);
+  assert.equal((hidden.match(/\\{name:/g)||[]).length,10);
   assert.ok(html.includes("guriya-studio.js"));
   assert.ok(html.includes('id="guriyaLookViewer"'));
-  assert.ok(html.includes('data-guriya-look="pakistani"'));
-  assert.ok(studio.includes("model-viewer"));
-  assert.equal((html.match(/data-guriya-look="/g)||[]).length,5);
+  assert.ok(html.includes('id="guriyaModelGrid"'));
+  assert.ok(html.includes('id="guriyaDesignGrid"'));
+  assert.ok(studio.includes("pakistani:"));
+  assert.ok(studio.includes("hijabForm:"));
+  assert.ok(studio.includes("models: Object.keys(MODELS).length"));
+  assert.ok(studio.includes("designBriefs: DESIGNS.length"));
 });
 
 
