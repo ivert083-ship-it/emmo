@@ -2,24 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
-test("Guriya motion studio exposes independent limb controls and wearable wardrobe", async () => {
-  const [html, motion, fashion, sw] = await Promise.all([
-    read("../public/index.html"), read("../public/assets/guriya-motion.js"),
-    read("../public/assets/fashion-doll.js"), read("../public/sw.js")
+
+test("Guriya is now a simple real 3D outfit gallery with no illustrated mannequin", async () => {
+  const [html, studio, app, sw] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/guriya-studio.js"),
+    read("../public/assets/app.js"),
+    read("../public/sw.js")
   ]);
-  assert.match(html, /guriya-motion\.js/);
-  assert.match(html, /setDollLimbAngle\('armLeft'/);
-  assert.match(html, /setDollLimbAngle\('armRight'/);
-  assert.match(html, /setDollLimbAngle\('legLeft'/);
-  assert.match(html, /setDollLimbAngle\('legRight'/);
-  for (const pose of ["dance", "wave", "arms-up"]) assert.ok(html.includes("setDollPose('" + pose + "')"));
-  assert.match(motion, /dollArmLeftRig/);
-  assert.match(motion, /dollArmRightRig/);
-  assert.match(motion, /dollLegLeftRig/);
-  assert.match(motion, /dollLegRightRig/);
-  assert.match(motion, /prefers-reduced-motion/);
-  assert.match(fashion, /pantsLeft/);
-  assert.match(fashion, /pantsRight/);
-  assert.match(sw, /\/assets\/guriya-motion\.js/);
-  assert.match(sw, /emmo-family-world-v49/);
+  assert.ok(html.includes('id="guriyaLookViewer"'));
+  for (const id of ["pakistani", "teal", "bridal", "embroidered", "abaya"]) {
+    assert.ok(html.includes('data-guriya-look="' + id + '"'));
+  }
+  assert.doesNotMatch(html, /fashionDollSvg|dollOutfitGrid|guriya3DCanvas|dollLimbStudio/);
+  assert.ok(app.includes("loadGuriyaLookGallery"));
+  assert.ok(studio.includes("window.loadGuriyaLookGallery"));
+  assert.ok(sw.includes("/assets/guriya-studio.js"));
 });
