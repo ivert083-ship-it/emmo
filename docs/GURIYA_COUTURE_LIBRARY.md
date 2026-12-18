@@ -104,3 +104,19 @@ The app labels complete-character models, garment studies and accessory busts se
 - Google model-viewer runtime 4.4.0: https://modelviewer.dev/
 - Runtime package is Apache-2.0; each GLB has its own licence noted above.
 - CC0 1.0 Universal deed: https://creativecommons.org/publicdomain/zero/1.0/
+
+## Rigged animation research and test source
+
+The studio includes an opt-in animation test loader for **Suit Female** from CodeLove's Animated Characters collection:
+- Source page: https://models.codelove.in/models/q-animated-characters-suit-female/
+- Direct GLB: https://models.codelove.in/library/q-animated-characters/suit-female.glb
+- Published format: 215 KB glTF 2.0 GLB, 6,804 triangles, 9,199 vertices, 7 materials, rigged skeleton and 10 animation clips.
+- Published licence: CC0 1.0; personal and commercial use allowed without attribution.
+- The test panel reads the clips embedded in the GLB and exposes animation selection, play and pause using model-viewer.
+
+Additional compatible rig research:
+- Poly Molly Market Visitor (woman): 25-bone Mixamo-named humanoid rig, 14 built-in clips, plus optional Quaternius clips; Poly Molly Free License permits commercial use without credit. https://polymolly.dev/characters/market-visitor-f
+- Vinish.Dev animation mannequins: 65-bone Mixamo-named rig, 36 clips, CC BY 4.0; attribution is required. https://vinish.dev/free-3d-models/character-animations
+- Grab3D Woman Base Mesh: CC0 base mesh with rigged walk/run variant and GLB/FBX/BLEND options; 305,702 triangles in high detail, so not a sensible default mobile download. https://grab3d.com/models/characters/woman-base-character/
+
+**Important production boundary:** the animation demo is a separate rig test character. It does not replace the existing Guriya identity, and it does not turn any of the 15 catalogue outfits into interchangeable skin-weighted garments. A real Pakistani wardrobe still needs garment meshes fitted to the chosen base body, a verified common skeleton, transferred/painted weights, collision-safe dupatta and skirt deformation, and Blender export validation. Do not label a reference model as a fitted outfit.
