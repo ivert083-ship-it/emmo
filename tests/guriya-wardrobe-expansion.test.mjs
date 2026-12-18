@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Guriya couture library contains 15 real GLB catalogue entries and 13 design briefs", async () => {
+test("Guriya couture library contains 15 real GLB catalogue entries and 25 design briefs", async () => {
   const [html, studio, css] = await Promise.all([
     read("../public/index.html"),
     read("../public/assets/guriya-studio.js"),
@@ -18,6 +18,7 @@ test("Guriya couture library contains 15 real GLB catalogue entries and 13 desig
   assert.equal((studio.match(/\{ id:"/g) || []).length, 13);
   assert.ok(studio.includes("models: Object.keys(MODELS).length"));
   assert.ok(studio.includes("designBriefs: DESIGNS.length"));
+  for (const id of ["dusty-rose-angrakha","sapphire-chikankari","phulkari-cotton","sindhi-sheesha","multani-tilla-farshi","ivory-mukesh-peshwas","plum-velvet-peshwas","ajrak-heritage","sozni-winter","seafoam-angrakha","champagne-tissue-lehenga","black-tilla-abaya"]) assert.ok(studio.includes('id": "' + id + '"'), "Missing couture brief " + id);
   assert.ok(css.includes(".guriya-model-grid"));
   assert.ok(css.includes(".guriya-design-detail"));
   assert.ok(css.includes("@media (max-width:620px)"));
