@@ -9,7 +9,7 @@
 - Build command: leave empty / use the repository's Vercel setting
 - Output directory: `public`
 - Install command: `npm install --omit=dev`
-- Node.js runtime: **22.x** (configured in `vercel.json`)
+- Node.js runtime: **22.x** (pinned in `package.json`)
 
 The app is a static frontend plus three Vercel Node.js Functions. The API adapters call the existing shared Gemini handlers, so the Netlify and Render deployments remain supported.
 
@@ -39,7 +39,7 @@ Select **Production**, and also Preview/Development only if you want those envir
 
 ## Important limits
 
-- Vercel Functions use the Node.js 22 runtime and a 60-second maximum duration for chat/image routes. The Gemini provider request has a shorter internal timeout.
+- Vercel Functions use the Node.js 22 runtime and a 60-second maximum duration for chat/image routes. The Gemini provider request has a shorter internal timeout. Vercel's serverless request payload limit may be lower than the app's general upload limit, so very large image uploads may need to be reduced.
 - API secrets must be configured separately for Production, Preview and Development environments as required.
 - The app has no visitor login or global usage/billing cap. Do not share the public AI endpoint widely until authentication or stronger global quota controls are added.
 - Netlify and Render configuration files are intentionally retained; this Vercel setup does not remove those deployment options.
