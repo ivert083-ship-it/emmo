@@ -84,7 +84,7 @@ test("Guriya model cache is bounded and unused in-memory GLB URLs are released",
   assert.ok(studio.includes("function releaseUnusedModelUrls(keepId)"));
   assert.ok(studio.includes("URL.revokeObjectURL(url)"));
   assert.ok(studio.includes("releaseUnusedModelUrls(id)"));
-  assert.ok(studio.includes("load the first GLB only after"));
+  assert.ok(studio.includes("model-viewer and the first GLB only after"));
 });
 
 
@@ -101,5 +101,5 @@ test("Guriya 3D viewer and first model are not downloaded during main app boot",
   assert.doesNotMatch(boot, /warmPrimaryModel|fetchModelUrl\(/);
   assert.ok(studio.includes("await ensureViewer()"));
   assert.ok(studio.includes("Other GLBs download only when chosen.") === false);
-  assert.ok(boot.includes("load the first GLB only after"));
+  assert.ok(boot.includes("model-viewer and the first GLB only after"));
 });
