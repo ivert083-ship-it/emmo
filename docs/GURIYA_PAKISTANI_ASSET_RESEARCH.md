@@ -82,3 +82,18 @@ and Twirl. Keep these milestones pending until the evidence exists.
 
 Sketchfab pages are listed as further research leads only; check the license and
 download availability on each source page before use.
+
+
+### Woman Base Mesh — Grab3D (alternate rig candidate only)
+
+- Source: https://grab3d.com/models/characters/woman-base-character/
+- Download page exposes a separate rigged GLB variant (published size about 12 MB) with Walk and Run clips.
+- License: CC0 1.0, according to the publisher.
+- The publisher describes the base as a neutral A-pose female character intended for custom outfit work.
+- Use in this project: a technically useful alternate-rig evaluation candidate if the original Guriya source cannot be recovered. It is **not** the original Guriya model, and its skeleton/rest pose/scale have not been inspected against Guriya.
+- The binary could not be retrieved through the available repository connection in this run, so no GLB is claimed as committed. The source and download URL are catalogued for a permitted binary-capable download workflow.
+
+The Guriya runtime now bounds its Cache Storage model library to 100 MiB / 32
+entries and releases unused in-memory object URLs after a replacement model
+finishes loading. Automated browser/device cache and memory QA is still
+required; this does not complete the missing wearable garment exports.
