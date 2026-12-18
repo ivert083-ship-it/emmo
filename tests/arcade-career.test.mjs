@@ -22,7 +22,7 @@ test("existing core games report starts, finishes and badge unlocks to career mo
   assert.ok(games.includes('careerEvent("finish"'));
   assert.ok(games.includes('careerEvent("badge"'));
   assert.ok(games.includes('careerEvent("daily"'));
-  assert.ok(games.includes('detail:{type:"finish",game:"hd-"'));
+  assert.ok(hd.includes('detail:{type:"finish",game:"hd-"'));
   assert.ok(games.includes('emmo:arcade'));
   assert.ok(hd.includes('emmo:arcade'));
 });
