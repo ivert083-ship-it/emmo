@@ -15,7 +15,7 @@ function parseGlb(b, label) {
 }
 for (const item of manifest.models || []) {
   try {
-    const path=resolve(root,"public",item.file.replace(/^\\//,""));
+    const path=resolve(root,"public",item.file.replace(/^\\/+/, ""));
     const bytes=await readFile(path), gltf=parseGlb(bytes,item.id);
     const skins=(gltf.skins||[]).length, animations=(gltf.animations||[]).length;
     if(bytes.length>4*1024*1024) errors.push(item.id+": exceeds 4 MiB budget");
@@ -27,7 +27,7 @@ for (const item of manifest.models || []) {
 }
 const pipeline=manifest.wardrobePipeline||{};
 for(const ref of pipeline.referenceAssets||[]) {
-  if(!/^https:\\/\\//.test(ref.sourceUrl||"") || !/^https:\\/\\//.test(ref.previewGlbUrl||"")) errors.push(ref.id+": source URLs must use HTTPS");
+  if(!(ref.sourceUrl||"").startsWith("https://") || !(ref.previewGlbUrl||"").startsWith("https://")) errors.push(ref.id+": source URLs must use HTTPS");
   if(ref.license!=="CC0-1.0") warnings.push(ref.id+": license needs review");
   if(ref.rigged!==false || ref.animated!==false) errors.push(ref.id+": static reference incorrectly labelled rigged/animated");
   if(ref.runtimeStatus!=="external-lazy-preview-only") errors.push(ref.id+": reference must remain external/lazy");
