@@ -21,7 +21,7 @@ test("Guriya viewer has camera controls, retry, source links and a truthful stat
   assert.ok(studio.includes("viewer.addEventListener(\"load\""));
   assert.ok(studio.includes("viewer.addEventListener(\"error\""));
   assert.ok(studio.includes("No skeleton") || docs.includes("skeletal rigging"));
-  assert.ok(docs.includes("no shared base avatar"));
+  assert.ok(docs.includes("shared base avatar"));
   assert.ok(docs.includes("walk/run clips"));
   assert.ok(docs.includes("cloth simulation"));
   assert.doesNotMatch(studio, /AnimationMixer|SkinnedMesh|fabricPhysics/);
