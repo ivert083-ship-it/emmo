@@ -109,7 +109,7 @@ The app labels complete-character models, garment studies and accessory busts se
 ## Additional rig and garment research
 
 These external sources were evaluated for later wardrobe development:
-- Poly Molly female characters: modular clothing slots and Mixamo-compatible 25-bone rigs. https://polymolly.dev/characters/market-visitor-f
+- Poly Molly Market Visitor (woman): modular clothing slots and a Mixamo-compatible 25-bone rig. https://polymolly.dev/characters/market-visitor-f
 - Vinish.Dev animation mannequins: 65-bone Mixamo-style rig; CC BY 4.0 attribution required. https://vinish.dev/free-3d-models/character-animations
 - Grab3D Woman Base Mesh: CC0 base mesh with a separate rigged walk/run variant. https://grab3d.com/models/characters/woman-base-character/
 
