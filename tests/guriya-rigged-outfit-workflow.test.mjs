@@ -73,3 +73,16 @@ test("Guriya local wardrobe pack contains ten valid, lightweight animated GLB va
   assert.ok(docs.includes("62-joint"));
   assert.ok(docs.includes("24 embedded animation clips"));
 });
+
+
+test("Guriya model cache is bounded and unused in-memory GLB URLs are released", async () => {
+  const studio = await read("../public/assets/guriya-studio.js");
+  assert.ok(studio.includes("MAX_MODEL_CACHE_BYTES = 100 * 1024 * 1024"));
+  assert.ok(studio.includes("MAX_MODEL_CACHE_ENTRIES = 32"));
+  assert.ok(studio.includes("async function trimModelCache(cache, keepRequest)"));
+  assert.ok(studio.includes("await trimModelCache(cache, cacheKey)"));
+  assert.ok(studio.includes("function releaseUnusedModelUrls(keepId)"));
+  assert.ok(studio.includes("URL.revokeObjectURL(url)"));
+  assert.ok(studio.includes("releaseUnusedModelUrls(id)"));
+  assert.ok(studio.includes("Other GLBs download only when chosen."));
+});
