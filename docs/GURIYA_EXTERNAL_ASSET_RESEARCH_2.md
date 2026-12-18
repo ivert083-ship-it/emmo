@@ -1,0 +1,34 @@
+# Guriya external 3D asset research — second pass
+
+Research checked on 18 December 2026. Links below are acquisition leads, not proof that downloaded bytes have been integrated. Reported sizes, topology and licenses are publisher claims until the exact downloaded files and embedded license files are checked.
+
+## Stronger character/rig candidates
+
+| Asset | Publisher-reported details | License | Possible use | Decision |
+|---|---|---|---|---|
+| [Female Adult 03](https://models.codelove.in/models/female-adult-03/) | GLB ~1.0 MB, 9,208 triangles, 80-bone biped, 5 textures, 10 animation clips | MIT | Alternate full-character rig/animation test | Candidate only; not the Guriya 24-bone rig and not a clothing mesh |
+| [Female base mesh — Innerscene](https://www.innerscene.com/tools/library/3d-parts/female-base-mesh-3d-person-rigged-a-pose-dba97ed5) | GLB ~4.3 MB, 163-bone skeleton, skin weights | CC0 | Alternate base-body / retargeting study | Candidate only; do not replace Guriya |
+| [Woman Base Character — Grab3D](https://grab3d.com/models/characters/woman-base-character/) | Publisher lists separate static and rigged Walk/Run variants; CC0; full and light versions | CC0 | Source comparison and alternate rig test | Uploaded repository GLB was inspected and is static (no skin, no animations); page's separate rigged variant has not been acquired |
+
+## Outfit and style references (not reusable clothing meshes)
+
+| Asset | Reported details | License | Decision |
+|---|---|---|---|
+| [Suit Female](https://models.codelove.in/models/q-animated-characters-suit-female/) | 6,804 triangles, ~215 KB GLB, rigged character | CC0 | Complete character, use as silhouette/material reference only |
+| [Kimono Female](https://models.codelove.in/models/q-animated-characters-kimono-female/) | 9,226 triangles, ~237 KB GLB, rigged character | CC0 | Complete character, use as garment construction reference only |
+| [Casual Female](https://models.codelove.in/models/q-animated-characters-casual-female/) | 6,614 triangles, ~213 KB GLB | CC0 | Complete character, not a garment |
+| [Casual2 Female](https://models.codelove.in/models/q-animated-characters-casual2-female/) | 6,746 triangles, ~213 KB GLB | CC0 | Complete character, not a garment |
+| [Casual3 Female](https://models.codelove.in/models/q-animated-characters-casual3-female/) | 8,430 triangles, ~231 KB GLB | CC0 | Complete character, not a garment |
+
+## Acquisition and acceptance checklist
+
+1. Download from the publisher's own page, not an unverified mirror.
+2. Keep original archive and LICENSE file under source-assets; record source URL, retrieval date, exact byte size and SHA-256.
+3. Inspect GLB header, meshes, skins, joint hierarchy, animation names, materials and texture dimensions. For Blender sources, run tools/blender/inspect_guriya_blend_scene.py.
+4. Never place an unverified full character into the wearable catalog. A full-body character with clothes baked into its mesh is not interchangeable clothing.
+5. For a wearable, confirm it is a separate mesh, has correct armature modifier / skin weights, matches the canonical Guriya bone hierarchy, and passes deformation tests.
+6. Keep runtime assets under the mobile budget; keep source archives out of public/ and load optional outfits only after selection.
+
+## What is still missing
+
+No candidate listed above is an independently fitted Pakistani kameez, shalwar, gharara or sharara for the canonical Guriya skeleton. No source in this list is marked downloaded or verified. The actual uploaded Woman Base GLB remains static; the Blender scene needs inspection on a Blender-enabled runner.
