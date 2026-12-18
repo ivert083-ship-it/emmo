@@ -22,7 +22,7 @@ test("wardrobe categories cover Pakistani suit components and modest base layers
 
 test("only existing named PBR materials can be changed", () => {
   assert.match(js, /v\?\.model\?\.materials/);
-  assert.match(js, /filter\(x => x\.pbr\)/);
+  assert.match(js, /filter\(x=>x\.pbr\)/);
   assert.match(js, /No separately named material|separately named material/i);
   assert.match(js, /fake garment show nahi kiya/);
 });
