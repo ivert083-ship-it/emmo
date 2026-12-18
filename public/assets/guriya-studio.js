@@ -410,6 +410,9 @@
     const angles = { front:"0deg 75deg auto", threeQuarter:"35deg 75deg auto", side:"90deg 75deg auto", back:"180deg 75deg auto" };
     viewer.cameraOrbit = angles[preset] || angles.threeQuarter;
     viewer.jumpCameraToGoal?.();
+    document.querySelectorAll("[data-guriya-camera]").forEach(button => {
+      button.classList.toggle("active", button.dataset.guriyaCamera === preset);
+    });
   }
 
   async function loadLook(id, force = false) {
@@ -456,11 +459,17 @@
         window.clearTimeout(state.timeout);
         state.loadedSrc = "";
         if (modelUrl !== model.src) {
+          const directFailure = () => {
+            if (generation !== state.generation) return;
+            setPoster(model, "Model open nahi hua. Connection ya source availability check karo.");
+            setStatus("Cached aur original dono source load nahi huay. Retry dabao.", "error");
+          };
+          viewer.addEventListener("error", directFailure, { once:true });
           try {
             viewer.src = model.src;
             setStatus("Cached file failed; original source se retry kar rahe hain…", "warning");
             return;
-          } catch (_) {}
+          } catch (_) { directFailure(); return; }
         }
         setPoster(model, "Model open nahi hua. Connection ya source availability check karo.");
         setStatus("3D file load nahi hui. Retry dabao ya source link kholo.", "error");
