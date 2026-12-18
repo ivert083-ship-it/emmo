@@ -360,8 +360,17 @@
     const long = depth === "long" || (depth === "auto" && raw.split(/\s+/).length > 5);
     const detailed = depth === "detailed" || long;
     const cleanPrompt = raw.replace(/[\r\n]+/g, " ").slice(0, 180);
+    const topicHeadings = {
+      general: "Practical guide",
+      funny: "Funny jawab mode 😂",
+      emotion: "Dil aur feelings ka gentle guide",
+      study: "Study coach mode 📚",
+      tech: "Tech troubleshooting mode 🛠️",
+      game: "Gaming coach mode 🎮",
+      islamic: "Islamic reminder • source-aware 🤲"
+    };
     const sections = [
-      pick(OPEN, seed, 0),
+      topicHeadings[topic] + " — " + pick(OPEN, seed, 0),
       cleanPrompt ? "Tumhara message: “" + cleanPrompt + (raw.length > 180 ? "…" : "") + "”" : "Tumhari baat samajh aa gayi.",
       pick(bank.core, seed, 1),
       pick(bank.examples, seed, 2),
