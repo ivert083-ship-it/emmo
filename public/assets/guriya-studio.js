@@ -1240,6 +1240,24 @@
     });
     $("guriyaLighting")?.addEventListener("change", event => applyLighting(event.target.value));
     $("guriyaFullscreen")?.addEventListener("click", toggleFullscreen);
+    document.querySelectorAll("[data-guriya-ref-load]").forEach(button => {
+      button.addEventListener("click", async () => {
+        const viewer = document.getElementById(button.dataset.guriyaRefLoad);
+        if (!viewer) return;
+        button.disabled = true;
+        button.textContent = "Loading 3D viewer…";
+        try {
+          await ensureViewer();
+          viewer.setAttribute("loading", "eager");
+          viewer.setAttribute("reveal", "auto");
+          button.textContent = "Preview ready · drag to rotate";
+        } catch (error) {
+          console.warn("Reference model viewer failed:", error);
+          button.disabled = false;
+          button.textContent = "Retry 3D preview";
+        }
+      });
+    });
     $("guriyaRiggedDemoLoad")?.addEventListener("click", loadRiggedDemo);
     $("guriyaAnimationSelect")?.addEventListener("change", playSelectedAnimation);
     $("guriyaAnimationPlay")?.addEventListener("click", playSelectedAnimation);
