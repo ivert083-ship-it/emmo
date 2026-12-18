@@ -2343,3 +2343,13 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .guriya-filter-tabs button:focus-visible,.guriya-design-card:focus-visible {
   outline:2px solid #f0cf78; outline-offset:3px;
 }
+
+/* Additional cinematic story shelf */
+.extra-story-shelf { margin-top:18px; padding:clamp(14px,2vw,22px); border:1px solid rgba(225,190,105,.2); border-radius:20px; background:linear-gradient(145deg,rgba(13,43,36,.88),rgba(5,25,22,.96)); }
+.story-extra-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:15px; }
+.story-extra-heading h3 { margin:8px 0 5px; color:#fff4df; font-size:1.25rem; }
+.story-extra-heading p { margin:0; color:#a9c2b5; font-size:.8rem; line-height:1.55; }
+.story-extra-heading > strong { flex:0 0 auto; padding:8px 11px; border:1px solid rgba(226,193,111,.4); border-radius:999px; color:#f0d48b; font-size:.72rem; }
+.extra-story-shelf .story-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.extra-story-shelf .story-results { max-height:520px; overflow:auto; }
+@media(max-width:620px) { .story-extra-heading { flex-direction:column; } .extra-story-shelf .story-toolbar { grid-template-columns:1fr; } }
