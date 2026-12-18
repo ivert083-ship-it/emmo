@@ -2334,3 +2334,12 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 @media (prefers-reduced-motion: reduce) {
   .guriya-model-tile,.guriya-model-image img,.guriya-camera-presets button { transition:none !important; }
 }
+
+
+.guriya-model-image.image-unavailable img { display:none; }
+.guriya-model-image.image-unavailable::after { content:"3D model preview"; }
+.guriya-gallery-viewer .guriya-gallery-viewer-foot button:focus-visible,
+.guriya-model-open:focus-visible,.guriya-model-heart:focus-visible,
+.guriya-filter-tabs button:focus-visible,.guriya-design-card:focus-visible {
+  outline:2px solid #f0cf78; outline-offset:3px;
+}
