@@ -1246,15 +1246,33 @@
         if (!viewer) return;
         button.disabled = true;
         button.textContent = "Loading 3D viewer…";
+        const onLoaded = () => {
+          button.disabled = true;
+          button.textContent = "Loaded · drag to rotate";
+          const status = button.parentElement?.querySelector("[data-guriya-ref-status]");
+          if (status) status.textContent = "3D model loaded. Drag to rotate; pinch to zoom.";
+        };
+        const onFailed = () => {
+          button.disabled = false;
+          button.textContent = "Retry 3D preview";
+          const status = button.parentElement?.querySelector("[data-guriya-ref-status]");
+          if (status) status.textContent = "Preview could not load. Check connection and retry.";
+        };
+        viewer.addEventListener("load", onLoaded, { once: true });
+        viewer.addEventListener("error", onFailed, { once: true });
         try {
           await ensureViewer();
           viewer.setAttribute("loading", "eager");
           viewer.setAttribute("reveal", "auto");
-          button.textContent = "Preview ready · drag to rotate";
+          button.textContent = "Downloading model…";
+          const status = button.parentElement?.querySelector("[data-guriya-ref-status]");
+          if (status) status.textContent = "Downloading the selected preview from its publisher CDN…";
         } catch (error) {
           console.warn("Reference model viewer failed:", error);
           button.disabled = false;
           button.textContent = "Retry 3D preview";
+          const status = button.parentElement?.querySelector("[data-guriya-ref-status]");
+          if (status) status.textContent = "3D viewer library could not load. Retry when online.";
         }
       });
     });
