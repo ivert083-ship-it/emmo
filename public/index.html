@@ -698,6 +698,17 @@
       <div class="story-pagination"><label>Page <input id="storyPage" class="styled-input" type="number" min="1" max="500" value="1"></label><button class="btn-glass" id="storyRandom" type="button">🎲 Random kahani</button></div></div>
       <article class="story-reader" id="storyReader" hidden><div class="story-reader-top"><div><span id="storyReaderMeta"></span><h3 id="storyReaderTitle"></h3></div><button class="btn-glass" id="storyCopy" type="button">📋 Copy</button></div><div class="story-reader-body" id="storyReaderBody"></div><button class="btn-luxury" id="storyNext" type="button">Agli kahani ✨</button></article>
       <p class="small-muted story-rights-note">Yeh original Roman Urdu stories aur generated plot capsules hain. Copyrighted films ya published books ki poori script/kitab copy nahi ki gayi.</p>
+      <section id="extraStoriesShelf" class="story-library-panel extra-story-shelf">
+        <div class="story-extra-heading"><div><span class="pill-tag">FRESH COLLECTION • 120 NEW STORIES</span><h3>🎞️ Nayi Cinematic Kahaniyan</h3><p>Romance, adventure, mystery, fantasy, thriller aur emotional safar — pehle se maujood library se alag.</p></div><strong>120 NEW</strong></div>
+        <div class="story-toolbar">
+          <label>Genre<select id="extraStoryCategory" class="styled-select"><option value="">All genres</option><option>Romance</option><option>Adventure</option><option>Mystery</option><option>Fantasy</option><option>Thriller</option><option>Emotional</option><option>Friendship</option><option>Historical</option></select></label>
+          <label>Search new stories<input id="extraStorySearch" class="styled-input" type="search" placeholder="Title ya genre search karein…"></label>
+        </div>
+        <div class="story-count-line" id="extraStoryCount">120 new stories loading…</div>
+        <div class="story-results" id="extraStoryResults"></div>
+        <div class="story-pagination"><button class="btn-glass" id="extraStoryRandom" type="button">🎲 Random new story</button></div>
+        <article class="story-reader" id="extraStoryReader" hidden><div class="story-reader-top"><div><span id="extraStoryReaderMeta"></span><h3 id="extraStoryReaderTitle"></h3></div><button class="btn-glass" id="extraStoryCopy" type="button">📋 Copy</button></div><div class="story-reader-body" id="extraStoryReaderBody"></div><button class="btn-luxury" id="extraStoryNext" type="button">Agli nayi kahani ✨</button></article>
+      </section>
     </section>
 
     <section id="tasbeehTab" class="tab-panel">
@@ -854,6 +865,7 @@
   <script src="/assets/response-library.js" defer></script>
   <script src="/assets/love-world.js" defer></script>
   <script src="/assets/story-world.js" defer></script>
+  <script src="/assets/extra-story-library.js" defer></script>
   <script src="/assets/dil-ki-kahaniyan.js" defer></script>
   <script src="/assets/game-packs/snake-pack.js" defer></script>
   <script src="/assets/game-packs/ttt-pack.js" defer></script>
