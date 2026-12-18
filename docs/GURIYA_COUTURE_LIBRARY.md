@@ -4,11 +4,12 @@
 
 The Guriya tab now has one searchable 3D catalogue with three explicit asset types:
 
-- **9 complete characters** — fully dressed static figures. They are not editable clothing layers.
-- **5 garment studies** — separate clothing meshes shown on a mannequin form or as garment-only meshes.
+- **10 rigged character variants** — local Quaternius GLBs sharing one 62-bone skeleton and 24 animation clips each.
+- **9 complete static characters** — fully dressed figures, not editable clothing layers.
+- **5 garment studies** — separate clothing references shown on a mannequin form or as garment-only meshes.
 - **1 accessory study** — a hijab mesh on a display bust.
 
-There are **15 GLB references** in total. The cards use each source model's own rendered preview image; the 3D viewer loads the matching GLB when selected.
+There are **25 catalogue entries** in total. The 10 rigged models are stored locally and load one at a time; the original 15 models remain separate static character, garment and accessory references.
 
 ## 3D model source register
 
@@ -105,22 +106,12 @@ The app labels complete-character models, garment studies and accessory busts se
 - Runtime package is Apache-2.0; each GLB has its own licence noted above.
 - CC0 1.0 Universal deed: https://creativecommons.org/publicdomain/zero/1.0/
 
-## Rigged animation research and test source
+## Additional rig and garment research
 
-The studio includes an opt-in animation test loader for **Suit Female** from CodeLove's Animated Characters collection:
-- Source page: https://models.codelove.in/models/q-animated-characters-suit-female/
-- Direct GLB: https://models.codelove.in/library/q-animated-characters/suit-female.glb
-- Published format: 215 KB glTF 2.0 GLB, 6,804 triangles, 9,199 vertices, 7 materials, rigged skeleton and 10 animation clips.
-- Published licence: CC0 1.0; personal and commercial use allowed without attribution.
-- The test panel reads the clips embedded in the GLB and exposes animation selection, play and pause using model-viewer.
-
-Additional compatible rig research:
-- Poly Molly Market Visitor (woman): 25-bone Mixamo-named humanoid rig, 14 built-in clips, plus optional Quaternius clips; Poly Molly Free License permits commercial use without credit. https://polymolly.dev/characters/market-visitor-f
-- Vinish.Dev animation mannequins: 65-bone Mixamo-named rig, 36 clips, CC BY 4.0; attribution is required. https://vinish.dev/free-3d-models/character-animations
-- Grab3D Woman Base Mesh: CC0 base mesh with rigged walk/run variant and GLB/FBX/BLEND options; 305,702 triangles in high detail, so not a sensible default mobile download. https://grab3d.com/models/characters/woman-base-character/
-
-**Important production boundary:** the animation demo is a separate rig test character. It does not replace the existing Guriya identity, and it does not turn any of the 15 catalogue outfits into interchangeable skin-weighted garments. A real Pakistani wardrobe still needs garment meshes fitted to the chosen base body, a verified common skeleton, transferred/painted weights, collision-safe dupatta and skirt deformation, and Blender export validation. Do not label a reference model as a fitted outfit.
-
+These external sources were evaluated for later wardrobe development:
+- Poly Molly female characters: modular clothing slots and Mixamo-compatible 25-bone rigs. https://polymolly.dev/characters/market-visitor-f
+- Vinish.Dev animation mannequins: 65-bone Mixamo-style rig; CC BY 4.0 attribution required. https://vinish.dev/free-3d-models/character-animations
+- Grab3D Woman Base Mesh: CC0 base mesh with a separate rigged walk/run variant. https://grab3d.com/models/characters/woman-base-character/
 
 ## Local rigged character collection — 2.4
 
