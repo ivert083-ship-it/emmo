@@ -774,6 +774,20 @@
         "reportedTriangles": 8430,
         "role": "alternate-character-reference",
         "status": "not-downloaded-not-verified"
+      },
+      {
+        "id": "innerscene-cc0-female-base-163",
+        "name": "Female base mesh — 3D Person, Rigged A-pose",
+        "sourceUrl": "https://www.innerscene.com/tools/library/3d-parts/female-base-mesh-3d-person-rigged-a-pose-dba97ed5",
+        "downloadUrl": "https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download",
+        "format": "GLB",
+        "reportedBytes": 4300000,
+        "license": "CC0-1.0",
+        "reportedBones": 163,
+        "reportedTriangles": 109000,
+        "role": "alternate-rig-base-body-candidate",
+        "status": "publisher-described-not-downloaded-not-verified",
+        "notes": "Publisher describes a neutral A-pose female base with 163-bone skin weights, approximately 109k triangles and CC0 dedication. This is not the original Guriya body or 24-bone rig; download bytes and inspect actual joint hierarchy before any use."
       }
     ],
     "sourcePolicy": {
