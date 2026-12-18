@@ -85,7 +85,7 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(studio.includes("unpkg.com/@google/model-viewer"));
   assert.ok(studio.includes("addEventListener(\"error\""));
   assert.ok(studio.includes("guriyaLookRetry"));
-  assert.ok(html.includes('fetchpriority="high"'));
+  assert.ok(html.includes('guriyaLookPosterImage'));
   assert.ok(css.includes(".guriya-model-grid"));
   assert.ok(css.includes(".guriya-design-detail"));
   assert.ok(css.includes("@media (max-width:620px)"));
