@@ -41,7 +41,7 @@ test("Guriya page is a searchable couture house with a real 3D catalog and desig
   assert.ok(app.includes("loadGuriyaLookGallery"));
 });
 
-test("12 real CC0 GLB entries distinguish full characters, garment mannequins and accessories",()=>{
+test("15 real CC0 GLB entries distinguish full characters, garment mannequins and accessories",()=>{
   for(const token of [
     "4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd",
     "9bdaace0375da6cd4414280316fad42e66b739cdda1024ac5d5bbdcbb4651439",
@@ -54,7 +54,10 @@ test("12 real CC0 GLB entries distinguish full characters, garment mannequins an
     "d4fdce6071073dfa385ea961687f951ec8e72d707bdbd168238758af2e2d10f8",
     "9f21a2ba0cf10ac564bc763e5fd132734a819fa1a8a92c85391d565fb4665988",
     "4e606beab9d362d2e168044ae719814c7a24a24eb2efe9a469495f15ca1cadca",
-    "73dd1c4255916bf16d90063248dd644d175dbda7be87f25e4be9f2ba6c2b1136"
+    "73dd1c4255916bf16d90063248dd644d175dbda7be87f25e4be9f2ba6c2b1136",
+    "642aeb257c9aa8ccd1d20eedee500f6aac82e8815dd7c1f641aaa092af0514a2",
+    "6056a767de1fea74534778be696637a8c2b0c7ec2c7bccd2ec3b4152da38de92",
+    "4db55ab719816ad3283ab4950073269e503d0890af5881215328577744557f2b"
   ]) assert.ok(studio.includes(token),"Missing verified CC0 GLB " + token);
   assert.ok(studio.includes('type: "character"'));
   assert.ok(studio.includes('type: "garment"'));
