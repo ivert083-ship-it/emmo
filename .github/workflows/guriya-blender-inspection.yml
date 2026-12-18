@@ -44,19 +44,9 @@ jobs:
         run: |
           mkdir -p reports
           SOURCE='source-assets/guriya/woman-base-character/woman-base-character.blend'
-          MAGIC="$(head -c 4 "$SOURCE")"
-          if [ "$MAGIC" = 'KLUv' ]; then
-            echo 'Detected Base64-wrapped Zstandard source; decoding to a temporary file.'
-            base64 --decode "$SOURCE" > reports/woman-base-character.blend.zst
-            zstd --test reports/woman-base-character.blend.zst
-            zstd --decompress --force reports/woman-base-character.blend.zst --output reports/woman-base-character.unpacked.blend
-          elif [ "$(od -An -tx1 -N4 "$SOURCE" | tr -d ' \n')" = '28b52ffd' ]; then
-            echo 'Detected raw Zstandard source.'
-            zstd --decompress --force "$SOURCE" --output reports/woman-base-character.unpacked.blend
-          else
-            echo 'Detected uncompressed Blender source.'
-            cp "$SOURCE" reports/woman-base-character.unpacked.blend
-          fi
+          echo 'Validating and decompressing raw Zstandard Blender source.'
+          zstd --test "$SOURCE"
+          zstd --decompress --force "$SOURCE" --output reports/woman-base-character.unpacked.blend
           python3 -c "from pathlib import Path; p=Path('reports/woman-base-character.unpacked.blend'); print('Decoded source bytes:',p.stat().st_size,'header:',p.read_bytes()[:7])"
           blender --background reports/woman-base-character.unpacked.blend --python tools/blender/inspect_guriya_blend_scene.py -- --output reports/guriya-blend-inspection.json
       - name: Acquire publisher CC0 rigged female base candidate for inspection
