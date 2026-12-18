@@ -35,3 +35,21 @@ test("Guriya design briefs include Pakistani garment construction details", asyn
   assert.ok(studio.includes("Copy design brief") || studio.includes("guriyaCopyDesign"));
   assert.ok(studio.includes("guriyaDownloadDesign"));
 });
+
+test("Guriya exposes a real CC0 rigged GLB animation test with clip controls", async () => {
+  const [html, studio, docs] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/guriya-studio.js"),
+    read("../docs/GURIYA_COUTURE_LIBRARY.md")
+  ]);
+  assert.ok(html.includes('id="guriyaRiggedDemoLoad"'));
+  assert.ok(html.includes('id="guriyaAnimationSelect"'));
+  assert.ok(html.includes('id="guriyaAnimationPlay"'));
+  assert.ok(html.includes('id="guriyaAnimationPause"'));
+  assert.ok(studio.includes("models.codelove.in/library/q-animated-characters/suit-female.glb"));
+  assert.ok(studio.includes("availableAnimations"));
+  assert.ok(studio.includes("viewer.play()"));
+  assert.ok(studio.includes("viewer.pause()"));
+  assert.ok(docs.includes("CC0 1.0"));
+  assert.ok(docs.includes("Poly Molly Market Visitor"));
+});
