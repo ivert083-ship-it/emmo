@@ -93,12 +93,16 @@ Calendar estimates must be checked against Central Ruet-e-Hilal Committee announ
 - Ball Bounce: ten-level arcade challenge, three starting lives, three speed modes, stronger brick stages and random power-ups.
 - A local leaderboard keeps scores on the current browser/device. No accounts or online competition are used.
 
-## Guriya 3D Fashion Gallery
-- The former illustrated SVG mannequin, procedural fake outfit thumbnails and broken Three.js wardrobe demo have been removed from the live Guriya page.
-- The current studio displays five actual CC0 1.0 GLB models: Pakistani shalwar kameez, teal salwar kameez, red bridal lehenga, embroidered dress and black abaya. Each is a complete dressed character that can be rotated and zoomed.
-- The first Pakistani GLB and model-viewer runtime are warmed as the page starts; the first outfit is preloaded with high fetch priority. After the first successful CORS-readable download, the GLB is stored in Cache Storage so repeat visits are faster and the primary outfit can reopen offline in supported browsers.
-- The other four outfits are cached when selected. A first-ever visit still requires internet to download the model; direct source loading remains as a fallback when CORS/cache is unavailable.
-- These supplied CC0 files are static models: they do not support Walk/Run, skeletal clothing try-on, or live garment recolouring. Those features must not be advertised until suitable rigged model and garment assets are added.
+## Guriya Couture House — 3D Fashion Library
+- The Guriya tab is now a searchable, filterable 3D couture catalogue with **12 real CC0 GLB references**: 6 complete dressed characters, 5 garment studies and 1 hijab accessory bust.
+- It includes Pakistani shalwar kameez, teal salwar kameez, red bridal lehenga character, embroidered dress character, black abaya character, woman in hijab, Indian salwar kameez character, red bridal lehenga mannequin, green Anarkali mannequin, mustard cotton kurti mannequin, charcoal abaya garment and teal hijab bust.
+- Catalogue cards use the original Mint GLB rendered preview images. Favourites are saved locally. Search and filters separate full characters, garment-only meshes and accessory studies.
+- The viewer has front / three-quarter / side / back camera presets, optional auto-rotate, retry, model facts, fabric/silhouette notes and per-model source/licence links.
+- A **13-look Pakistani couture design book** adds fabric, cut/silhouette, embroidery placement, dupatta, shalwar/trouser, palette and construction notes for Peshwas, gharara, sharara, Anarkali, lawn day suits, kurtis, abayas and bridal looks. Each design brief can be copied or downloaded as a TXT file.
+- The first Pakistani GLB and model-viewer runtime are warmed early; the first GLB is preloaded with high fetch priority. Other GLBs download only when selected and are stored in Cache Storage after a successful CORS-readable download. Existing v1 cached models are migrated into v2 when opened.
+- **Capability boundary:** all 12 current GLBs are static meshes. Complete-character models are not interchangeable clothing layers; garment studies are on a display form or garment-only, and the hijab is on a bust. No walk/run clips, skeleton, garment skin weights, cloth simulation, automatic fit or live recolouring is claimed.
+- Detailed source register, licence notes, model facts and future rigged try-on workflow: [docs/GURIYA_COUTURE_LIBRARY.md](docs/GURIYA_COUTURE_LIBRARY.md).
+
 
 ## Offline Replies and Arcade Career
 - The offline Reply Vault composes Roman Urdu answers from local phrase banks across general, funny, emotional, study, tech, gaming and Islamic topics. It supports short, detailed and long modes and computes more than 3 million possible combinations; this is prepared text, not a downloadable local AI model or a source of live facts.
