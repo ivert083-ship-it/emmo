@@ -6,7 +6,7 @@ Yeh repo Vercel ke liye root se ready hai. **Purani app ki files dobara kisi nes
 
 - Repository: `ivert083-ship-it/emmo`
 - Production branch: `main`
-- Framework preset: **Other**
+- Framework preset: **Other** (Vercel `vercel.json` uses `framework: null`; Vercel docs define this as Other)
 - Root directory: **./** (repo root)
 - Build command: `npm run vercel-build` (vercel.json se auto-read)
 - Output directory: `public` (vercel.json se auto-read)
