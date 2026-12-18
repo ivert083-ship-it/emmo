@@ -52,3 +52,32 @@ its verified 24-bone hierarchy were not found in tracked assets. The existing
 Quaternius assets have a different 62-bone CharacterArmature. Obtain the
 canonical source and ownership/license confirmation before generating or
 approving fitted wearables.
+
+
+## Explicit project checklist and final target (2026-12-18)
+
+| Work item | Status | Acceptance condition |
+|---|---|---|
+| Original Guriya rig identification | **BLOCKED** | Body-only source, exact joint names/parents, rest pose and rights confirmed |
+| Separate Kameez mesh | Pending | Fitted independent wearable mesh exported |
+| Separate Shalwar mesh | Pending | Fitted independent wearable mesh exported |
+| Separate Gharara mesh | Pending | Fitted independent wearable mesh exported |
+| Separate Sharara mesh | Pending | Fitted independent wearable mesh exported |
+| Weight painting | Pending | Valid normalized weights and natural joint deformation |
+| Animation testing | Pending | Idle, Walk, Run, Dance and Twirl pass on canonical Guriya |
+| Optimized final GLBs | Pending | Four measured, mobile-budget GLBs with lazy loading |
+
+### Final delivery target
+
+- Four individually wearable, independently selectable 3D garments: Kameez, Shalwar, Gharara and Sharara.
+- Exact compatibility with the original Guriya skeleton, not a visually similar substitute.
+- Natural deformation, sensible cloth silhouette and no visible body/clothing clipping.
+- Animation verification for Idle, Walk, Run, Dance and Twirl.
+- Front, back and side inspection.
+- Each garment targets at most 4 MB; record actual bytes, triangles, texture dimensions and load time.
+- Lazy loading: avatar plus only the selected outfit on first load; cache optional assets; never preload the full wardrobe.
+- Manifest statuses advance only when evidence exists. No placeholder mesh, untested export or planned target may be labelled production-ready.
+
+### Current honest progress
+
+The source audit did not find the original body-only Guriya asset. Consequently all four meshes, weight painting, animation QA and final GLB exports remain pending. The procedural garment generator is only a blockout tool and is not a completed garment deliverable. The next dependency is the original Guriya source file and permission to create derivatives.
