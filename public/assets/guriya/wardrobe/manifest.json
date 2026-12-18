@@ -447,7 +447,7 @@
     "projectStatus": {
       "updatedOn": "2026-12-18",
       "overall": "blocked-awaiting-original-guriya-source",
-      "note": "Targets are recorded explicitly. No garment mesh, skinning, animation test, or production-ready claim is implied by this plan.",
+      "note": "External Pakistani outfit sources are catalogued as references only. The canonical Guriya body-only rig is still missing, so final wearable mesh, skinning and animation milestones remain blocked or pending.",
       "milestones": [
         {
           "id": "original-rig-identification",
@@ -494,6 +494,26 @@
           "id": "optimized-glbs",
           "name": "Export, optimize and measure four independent GLBs",
           "status": "pending"
+        },
+        {
+          "id": "lazy-loading-caching",
+          "name": "Implement and verify lazy loading and cache lifecycle",
+          "status": "pending",
+          "requiredInput": [
+            "runtime loader integration",
+            "cache hit/miss test",
+            "mobile memory test"
+          ]
+        },
+        {
+          "id": "final-quality-verification",
+          "name": "Final visual, animation, performance and mobile quality verification",
+          "status": "pending",
+          "requiredInput": [
+            "front/back/left/right review",
+            "Idle/Walk/Run/Dance/Twirl review",
+            "mobile load and memory measurements"
+          ]
         }
       ],
       "finalTarget": {
