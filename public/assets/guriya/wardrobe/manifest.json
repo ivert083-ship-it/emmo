@@ -447,7 +447,7 @@
     "projectStatus": {
       "updatedOn": "2026-12-18",
       "overall": "blocked-awaiting-original-guriya-source",
-      "note": "External Pakistani outfit sources are catalogued as references only. The canonical Guriya body-only rig is still missing, so final wearable mesh, skinning and animation milestones remain blocked or pending.",
+      "note": "Original Guriya body-only source remains missing. The viewer now has a bounded 100 MiB/32-entry persistent cache and releases unused in-memory model URLs; browser runtime and mobile memory verification remain pending. Grab3D rigged female base is catalogued as an alternate-rig evaluation candidate only.",
       "milestones": [
         {
           "id": "original-rig-identification",
@@ -498,12 +498,22 @@
         {
           "id": "lazy-loading-caching",
           "name": "Implement and verify lazy loading and cache lifecycle",
-          "status": "pending",
+          "status": "implementation-added-verification-pending",
           "requiredInput": [
             "runtime loader integration",
             "cache hit/miss test",
             "mobile memory test"
-          ]
+          ],
+          "implementation": {
+            "cacheName": "emmo-guriya-models-v2",
+            "persistentCacheMaxBytes": 104857600,
+            "persistentCacheMaxEntries": 32,
+            "inMemoryObjectUrlPolicy": "retain-current-viewer-model-and-revoke-unused-after-next-load",
+            "sourceFiles": [
+              "public/assets/guriya-studio.js",
+              "tests/guriya-rigged-outfit-workflow.test.mjs"
+            ]
+          }
         },
         {
           "id": "final-quality-verification",
@@ -609,6 +619,23 @@
         "includesCharacter": false,
         "status": "external-license-review-required",
         "allowedUse": "candidate tailoring reference; do not redistribute in repository without checking license and download terms"
+      },
+      {
+        "id": "candidate-grab3d-woman-base-rigged",
+        "name": "Grab3D Woman Base Mesh — rigged variant",
+        "source": "https://grab3d.com/models/characters/woman-base-character/",
+        "downloadUrl": "https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb",
+        "license": "CC0-1.0",
+        "format": "GLB",
+        "publishedRiggedFileSizeBytes": 12000000,
+        "rigged": true,
+        "publishedAnimations": [
+          "Walk",
+          "Run"
+        ],
+        "status": "external-alternate-rig-evaluation-only",
+        "allowedUse": "evaluate as an explicitly separate alternate avatar/rig for prototype clothing and animation tests; do not call it the original Guriya rig",
+        "integration": "not copied into repository; verify downloaded file hierarchy and rest pose before any alternate-rig prototype"
       }
     ],
     "assetResearch": {
