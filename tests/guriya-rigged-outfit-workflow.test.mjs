@@ -103,3 +103,43 @@ test("Guriya 3D viewer and first model are not downloaded during main app boot",
   assert.ok(studio.includes("Other GLBs download only when chosen.") === false);
   assert.ok(boot.includes("model-viewer and the first GLB only after"));
 });
+
+
+test("Uploaded Guriya source files are organized and the 12.66 MB GLB is not mislabelled as rigged", async () => {
+  const root = "../source-assets/guriya/woman-base-character/";
+  const [glb, blend, zip, manifest, inventory] = await Promise.all([
+    readFile(new URL(root + "woman-base-character.glb", import.meta.url)),
+    readFile(new URL(root + "woman-base-character.blend", import.meta.url)),
+    readFile(new URL(root + "woman-base-character-obj.zip", import.meta.url)),
+    read("../public/assets/guriya/wardrobe/manifest.json"),
+    read("../docs/GURIYA_UPLOADED_ASSET_INVENTORY.md")
+  ]);
+  assert.equal(glb.toString("ascii", 0, 4), "glTF");
+  assert.equal(glb.readUInt32LE(4), 2);
+  assert.equal(glb.readUInt32LE(8), glb.length);
+  const jsonLength = glb.readUInt32LE(12);
+  assert.equal(glb.readUInt32LE(16), 0x4e4f534a);
+  const gltf = JSON.parse(glb.toString("utf8", 20, 20 + jsonLength).trim());
+  assert.equal(gltf.nodes.length, 1);
+  assert.equal(gltf.meshes.length, 1);
+  assert.equal((gltf.skins || []).length, 0);
+  assert.equal((gltf.animations || []).length, 0);
+  assert.equal(blend.readUInt32LE(0), 0xfd2fb528, "compressed Blender source signature");
+  assert.equal(zip.toString("ascii", 0, 2), "PK");
+  const data = JSON.parse(manifest);
+  const source = data.wardrobePipeline.sourceAssetInventory.find(x => x.id === "uploaded-woman-base-character-source");
+  assert.ok(source);
+  assert.equal(source.files.find(x => x.format === "GLB").status, "static-mesh-only-not-rigged");
+  assert.ok(inventory.includes("12.66 MB") || inventory.includes("13,261,824 bytes"));
+  assert.ok(inventory.includes("must be reviewed"));
+});
+
+test("Uploaded Ice Skater authoring files are preserved outside the Guriya wardrobe runtime", async () => {
+  const root = "../source-assets/games/ice-skater/";
+  const [blend, zip] = await Promise.all([
+    readFile(new URL(root + "ice-skater.blend", import.meta.url)),
+    readFile(new URL(root + "ice-skater-obj.zip", import.meta.url))
+  ]);
+  assert.equal(blend.readUInt32LE(0), 0xfd2fb528);
+  assert.equal(zip.toString("ascii", 0, 2), "PK");
+});
