@@ -46,7 +46,7 @@ jobs:
           SOURCE='source-assets/guriya/woman-base-character/woman-base-character.blend'
           echo 'Validating and decompressing raw Zstandard Blender source.'
           zstd --test "$SOURCE"
-          zstd --decompress --force "$SOURCE" --output reports/woman-base-character.unpacked.blend
+          zstd --decompress --force "$SOURCE" -o reports/woman-base-character.unpacked.blend
           python3 -c "from pathlib import Path; p=Path('reports/woman-base-character.unpacked.blend'); print('Decoded source bytes:',p.stat().st_size,'header:',p.read_bytes()[:7])"
           blender --background reports/woman-base-character.unpacked.blend --python tools/blender/inspect_guriya_blend_scene.py -- --output reports/guriya-blend-inspection.json
       - name: Acquire publisher CC0 rigged female base candidate for inspection
