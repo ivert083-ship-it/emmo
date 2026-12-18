@@ -634,12 +634,13 @@
   async function trimModelCache(cache, keepRequest) {
     try {
       const keys = await cache.keys();
-      const records = await Promise.all(keys.map(async request => {
+      const records = [];
+      for (const request of keys) {
         const response = await cache.match(request);
         const headerSize = Number(response?.headers?.get("content-length") || 0);
         const bytes = headerSize || (response ? (await response.clone().blob()).size : 0);
-        return { request, bytes };
-      }));
+        records.push({ request, bytes });
+      }
       let totalBytes = records.reduce((sum, item) => sum + item.bytes, 0);
       let remaining = records.length;
       for (const item of records) {
