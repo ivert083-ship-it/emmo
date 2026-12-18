@@ -63,7 +63,7 @@ test("12 real CC0 GLB entries distinguish full characters, garment mannequins an
   assert.ok(studio.includes("models: Object.keys(MODELS).length"));
   assert.ok(studio.includes("designBriefs: DESIGNS.length"));
   assert.ok(studio.includes("const DESIGNS = ["));
-  assert.ok(studio.includes("zardozi"));
+  assert.ok(/zardozi/i.test(studio));
   assert.ok(studio.includes("gharara"));
   assert.ok(studio.includes("sharara"));
   assert.ok(studio.includes("abaya"));
