@@ -47,3 +47,16 @@ The following publisher pages were checked and the models are now represented in
 ### Important technical boundary
 
 The publisher identifies all three GLBs as static single-mesh models. They are complete dressed figures/outfit references, not separate clothing parts, and have no verified Guriya-compatible skin or animation. The Studio gallery loads them on interaction from the publisher CDN and does not preload them during app boot. They must not be inserted into the production wearable slots until separate clothing geometry is extracted, cleaned, fitted and skinned to the canonical Guriya rig.
+
+## Additional CC0 female base candidate — Innerscene
+
+- Source page: https://www.innerscene.com/tools/library/3d-parts/female-base-mesh-3d-person-rigged-a-pose-dba97ed5
+- Publisher describes a neutral female A-pose GLB with a 163-bone skeleton and skin weights, approximately 109k triangles and a 4.3 MB file.
+- License: CC0 1.0, as stated on the source page.
+- Download endpoint: https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download
+- Use: alternate base-body and clothing-pipeline candidate only. It is not the original Guriya body or 24-bone skeleton.
+- The CI workflow attempts to download and inspect the exact GLB, but no downloaded/verified status is claimed until the artifact contains a valid inspection report.
+
+## Newly discovered source packaging detail
+
+The uploaded `woman-base-character.blend` begins with Zstandard magic bytes (`KLUv`) rather than Blender's native file header. The Blender inspection workflow now decompresses a temporary copy and then attempts to open it. The first direct Blender attempt failed because the wrapper was still compressed; that failure did not establish whether the decompressed payload is a valid Blender scene.
