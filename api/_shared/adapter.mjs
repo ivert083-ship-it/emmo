@@ -1,5 +1,17 @@
 import { Buffer } from "node:buffer";
 
+// Keep below Vercel's serverless request-body ceiling. Base64 images should
+// be resized/compressed by the client before they are sent to this endpoint.
+const MAX_REQUEST_BYTES = 4_200_000;
+const TOO_LARGE = "Request is too large for this deployment. Reduce the attached image size and try again.";
+
+function rejectLargeRequest(res) {
+  res.statusCode = 413;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.end(JSON.stringify({ error: true, message: TOO_LARGE }));
+}
+
 export async function runNetlifyHandler(req, res, handler) {
   try {
     const headers = new Headers();
@@ -20,11 +32,8 @@ export async function runNetlifyHandler(req, res, handler) {
         for await (const chunk of req) {
           const part = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
           size += part.length;
-          if (size > 5_900_000) {
-            res.statusCode = 413;
-            res.setHeader("Content-Type", "application/json; charset=utf-8");
-            res.setHeader("Cache-Control", "no-store");
-            res.end(JSON.stringify({ error: true, message: "Request is too large. Reduce the attached image size." }));
+          if (size > MAX_REQUEST_BYTES) {
+            rejectLargeRequest(res);
             return;
           }
           chunks.push(part);
@@ -32,11 +41,8 @@ export async function runNetlifyHandler(req, res, handler) {
         const raw = Buffer.concat(chunks);
         if (raw.length) body = raw;
       }
-      if (body?.length > 5_900_000) {
-        res.statusCode = 413;
-        res.setHeader("Content-Type", "application/json; charset=utf-8");
-        res.setHeader("Cache-Control", "no-store");
-        res.end(JSON.stringify({ error: true, message: "Request is too large. Reduce the attached image size." }));
+      if (body?.length > MAX_REQUEST_BYTES) {
+        rejectLargeRequest(res);
         return;
       }
     }
