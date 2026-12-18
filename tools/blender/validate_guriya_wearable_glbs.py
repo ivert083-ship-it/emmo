@@ -35,7 +35,7 @@ def load_glb(path: Path):
             raise ValueError(f"{path}: truncated GLB chunk")
         if kind == b"JSON":
             doc = json.loads(chunk.decode("utf-8"))
-        elif kind == b"BIN\\x00":
+        elif kind == b"BIN\x00":
             binary = chunk
         offset += length
     if doc is None:
