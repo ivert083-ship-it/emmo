@@ -425,220 +425,66 @@
     </section>
 
     <section id="dollTab" class="tab-panel">
-      <div class="love-hero doll-hero">
-        <span class="pill-tag">EMMO KI FASHION ALMARI 🎀</span>
-        <h2>👗 Guriya ka Fashion Ghar</h2>
-        <p class="section-intro">Adult 18+ fashion character ko rotate aur real clips play karo; full-body fashion avatar par 10,200+ Pakistani-inspired looks, dupatta, shoes aur 96 full-coverage innerwear colourways aur permanent basewear try karo. Har limb ko alag move karo.</p>
-      </div>
+  <div class="love-hero doll-hero">
+    <span class="pill-tag">EMMO KI FASHION ALMARI</span>
+    <h2>Guriya ka 3D Fashion Studio</h2>
+    <p class="section-intro">Apna pasand ka real 3D outfit chuno. Model ko ungli ya mouse se ghumao aur har taraf se dekho.</p>
+  </div>
 
-      <div class="doll-workspace">
-        <div class="doll-model-column">
-<article class="doll-stage-card doll-original-model-card">
-  <div class="doll-model-toolbar"><span class="model-status-pill">🌸 Original Free 3D Models</span><span>Finger se ghumao</span></div>
-  <div class="doll-model-choices">
-    <button class="doll-model-choice active" id="dollModelChoiceGirl" onclick="switchEmmo3DModel('pink-girl')">🎀 Pink-haired Guriya <small>1.6 MB</small></button>
-    <button class="doll-model-choice" id="dollModelChoiceWoman" onclick="switchEmmo3DModel('red-haired')">🌷 Red-haired Model <small>1.4 MB</small></button>
-    <button class="doll-model-choice" id="dollModelChoiceRigged" onclick="switchEmmo3DModel('rigged-woman')">💃 Rigged Fashion Doll <small>12 MB · animated</small></button>
-  </div>
-  <model-viewer id="emmoOriginalGirlModel"
-    alt="Stylized Girl Character — free CC0 3D model from Mint" camera-controls auto-rotate rotation-per-second="12deg"
-    interaction-prompt="auto" loading="eager" reveal="auto" touch-action="pan-y" shadow-intensity="0.65" exposure="1"
-    style="width:100%;height:440px;display:block;background:linear-gradient(145deg,#fff7fb,#ead7ef);border-radius:16px;">
-    <div slot="poster" class="model-viewer-poster">🌸 3D Guriya yahan load hogi. Neeche Load 3D button dabao.</div>
-  </model-viewer>
-  <div class="doll-model-load-actions">
-    <label class="doll-3d-palette-label">3D material tint (when GLB has separate clothing materials)
-      <select id="doll3DPalette" class="styled-select" onchange="applyEmmo3DPalette(this.value)">
-        <option value="#b52e54">Ruby red</option><option value="#176b55">Emerald</option><option value="#244f91">Royal blue</option><option value="#d7a6b8">Rose pink</option><option value="#e8dfd2">Ivory</option><option value="#5b315f">Plum</option><option value="#c38a2b">Mustard gold</option><option value="#187d83">Teal</option>
-      </select>
-    </label>
-    <small id="doll3DPaletteStatus" class="small-muted">3D tint works only where the GLB includes separate named clothing materials.</small>
-  </div>
-  <div class="doll-model-load-actions">
-    <button class="btn-luxury" type="button" onclick="loadEmmo3DModel('rigged-woman')">💃 Load Animated Guriya</button>
-    <button class="btn-glass" type="button" onclick="loadEmmo3DModel('pink-girl')">🎀 Static Pink Preview</button>
-    <button class="btn-glass" type="button" onclick="loadEmmo3DModel('red-haired')">🌷 Load Red-haired Model</button>
-  </div>
-  <div class="doll-model-load-actions" id="doll3DAnimationPanel" hidden>
-    <label class="doll-3d-palette-label">🎬 Real body animation<select id="doll3DAnimationSelect" class="styled-select" onchange="playEmmo3DClip(this.value)"></select></label>
-    <button class="btn-luxury" type="button" id="emmo3DAnimationButton" onclick="toggleEmmo3DAnimation()">Ⅱ Pause Animation</button>
-    <label class="doll-3d-speed">Speed <strong id="doll3DSpeedValue">1.00×</strong><input id="doll3DSpeed" type="range" min="0.25" max="2" step="0.05" value="1" oninput="setEmmo3DPlaybackSpeed(this.value)"></label>
-    <label class="doll-3d-loop"><input id="doll3DLoop" type="checkbox" checked onchange="setEmmo3DLoop()"> Loop animation</label>
-    <label class="doll-3d-timeline">Animation timeline <input id="doll3DTimeline" type="range" min="0" max="1" step="0.01" value="0" oninput="seekEmmo3DAnimation(this.value)"><small id="doll3DTime">0.0s / 0.0s</small></label>
-  </div>
-  <small id="doll3DNoClips" class="small-muted" hidden>Static model: animation clips nahi hain. Rigged Fashion Doll ya animated GLB use karo.</small>
-  <div class="doll-3d-camera-bar" aria-label="3D camera controls">
-    <button type="button" class="btn-glass" onclick="setEmmo3DCamera('front')">Front</button>
-    <button type="button" class="btn-glass" onclick="setEmmo3DCamera('side')">Side</button>
-    <button type="button" class="btn-glass" onclick="setEmmo3DCamera('back')">Back</button>
-    <button type="button" class="btn-glass" onclick="setEmmo3DCamera('full')">Fit</button>
-    <button type="button" class="btn-glass" onclick="zoomEmmo3D(1)">＋</button>
-    <button type="button" class="btn-glass" onclick="zoomEmmo3D(-1)">－</button>
-    <button type="button" class="btn-glass" onclick="toggleEmmo3DFullscreen()">⛶ Fullscreen</button>
-  </div>
-  <div class="doll-panel doll-import-panel">
-    <div class="doll-panel-title"><h3>🧵 Apna Rigged 3D Model</h3><span>Rigged GLB / glTF import</span></div>
-    <p class="small-muted">Character Mixer ya Blender se export ki hui .glb ya .gltf file select karo. Skinned clothing aur skeleton ek hi file mein hon to kapray body ke saath move karenge. File browser mein hi rahegi; rigged animation clips auto-detect honge.</p>
-    <div class="doll-model-load-actions">
-      <label class="btn-luxury doll-file-label">📂 Import 3D Model<input id="emmo3DFileInput" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" onchange="importEmmo3DModel(event)" /></label>
-      <button class="btn-glass" type="button" onclick="resetEmmo3DModel()">↺ Original Model</button>
-      
-    </div>
-    <small id="emmo3DImportStatus" class="small-muted" aria-live="polite">Maximum 30 MB. GLB recommended.</small>
-    <div class="doll-rigged-outfit-guide">
-    <div class="doll-panel-title"><h3>👗 Real 3D Fitted Outfit Builder</h3><span>Skinned GLB workflow</span></div>
-    <p>Agar apna external dressed GLB import karna ho to Grab3D Character Mixer use kar sakte ho. Is ka export apna character aur skeleton laata hai; neeche wala Live 3D Suit Studio current rig par runtime skinned garments banata hai.</p>
-    <ol><li>Character Mixer open karo aur female/cozy style preset choose karo.</li><li>Top, bottom, shoes aur back/accessory slots se outfit select karo; colours customize karo.</li><li>GLB export karo aur neeche Import 3D Model se file load karo.</li></ol>
-    <a class="btn-luxury doll-creator-link" href="https://grab3d.com/tools/character-mixer/" target="_blank" rel="noopener noreferrer">✨ Open CC0 Rigged Character &amp; Clothing Mixer ↗</a>
-    <small>Important: Character Mixer ka export apne skeleton ke saath poora character replace karta hai. Current Live 3D Suit Studio loaded avatar ke detected bones par opaque basewear, suit, sleeves, shalwar, dupatta aur shoes ki weighted meshes generate karta hai. Exact fit source model ke proportions aur bone naming par depend karta hai; hand-authored cloth simulation included nahi.</small>
-  </div>
-  </div>
-  <section class="doll-stage-card guriya-3d-wardrobe-card" aria-labelledby="guriya3DTitle">
-    <div class="doll-model-toolbar"><span class="model-status-pill">🧵 LIVE SKELETAL 3D WARDROBE</span><span>Drag to rotate · pinch or use zoom slider</span></div>
-    <h3 id="guriya3DTitle">Pakistani 3D Suit Studio</h3>
-    <p class="small-muted">Yahan suit, sleeves, shalwar, opaque basewear, dupatta aur shoes runtime par 3D mesh ki surat mein bante hain. Har garment ke vertex weights loaded character ke skeleton se bind hotay hain; available animation clips unhein move karte hain.</p>
-    <div class="guriya-3d-stage" id="guriya3DStage"><canvas id="guriya3DCanvas" aria-label="Interactive 3D Guriya wearing fitted Pakistani outfit"></canvas><span class="guriya-3d-stage-hint">Load 3D Guriya dabao</span></div>
-    <div class="guriya-3d-controls">
-      <label>Suit style<select id="guriya3DStyle" class="styled-select"><option value="shalwar">Pakistani Shalwar Kameez</option><option value="peshwas">Anarkali / Peshwas</option><option value="gharara">Gharara Formal</option><option value="abaya">Full-length Abaya</option><option value="kurti">Long Kurti &amp; Trousers</option><option value="winter">Winter Pheran Set</option></select></label>
-      <label>Fabric colour<select id="guriya3DPalette" class="styled-select"><option value="ruby">Ruby &amp; Gold</option><option value="emerald">Emerald</option><option value="cobalt">Royal Blue</option><option value="blush">Blush Pink</option><option value="aubergine">Aubergine</option><option value="pearl">Pearl Ivory</option><option value="teal">Teal</option><option value="blackgold">Black &amp; Gold</option></select></label>
-      <label class="guriya-3d-check"><input id="guriya3DDupatta" type="checkbox" checked> Dupatta</label>
-      <label class="guriya-3d-check"><input id="guriya3DShoes" type="checkbox" checked> Shoes</label>
-      <label>Animation<select id="guriya3DAnimation" class="styled-select"><option value="0">Auto select</option></select></label>
-      <label>Zoom <input type="range" min="1.8" max="5" step=".1" value="3.2" oninput="setGuriya3DZoom(this.value)"></label>
-    </div>
-    <div class="doll-model-load-actions"><button class="btn-luxury" type="button" onclick="loadGuriya3DWardrobe()">✨ Load 3D Guriya + Build Outfit</button><button class="btn-glass" type="button" onclick="applyGuriya3DOutfit()">↻ Apply Outfit</button><button class="btn-glass" type="button" onclick="playGuriya3DAnimation()">▶ Play Selected Animation</button></div>
-    <small id="guriya3DWardrobeStatus" class="small-muted" role="status" aria-live="polite">Ready: Load button se animated 3D rig aur weighted Pakistani outfit generate hoga. Internet required for first model/module load.</small>
-    <p class="guriya-3d-footnote">Technical note: garments are procedural skinned meshes with automatic bone weighting, not hand-authored cloth simulations. Exact tailoring/collision fit depends on the source model's bone naming and proportions. The studio reports missing limb mappings rather than pretending an incomplete rig is fully fitted.</p>
-  </section>
-  <div class="doll-reference-meta">
-    <div><strong id="doll3DModelName">Stylized Girl Character</strong><small id="doll3DModelFacts">Mint Modeler · 1.6 MB · 19,914 triangles · CC0 1.0 · Static GLB</small></div>
-    <a id="doll3DModelSource" href="https://mint.gg/free-3d-models/stylized-girl-character" target="_blank" rel="noopener noreferrer">Original model &amp; licence ↗</a>
-  </div>
-  <p class="small-muted">Important: Original animated GLB ke embedded clips aur editable SVG wardrobe apni jagah available hain. Live 3D Suit Studio alag Three.js stage mein loaded humanoid skeleton par opaque full-coverage basewear aur Pakistani-inspired procedural garments ke weighted meshes banata hai; Walk/Run ya available clips same skeleton ko animate karte hain. Garments runtime-generated hain, manually sculpted cloth assets ya cloth physics nahi.</p>
-  <div class="doll-rigging-resource"><strong>✨ Aur free character movements</strong><p>Apne kisi humanoid model ko browser mein rig karke 12 animations wala GLB export kar sakte ho. Imported rigged GLB ke clips yahan auto-detect honge.</p><a href="https://evonx.ai/tools/auto-rigger" target="_blank" rel="noopener noreferrer">Open free CC0 Auto-Rigger ↗</a> · <a href="https://quaternius.com/packs/animatedwomen.html" target="_blank" rel="noopener noreferrer">4 CC0 Animated Women ↗</a></div>
-</article>          <div class="doll-stage-card">
-            <div class="doll-model-toolbar"><span class="model-status-pill">✨ Editable Outfit Preview</span><span id="dollViewLabel">Front view</span></div>
-            <div class="doll-stage doll-stage-pro" id="dollStage">
-              <div class="doll-stage-glow"></div>
-              <svg id="fashionDollSvg" class="fashion-doll-svg" viewBox="0 0 360 620" role="img" aria-label="Fully clothed cartoon fashion model wearing Pakistani dress">
-                <defs>
-                  <linearGradient id="skinGradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f5c9a8"/><stop offset="1" stop-color="#d99578"/></linearGradient>
-                  <linearGradient id="hairGradient" x1="0" x2="1"><stop offset="0" stop-color="#34222b"/><stop offset=".5" stop-color="#68404a"/><stop offset="1" stop-color="#271c28"/></linearGradient>
-                  <pattern id="fabricPattern" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 3 L16 10 L23 13 L16 16 L13 23 L10 16 L3 13 L10 10 Z" fill="#fff" opacity=".36"/><circle cx="13" cy="13" r="2.4" fill="#fff" opacity=".48"/></pattern>
-                  <pattern id="smallFloral" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="13" r="3" fill="#fff" opacity=".62"/><path d="M17 5 Q9 13 17 20 Q25 13 17 5 M17 13 L17 28" stroke="#fff" stroke-width="1.2" opacity=".55" fill="none"/></pattern>
-                  <filter id="dollShadow" x="-30%" y="-20%" width="160%" height="160%"><feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#583d60" flood-opacity=".22"/></filter>
-                </defs>
-                <ellipse cx="180" cy="587" rx="90" ry="16" fill="#846e85" opacity=".18"/>
-                <g id="dollHairBack" fill="url(#hairGradient)"><path d="M133 80 Q115 42 154 35 Q192 16 226 49 Q251 81 233 147 L245 224 Q227 250 213 216 L210 128 L145 130 L140 218 Q121 241 110 214 L122 132 Z"/></g>
-                <g id="dollBodyBase" fill="url(#skinGradient)">
-                  <path d="M151 143 Q180 132 209 143 L213 178 Q208 198 180 200 Q152 198 147 178 Z"/>
-                  <path d="M139 159 Q120 164 115 190 L96 270 Q90 294 101 315 Q107 323 115 312 L132 252 Q147 207 157 183 Z"/>
-                  <path d="M221 159 Q240 164 245 190 L264 270 Q270 294 259 315 Q253 323 245 312 L228 252 Q213 207 203 183 Z"/>
-                  <path d="M110 305 Q104 315 111 325 Q119 330 126 317 L133 294 L117 287 Z M250 305 Q256 315 249 325 Q241 330 234 317 L227 294 L243 287 Z"/>
-                  <path d="M137 353 Q158 365 180 362 Q202 365 223 353 L224 458 Q216 488 211 548 L190 552 L180 466 L170 552 L149 548 Q144 488 136 458 Z"/>
-                </g>
-                <g id="dollPantsGroup" fill="#426eaf" stroke="#dce9ff" stroke-width="2">
-                  <path id="dollPants" d="M116 378 Q143 383 178 380 L174 472 Q169 512 161 554 L125 554 Q133 506 125 466 Z M182 380 Q217 383 244 378 L235 466 Q227 506 235 554 L199 554 Q191 512 186 472 Z"/>
-                </g>
-                <g id="dollShoes" fill="#6c4258"><path d="M126 548 Q145 544 164 548 L166 568 Q145 577 119 568 Z M196 548 Q215 544 234 548 L241 568 Q215 577 194 568 Z"/></g>
-                <g id="dollGarment" filter="url(#dollShadow)">
-                  <path id="dollSleeveLeft" d="M140 164 Q122 171 117 198 L101 272 Q99 289 111 293 Q122 294 127 278 L145 212 Z" fill="#426eaf" stroke="#dce9ff" stroke-width="2"/>
-                  <path id="dollSleeveRight" d="M220 164 Q238 171 243 198 L259 272 Q261 289 249 293 Q238 294 233 278 L215 212 Z" fill="#426eaf" stroke="#dce9ff" stroke-width="2"/>
-                  <path id="dollShirt" d="M137 158 Q180 145 223 158 L245 205 Q252 272 258 386 Q180 402 102 386 Q108 272 115 205 Z" fill="#426eaf" stroke="#dce9ff" stroke-width="2"/>
-                  <path id="dollFabricPattern" d="M137 158 Q180 145 223 158 L245 205 Q252 272 258 386 Q180 402 102 386 Q108 272 115 205 Z" fill="url(#fabricPattern)" opacity=".42"/>
-                  <path id="dollDupatta" d="M218 171 Q251 181 264 230 Q291 300 324 410 Q306 430 286 415 Q262 341 228 300 Q216 259 218 171 Z" fill="#dce9ff" opacity=".84" stroke="#426eaf" stroke-width="2"/>
-                  <path id="dollScarfFront" d="M220 180 Q245 223 256 280 L272 365 Q260 377 250 361 L222 282 Z" fill="#dce9ff" opacity=".82"/>
-                  <g id="dollEmbroidery" fill="none" stroke="#dce9ff" stroke-width="3"><path d="M150 164 Q180 192 210 164"/></g>
-                </g>
-                <path id="dollInnerLayer" d="M158 163 Q180 179 202 163 L197 181 Q180 193 163 181 Z" fill="#f0dfd2" opacity=".0"/>
-                <g id="dollFaceGroup">
-                  <ellipse cx="180" cy="91" rx="39" ry="46" fill="url(#skinGradient)"/>
-                  <path d="M143 81 Q146 36 183 36 Q222 37 220 89 Q211 61 198 58 Q174 77 145 73 Z" fill="url(#hairGradient)"/>
-                  <path d="M157 92 Q165 86 172 92 M188 92 Q196 86 203 92" stroke="#51313d" stroke-width="3" stroke-linecap="round" fill="none"/>
-                  <ellipse cx="166" cy="100" rx="3" ry="4" fill="#382632"/><ellipse cx="195" cy="100" rx="3" ry="4" fill="#382632"/>
-                  <path d="M176 108 Q180 112 184 108" stroke="#bd7b70" stroke-width="2" fill="none" stroke-linecap="round"/>
-                  <path d="M168 121 Q180 131 192 121" stroke="#a94d64" stroke-width="3" fill="none" stroke-linecap="round"/>
-                  <path d="M145 85 Q126 117 145 150 Q153 163 159 155 L153 120 Z M215 85 Q234 117 215 150 Q207 163 201 155 L207 120 Z" fill="url(#hairGradient)"/>
-                  <circle cx="140" cy="111" r="5" fill="#e8bd6f"/><circle cx="220" cy="111" r="5" fill="#e8bd6f"/>
-                </g>
-                <g id="dollHeadAccessories"><path d="M156 45 Q180 20 204 45" fill="none" stroke="#e8bd6f" stroke-width="5" stroke-linecap="round"/><path d="M180 22 L186 35 L201 37 L189 46 L192 60 L180 52 L168 60 L171 46 L159 37 L174 35 Z" fill="#f5c451" stroke="#b98542" stroke-width="1.5"/></g>
-              </svg>
-              <span class="doll-stage-label" id="dollOutfitName">Lawn Floral 3-Piece</span>
-            </div>
-            <div class="doll-model-status"><span id="dollPoseLabel">Standing</span><span id="dollSavedCount">0 saved looks</span></div>
-            <div class="doll-stage-actions">
-              <button class="btn-glass" onclick="setDollPose('still')">Stand</button>
-              <button class="btn-glass" onclick="setDollPose('walk')">🚶 Walk</button>
-              <button class="btn-glass" onclick="setDollPose('twirl')">✨ Twirl</button>
-              <button class="btn-glass" onclick="setDollPose('dance')">💃 Dance</button>
-              <button class="btn-glass" onclick="setDollPose('wave')">👋 Wave</button>
-              <button class="btn-glass" onclick="setDollPose('arms-up')">🙌 Arms up</button>
-              <button class="btn-glass" onclick="turnDoll()">↻ Front / Back</button>
-            </div>
-            <div class="doll-limb-studio">
-              <div class="doll-panel-title"><h3>🦾 Motion Studio</h3><span>Independent limb controls</span></div>
-              <div class="doll-limb-controls">
-                <label>Left arm <input type="range" min="-65" max="85" value="0" oninput="setDollLimbAngle('armLeft',this.value)"></label>
-                <label>Right arm <input type="range" min="-65" max="85" value="0" oninput="setDollLimbAngle('armRight',this.value)"></label>
-                <label>Left leg <input type="range" min="-35" max="35" value="0" oninput="setDollLimbAngle('legLeft',this.value)"></label>
-                <label>Right leg <input type="range" min="-35" max="35" value="0" oninput="setDollLimbAngle('legRight',this.value)"></label>
-              </div>
-              <button class="btn-glass" type="button" onclick="resetDollLimbAngles()">↺ Reset limbs</button>
-              <p class="small-muted" id="dollMotionStatus" aria-live="polite">Move each arm and leg independently with the sliders.</p>
-            </div>
-            <div class="doll-main-actions">
-              <button class="btn-luxury" onclick="saveDollLook()">💗 Save Look</button>
-              <button class="btn-glass" onclick="randomDollLook()">🎲 Surprise Suit</button>
-              <button class="btn-glass" onclick="downloadDollLook()">⬇ Download SVG</button>
-              <button class="btn-glass" onclick="downloadDollHD()">🖼️ Export HD PNG</button>
-            </div>
-            <div class="doll-saved-note" id="dollSavedNote">Dress select karo, poora outfit model par apply hoga.</div>
-          </div>
-          <div class="doll-panel doll-colour-panel">
-            <div class="doll-panel-title"><h3>🎨 Rang chuno</h3><span>Suit ka colour badlo</span></div>
-            <div class="doll-colour-swatches">
-              <button style="--swatch:#d96b91" onclick="setDollPalette('Rose')" aria-label="Rose"></button>
-              <button style="--swatch:#426eaf" onclick="setDollPalette('Royal Blue')" aria-label="Royal Blue"></button>
-              <button style="--swatch:#287c65" onclick="setDollPalette('Emerald')" aria-label="Emerald"></button>
-              <button style="--swatch:#987ab9" onclick="setDollPalette('Lavender')" aria-label="Lavender"></button>
-              <button style="--swatch:#c38a2b" onclick="setDollPalette('Mustard')" aria-label="Mustard"></button>
-              <button style="--swatch:#7d2948" onclick="setDollPalette('Maroon')" aria-label="Maroon"></button>
-              <button style="--swatch:#e9dfce" onclick="setDollPalette('Ivory')" aria-label="Ivory"></button>
-              <button style="--swatch:#34313b" onclick="setDollPalette('Black')" aria-label="Black"></button>
-              <button style="--swatch:#9ab8a0" onclick="setDollPalette('Pista')" aria-label="Pista"></button>
-              <button style="--swatch:#287f8b" onclick="setDollPalette('Teal')" aria-label="Teal"></button><span id="dollPaletteExtra" style="display:contents" class="doll-palette-extra" aria-label="More colour choices"></span>
-            </div>
-          </div>
-          <div class="doll-panel"><div class="doll-panel-title"><h3>💗 Saved Looks</h3><span>Apni favourite dresses</span></div><div id="dollSavedLooks" class="doll-saved-looks"></div></div>
-        </div>
-
-        <div class="doll-wardrobe-column">
-          <div class="doll-panel doll-asset-library">
-            <div class="doll-panel-title"><h3>🧵 Free 3D Wardrobe Library</h3><span>CC0 assets</span></div>
-            <p class="small-muted">Free CC0 GLB garments aur wearables. Ye standalone meshes hain; automatic skin-weighted try-on nahi. Neeche 10,200+ editable looks aur full-coverage basewear preview hai.</p>
-            <div class="doll-asset-links"><a href="https://mint.gg/free-3d-models/collection/dresses" target="_blank" rel="noopener noreferrer">👗 22 CC0 dresses &amp; gowns ↗</a><a href="https://mint.gg/free-3d-models/collection/shirts-pants-and-dresses" target="_blank" rel="noopener noreferrer">👚 59 CC0 shirts, pants &amp; dresses ↗</a><a href="https://mint.gg/free-3d-models/collection/clothing-shoes-and-wearables" target="_blank" rel="noopener noreferrer">👠 131 clothes &amp; wearables ↗</a><a href="https://grab3d.com/models/characters/woman-base-character/" target="_blank" rel="noopener noreferrer">💃 Rigged woman base model ↗</a><a href="https://avatars.somanyrooms.com/" target="_blank" rel="noopener noreferrer">🪡 Rigged clothing creator ↗</a></div>
-          </div>
-          <div class="doll-panel">
-            <div class="doll-panel-title"><h3>🌸 Internet se dress ideas</h3><span>Photo kholo, style dekho</span></div>
-            <div id="dollReferenceGrid" class="doll-reference-grid"></div>
-            <p class="small-muted">Reference photos Pexels contributors ki hain. In se inspiration lo; neeche wali original cartoon wardrobe mein suit select karke model ko pehnao.</p>
-          </div>
-          <div class="doll-panel">
-            <div class="doll-panel-title"><h3>👗 Global Pakistani Fashion Wardrobe</h3><span>10,200+ fashion looks · 96 innerwear colourways · adult 18+ avatar</span></div>
-            <div class="doll-wardrobe-filters">
-              <input id="dollSearch" class="styled-input" type="search" placeholder="Suit search karo…" oninput="filterDollWardrobe()" />
-              <select id="dollCategory" class="styled-select" onchange="filterDollWardrobe()"><option value="">All Styles</option></select>
-              <button class="btn-glass" onclick="showDollFavourites()">♥ Favourites</button>
-            </div>
-            <p id="dollOutfitSummary" class="doll-outfit-summary">Dress select karo.</p>
-            <div class="doll-wardrobe-count" id="dollWardrobeCount" aria-live="polite">Wardrobe loading…</div>
-            <div id="dollOutfitGrid" class="doll-outfit-grid"></div>
-            <div id="dollWardrobePagination" class="doll-wardrobe-pagination" aria-label="Wardrobe pages"></div>
-            <p class="small-muted">Har page par 48 looks load hote hain taake mobile smooth rahe. Search aur category filters se apni pasand ka style dhoondo.</p>
-          </div>
-        </div>
+  <div class="guriya-gallery">
+    <div class="guriya-gallery-viewer">
+      <div class="guriya-gallery-viewer-head">
+        <div><span class="model-status-pill">REAL 3D MODEL</span><strong id="guriyaLookTitle">Pakistani Shalwar Kameez</strong></div>
+        <span class="guriya-gallery-hint">Drag to rotate · pinch to zoom</span>
       </div>
-    </section>
+      <model-viewer id="guriyaLookViewer"
+        alt="Pakistani woman wearing a shalwar kameez"
+        camera-controls auto-rotate rotation-per-second="12deg"
+        interaction-prompt="auto" loading="eager" reveal="auto"
+        touch-action="pan-y" shadow-intensity="0.8" exposure="1.05"
+        camera-orbit="0deg 75deg auto"
+        style="width:100%;height:540px;display:block;background:#f4f0ee;border-radius:18px;">
+        <div slot="poster" id="guriyaLookPoster" class="guriya-look-poster">3D outfit tayyar ho raha hai…</div>
+      </model-viewer>
+      <div class="guriya-gallery-viewer-foot">
+        <span id="guriyaLookStatus" role="status" aria-live="polite">Model load ho raha hai…</span>
+        <button class="btn-glass" type="button" id="guriyaLookRetry">↻ Dobara load karo</button>
+      </div>
+    </div>
+
+    <aside class="guriya-gallery-side">
+      <div class="guriya-gallery-side-title">
+        <h3>Outfit chuno</h3>
+        <p>Sirf ek tap se model badlo.</p>
+      </div>
+      <div class="guriya-look-list" role="group" aria-label="3D outfits">
+        <button class="guriya-look-choice active" type="button" data-guriya-look="pakistani">
+          <span class="guriya-look-choice-icon">🌸</span><span><strong>Pakistani Shalwar Kameez</strong><small>Burgundy · Cream dupatta</small></span>
+        </button>
+        <button class="guriya-look-choice" type="button" data-guriya-look="teal">
+          <span class="guriya-look-choice-icon">🩵</span><span><strong>Teal Salwar Kameez</strong><small>Gold neckline · Dupatta</small></span>
+        </button>
+        <button class="guriya-look-choice" type="button" data-guriya-look="bridal">
+          <span class="guriya-look-choice-icon">👑</span><span><strong>Bridal Red Lehenga</strong><small>Red · Gold embroidery</small></span>
+        </button>
+        <button class="guriya-look-choice" type="button" data-guriya-look="embroidered">
+          <span class="guriya-look-choice-icon">🧵</span><span><strong>Embroidered Dress</strong><small>Dark dress · Red detailing</small></span>
+        </button>
+        <button class="guriya-look-choice" type="button" data-guriya-look="abaya">
+          <span class="guriya-look-choice-icon">🖤</span><span><strong>Black Abaya</strong><small>Gold cuffs · Matching hijab</small></span>
+        </button>
+      </div>
+      <div class="guriya-look-info">
+        <strong id="guriyaLookFacts">1.4 MB · 19,636 triangles · CC0 1.0</strong>
+        <p>Real downloaded 3D geometry with textures. Har model ko rotate aur zoom kar sakti ho.</p>
+        <a id="guriyaLookSource" href="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez" target="_blank" rel="noopener noreferrer">Model source &amp; licence ↗</a>
+      </div>
+    </aside>
+  </div>
+  <p class="guriya-gallery-note">Yeh original 3D models hain, cartoon/SVG drawings nahi. Current free models static hain: outfit badalne par doosra 3D model load hota hai; har model par Walk/Run animation ya kapron ki live re-colouring available nahi.</p>
+</section>
+
+
 
     <section id="gamesTab" class="tab-panel">
       <div class="love-hero game-hero">
@@ -966,13 +812,13 @@
   <script src="/assets/fashion-doll.js" defer></script>
   <script src="/assets/guriya-motion.js" defer></script>
   <script type="module" src="/assets/guriya-3d-wardrobe.js"></script>
-  <script src="/assets/islamic-companion.js" defer></script>
+  <script src="/assets/guriya-studio.js" defer></script>\n  <script src="/assets/islamic-companion.js" defer></script>
   <script src="/assets/vendor/paint-engine.js" defer></script>
   <script src="/assets/painting-studio.js" defer></script>
   <script src="/assets/app.js" defer></script>
   <script src="/assets/app-tools.js" defer></script>
   <script src="/assets/mobile-touch.js" defer></script>
-<!-- model-viewer is dynamically imported when the Guriya 3D preview becomes visible. -->
+<!-- Guriya model-viewer is loaded on demand by guriya-studio.js. -->
 
 </body>
 </html>
