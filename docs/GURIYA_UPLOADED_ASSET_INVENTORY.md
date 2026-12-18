@@ -16,7 +16,7 @@ All three files are stored under `source-assets/guriya/woman-base-character/`:
 
 The screenshot calls the model option “Rigged Fashion Doll · 12 MB”, but the actual uploaded `woman-base-character.glb` is 12.66 MB and has **no glTF skin and no animation clips**. It is not the rigged demo. The GLB cannot be used to pass the rig/animation gate.
 
-The accompanying `.blend` file may contain more authoring data than the exported GLB, but it has not yet been opened and inspected with Blender. Do not assume it contains the original Guriya armature until its object list, armature, bone names, hierarchy, rest pose and mesh weights are inspected.
+The accompanying `.blend` file begins with the Zstandard magic bytes (`KLUv`), so it is a Zstandard-compressed payload rather than a directly openable Blender file despite its extension. A first Blender CI attempt correctly rejected the compressed wrapper. The inspection workflow now detects this header, decompresses a temporary copy, and then opens that copy in Blender. The actual scene contents remain unverified until that decompression-and-inspection run completes. Do not assume it contains the original Guriya armature until its object list, armature, bone names, hierarchy, rest pose and mesh weights are inspected.
 
 The ZIP's bundled `LICENSE.txt` must be reviewed before redistributing its contents. The package is retained as a source/reference bundle, not exposed as a runtime wardrobe download.
 
@@ -46,3 +46,8 @@ The scanner reports scene meshes, armatures, joint names/parents, skins and anim
 ## License and redistribution
 
 The binary source files are preserved in the repository's source-only folder. Check the bundled license and original source terms before publishing derivatives or moving source files into `public/`. No license is inferred from the filename or screenshot.
+
+
+## Automated Blender inspection
+
+GitHub Actions workflow `.github/workflows/guriya-blender-inspection.yml` installs Blender and Zstandard, decompresses the source into a temporary report directory (never overwriting the repository source), inspects the Blender scene, attempts to retrieve a publisher-described CC0 163-bone alternate female base candidate, scans the repository GLBs, and uploads JSON evidence as a workflow artifact. The alternate candidate is never promoted to canonical Guriya automatically.
