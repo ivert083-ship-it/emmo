@@ -2443,3 +2443,5 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .guriya-face-tools button{min-height:39px}
 #guriyaLookBuilderStatus{display:block;min-height:38px;margin:11px 0 0;padding:10px;border-radius:10px;background:#fff;color:#715b72;font-size:.73rem;line-height:1.5}
 @media(max-width:760px){.guriya-builder-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.guriya-builder-tools{grid-template-columns:1fr 1fr}.guriya-builder-tools button{width:100%}.guriya-face-tools>*{flex:1 1 42%}}
+
+.guriya-reference-details{margin:14px 0;border:1px solid rgba(148,163,184,.3);border-radius:14px;background:rgba(255,255,255,.7);padding:10px 14px}.guriya-reference-details>summary{cursor:pointer;font-weight:800;color:#526477;padding:7px}.guriya-reference-details[open]>summary{margin-bottom:8px}
