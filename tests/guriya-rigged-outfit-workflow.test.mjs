@@ -200,3 +200,18 @@ test("Pakistani reference previews initialize the 3D viewer only after explicit 
   assert.ok(studio.includes('viewer.setAttribute("reveal", "auto")'));
   assert.ok(studio.includes('button.textContent = "Retry 3D preview"'));
 });
+
+test("Guriya release audit validates GLBs and keeps unverified garments blocked", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const result = spawnSync(process.execPath, ["tools/validate-guriya-release.mjs"], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const report = JSON.parse(result.stdout);
+  assert.ok(["PASS", "PASS_WITH_BLOCKERS"].includes(report.status));
+  assert.equal(report.localRiggedModels.length, 10);
+  assert.equal(report.referenceModels.length, 3);
+  assert.equal(report.canonicalGuriyaRig, "missing-from-repository-inventory");
+  assert.equal(report.visualDeformationQA, "NOT_PERFORMED");
+  assert.ok(report.wearableSlots > 0);
+  assert.equal(report.fittedWearables, 0);
+  assert.ok(report.warnings.some(x => x.includes("Canonical Guriya body/rig is not verified")));
+});
