@@ -711,6 +711,93 @@
         ],
         "role": "preserve for the ice-skating game; excluded from Guriya wardrobe"
       }
-    ]
+    ],
+    "externalResearchCandidates": [
+      {
+        "id": "female-adult-03-mit",
+        "name": "Female Adult 03",
+        "sourceUrl": "https://models.codelove.in/models/female-adult-03/",
+        "format": "GLB",
+        "reportedBytes": 1000000,
+        "license": "MIT",
+        "reportedBones": 80,
+        "reportedAnimations": [
+          "idle",
+          "talk",
+          "wave",
+          "cheer",
+          "dance",
+          "walk",
+          "run"
+        ],
+        "role": "alternate-rig-test-candidate",
+        "status": "not-downloaded-not-verified",
+        "notes": "Full character, not a wearable garment; preserve embedded MIT license if acquired."
+      },
+      {
+        "id": "cc0-suit-female",
+        "name": "Suit Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-suit-female/",
+        "format": "GLB",
+        "reportedBytes": 215000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 6804,
+        "role": "visual-reference-only",
+        "status": "not-downloaded-not-verified",
+        "notes": "Complete low-poly character outfit, not a separate clothing mesh."
+      },
+      {
+        "id": "cc0-kimono-female",
+        "name": "Kimono Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-kimono-female/",
+        "format": "GLB",
+        "reportedBytes": 237000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 9226,
+        "role": "visual-reference-only",
+        "status": "not-downloaded-not-verified",
+        "notes": "Complete low-poly character, not a standalone garment."
+      },
+      {
+        "id": "cc0-casual-female",
+        "name": "Casual Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-casual-female/",
+        "format": "GLB",
+        "reportedBytes": 213000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 6614,
+        "role": "alternate-character-reference",
+        "status": "not-downloaded-not-verified"
+      },
+      {
+        "id": "cc0-casual2-female",
+        "name": "Casual2 Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-casual2-female/",
+        "format": "GLB",
+        "reportedBytes": 213000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 6746,
+        "role": "alternate-character-reference",
+        "status": "not-downloaded-not-verified"
+      },
+      {
+        "id": "cc0-casual3-female",
+        "name": "Casual3 Female",
+        "sourceUrl": "https://models.codelove.in/models/q-animated-characters-casual3-female/",
+        "format": "GLB",
+        "reportedBytes": 231000,
+        "license": "CC0-1.0",
+        "reportedTriangles": 8430,
+        "role": "alternate-character-reference",
+        "status": "not-downloaded-not-verified"
+      }
+    ],
+    "sourcePolicy": {
+      "runtimeOnlyVerifiedAssets": true,
+      "externalResearchIsNotRuntime": true,
+      "licenseFileRequired": true,
+      "canonicalSkeletonMatchRequired": true,
+      "recordDownloadHashAndSourceVersion": true
+    }
   }
-}
+}\n
