@@ -490,6 +490,25 @@
         </div>
         <label class="guriya-spin-toggle"><input id="guriyaAutoRotate" type="checkbox"> Auto rotate</label>
       </div>
+      <section class="guriya-material-lab" aria-label="3D material colour lab">
+        <div class="guriya-material-heading"><div><strong>🎨 Material Colour Lab</strong><small>Selected GLB surface ka live colour preview</small></div><span>LIVE MATERIAL</span></div>
+        <div class="guriya-material-controls">
+          <label>Surface / material<select id="guriyaMaterialSelect" disabled><option>3D model load hone ka intezar…</option></select></label>
+          <label>Custom colour<input id="guriyaMaterialColor" type="color" value="#8b2852" disabled></label>
+          <button class="btn-glass" type="button" id="guriyaMaterialReset">Reset surface</button>
+        </div>
+        <div class="guriya-material-swatches" aria-label="Quick fabric colour choices">
+          <button type="button" data-guriya-material-color="#8b2852" style="--swatch:#8b2852" aria-label="Burgundy"></button>
+          <button type="button" data-guriya-material-color="#0f766e" style="--swatch:#0f766e" aria-label="Teal"></button>
+          <button type="button" data-guriya-material-color="#14532d" style="--swatch:#14532d" aria-label="Emerald"></button>
+          <button type="button" data-guriya-material-color="#d6b56d" style="--swatch:#d6b56d" aria-label="Champagne gold"></button>
+          <button type="button" data-guriya-material-color="#e9d8c5" style="--swatch:#e9d8c5" aria-label="Ivory"></button>
+          <button type="button" data-guriya-material-color="#6d4aa1" style="--swatch:#6d4aa1" aria-label="Royal purple"></button>
+          <button type="button" data-guriya-material-color="#d97791" style="--swatch:#d97791" aria-label="Rose pink"></button>
+          <button type="button" data-guriya-material-color="#172554" style="--swatch:#172554" aria-label="Navy"></button>
+        </div>
+        <p id="guriyaMaterialStatus" role="status" aria-live="polite">3D model load hone par editable material surfaces yahan appear hongi. Yeh colour preview hai, stitched/fitted garment replacement nahi.</p>
+      </section>
       <div class="guriya-gallery-viewer-foot">
         <span id="guriyaLookStatus" role="status" aria-live="polite">First outfit warm-up ho raha hai…</span>
         <div class="guriya-viewer-actions">
