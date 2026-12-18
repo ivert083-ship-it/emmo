@@ -34,7 +34,7 @@ All listed assets are from Mint pages that identify the published GLB as **CC0 1
 
 ## Design book contents
 
-The local design book has 13 editable design briefs covering construction, rather than pretending that clicking a brief re-stitches the GLB:
+The local design book has 25 editable design briefs covering construction, rather than pretending that clicking a brief re-stitches the GLB:
 
 1. Mehndi Emerald Peshwas
 2. Ivory Nikkah Gharara
@@ -48,6 +48,7 @@ The local design book has 13 editable design briefs covering construction, rathe
 10. Peach Chiffon Pishwas
 11. Maroon Bridal Lehenga
 12. Black Abaya with Gold Edge
+13. Indigo Festive Suit
 14. Dusty Rose Gota Angrakha
 15. Sapphire Chikankari Kurta Set
 16. Punjab Phulkari Dupatta Suit
@@ -71,6 +72,8 @@ Design references used while preparing the brief library:
 - [Phulkari of Punjab and zardozi techniques — participant handbook](https://www.sscamh.com/public/backend-assets/js/ckfinder/files/PH_Hand%20Embroidrer-Addawala_ENG_V4-compressed.pdf)
 - [South Punjab textile craft research — gota kinari, salma sitara and hand embroidery](https://fid4sa-repository.ub.uni-heidelberg.de/3438/1/Cultural_Expressions%20South%20Punjab.pdf)
 - [Angrakha, peshwas and gharara bridal silhouette notes](https://www.urdupoint.com/women/en/article/apparel/anghra-kurta-lehenga-choli-aur-pashwas-aroosi-joron-mein-maqbool-1929.html)
+- [Traditional Pakistani dress embroidery: zari, dabka and gota](https://salmaqadir.com/blogs/salmaqadir-diaries/pakistani-dress-embroidery-guide)
+- [Regional embroidery styles: Phulkari, Sindhi mirrorwork, Swati and tilla](https://askanigroup.com/blog/types-of-pakistani-embroidery-a-guide-to-traditional-embroidery-styles)
 
 These pages are visual/craft references, not files copied into this repository. The design briefs are original text written for this app.
 
