@@ -185,3 +185,18 @@ test("Guriya Studio includes three lazy publisher-hosted Pakistani outfit refere
   assert.ok(research.includes("publisher CDN"));
   assert.ok(research.includes("static single-mesh models"));
 });
+
+
+test("Pakistani reference previews initialize the 3D viewer only after explicit selection", async () => {
+  const [htmlText, studio] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/guriya-studio.js")
+  ]);
+  assert.ok(htmlText.includes('data-guriya-ref-load="guriyaRefPakistaniWoman"'));
+  assert.ok(htmlText.includes('data-guriya-ref-load="guriyaRefWomensSalwar"'));
+  assert.ok(htmlText.includes('data-guriya-ref-load="guriyaRefMensShalwar"'));
+  assert.ok(studio.includes('document.querySelectorAll("[data-guriya-ref-load]")'));
+  assert.ok(studio.includes('await ensureViewer()'));
+  assert.ok(studio.includes('viewer.setAttribute("reveal", "auto")'));
+  assert.ok(studio.includes('button.textContent = "Retry 3D preview"'));
+});
