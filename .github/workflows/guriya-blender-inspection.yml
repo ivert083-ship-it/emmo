@@ -6,6 +6,7 @@ on:
       - 'source-assets/guriya/**'
       - 'tools/blender/inspect_guriya_blend_scene.py'
       - 'tools/blender/inspect_guriya_rig_sources.py'
+      - 'tests/guriya-rigged-outfit-workflow.test.mjs'
       - 'public/assets/guriya/wardrobe/manifest.json'
       - 'docs/GURIYA_UPLOADED_ASSET_INVENTORY.md'
       - 'docs/GURIYA_EXTERNAL_ASSET_RESEARCH_2.md'
