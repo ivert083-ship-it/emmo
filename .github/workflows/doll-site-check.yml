@@ -8,6 +8,9 @@ on:
       - "public/assets/app.js"
       - "public/assets/styles.css"
       - "public/assets/guriya-studio.js"
+      - "public/assets/guriya/wardrobe/**"
+      - "tests/guriya-rigged-outfit-workflow.test.mjs"
+      - "docs/GURIYA_COUTURE_LIBRARY.md"
       - "public/assets/mobile-touch.js"
       - "public/sw.js"
       - ".github/workflows/doll-site-check.yml"
@@ -30,3 +33,5 @@ jobs:
         run: node --check public/assets/relax-arcade.js
       - name: Check app shell script
         run: node --check public/assets/app.js
+      - name: Test Guriya rigged assets and animation controls
+        run: node --test tests/guriya-rigged-outfit-workflow.test.mjs

@@ -120,3 +120,17 @@ Additional compatible rig research:
 - Grab3D Woman Base Mesh: CC0 base mesh with rigged walk/run variant and GLB/FBX/BLEND options; 305,702 triangles in high detail, so not a sensible default mobile download. https://grab3d.com/models/characters/woman-base-character/
 
 **Important production boundary:** the animation demo is a separate rig test character. It does not replace the existing Guriya identity, and it does not turn any of the 15 catalogue outfits into interchangeable skin-weighted garments. A real Pakistani wardrobe still needs garment meshes fitted to the chosen base body, a verified common skeleton, transferred/painted weights, collision-safe dupatta and skirt deformation, and Blender export validation. Do not label a reference model as a fitted outfit.
+
+
+## Local rigged character collection — 2.4
+
+The studio now ships ten local GLB character variants from Quaternius' **Ultimate Modular Women Pack**: Adventurer, Casual, Formal, Medieval, Punk, Sci-Fi, Soldier, Suit, Witch and Worker.
+- Official pack: https://quaternius.com/packs/ultimatemodularwomen.html
+- Source mirror used for the downloadable glTF files: https://github.com/agentkaerf/FreeModels/tree/main/Ultimate%20Modular%20Women%20-%20April%202022
+- Licence: CC0 1.0. The source pack's License.txt is preserved alongside the assets.
+- Each converted local GLB has a 62-joint CharacterArmature, 24 embedded animation clips and 4–5 mesh parts.
+- GLB files are approximately 1.54–1.75 MiB each, have no external texture dependencies, and are loaded one at a time through the existing model cache. This keeps the first page load light.
+- Animation clip controls now work on any of these models via the existing model-viewer availableAnimations, play() and pause() APIs.
+- The rigged filter shows only the new animated variants. The Rig & Motion Test loads the local Suit GLB rather than depending on a third-party runtime download.
+
+**Important distinction:** these ten are complete dressed character variants that share one skeleton and animation set. They are not ten separate Pakistani garments, and they do not yet replace the original Guriya avatar with independently fitted kameez, shalwar, gharara, sharara, lehenga, dupatta or shoes. Existing Pakistani garment studies remain reference assets until their meshes are fitted and skin-weighted to the selected base avatar. No cloth physics or garment/body collision system is claimed.

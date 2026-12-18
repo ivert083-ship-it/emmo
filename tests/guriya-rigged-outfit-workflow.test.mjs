@@ -46,10 +46,30 @@ test("Guriya exposes a real CC0 rigged GLB animation test with clip controls", a
   assert.ok(html.includes('id="guriyaAnimationSelect"'));
   assert.ok(html.includes('id="guriyaAnimationPlay"'));
   assert.ok(html.includes('id="guriyaAnimationPause"'));
-  assert.ok(studio.includes("models.codelove.in/library/q-animated-characters/suit-female.glb"));
+  assert.ok(studio.includes("/assets/guriya/wardrobe/suit.glb"));
+  assert.ok(studio.includes("quaternius.com/packs/ultimatemodularwomen.html"));
+  assert.ok(studio.includes("updateAnimationControls(Array.from(viewer.availableAnimations || []))"));
   assert.ok(studio.includes("availableAnimations"));
   assert.ok(studio.includes("viewer.play()"));
   assert.ok(studio.includes("viewer.pause()"));
   assert.ok(docs.includes("CC0 1.0"));
   assert.ok(docs.includes("Poly Molly Market Visitor"));
+});
+
+test("Guriya local wardrobe pack contains ten valid, lightweight animated GLB variants", async () => {
+  const names = ["adventurer","casual","formal","medieval","punk","scifi","soldier","suit","witch","worker"];
+  const studio = await read("../public/assets/guriya-studio.js");
+  const html = await read("../public/index.html");
+  const docs = await read("../docs/GURIYA_COUTURE_LIBRARY.md");
+  for (const name of names) {
+    const asset = await readFile(new URL("../public/assets/guriya/wardrobe/" + name + ".glb", import.meta.url));
+    assert.equal(asset.toString("ascii", 0, 4), "glTF", name + " GLB magic");
+    assert.equal(asset.readUInt32LE(4), 2, name + " glTF version");
+    assert.equal(asset.readUInt32LE(8), asset.length, name + " declared length");
+    assert.ok(asset.length < 2_000_000, name + " should remain mobile-friendly");
+    assert.ok(studio.includes("/assets/guriya/wardrobe/" + name + ".glb"), name + " catalogue path");
+  }
+  assert.ok(html.includes('data-guriya-filter="rigged"'));
+  assert.ok(docs.includes("62-joint"));
+  assert.ok(docs.includes("24 embedded animation clips"));
 });

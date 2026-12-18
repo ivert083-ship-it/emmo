@@ -1,8 +1,7 @@
-/* EMMO Guriya Couture Studio 2.3 — premium camera, lighting and stage controls.
-   Uses independently sourced CC0 GLB files. "Character", "garment mannequin",
-   and "accessory bust" are deliberately distinct asset types. All assets in
-   this catalogue are static meshes: no rig, skin weights, cloth simulation,
-   live re-dye, or dress-up on a shared avatar is implied. */
+/* EMMO Guriya Couture Studio 2.4 — local-first rigged character collection.
+   The Quaternius variants are complete CC0 characters sharing a 62-bone rig
+   and 24 clips. They are not represented as individual fitted Pakistani
+   garments. Existing static garment studies remain clearly labelled. */
 (() => {
   "use strict";
 
@@ -12,6 +11,166 @@
   const HISTORY_KEY = "emmo_guriya_history_v1";
 
   const MODELS = {
+    riggedAdventurer: {
+      title: "Rigged Adventurer Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete adventurer character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Adventurer outfit materials",
+      craft: "4 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.64 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/adventurer.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Adventurer full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedCasual: {
+      title: "Rigged Casual Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete casual character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Casual outfit materials",
+      craft: "4 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.59 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/casual.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Casual full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedFormal: {
+      title: "Rigged Formal Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete formal character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Formal outfit materials",
+      craft: "4 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.56 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/formal.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Formal full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedMedieval: {
+      title: "Rigged Medieval Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete medieval character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Medieval outfit materials",
+      craft: "5 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.64 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/medieval.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Medieval full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedPunk: {
+      title: "Rigged Punk Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete punk character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Punk outfit materials",
+      craft: "4 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.54 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/punk.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Punk full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedScifi: {
+      title: "Rigged Sci-Fi Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete sci-fi character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Sci-Fi outfit materials",
+      craft: "5 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.71 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/scifi.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Sci-Fi full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedSoldier: {
+      title: "Rigged Soldier Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete soldier character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Soldier outfit materials",
+      craft: "4 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.75 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/soldier.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Soldier full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedSuit: {
+      title: "Rigged Suit Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete suit character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Suit outfit materials",
+      craft: "4 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.60 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/suit.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Suit full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedWitch: {
+      title: "Rigged Witch Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete witch character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Witch outfit materials",
+      craft: "4 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.64 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/witch.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Witch full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    riggedWorker: {
+      title: "Rigged Worker Character",
+      short: "62-bone rig · 24 clips · local GLB",
+      description: "Complete worker character variant from Quaternius' CC0 modular women collection. Shares the same 62-bone CharacterArmature and 24 embedded animation clips as the other variants. This is a complete dressed character, not a separate Pakistani garment fitted to the original Guriya body.",
+      type: "character", typeLabel: "Rigged & animated · 62 bones",
+      silhouette: "Full-body modular character variant",
+      fabric: "Worker outfit materials",
+      craft: "4 independently named mesh parts on the shared character rig",
+      occasion: "Rigged character library",
+      facts: "1.56 MB · 62-bone rig · 24 animations · CC0 1.0",
+      source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+      src: "/assets/guriya/wardrobe/worker.glb",
+      preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
+      alt: "Quaternius Worker full-body rigged female 3D character",
+      rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
     pakistani: {
       title: "Burgundy Pakistani Shalwar Kameez",
       short: "Burgundy suit · cream dupatta",
@@ -588,7 +747,7 @@
   function modelMatches(id, model, filter, query) {
     const text = (model.title + " " + model.short + " " + model.description + " " + model.occasion + " " + model.silhouette).toLowerCase();
     const matchesSearch = !query || text.includes(query);
-    const matchesFilter = filter === "all" || (filter === "favorites" ? state.favorites.includes(id) : model.type === filter);
+    const matchesFilter = filter === "all" || (filter === "favorites" ? state.favorites.includes(id) : filter === "rigged" ? model.rigged === true : model.type === filter);
     return matchesSearch && matchesFilter;
   }
   function renderModels() {
@@ -764,6 +923,7 @@
         setStatus("3D ready · " + model.typeLabel + " · CC0 1.0 · drag/pinch to explore.", "success");
         setCamera("threeQuarter");
         refreshMaterialLab();
+        updateAnimationControls(Array.from(viewer.availableAnimations || []));
       };
       const onError = async () => {
         if (generation !== state.generation) return;
@@ -808,9 +968,9 @@
   }
 
   const RIGGED_DEMO = {
-    src: "https://models.codelove.in/library/q-animated-characters/suit-female.glb",
-    source: "https://models.codelove.in/models/q-animated-characters-suit-female/",
-    title: "CC0 Suit Female · Rig Test"
+    src: "/assets/guriya/wardrobe/suit.glb",
+    source: "https://quaternius.com/packs/ultimatemodularwomen.html",
+    title: "Quaternius Suit · 62-bone rig test"
   };
   function updateAnimationControls(clips = []) {
     const select = $("guriyaAnimationSelect");
@@ -1095,7 +1255,7 @@
   window.EMMO_GURIYA_COUTURE = Object.freeze({
     models: Object.keys(MODELS).length,
     designBriefs: DESIGNS.length,
-    version: "2.3.0",
+    version: "2.4.0",
     getModel: id => MODELS[id] ? { ...MODELS[id] } : null,
     getDesignBrief: id => {
       const design = DESIGNS.find(x => x.id === id);

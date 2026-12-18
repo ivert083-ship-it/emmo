@@ -1,0 +1,102 @@
+{
+  "pack": "Quaternius Ultimate Modular Women",
+  "source": "https://quaternius.com/packs/ultimatemodularwomen.html",
+  "sourceMirror": "https://github.com/agentkaerf/FreeModels",
+  "license": "CC0-1.0",
+  "skeleton": "CharacterArmature",
+  "jointCount": 62,
+  "animationCount": 24,
+  "loadStrategy": "lazy one-model-at-a-time",
+  "models": [
+    {
+      "id": "riggedAdventurer",
+      "name": "Adventurer",
+      "file": "/assets/guriya/wardrobe/adventurer.glb",
+      "sizeBytes": 1718128,
+      "meshParts": 4,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedCasual",
+      "name": "Casual",
+      "file": "/assets/guriya/wardrobe/casual.glb",
+      "sizeBytes": 1668252,
+      "meshParts": 4,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedFormal",
+      "name": "Formal",
+      "file": "/assets/guriya/wardrobe/formal.glb",
+      "sizeBytes": 1631212,
+      "meshParts": 4,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedMedieval",
+      "name": "Medieval",
+      "file": "/assets/guriya/wardrobe/medieval.glb",
+      "sizeBytes": 1718712,
+      "meshParts": 5,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedPunk",
+      "name": "Punk",
+      "file": "/assets/guriya/wardrobe/punk.glb",
+      "sizeBytes": 1615296,
+      "meshParts": 4,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedScifi",
+      "name": "Sci-Fi",
+      "file": "/assets/guriya/wardrobe/scifi.glb",
+      "sizeBytes": 1795840,
+      "meshParts": 5,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedSoldier",
+      "name": "Soldier",
+      "file": "/assets/guriya/wardrobe/soldier.glb",
+      "sizeBytes": 1830932,
+      "meshParts": 4,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedSuit",
+      "name": "Suit",
+      "file": "/assets/guriya/wardrobe/suit.glb",
+      "sizeBytes": 1675460,
+      "meshParts": 4,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedWitch",
+      "name": "Witch",
+      "file": "/assets/guriya/wardrobe/witch.glb",
+      "sizeBytes": 1722828,
+      "meshParts": 4,
+      "joints": 62,
+      "animations": 24
+    },
+    {
+      "id": "riggedWorker",
+      "name": "Worker",
+      "file": "/assets/guriya/wardrobe/worker.glb",
+      "sizeBytes": 1638260,
+      "meshParts": 4,
+      "joints": 62,
+      "animations": 24
+    }
+  ]
+}
