@@ -78,7 +78,7 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(studio.includes("emmo-guriya-models-v2"));
   assert.ok(studio.includes("emmo-guriya-models-v1"),"Legacy offline GLB cache is migrated");
   assert.ok(studio.includes("URL.createObjectURL"));
-  assert.ok(studio.includes("warmPrimaryModel()"));
+  assert.ok(studio.includes("load model-viewer and the first GLB only after"));
   assert.ok(studio.includes("data-guriya-camera"));
   assert.ok(studio.includes("toggleFavorite"));
   assert.ok(studio.includes("modelMatches(id, model"));
