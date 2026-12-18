@@ -38,6 +38,8 @@ def build_shell(body, armature, name, profile, output_dir):
     mesh = body.data.copy()
     shell = body.copy()
     shell.data = mesh
+    for collection in body.users_collection:
+        collection.objects.link(shell)
     shell.name = "Guriya_BaseLayer_" + name
     shell.data.name = shell.name + "_Mesh"
 
