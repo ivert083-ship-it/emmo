@@ -164,3 +164,24 @@ test("Guriya external research is clearly separated from verified runtime wardro
   assert.ok(inspector.includes("armatureModifiers"));
   assert.ok(inspector.includes("weightedVertexCount"));
 });
+
+
+test("Guriya Studio includes three lazy publisher-hosted Pakistani outfit reference models", async () => {
+  const [htmlText, manifestText, research] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/guriya/wardrobe/manifest.json"),
+    read("../docs/GURIYA_EXTERNAL_ASSET_RESEARCH_2.md")
+  ]);
+  const manifest = JSON.parse(manifestText);
+  const refs = manifest.wardrobePipeline.referenceAssets;
+  assert.equal(refs.length, 3);
+  assert.ok(refs.every(x => x.license === "CC0-1.0" && x.rigged === false && x.animated === false));
+  assert.ok(refs.every(x => x.runtimeStatus === "external-lazy-preview-only"));
+  assert.ok(htmlText.includes('class="guriya-reference-gallery"'));
+  assert.equal((htmlText.match(/reveal="interaction"/g) || []).length >= 3, true);
+  assert.ok(htmlText.includes("Pakistani Woman — Shalwar Kameez"));
+  assert.ok(htmlText.includes("Women's Salwar Kameez"));
+  assert.ok(htmlText.includes("Men's Shalwar Kameez"));
+  assert.ok(research.includes("publisher CDN"));
+  assert.ok(research.includes("static single-mesh models"));
+});
