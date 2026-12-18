@@ -1,55 +1,249 @@
-/* Real Guriya 3D outfit gallery.
-   These are real CC0 GLB model assets from Mint. Each supplied model is a
-   static, fully clothed figure; this gallery does not fake rigged try-on. */
+/* EMMO Guriya Couture Studio.
+   Uses independently sourced CC0 GLB files. "Character", "garment mannequin",
+   and "accessory bust" are deliberately distinct asset types. All assets in
+   this catalogue are static meshes: no rig, skin weights, cloth simulation,
+   live re-dye, or dress-up on a shared avatar is implied. */
 (() => {
   "use strict";
 
+  const MODEL_CACHE = "emmo-guriya-models-v2";
+  const FAVORITES_KEY = "emmo_guriya_favorites_v2";
+  const HISTORY_KEY = "emmo_guriya_history_v1";
+
   const MODELS = {
     pakistani: {
-      title: "Pakistani Shalwar Kameez",
-      description: "Burgundy kameez, matching trousers aur cream dupatta.",
-      facts: "1.4 MB · 19,636 triangles · CC0 1.0 · Static",
+      title: "Burgundy Pakistani Shalwar Kameez",
+      short: "Burgundy suit · cream dupatta",
+      description: "Long burgundy kameez with matching loose trousers, cream dupatta and traditional flats.",
+      type: "character", typeLabel: "Complete 3D character",
+      silhouette: "Long kameez + loose shalwar",
+      fabric: "Matte woven suit with a soft dupatta",
+      craft: "Clean neckline and coordinated dupatta drape",
+      occasion: "Everyday / cultural look",
+      facts: "1.4 MB · 19,636 triangles · 3 textures · CC0 1.0",
       source: "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
       src: "https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd",
-      alt: "Realistic Pakistani woman wearing burgundy shalwar kameez with cream dupatta"
+      preview: "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez.webp",
+      alt: "3D render of a woman in burgundy Pakistani shalwar kameez with cream dupatta"
     },
     teal: {
-      title: "Teal Salwar Kameez",
-      description: "Teal suit, gold neckline aur pale blue dupatta.",
-      facts: "1.6 MB · 19,320 triangles · CC0 1.0 · Static",
+      title: "Teal Embroidered Salwar Kameez",
+      short: "Teal suit · gold neckline",
+      description: "Teal tunic with matching trousers, gold neckline and hem detail, plus a pale blue dupatta.",
+      type: "garment", typeLabel: "Garment on display form",
+      silhouette: "Straight kameez + loose trousers",
+      fabric: "Soft teal fabric with sheer dupatta",
+      craft: "Gold embroidered neckline and hem trim",
+      occasion: "Festive / semi-formal",
+      facts: "1.6 MB · 19,320 triangles · CC0 1.0",
       source: "https://mint.gg/free-3d-models/womens-salwar-kameez",
       src: "https://cdn.mint.gg/owned-artifacts/9bdaace0375da6cd4414280316fad42e66b739cdda1024ac5d5bbdcbb4651439",
-      alt: "Realistic teal women's salwar kameez with gold embroidery and dupatta"
+      preview: "https://mint.gg/free-3d-models/womens-salwar-kameez.webp",
+      alt: "3D render of teal salwar kameez with gold embroidered neckline and dupatta"
     },
     bridal: {
-      title: "Bridal Red Lehenga",
-      description: "Red lehenga, gold embroidered borders aur bridal dupatta.",
-      facts: "2.5 MB · 19,234 triangles · CC0 1.0 · Static",
+      title: "Red Bridal Lehenga Look",
+      short: "Red bridal · gold details",
+      description: "A complete bridal character in a deep red lehenga look with gold-inspired details and dupatta.",
+      type: "character", typeLabel: "Complete 3D character",
+      silhouette: "Fitted blouse + flared lehenga",
+      fabric: "Bridal silk-style finish",
+      craft: "Gold-style trims and coordinated dupatta",
+      occasion: "Wedding / bridal inspiration",
+      facts: "2.5 MB · 19,234 triangles · CC0 1.0",
       source: "https://mint.gg/free-3d-models/indian-bride-in-red-lehenga",
       src: "https://cdn.mint.gg/owned-artifacts/417a12226aa78dd6e44c240ad89f2a18b129c15eb709b1f5c76ce6a85030e2c3",
-      alt: "Realistic bride in a deep red lehenga with gold embroidery"
+      preview: "https://mint.gg/free-3d-models/indian-bride-in-red-lehenga.webp",
+      alt: "3D character in a deep red bridal lehenga"
     },
     embroidered: {
-      title: "Embroidered Dress",
-      description: "Dark floor-length dress, white scarf aur red embroidery.",
-      facts: "1.3 MB · 19,430 triangles · CC0 1.0 · Static",
+      title: "Embroidered Long Dress",
+      short: "Dark dress · red detailing",
+      description: "A fully dressed figure wearing a dark floor-length embroidered dress and white headscarf.",
+      type: "character", typeLabel: "Complete 3D character",
+      silhouette: "Floor-length straight dress",
+      fabric: "Dark woven look with scarf",
+      craft: "Deep red embroidery across the upper dress",
+      occasion: "Traditional / formal inspiration",
+      facts: "1.3 MB · 19,430 triangles · CC0 1.0",
       source: "https://mint.gg/free-3d-models/palestinian-woman-in-embroidered-dress",
       src: "https://cdn.mint.gg/owned-artifacts/d83a0ca505953378cf51410cfe96836ba89bacfdbf0b28a88a7d33ab1995a216",
-      alt: "Realistic woman wearing a dark embroidered dress and white headscarf"
+      preview: "https://mint.gg/free-3d-models/palestinian-woman-in-embroidered-dress.webp",
+      alt: "3D character in dark embroidered dress with white headscarf"
     },
     abaya: {
-      title: "Black Abaya",
-      description: "Black abaya, gold embroidered cuffs aur matching hijab.",
-      facts: "1.2 MB · 19,650 triangles · CC0 1.0 · Static",
+      title: "Black Abaya Character",
+      short: "Black abaya · modest look",
+      description: "A complete character in a black abaya and matching hijab.",
+      type: "character", typeLabel: "Complete 3D character",
+      silhouette: "Long modest outer layer",
+      fabric: "Matte black abaya finish",
+      craft: "Flowing sleeves and simple clean lines",
+      occasion: "Modest / everyday",
+      facts: "1.2 MB · 19,650 triangles · CC0 1.0",
       source: "https://mint.gg/free-3d-models/arab-woman-in-abaya",
       src: "https://cdn.mint.gg/owned-artifacts/5b55e5e388b7e5b755f656a861e523b893d274d20009e45700fb92cfe007f0d8",
-      alt: "Realistic woman wearing black abaya with gold embroidered cuffs and matching hijab"
+      preview: "https://mint.gg/free-3d-models/arab-woman-in-abaya.webp",
+      alt: "3D character in black abaya and hijab"
+    },
+    hijabWoman: {
+      title: "Navy Tunic & Grey Hijab",
+      short: "Navy tunic · grey hijab",
+      description: "A realistic full-body woman wearing a navy long tunic, loose grey trousers, light grey hijab and flats.",
+      type: "character", typeLabel: "Complete 3D character",
+      silhouette: "Long tunic + loose trousers",
+      fabric: "Matte navy and grey outfit",
+      craft: "Layered hijab and simple crossbody detail",
+      occasion: "Modest / everyday",
+      facts: "1.3 MB · 19,430 triangles · 3 textures · CC0 1.0",
+      source: "https://mint.gg/free-3d-models/woman-in-hijab",
+      src: "https://cdn.mint.gg/owned-artifacts/74e54ff8cd345bdec3aff8b475b9e90a44b396c4095002d4d9619b1c9f2ce82a",
+      preview: "https://mint.gg/free-3d-models/woman-in-hijab.webp",
+      alt: "Realistic full-body 3D woman wearing a grey hijab and navy tunic"
+    },
+    indianSalwar: {
+      title: "Teal Salwar with Mustard Dupatta",
+      short: "Teal salwar · mustard dupatta",
+      description: "A complete figure wearing a teal salwar kameez with matching trousers and bright mustard dupatta.",
+      type: "character", typeLabel: "Complete 3D character",
+      silhouette: "Classic salwar kameez",
+      fabric: "Teal woven suit with contrasting dupatta",
+      craft: "Contrasting dupatta styling",
+      occasion: "Festive / cultural",
+      facts: "1.5 MB · 19,902 triangles · 3 textures · CC0 1.0",
+      source: "https://mint.gg/free-3d-models/indian-woman-in-salwar-kameez",
+      src: "https://cdn.mint.gg/owned-artifacts/5f92455cdd064c7f987a47f94917f7309090839b1d6b63fb33b9d688e9382078",
+      preview: "https://mint.gg/free-3d-models/indian-woman-in-salwar-kameez.webp",
+      alt: "3D woman in teal salwar kameez and mustard dupatta"
+    },
+    lehengaForm: {
+      title: "Red Bridal Lehenga — Garment Study",
+      short: "Red blouse · flared skirt",
+      description: "The garment itself, displayed on a white mannequin torso: fitted blouse, full flared lehenga and draped dupatta.",
+      type: "garment", typeLabel: "Garment on display form",
+      silhouette: "Fitted blouse + full lehenga",
+      fabric: "Red bridal fabric with soft sheen",
+      craft: "Gold-toned borders on hem, sleeves and dupatta",
+      occasion: "Bridal construction reference",
+      facts: "2.3 MB · 19,486 triangles · CC0 1.0",
+      source: "https://mint.gg/free-3d-models/red-bridal-lehenga",
+      src: "https://cdn.mint.gg/owned-artifacts/d3f98ce84f8eb1fbc0864452f105366eb7f0323a294b819ee2800ed5d7b941b6",
+      preview: "https://mint.gg/free-3d-models/red-bridal-lehenga.webp",
+      alt: "Red bridal lehenga garment on a white mannequin torso"
+    },
+    anarkali: {
+      title: "Emerald Anarkali — Garment Study",
+      short: "Emerald flare · gold hem",
+      description: "Long green Anarkali on a white mannequin torso, with fitted embroidered bodice, flared skirt and sheer dupatta.",
+      type: "garment", typeLabel: "Garment on display form",
+      silhouette: "Fitted bodice + circular flared skirt",
+      fabric: "Emerald green soft-finish fabric",
+      craft: "Gold patterned hem and dupatta trim",
+      occasion: "Festive / wedding guest",
+      facts: "2.8 MB · 19,510 triangles · CC0 1.0",
+      source: "https://mint.gg/free-3d-models/indian-anarkali-dress",
+      src: "https://cdn.mint.gg/owned-artifacts/d4fdce6071073dfa385ea961687f951ec8e72d707bdbd168238758af2e2d10f8",
+      preview: "https://mint.gg/free-3d-models/indian-anarkali-dress.webp",
+      alt: "Emerald green Anarkali garment on a white mannequin torso"
+    },
+    cottonKurti: {
+      title: "Mustard Cotton Kurti — Garment Study",
+      short: "Mustard cotton · geometric borders",
+      description: "Long mustard cotton kurti on a mannequin torso with three-quarter sleeves and a side slit.",
+      type: "garment", typeLabel: "Garment on display form",
+      silhouette: "Straight long kurti",
+      fabric: "Cotton / lawn-style daily fabric",
+      craft: "Geometric embroidered neck, cuffs and hem borders",
+      occasion: "Everyday / summer",
+      facts: "2.3 MB · 19,488 triangles · CC0 1.0",
+      source: "https://mint.gg/free-3d-models/womens-cotton-kurti",
+      src: "https://cdn.mint.gg/owned-artifacts/9f21a2ba0cf10ac564bc763e5fd132734a819fa1a8a92c85391d565fb4665988",
+      preview: "https://mint.gg/free-3d-models/womens-cotton-kurti.webp",
+      alt: "Mustard cotton kurti garment displayed on a white mannequin torso"
+    },
+    abayaForm: {
+      title: "Charcoal Batwing Abaya — Garment Study",
+      short: "Charcoal · wide flowing sleeves",
+      description: "An empty garment mesh showing a loose, floor-length batwing abaya with round neckline and soft folds.",
+      type: "garment", typeLabel: "Garment only · no body",
+      silhouette: "Floor-length batwing cut",
+      fabric: "Dark charcoal matte fabric",
+      craft: "Clean neckline and wide sleeves",
+      occasion: "Modest / abaya construction reference",
+      facts: "1.1 MB · 18,856 triangles · CC0 1.0",
+      source: "https://mint.gg/free-3d-models/black-abaya",
+      src: "https://cdn.mint.gg/owned-artifacts/4e606beab9d362d2e168044ae719814c7a24a24eb2efe9a469495f15ca1cadca",
+      preview: "https://mint.gg/free-3d-models/black-abaya.webp",
+      alt: "Empty charcoal batwing abaya garment mesh"
+    },
+    hijabForm: {
+      title: "Teal Hijab — Accessory Study",
+      short: "Teal headscarf · soft folds",
+      description: "A separate hijab accessory displayed on a bust form, for drape and shape reference.",
+      type: "accessory", typeLabel: "Accessory on bust",
+      silhouette: "Headscarf / hijab wrap",
+      fabric: "Teal fabric with soft folded drape",
+      craft: "Face opening and shoulder fall",
+      occasion: "Hijab styling reference",
+      facts: "1.3 MB · 19,452 triangles · 3 textures · CC0 1.0",
+      source: "https://mint.gg/free-3d-models/hijab-headscarf",
+      src: "https://cdn.mint.gg/owned-artifacts/73dd1c4255916bf16d90063248dd644d175dbda7be87f25e4be9f2ba6c2b1136",
+      preview: "https://mint.gg/free-3d-models/hijab-headscarf.webp",
+      alt: "Teal hijab headscarf displayed on a bust form"
     }
   };
 
-  const MODEL_CACHE = "emmo-guriya-models-v1";
-  const state = { viewerPromise: null, currentId: "pakistani", loadedSrc: "", generation: 0, timeout: 0, objectUrls: Object.create(null), prefetch: Object.create(null) };
+  const DESIGNS = [
+    { id:"mehndi-emerald", name:"Mehndi Emerald Peshwas", category:"Festive", palette:["#0e6654","#b48a43","#f1e1b8"], fabric:"Raw silk base with a sheer organza dupatta.", silhouette:"Long flared peshwas with fitted bodice and gathered panels.", embroidery:"Dense dabka and gota-inspired neckline, sleeve edges and broad daman border.", dupatta:"Four-sided organza border with small scattered motifs.", trouser:"Straight raw-silk trouser.", finish:"Antique gold, emerald and warm ivory.", note:"Keep the bodice detail concentrated; let the skirt flare stay readable from a distance." },
+    { id:"ivory-nikah", name:"Ivory Nikkah Gharara", category:"Bridal", palette:["#eee3ca","#c9ad73","#9b8167"], fabric:"Ivory silk with soft net dupatta.", silhouette:"Short fitted kurti with a paneled wide gharara and knee-level flare join.", embroidery:"Zardozi-inspired neck, hem, gharara panels and scalloped border.", dupatta:"Ivory net with pearl edging and small corner motifs.", trouser:"Gharara with visible gathers at the knee seam.", finish:"Ivory, champagne gold and muted rose.", note:"The gharara seam and flare are signature construction features; preserve them in the pattern." },
+    { id:"velvet-burgundy", name:"Burgundy Velvet Formal", category:"Formal", palette:["#581d35","#b58b49","#ead9bd"], fabric:"Deep burgundy velvet shirt with chiffon dupatta.", silhouette:"Long straight shirt with side slits and slim straight trouser.", embroidery:"Antique-gold zari neckline, cuffs and daman; small motifs spaced across the front.", dupatta:"Light chiffon with a narrow border so the velvet remains the focus.", trouser:"Straight trouser in matching matte fabric.", finish:"Burgundy, antique gold and champagne.", note:"Use a restrained motif repeat on the front to avoid visual clutter." },
+    { id:"lilac-peshwas", name:"Pastel Lilac Peshwas", category:"Festive", palette:["#b9a0d6","#eee1ef","#b99a63"], fabric:"Lilac organza overlay over a soft silk lining.", silhouette:"Ankle-length peshwas with a fitted waist and layered flare.", embroidery:"Resham floral vines, pearl clusters and a delicate neckline.", dupatta:"Light lilac organza with floral corner embroidery.", trouser:"Narrow straight trouser in matching silk.", finish:"Lilac, pearl white and pale champagne.", note:"Keep embroidery fine and airy; avoid making the sheer overlay look heavy." },
+    { id:"teal-lawn", name:"Teal Lawn Day Suit", category:"Everyday", palette:["#0f6c68","#e7d6b9","#d6a85c"], fabric:"Breathable cotton lawn with a light chiffon dupatta.", silhouette:"Straight mid-calf kameez with side slits and relaxed shalwar.", embroidery:"Small neckline stitchwork and a printed or embroidered daman strip.", dupatta:"Lightweight two-tone chiffon with narrow edge finishing.", trouser:"Relaxed tapered shalwar.", finish:"Deep teal, sand and muted ochre.", note:"A daily-wear suit should feel light: keep border width and embellishment low." },
+    { id:"rose-sharara", name:"Rose Pink Sharara", category:"Wedding Guest", palette:["#d98da0","#f5d9dd","#ae8b4d"], fabric:"Rose chiffon shirt over silk lining; net dupatta.", silhouette:"Short kameez with a two-tier flared sharara.", embroidery:"Mirror-inspired accents, resham flowers and a scalloped shirt hem.", dupatta:"Soft net with small motifs and a four-side edge.", trouser:"Sharara with two flared panels and a clean join.", finish:"Rose pink, blush and antique gold.", note:"Keep the two sharara flare tiers distinct; do not flatten them into a straight trouser." },
+    { id:"mustard-kurti", name:"Mustard Cotton Kurti", category:"Everyday", palette:["#d2a33d","#a44e35","#f4e3b6"], fabric:"Cotton or lawn with a breathable matte finish.", silhouette:"Straight long kurti with three-quarter sleeves and side slits.", embroidery:"Geometric thread borders at neckline, cuffs and hem.", dupatta:"Optional light cotton voile in cream or rust.", trouser:"Straight cotton trouser or tulip shalwar.", finish:"Mustard, rust and warm cream.", note:"Use the hem border as the main design anchor and keep the body mostly open." },
+    { id:"royal-anarkali", name:"Royal Green Anarkali", category:"Wedding Guest", palette:["#0e6b48","#d9b768","#e8dfc9"], fabric:"Silk-look green fabric with sheer dupatta.", silhouette:"Fitted upper bodice with a full circular Anarkali flare.", embroidery:"Gold patterned hem, cuff detail and narrow bodice motifs.", dupatta:"Pale green sheer dupatta with gold edge.", trouser:"Slim churidar-style trouser.", finish:"Emerald, antique gold and pale sage.", note:"The skirt volume and hem border are the key visual features." },
+    { id:"seafoam-gharara", name:"Seafoam Gharara Set", category:"Formal", palette:["#92bdb1","#f4e9d7","#b18b50"], fabric:"Seafoam organza shirt over raw-silk lining.", silhouette:"Short shirt with a paneled gharara and high flare seam.", embroidery:"Gold addawork-inspired floral panels and daman border.", dupatta:"Sheer organza with scalloped edge.", trouser:"Wide gharara with vertical panel lines.", finish:"Seafoam, ivory and soft gold.", note:"Use vertical embroidery panels to lengthen the gharara without hiding the flare." },
+    { id:"peach-pishwas", name:"Peach Chiffon Pishwas", category:"Festive", palette:["#e5a78f","#f8e2d4","#b9946b"], fabric:"Peach chiffon over a smooth satin lining.", silhouette:"Fitted waist and long gathered pishwas skirt.", embroidery:"Scalloped floral daman, light sleeve motifs and a narrow neck border.", dupatta:"Peach net with corner motifs and a fine edge.", trouser:"Straight matching trouser.", finish:"Peach, warm ivory and brushed champagne.", note:"Keep the chiffon light and transparent over the lining; use low-density motifs." },
+    { id:"maroon-lehenga", name:"Maroon Bridal Lehenga", category:"Bridal", palette:["#651c32","#c49a50","#ead9c3"], fabric:"Raw silk or velvet lehenga with net dupatta.", silhouette:"Fitted choli, full circular lehenga and draped dupatta.", embroidery:"Zari floral jaal on skirt panels, broad hem border and embellished blouse neckline.", dupatta:"Net with heavy two-side border and lighter center.", trouser:"No separate trouser; lehenga skirt is the lower garment.", finish:"Maroon, antique gold and champagne.", note:"Keep the hem embroidery heavier than the upper skirt to create a balanced bridal silhouette." },
+    { id:"black-abaya", name:"Black Abaya with Gold Edge", category:"Modest", palette:["#20252a","#bb9a59","#d9d3c7"], fabric:"Matte nida-style outer fabric with a smooth drape.", silhouette:"Floor-length open abaya with wide sleeves and a modest inner layer.", embroidery:"Tonal front piping with restrained gold cuff and sleeve-edge accents.", dupatta:"Matching black chiffon or modal hijab.", trouser:"Straight modest trouser underneath.", finish:"Charcoal black, antique gold and soft stone.", note:"The abaya should read as an outer layer; keep the sleeve opening and front fall clear." },
+    { id:"indigo-festive", name:"Indigo Festive Suit", category:"Formal", palette:["#233b73","#d6b56a","#f2e9d7"], fabric:"Indigo silk-blend shirt with organza dupatta.", silhouette:"Long straight shirt with side slits and relaxed palazzo trouser.", embroidery:"Gold and ivory resham neckline, sleeve cuffs and a vertical front panel.", dupatta:"Indigo organza with a fine metallic edge.", trouser:"Wide palazzo with a clean hem.", finish:"Indigo, warm ivory and brushed gold.", note:"Use the front vertical panel to create length; let the dupatta remain sheer." }
+  ];
+
+  const state = {
+    viewerPromise: null, currentId: "pakistani", loadedSrc: "", generation: 0, timeout: 0,
+    objectUrls: Object.create(null), prefetch: Object.create(null),
+    favorites: readJSON(FAVORITES_KEY, []), history: readJSON(HISTORY_KEY, []),
+    activeFilter: "all", search: "", activeDesign: DESIGNS[0].id
+  };
+  const $ = id => document.getElementById(id);
   const offlineModelKey = id => new Request(new URL("/offline-models/guriya-" + id + ".glb", location.origin).href);
+
+  function readJSON(key, fallback) {
+    try { const value = JSON.parse(localStorage.getItem(key) || "null"); return value == null ? fallback : value; }
+    catch (_) { return fallback; }
+  }
+  function saveJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (_) { setStatus("Browser storage full hai; favourites/history save nahi ho sakay.", "warning"); return false; }
+  }
+  function setStatus(message, kind = "info") {
+    const node = $("guriyaLookStatus");
+    if (!node) return;
+    node.textContent = message;
+    node.dataset.state = kind;
+  }
+  function setPoster(model, message) {
+    const poster = $("guriyaLookPoster");
+    const image = $("guriyaLookPosterImage");
+    if (image) {
+      image.src = model?.preview || "";
+      image.alt = model?.alt || "3D outfit preview";
+    }
+    const text = $("guriyaLookPosterText");
+    if (text) text.textContent = message;
+    if (poster) poster.style.display = "grid";
+  }
+
   async function fetchModelUrl(id) {
     if (state.objectUrls[id]) return state.objectUrls[id];
     if (state.prefetch[id]) return state.prefetch[id];
@@ -67,81 +261,44 @@
           }
         }
         const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 18000);
+        const timeout = window.setTimeout(() => controller.abort(), 20000);
         let response;
         try {
           response = await fetch(model.src, { mode: "cors", credentials: "omit", cache: "force-cache", signal: controller.signal });
-        } finally {
-          window.clearTimeout(timeout);
-        }
-        if (!response.ok || response.type === "opaque") throw new Error("Model CDN response was not readable.");
+        } finally { window.clearTimeout(timeout); }
+        if (!response.ok || response.type === "opaque") throw new Error("Model CDN response readable nahi tha.");
         if ("caches" in window) {
           try {
             const cache = await caches.open(MODEL_CACHE);
             await cache.put(offlineModelKey(id), response.clone());
           } catch (cacheError) {
-            console.warn("Guriya model could not be stored for offline use:", cacheError);
+            console.warn("Guriya model persistent cache unavailable:", cacheError);
           }
         }
         const url = URL.createObjectURL(await response.blob());
         state.objectUrls[id] = url;
         return url;
       } catch (error) {
-        if (error?.name === "AbortError") throw new Error("Model download timed out. Retry on a faster connection.");
+        if (error?.name === "AbortError") throw new Error("Model download slow ho gaya. Retry ya faster connection use karo.");
         throw error;
-      } finally {
-        delete state.prefetch[id];
-      }
+      } finally { delete state.prefetch[id]; }
     })();
     return state.prefetch[id];
-  }
-  function warmPrimaryModel() {
-    ensureViewer().catch(error => console.warn("3D viewer warm-up will retry when Guriya opens:", error));
-    fetchModelUrl("pakistani").then(() => {
-      const status = $("guriyaLookStatus");
-      if (status && !state.loadedSrc) status.textContent = "First 3D outfit cached on this device — Guriya opens faster next time.";
-    }).catch(error => console.warn("Primary Guriya model warm-up skipped:", error));
-  }
-  const $ = id => document.getElementById(id);
-
-  function setStatus(message, kind = "info") {
-    const node = $("guriyaLookStatus");
-    if (!node) return;
-    node.textContent = message;
-    node.dataset.state = kind;
-  }
-
-  function setPoster(message) {
-    const poster = $("guriyaLookPoster");
-    if (poster) {
-      poster.textContent = message;
-      poster.style.display = "grid";
-    }
   }
 
   function injectViewer(url) {
     return new Promise((resolve, reject) => {
+      if (customElements.get("model-viewer")) { resolve(); return; }
       const script = document.createElement("script");
       script.type = "module";
       script.src = url;
       script.crossOrigin = "anonymous";
-      const timer = window.setTimeout(() => {
-        script.remove();
-        reject(new Error("3D viewer CDN timeout"));
-      }, 15000);
-      script.onload = () => {
-        window.clearTimeout(timer);
-        resolve();
-      };
-      script.onerror = () => {
-        window.clearTimeout(timer);
-        script.remove();
-        reject(new Error("3D viewer CDN could not load"));
-      };
+      const timer = window.setTimeout(() => { script.remove(); reject(new Error("3D viewer CDN timeout")); }, 15000);
+      script.onload = () => { window.clearTimeout(timer); resolve(); };
+      script.onerror = () => { window.clearTimeout(timer); script.remove(); reject(new Error("3D viewer CDN unavailable")); };
       document.head.appendChild(script);
     });
   }
-
   async function ensureViewer() {
     if (customElements.get("model-viewer")) return;
     if (!state.viewerPromise) {
@@ -153,48 +310,114 @@
           await injectViewer("https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js");
         }
         await customElements.whenDefined("model-viewer");
-      })().catch(error => {
-        state.viewerPromise = null;
-        throw error;
-      });
+      })().catch(error => { state.viewerPromise = null; throw error; });
     }
     await state.viewerPromise;
   }
 
-  function selectButton(id) {
-    document.querySelectorAll("[data-guriya-look]").forEach(button => {
-      const active = button.dataset.guriyaLook === id;
+  function warmPrimaryModel() {
+    if (navigator.connection?.saveData) return;
+    ensureViewer().catch(error => console.warn("Viewer warm-up will retry when Guriya opens:", error));
+    fetchModelUrl("pakistani").then(() => {
+      if (!state.loadedSrc) setStatus("Pehla outfit is device par cache ho gaya — next opening faster hogi.", "success");
+    }).catch(error => console.warn("Primary Guriya model warm-up skipped:", error));
+  }
+
+  function typeIcon(type) {
+    return type === "character" ? "👗" : type === "accessory" ? "🧕" : "🪡";
+  }
+  function modelMatches(model, filter, query) {
+    const text = (model.title + " " + model.short + " " + model.description + " " + model.occasion + " " + model.silhouette).toLowerCase();
+    const matchesSearch = !query || text.includes(query);
+    const matchesFilter = filter === "all" || (filter === "favorites" ? state.favorites.includes(model.id) : model.type === filter);
+    return matchesSearch && matchesFilter;
+  }
+  function renderModels() {
+    const grid = $("guriyaModelGrid");
+    if (!grid) return;
+    const rows = Object.entries(MODELS).filter(([,model]) => modelMatches(model, state.activeFilter, state.search));
+    grid.innerHTML = rows.map(([id, model]) => {
+      const favorite = state.favorites.includes(id);
+      const selected = state.currentId === id;
+      return '<article class="guriya-model-tile' + (selected ? ' is-selected' : '') + '">' +
+        '<button class="guriya-model-open" type="button" data-guriya-look="' + id + '" aria-pressed="' + selected + '">' +
+          '<span class="guriya-model-image"><img src="' + model.preview + '" alt="' + model.alt + '" loading="lazy" decoding="async"><span class="guriya-model-kind">' + typeIcon(model.type) + ' ' + model.typeLabel + '</span></span>' +
+          '<span class="guriya-model-copy"><strong>' + model.title + '</strong><small>' + model.short + '</small><em>' + model.facts + '</em></span>' +
+        '</button>' +
+        '<button class="guriya-model-heart' + (favorite ? ' is-favorite' : '') + '" type="button" data-guriya-favorite="' + id + '" aria-label="' + (favorite ? 'Remove favorite' : 'Add favorite') + '" aria-pressed="' + favorite + '">' + (favorite ? '♥' : '♡') + '</button>' +
+      '</article>';
+    }).join("");
+    if (!rows.length) grid.innerHTML = '<div class="guriya-empty-state">Is filter mein koi outfit match nahi hua. Search badal kar dekho.</div>';
+    grid.querySelectorAll("[data-guriya-look]").forEach(button => button.addEventListener("click", () => loadLook(button.dataset.guriyaLook)));
+    grid.querySelectorAll("[data-guriya-favorite]").forEach(button => button.addEventListener("click", () => toggleFavorite(button.dataset.guriyaFavorite)));
+    const count = $("guriyaModelCount");
+    if (count) count.textContent = rows.length + " real 3D assets";
+    document.querySelectorAll("[data-guriya-filter]").forEach(button => {
+      const active = button.dataset.guriyaFilter === state.activeFilter;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
   }
 
-  window.loadGuriyaLook = async function (id = state.currentId, force = false) {
+  function toggleFavorite(id) {
+    if (!MODELS[id]) return;
+    state.favorites = state.favorites.includes(id) ? state.favorites.filter(x => x !== id) : [...state.favorites, id];
+    saveJSON(FAVORITES_KEY, state.favorites);
+    renderModels();
+  }
+
+  function rememberLook(id) {
+    state.history = [id, ...state.history.filter(x => x !== id)].slice(0, 8);
+    saveJSON(HISTORY_KEY, state.history);
+  }
+
+  function updateLookInfo(id) {
+    const model = MODELS[id];
+    if (!model) return;
+    const set = (name, value) => { const el = $(name); if (el) el.textContent = value || "—"; };
+    set("guriyaLookTitle", model.title);
+    set("guriyaLookFacts", model.facts);
+    set("guriyaLookType", model.typeLabel);
+    set("guriyaLookSilhouette", model.silhouette);
+    set("guriyaLookFabric", model.fabric);
+    set("guriyaLookCraft", model.craft);
+    set("guriyaLookOccasion", model.occasion);
+    set("guriyaLookDescription", model.description);
+    const source = $("guriyaLookSource");
+    if (source) { source.href = model.source; source.textContent = "Original model + CC0 licence ↗"; }
+    const favorite = $("guriyaCurrentFavorite");
+    if (favorite) {
+      const isFav = state.favorites.includes(id);
+      favorite.textContent = isFav ? "♥ Saved look" : "♡ Save look";
+      favorite.setAttribute("aria-pressed", String(isFav));
+    }
+  }
+
+  function setCamera(preset) {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer) return;
+    const angles = { front:"0deg 75deg auto", threeQuarter:"35deg 75deg auto", side:"90deg 75deg auto", back:"180deg 75deg auto" };
+    viewer.cameraOrbit = angles[preset] || angles.threeQuarter;
+    viewer.jumpCameraToGoal?.();
+  }
+
+  async function loadLook(id, force = false) {
     const model = MODELS[id];
     const viewer = $("guriyaLookViewer");
     if (!model || !viewer) return;
-
     state.currentId = id;
     const generation = ++state.generation;
-    selectButton(id);
-    const title = $("guriyaLookTitle");
-    const facts = $("guriyaLookFacts");
-    const source = $("guriyaLookSource");
-    if (title) title.textContent = model.title;
-    if (facts) facts.textContent = model.facts;
-    if (source) {
-      source.href = model.source;
-      source.textContent = "Model source & licence ↗";
-    }
+    updateLookInfo(id);
+    renderModels();
+    rememberLook(id);
+    setPoster(model, "3D model load ho raha hai…");
 
-    if (!force && state.loadedSrc === model.src && viewer.model) {
-      setStatus("3D model ready — drag karke rotate karo.", "success");
+    if (!force && state.loadedSrc === model.src && viewer.dataset.loadedLook === id) {
+      setStatus("Ready — drag, rotate aur zoom karo.", "success");
       return;
     }
 
-    setPoster("3D outfit load ho raha hai…");
-    setStatus("3D model load ho raha hai…", "info");
-
+    setStatus("3D model download / cache check ho raha hai…", "info");
     try {
       await ensureViewer();
       if (generation !== state.generation) return;
@@ -202,7 +425,7 @@
       try {
         modelUrl = await fetchModelUrl(id);
       } catch (cacheError) {
-        console.warn("Using direct model URL fallback:", cacheError);
+        console.warn("Using direct model source fallback:", cacheError);
         modelUrl = model.src;
       }
       if (generation !== state.generation) return;
@@ -214,50 +437,164 @@
         state.loadedSrc = model.src;
         const poster = $("guriyaLookPoster");
         if (poster) poster.style.display = "none";
-        setStatus("Ready — model ko drag ya pinch karke dekho.", "success");
+        setStatus("3D ready · " + model.typeLabel + " · CC0 1.0 · drag/pinch to explore.", "success");
+        setCamera("threeQuarter");
       };
-      const onError = () => {
+      const onError = async () => {
         if (generation !== state.generation) return;
         window.clearTimeout(state.timeout);
         state.loadedSrc = "";
-        setPoster("Model network se load nahi hua. Neeche source link se asli model khol sakti ho.");
-        setStatus("3D file load nahi hui. Internet/CDN connection check karo ya Retry dabao.", "error");
+        if (modelUrl !== model.src) {
+          try {
+            viewer.src = model.src;
+            setStatus("Cached file failed; original source se retry kar rahe hain…", "warning");
+            return;
+          } catch (_) {}
+        }
+        setPoster(model, "Model open nahi hua. Connection ya source availability check karo.");
+        setStatus("3D file load nahi hui. Retry dabao ya source link kholo.", "error");
       };
-
-      viewer.addEventListener("load", onLoad, { once: true });
-      viewer.addEventListener("error", onError, { once: true });
+      viewer.addEventListener("load", onLoad, { once:true });
+      viewer.addEventListener("error", onError, { once:true });
       viewer.alt = model.alt;
       viewer.removeAttribute("src");
       viewer.dataset.loadedLook = "";
       viewer.src = modelUrl;
       viewer.dataset.loadedLook = id;
-
       state.timeout = window.setTimeout(() => {
         if (generation !== state.generation || state.loadedSrc === model.src) return;
-        setPoster("Model abhi load nahi hua. Retry karo ya source link kholo.");
-        setStatus("3D model response late hai. Network/CDN check karo.", "warning");
-      }, 35000);
+        setPoster(model, "Model abhi load ho raha hai. Retry ya source link available hai.");
+        setStatus("Model response slow hai. Internet/CORS/CDN check karo.", "warning");
+      }, 30000);
     } catch (error) {
-      console.error("Guriya 3D viewer error:", error);
+      console.error("Guriya 3D load error:", error);
       if (generation !== state.generation) return;
-      setPoster("3D viewer connect nahi hua. Internet connection check karo.");
-      setStatus("3D viewer CDN load nahi hui. Page refresh karke dobara try karo.", "error");
+      setPoster(model, "3D viewer connect nahi hua. Internet connection check karo.");
+      setStatus("3D viewer CDN load nahi hui. Page refresh karke retry karo.", "error");
     }
-  };
+  }
 
+  function renderDesigns() {
+    const grid = $("guriyaDesignGrid");
+    if (!grid) return;
+    grid.innerHTML = DESIGNS.map(design => {
+      const active = state.activeDesign === design.id;
+      return '<button class="guriya-design-card' + (active ? ' is-selected' : '') + '" type="button" data-guriya-design="' + design.id + '">' +
+        '<span class="guriya-design-colors">' + design.palette.map(color => '<i style="--swatch:' + color + '"></i>').join("") + '</span>' +
+        '<span class="guriya-design-card-copy"><strong>' + design.name + '</strong><small>' + design.category + '</small><em>' + design.fabric + '</em></span>' +
+      '</button>';
+    }).join("");
+    grid.querySelectorAll("[data-guriya-design]").forEach(button => button.addEventListener("click", () => selectDesign(button.dataset.guriyaDesign)));
+    selectDesign(state.activeDesign, false);
+  }
+
+  function selectDesign(id, scroll = true) {
+    const design = DESIGNS.find(x => x.id === id);
+    if (!design) return;
+    state.activeDesign = id;
+    const set = (name, value) => { const el = $(name); if (el) el.textContent = value; };
+    set("guriyaDesignTitle", design.name);
+    set("guriyaDesignCategory", design.category + " · design brief");
+    set("guriyaDesignFabric", design.fabric);
+    set("guriyaDesignSilhouette", design.silhouette);
+    set("guriyaDesignEmbroidery", design.embroidery);
+    set("guriyaDesignDupatta", design.dupatta);
+    set("guriyaDesignTrouser", design.trouser);
+    set("guriyaDesignFinish", design.finish);
+    set("guriyaDesignNote", design.note);
+    const palette = $("guriyaDesignPalette");
+    if (palette) palette.innerHTML = design.palette.map(color => '<span style="--swatch:' + color + '" title="' + color + '"></span>').join("");
+    document.querySelectorAll("[data-guriya-design]").forEach(button => button.classList.toggle("is-selected", button.dataset.guriyaDesign === id));
+    if (scroll) $("guriyaDesignDetail")?.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  }
+
+  function buildDesignBrief() {
+    const design = DESIGNS.find(x => x.id === state.activeDesign);
+    if (!design) return "";
+    return [
+      "EMMO GURIYA COUTURE DESIGN BRIEF",
+      design.name,
+      "Category: " + design.category,
+      "Fabric: " + design.fabric,
+      "Silhouette: " + design.silhouette,
+      "Embroidery: " + design.embroidery,
+      "Dupatta: " + design.dupatta,
+      "Lower garment: " + design.trouser,
+      "Palette: " + design.finish,
+      "Construction note: " + design.note,
+      "",
+      "This is a design brief/inspiration, not a fitted or rigged 3D garment asset."
+    ].join("\n");
+  }
+
+  function wireControls() {
+    document.querySelectorAll("[data-guriya-filter]").forEach(button => {
+      button.addEventListener("click", () => {
+        state.activeFilter = button.dataset.guriyaFilter;
+        renderModels();
+      });
+    });
+    $("guriyaModelSearch")?.addEventListener("input", event => {
+      state.search = event.target.value.trim().toLowerCase();
+      renderModels();
+    });
+    $("guriyaCurrentFavorite")?.addEventListener("click", () => toggleFavorite(state.currentId));
+    $("guriyaLookRetry")?.addEventListener("click", () => loadLook(state.currentId, true));
+    document.querySelectorAll("[data-guriya-camera]").forEach(button => {
+      button.addEventListener("click", () => setCamera(button.dataset.guriyaCamera));
+    });
+    const spin = $("guriyaAutoRotate");
+    spin?.addEventListener("change", () => {
+      const viewer = $("guriyaLookViewer");
+      if (viewer) {
+        if (spin.checked) viewer.setAttribute("auto-rotate", "");
+        else viewer.removeAttribute("auto-rotate");
+      }
+    });
+    $("guriyaCopyDesign")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildDesignBrief());
+        setStatus("Design brief clipboard mein copy ho gaya.", "success");
+      } catch (_) { setStatus("Clipboard unavailable. Design brief ko manually select karo.", "warning"); }
+    });
+    $("guriyaDownloadDesign")?.addEventListener("click", () => {
+      const blob = new Blob([buildDesignBrief()], { type:"text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "emmo-" + state.activeDesign + "-design-brief.txt";
+      document.body.appendChild(link); link.click(); link.remove();
+      URL.revokeObjectURL(url);
+    });
+    document.querySelectorAll(".guriya-model-grid img").forEach(image => {
+      image.addEventListener("error", () => { image.closest(".guriya-model-image")?.classList.add("image-unavailable"); }, { once:true });
+    });
+  }
+
+  window.loadGuriyaLook = loadLook;
   window.loadGuriyaLookGallery = function () {
     const viewer = $("guriyaLookViewer");
     if (!viewer) return;
-    if (!viewer.dataset.loadedLook || !viewer.model) {
-      window.loadGuriyaLook(state.currentId || "pakistani");
-    }
+    if (!viewer.dataset.loadedLook || !viewer.model) loadLook(state.currentId || "pakistani");
   };
+  window.EMMO_GURIYA_COUTURE = Object.freeze({
+    models: Object.keys(MODELS).length,
+    designBriefs: DESIGNS.length,
+    version: "2.0.0",
+    getModel: id => MODELS[id] ? { ...MODELS[id] } : null,
+    getDesignBrief: id => {
+      const design = DESIGNS.find(x => x.id === id);
+      return design ? { ...design, palette: [...design.palette] } : null;
+    }
+  });
 
   document.addEventListener("DOMContentLoaded", () => {
-    warmPrimaryModel();
-    document.querySelectorAll("[data-guriya-look]").forEach(button => {
-      button.addEventListener("click", () => window.loadGuriyaLook(button.dataset.guriyaLook));
-    });
-    $("guriyaLookRetry")?.addEventListener("click", () => window.loadGuriyaLook(state.currentId, true));
+    renderModels();
+    renderDesigns();
+    wireControls();
+    if (!navigator.connection?.saveData) {
+      // Warm one lightweight hero look. Other GLBs download only when chosen.
+      warmPrimaryModel();
+    }
   });
 })();
