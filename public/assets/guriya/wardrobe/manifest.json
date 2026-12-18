@@ -568,74 +568,58 @@
     },
     "referenceAssets": [
       {
-        "id": "reference-pakistani-woman-shalwar-kameez",
+        "id": "ref-pakistani-woman-shalwar-kameez",
         "name": "Pakistani Woman in Shalwar Kameez",
-        "source": "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
-        "downloadUrl": "https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd",
+        "sourceUrl": "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
+        "previewGlbUrl": "https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd",
         "license": "CC0-1.0",
         "format": "GLB",
-        "fileSizeBytes": 1398016,
+        "bytes": 1398016,
         "triangles": 19636,
         "meshes": 1,
         "materials": 1,
         "textures": 3,
         "rigged": false,
-        "animations": 0,
-        "status": "external-static-reference-only",
-        "allowedUse": "visual reference and silhouette study; not a wearable asset and not a canonical Guriya rig",
-        "integration": "do-not-load-as-avatar-or-wearable"
+        "animated": false,
+        "role": "pakistani-style-reference",
+        "runtimeStatus": "external-lazy-preview-only",
+        "notes": "Burgundy kameez, matching trousers, cream dupatta and embroidered flats; complete static model, not separate garments."
       },
       {
-        "id": "reference-pakistani-man-shalwar-kameez",
-        "name": "Pakistani Man in Shalwar Kameez",
-        "source": "https://mint.gg/free-3d-models/pakistani-man-in-shalwar-kameez",
+        "id": "ref-womens-salwar-kameez",
+        "name": "Women's Salwar Kameez",
+        "sourceUrl": "https://mint.gg/free-3d-models/womens-salwar-kameez",
+        "previewGlbUrl": "https://cdn.mint.gg/owned-artifacts/9bdaace0375da6cd4414280316fad42e66b739cdda1024ac5d5bbdcbb4651439",
         "license": "CC0-1.0",
         "format": "GLB",
-        "fileSizeBytes": 1851248,
-        "triangles": 19292,
+        "bytes": 1649228,
+        "triangles": 19320,
         "meshes": 1,
         "materials": 1,
         "textures": 3,
         "rigged": false,
-        "animations": 0,
-        "status": "external-static-reference-only",
-        "allowedUse": "visual reference only; male full-character reference, not a Guriya garment",
-        "integration": "do-not-load-as-avatar-or-wearable"
+        "animated": false,
+        "role": "pakistani-style-reference",
+        "runtimeStatus": "external-lazy-preview-only",
+        "notes": "Teal tunic, loose trousers, gold embroidered trim and dupatta; static one-mesh dressed model."
       },
       {
-        "id": "reference-turbosquid-kurta-shalwar-base",
-        "name": "Kurta Shalwar Base Mesh",
-        "source": "https://www.turbosquid.com/3d-models/3d-kurta-shalwar-1454560",
-        "license": "TurboSquid Standard License (review terms before redistribution)",
-        "formats": [
-          "FBX",
-          "OBJ",
-          "3ds Max",
-          "Marvelous Designer"
-        ],
-        "polygons": 172592,
-        "vertices": 179277,
-        "rigged": false,
-        "includesCharacter": false,
-        "status": "external-license-review-required",
-        "allowedUse": "candidate tailoring reference; do not redistribute in repository without checking license and download terms"
-      },
-      {
-        "id": "candidate-grab3d-woman-base-rigged",
-        "name": "Grab3D Woman Base Mesh — rigged variant",
-        "source": "https://grab3d.com/models/characters/woman-base-character/",
-        "downloadUrl": "https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb",
+        "id": "ref-mens-shalwar-kameez",
+        "name": "Men's Shalwar Kameez",
+        "sourceUrl": "https://mint.gg/free-3d-models/mens-shalwar-kameez",
+        "previewGlbUrl": "https://cdn.mint.gg/owned-artifacts/6d3bcf0030aa9750aa69aa43702ebab44f71fbbd802b8de8804cf97baf3109de",
         "license": "CC0-1.0",
         "format": "GLB",
-        "publishedRiggedFileSizeBytes": 12000000,
-        "rigged": true,
-        "publishedAnimations": [
-          "Walk",
-          "Run"
-        ],
-        "status": "external-alternate-rig-evaluation-only",
-        "allowedUse": "evaluate as an explicitly separate alternate avatar/rig for prototype clothing and animation tests; do not call it the original Guriya rig",
-        "integration": "not copied into repository; verify downloaded file hierarchy and rest pose before any alternate-rig prototype"
+        "bytes": 1019296,
+        "triangles": 18944,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "rigged": false,
+        "animated": false,
+        "role": "cultural-style-reference",
+        "runtimeStatus": "external-lazy-preview-only",
+        "notes": "Navy kurta and loose trousers on a faceless form; static full outfit, not a separate garment."
       }
     ],
     "assetResearch": {
@@ -798,6 +782,17 @@
       "licenseFileRequired": true,
       "canonicalSkeletonMatchRequired": true,
       "recordDownloadHashAndSourceVersion": true
+    },
+    "referenceGallery": {
+      "enabled": true,
+      "loadStrategy": "lazy-on-interaction",
+      "sourceHosting": "publisher-cdn",
+      "preloadOnAppBoot": false,
+      "items": [
+        "ref-pakistani-woman-shalwar-kameez",
+        "ref-womens-salwar-kameez",
+        "ref-mens-shalwar-kameez"
+      ]
     }
   }
 }
