@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#03045e"/><defs>
+            <pattern id="denim345" width="20" height="20" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="20" y2="20" stroke="#48cae4" stroke-width="3" opacity="0.7"/>
+                <line x1="20" y1="0" x2="0" y2="20" stroke="#0077b6" stroke-width="2" opacity="0.5"/>
+            </pattern>
+        </defs><rect width="1024" height="1024" fill="url(#denim345)"/><rect x="204.8" y="0" width="60" height="1024" fill="#03045e" opacity="0.8"/><rect x="716.8" y="0" width="40" height="1024" fill="#48cae4" opacity="0.5"/></svg>
