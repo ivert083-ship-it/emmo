@@ -12,7 +12,7 @@
   ];
   const PAIRS=["🌙","🌸","🦋","🍓","🧁","🐣","🌈","💎"], COLORS=["#fb7185","#38bdf8","#a78bfa","#34d399"];
   const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(_){return{};}};
-  let save=Object.assign({wins:0,stars:0,plays:0,best:{},unlocked:[],recent:[]},read()),active=null,timer=null,frame=0;
+  let save=Object.assign({wins:0,stars:0,plays:0,best:{},unlocked:[],recent:[]},read()),active=null,lastGameId=null,timer=null,frame=0;
   const $=id=>document.getElementById(id);
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(_){}}
   function unlocked(g){return save.wins>=g.unlock;}
@@ -35,7 +35,7 @@
     modal.innerHTML='<div class="secret-arcade-shell"><header class="secret-arcade-bar"><strong id="secretGameTitle">Secret Game</strong><button type="button" id="secretGameClose" aria-label="Close game">✕ Close</button></header><div class="secret-arcade-meta"><span id="secretGameObjective">Ready?</span><strong id="secretGameScore">Score 0</strong></div><div class="secret-game-stage" id="secretGameStage"></div><div class="secret-arcade-foot"><span>Progress saves on this device · Sound optional</span><button type="button" id="secretGameAgain">↻ Play again</button></div></div>';
     document.body.append(modal);
     $("secretGameGrid").addEventListener("click",e=>{const b=e.target.closest("[data-secret-game]");if(b)launch(b.dataset.secretGame);});
-    $("secretGameClose").addEventListener("click",close);$("secretGameAgain").addEventListener("click",()=>active&&launch(active.id));
+    $("secretGameClose").addEventListener("click",close);$("secretGameAgain").addEventListener("click",()=>lastGameId&&launch(lastGameId));
     modal.addEventListener("click",e=>{if(e.target===modal)close();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close();});
     document.addEventListener("visibilitychange",()=>{if(document.hidden&&active)close();});
@@ -49,7 +49,7 @@
   }
   function launch(id){
     const game=GAMES.find(g=>g.id===id);if(!game||save.wins<game.unlock)return;
-    stop();active={id:id,score:0};save.plays++;persist();
+    stop();lastGameId=id;active={id:id,score:0};save.plays++;persist();
     $("secretGameTitle").textContent=game.icon+" "+game.name;$("secretGameScore").textContent="Score 0";$("secretGameObjective").textContent=game.desc;$("secretArcadeModal").classList.add("open");document.body.style.overflow="hidden";
     const stage=$("secretGameStage");stage.replaceChildren();
     const say=m=>$("secretGameObjective").textContent=m,score=n=>{active.score=n;$("secretGameScore").textContent="Score "+n;};
