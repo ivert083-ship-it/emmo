@@ -105,7 +105,9 @@
       "id": "guriya-base-v1",
       "path": null,
       "skeletonId": "unverified-canonical-guriya-rig",
-      "status": "missing-from-repository-inventory"
+      "status": "blocked-uploaded-source-has-no-armature",
+      "inspectionEvidence": "reports/guriya-blend-inspection.json",
+      "note": "The uploaded woman-base-character Blender scene was inspected with Blender 5.3.0: one static mesh, 166130 vertices, 305702 polygons, zero armatures, zero vertex groups, zero armature modifiers, zero actions. It is not a rigged canonical Guriya avatar."
     },
     "deliveryPolicy": {
       "cacheName": "emmo-guriya-wearables-v1",
@@ -653,8 +655,8 @@
             "path": "source-assets/guriya/woman-base-character/woman-base-character.blend",
             "format": "Blender",
             "sizeBytes": 15728937,
-            "inspection": "binary source retained; Blender scene objects/armature not yet inspected",
-            "status": "source-file-awaiting-blender-inspection"
+            "inspection": "Blender 5.3.0 scene inspection: one static mesh, 166130 vertices, 305702 polygons, zero armatures, zero vertex groups, zero armature modifiers, zero actions",
+            "status": "inspected-static-mesh-no-rig"
           },
           {
             "path": "source-assets/guriya/woman-base-character/woman-base-character-obj.zip",
@@ -672,8 +674,8 @@
             "status": "static-geometry-and-texture-source"
           }
         ],
-        "role": "alternate visual/modeling reference only; not canonical Guriya rig",
-        "note": "The uploaded GLB named as a rigged fashion doll is structurally a static mesh with no glTF skin or embedded animations. Do not mark it rigged or use it for the Guriya animation test."
+        "role": "static visual/modeling reference only; not canonical Guriya rig",
+        "note": "Blender inspection completed; source contains no armature or skin weights. Do not use as canonical animated avatar."
       },
       {
         "id": "uploaded-ice-skater-source-package",
