@@ -112,7 +112,7 @@ function renderOutfit(root, suit) {
   /* ---- bottoms ---- */
   const bc = suit.bottomColour;
   if (suit.bottom === "shalwar") {
-    garment(gB, "M134 470 C110 502 108 532 124 554 C142 568 176 566 186 552 C194 538 192 500 186 470 Q160 480 134 470 Z", bc, suit.fabric, "plain", acc);
+    garment(gB, "M134 470 C110 502 108 532 124 554 C142 568 176 566 186 552 C194 538 192 500 186 470 Q160 480 134 470 Z", bc, suit.fabric, emb === "printed" ? "plain" : "plain", acc);
     garment(gB, "M286 470 C310 502 312 532 296 554 C278 568 244 566 234 552 C226 538 228 500 234 470 Q260 480 286 470 Z", bc, suit.fabric, "plain", acc);
   } else if (suit.bottom === "pants" || suit.bottom === "churidar") {
     garment(gB, "M136 468 C128 520 126 580 129 642 C141 648 159 648 167 642 C171 580 173 520 177 470 Q156 476 136 468 Z", bc, suit.fabric, "plain", acc);
@@ -231,41 +231,44 @@ function renderJewellery(root, state) {
   const neck = state.necklace;
   const hijabOn = state.hijab !== "none";
   if (neck && neck !== "none") {
+    const neckG = add(g, el("g", { "data-m": "necklace" }));
     if (neck.id === "rani-haar") {
-      path(g, "M188 186 Q210 200 232 186", { fill: "none", stroke: neck.metal, "stroke-width": 3, opacity: 0.9 });
-      path(g, "M192 190 C198 250 206 280 210 300 C214 280 222 250 228 190", { fill: "none", stroke: neck.metal, "stroke-width": 2.4, opacity: 0.9 });
-      ellipse(g, 210, 306, 7, 9, { fill: neck.gem });
-      ellipse(g, 210, 296, 4, 5, { fill: neck.metal });
+      path(neckG, "M188 186 Q210 200 232 186", { fill: "none", stroke: neck.metal, "stroke-width": 3, opacity: 0.9 });
+      path(neckG, "M192 190 C198 250 206 280 210 300 C214 280 222 250 228 190", { fill: "none", stroke: neck.metal, "stroke-width": 2.4, opacity: 0.9 });
+      ellipse(neckG, 210, 306, 7, 9, { fill: neck.gem });
+      ellipse(neckG, 210, 296, 4, 5, { fill: neck.metal });
     } else {
-      path(g, "M186 184 Q210 200 234 184 Q232 194 210 200 Q188 194 186 184 Z", { fill: neck.metal });
-      ellipse(g, 210, 199, 6, 5.4, { fill: neck.gem });
-      ellipse(g, 197, 196, 3, 2.8, { fill: neck.gem, opacity: 0.85 });
-      ellipse(g, 223, 196, 3, 2.8, { fill: neck.gem, opacity: 0.85 });
+      path(neckG, "M186 184 Q210 200 234 184 Q232 194 210 200 Q188 194 186 184 Z", { fill: neck.metal });
+      ellipse(neckG, 210, 199, 6, 5.4, { fill: neck.gem });
+      ellipse(neckG, 197, 196, 3, 2.8, { fill: neck.gem, opacity: 0.85 });
+      ellipse(neckG, 223, 196, 3, 2.8, { fill: neck.gem, opacity: 0.85 });
       for (let i = -2; i <= 2; i += 1) {
-        ellipse(g, 196 + i * 7, 190 + Math.abs(i) * 1.6, 2.4, 2.4, { fill: lighten(neck.metal, 0.4) });
+        ellipse(neckG, 196 + i * 7, 190 + Math.abs(i) * 1.6, 2.4, 2.4, { fill: lighten(neck.metal, 0.4) });
       }
     }
   }
   const tikka = state.tikka;
   if (tikka && tikka !== "none" && !hijabOn) {
-    path(g, "M210 50 L210 74", { stroke: tikka.metal, "stroke-width": 2, opacity: 0.9, fill: "none" });
-    ellipse(g, 210, 50, 2.6, 2.6, { fill: tikka.metal });
-    ellipse(g, 210, 82, tikka.size, tikka.size, { fill: tikka.gem });
-    ellipse(g, 210, 82, tikka.size * 0.55, tikka.size * 0.55, { fill: lighten(tikka.gem, 0.25) });
+    const tikkaG = add(g, el("g", { "data-m": "tikka" }));
+    path(tikkaG, "M210 50 L210 74", { stroke: tikka.metal, "stroke-width": 2, opacity: 0.9, fill: "none" });
+    ellipse(tikkaG, 210, 50, 2.6, 2.6, { fill: tikka.metal });
+    ellipse(tikkaG, 210, 82, tikka.size, tikka.size, { fill: tikka.gem });
+    ellipse(tikkaG, 210, 82, tikka.size * 0.55, tikka.size * 0.55, { fill: lighten(tikka.gem, 0.25) });
     for (let i = 0; i < 6; i += 1) {
       const a = (Math.PI / 3) * i;
-      ellipse(g, 210 + Math.cos(a) * (tikka.size + 3.4), 82 + Math.sin(a) * (tikka.size + 3.4), 2, 2, { fill: tikka.metal });
+      ellipse(tikkaG, 210 + Math.cos(a) * (tikka.size + 3.4), 82 + Math.sin(a) * (tikka.size + 3.4), 2, 2, { fill: tikka.metal });
     }
   }
   const jhumka = state.jhumka;
   if (jhumka && jhumka !== "none" && !hijabOn) {
     for (const side of [-1, 1]) {
       const ex = 210 + side * 53, ey = 128;
-      ellipse(g, ex, ey, 3.2, 3.2, { fill: jhumka.metal });
-      path(g, "M" + (ex - 8) + " " + (ey + 4) + " A8 8 0 0 0 " + (ex + 8) + " " + (ey + 4) + " L" + ex + " " + (ey + 12) + " Z", { fill: jhumka.metal });
-      ellipse(g, ex, ey + 10, 7, 6, { fill: jhumka.metal });
+      const jG = add(g, el("g", { "data-m": "jhumka", "data-ox": String(ex), "data-oy": String(ey - 2) }));
+      ellipse(jG, ex, ey, 3.2, 3.2, { fill: jhumka.metal });
+      path(jG, "M" + (ex - 8) + " " + (ey + 4) + " A8 8 0 0 0 " + (ex + 8) + " " + (ey + 4) + " L" + ex + " " + (ey + 12) + " Z", { fill: jhumka.metal });
+      ellipse(jG, ex, ey + 10, 7, 6, { fill: jhumka.metal });
       for (let i = -1; i <= 1; i += 1) {
-        ellipse(g, ex + i * 5, ey + 17, 2.6, 3.4, { fill: jhumka.bead });
+        ellipse(jG, ex + i * 5, ey + 17, 2.6, 3.4, { fill: jhumka.bead });
       }
     }
   }
