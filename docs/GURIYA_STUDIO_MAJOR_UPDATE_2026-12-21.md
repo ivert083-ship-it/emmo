@@ -49,3 +49,25 @@ New tests cover the couture composer, separate colour controls, makeup tool acti
 - The new tailoring composer is a fast SVG design layer. The makeup tool gestures are rendered on the SVG stage; they are not represented as a fully 3D hand-held prop simulation.
 - The animation speed and scrub controls operate on loaded GLB animation clips, not on the independent 2D design stage.
 
+
+
+### Timeline playback sync and app refresh
+
+The animation slider now tracks the active clip while it is playing using a requestAnimationFrame loop. It reads the selected model-viewer's currentTime and duration, updates the percentage output, and cancels the frame loop when playback pauses or the one-shot animation finishes. The page also stops the animation UI frame loop on pagehide.
+
+The service worker shell version is now `emmo-family-world-v59`, ensuring the modified studio scripts and pages are fetched under the new cache generation rather than continuing to use a previously cached shell. The existing 100 MB / 32-entry optional model cache remains separate.
+
+### Further asset research checked 21 December 2026
+
+The research manifest now includes:
+- **Grab3D Woman Base Mesh** — source listing offers a static choice and a separate rigged Walk/Run option, CC0, high-detail 305,702 triangles / 4K and light 152,851 triangles / 1K variants. Treat the downloaded rigged variant as unverified until its own GLB and skeleton have been inspected.
+- **Sketchfab Shalwar Kameez scan** — a photogrammetry scan described as a typical Pakistani dress; publisher listing reports 55.9k triangles. Redistribution licence is not asserted from the available listing excerpt.
+- **Sketchfab Punjabi Traditional Cloth** — publisher page describes two polycount versions, an included Mixamo rig, 8K PBR textures and multiple file formats. Licence and actual downloadable bytes must be confirmed before use.
+- **Mint Stylized Female Base Mesh** — 1.2 MB, 19,254-triangle static GLB, one mesh, 3 textures, CC0 1.0. This is a proportion/topology reference only, not a rigged model or clothing asset.
+
+Source pages:
+- https://grab3d.com/models/characters/woman-base-character/
+- https://sketchfab.com/3d-models/shalwar-kameez-7bb79397467c46ddb2180a98191f88ed
+- https://sketchfab.com/3d-models/punjabi-a-traditional-cloth-for-men-ee6d72e74761486ea8feabe4540d7d04
+- https://mint.gg/free-3d-models/stylized-female-base-mesh
+
