@@ -259,7 +259,7 @@ function playTool(kind, colour, skinColour) {
     const prop = SVG.el("g", { transform: "rotate(-34 235 151)" });
     SVG.el("rect", { x: 231, y: 145, width: 9, height: 27, rx: 2, fill: "#3b2630" });
     SVG.path(prop, "M232 145 L232 133 Q236 127 240 133 L240 145 Z", { fill: shade, stroke: SVG.darken(shade, 0.25), "stroke-width": 1 });
-    SVG.el("rect", { x: 231, y: 144, width: 9, height: 3, rx: 1, fill: "#d9a53c" });
+    SVG.add(prop, SVG.el("rect", { x: 231, y: 144, width: 9, height: 3, rx: 1, fill: "#d9a53c" }));
     SVG.add(actor, prop);
     SVG.path(actor, "M224 157 Q230 151 236 155", { fill: "none", stroke: shade, "stroke-width": 3, "stroke-linecap": "round", opacity: 0.8 });
   } else {
