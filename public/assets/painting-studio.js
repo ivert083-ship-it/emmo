@@ -1,54 +1,24 @@
-/* EMMO Acrylic Painting Studio — powered by the MIT-licensed Paint Engine.
-   Local-only drawing: no upload, account, API call or network dependency. */
+/* EMMO Pocket Paint — small offline-first pointer canvas. */
 (() => {
  "use strict";
- let paint = null;
- const $ = id => document.getElementById(id);
- function init() {
-   const host = $("emmoPaintCanvasWrap");
-   if (!host || !window.PaintEngine) return;
-   paint = window.PaintEngine.mount(host, {
-     palette: ["#ec4899","#8b5cf6","#0ea5e9","#10b981","#f59e0b","#ef4444","#111827"],
-     color: $("paintColor")?.value || "#ec4899",
-     scale: 1.25,
-     paper: true,
-     budget: { maxMarks: 180 }
-   });
-   paint.canvas.className = "paint-canvas paint-engine-canvas";
-   paint.canvas.setAttribute("aria-label", "EMMO acrylic painting canvas");
-   paint.canvas.style.width = "100%";
-   paint.canvas.style.height = "100%";
-   paint.canvas.style.display = "block";
-   paint.canvas.style.touchAction = "none";
-   const color = $("paintColor");
-   if (color) color.addEventListener("input", () => { if (paint) paint.color = color.value; });
- }
- window.addEventListener("DOMContentLoaded", init);
- window.emmoPaintSetColor = value => {
-   const color = $("paintColor");
-   if (color) color.value = value;
-   if (paint) paint.color = value;
- };
- window.emmoPaintUndo = () => { if (paint) paint.undo(); };
- window.emmoPaintClear = () => { if (paint) paint.clear(); };
- window.emmoPaintSplat = () => {
-   if (!paint) return;
-   const c = paint.canvas;
-   paint.splat(c.clientWidth * (0.2 + Math.random() * 0.6), c.clientHeight * (0.2 + Math.random() * 0.6), {
-     color: $("paintColor")?.value || "#ec4899",
-     size: 36 + Math.random() * 64
-   });
- };
- window.emmoPaintSave = () => {
-   if (!paint) return;
-   paint.flush();
-   paint.canvas.toBlob(blob => {
-     if (!blob) { window.showToast?.("Painting export nahi ho saki."); return; }
-     const url = URL.createObjectURL(blob);
-     const a = document.createElement("a");
-     a.href = url; a.download = "Emmo-Acrylic-Painting.png"; a.click();
-     setTimeout(() => URL.revokeObjectURL(url), 1500);
-     window.showToast?.("Acrylic painting save ho gayi 🎨");
-   }, "image/png");
- };
+ const $=id=>document.getElementById(id); let canvas,ctx,drawing=false,start=null,before=null,last=null,undoStack=[],redoStack=[],tool="brush"; const KEY="emmo-pocket-paint-v2",MAX=30;
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ const opts=()=>({color:$("paintColor").value,size:+$("paintSize").value,opacity:+$("paintOpacity").value/100,filled:$("paintFilled").checked});
+ const point=e=>{const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height,pressure:e.pressure||.5};};
+ const snap=()=>ctx.getImageData(0,0,canvas.width,canvas.height),restore=d=>ctx.putImageData(d,0,0);
+ function history(d){undoStack.push(d);if(undoStack.length>MAX)undoStack.shift();redoStack=[];buttons();}
+ function buttons(){$("paintUndo").disabled=!undoStack.length;$("paintRedo").disabled=!redoStack.length;}
+ function segment(a,b,o){ctx.save();ctx.globalCompositeOperation=tool==="eraser"?"destination-out":"source-over";ctx.globalAlpha=tool==="highlighter"?Math.min(.3,o.opacity*.45):tool==="marker"?Math.min(.62,o.opacity):o.opacity;ctx.strokeStyle=o.color;ctx.lineWidth=tool==="pencil"?Math.max(1,o.size*.38):tool==="marker"?o.size*1.7:tool==="highlighter"?o.size*2.5:o.size*clamp(b.pressure||.5,.15,1);ctx.lineCap=tool==="pencil"?"butt":"round";ctx.lineJoin="round";ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();}
+ function shape(a,b,o){ctx.save();ctx.globalAlpha=o.opacity;ctx.strokeStyle=o.color;ctx.fillStyle=o.color;ctx.lineWidth=o.size;ctx.beginPath();if(tool==="line"){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}else if(tool==="rect")ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);else ctx.ellipse((a.x+b.x)/2,(a.y+b.y)/2,Math.max(1,Math.abs(b.x-a.x)/2),Math.max(1,Math.abs(b.y-a.y)/2),0,0,Math.PI*2);if(o.filled&&tool!=="line")ctx.fill();else ctx.stroke();ctx.restore();}
+ function spray(p,o){ctx.save();ctx.fillStyle=o.color;ctx.globalAlpha=o.opacity;for(let i=0;i<Math.max(12,o.size*1.5);i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*o.size*1.2;ctx.fillRect(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,1.6,1.6);}ctx.restore();}
+ function preview(p){restore(before);const o=opts();if(["line","rect","ellipse"].includes(tool))shape(start,p,o);else if(tool==="spray")spray(p,o);else segment(last||start,p,o);}
+ function setTool(t){tool=t;document.querySelectorAll("[data-paint-tool]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.paintTool===t)));$("paintToolLabel").textContent=({brush:"Soft brush",pencil:"Pencil",marker:"Marker",highlighter:"Highlighter",eraser:"Eraser",spray:"Spray",line:"Line",rect:"Rectangle",ellipse:"Ellipse",pointer:"Pointer"})[t];canvas.style.cursor=t==="pointer"?"grab":t==="eraser"?"cell":"crosshair";}
+ function begin(e){if(tool==="pointer")return;e.preventDefault();canvas.setPointerCapture?.(e.pointerId);drawing=true;start=last=point(e);before=snap();if(tool==="spray")spray(start,opts());else if(!["line","rect","ellipse"].includes(tool))segment(start,start,opts());}
+ function move(e){if(!drawing)return;e.preventDefault();const p=point(e);preview(p);last=p;}
+ function end(e){if(!drawing)return;preview(e?point(e):last);drawing=false;history(before);before=start=last=null;try{localStorage.setItem(KEY,canvas.toDataURL("image/webp",.78));}catch(_){}}
+ function save(){canvas.toBlob(blob=>{if(!blob){window.showToast?.("PNG export nahi ho saki.");return;}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Emmo-Painting-"+Date.now()+".png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);window.showToast?.("Painting PNG save ho gayi 🎨");},"image/png");}
+ function importImage(e){const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){window.showToast?.("Image file select karo.");return;}const img=new Image();img.onload=()=>{history(snap());ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);const k=Math.min(canvas.width/img.width,canvas.height/img.height),w=img.width*k,h=img.height*k;ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(file);e.target.value="";}
+ function init(){canvas=$("emmoPaintCanvas");if(!canvas)return;ctx=canvas.getContext("2d",{alpha:false,desynchronized:true});canvas.width=1600;canvas.height=1000;ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);try{const saved=localStorage.getItem(KEY);if(saved){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,canvas.width,canvas.height);img.src=saved;}}catch(_){}canvas.addEventListener("pointerdown",begin);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",()=>end(null));canvas.addEventListener("lostpointercapture",()=>{if(drawing)end(null);});document.querySelectorAll("[data-paint-tool]").forEach(b=>b.addEventListener("click",()=>setTool(b.dataset.paintTool)));document.querySelectorAll("[data-paint-color]").forEach(b=>b.addEventListener("click",()=>{$("paintColor").value=b.dataset.paintColor;document.querySelectorAll("[data-paint-color]").forEach(x=>x.classList.toggle("active",x===b));}));$("paintUndo").addEventListener("click",()=>{if(!undoStack.length)return;redoStack.push(snap());restore(undoStack.pop());buttons();});$("paintRedo").addEventListener("click",()=>{if(!redoStack.length)return;undoStack.push(snap());restore(redoStack.pop());buttons();});$("paintClear").addEventListener("click",()=>{history(snap());ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);});$("paintSave").addEventListener("click",save);$("paintImport").addEventListener("change",importImage);$("paintText").addEventListener("click",()=>{const t=prompt("Canvas par kya likhna hai?");if(!t)return;history(snap());const o=opts();ctx.save();ctx.fillStyle=o.color;ctx.globalAlpha=o.opacity;ctx.font="700 64px system-ui";ctx.fillText(t,90,140,canvas.width-180);ctx.restore();});$("paintSize").addEventListener("input",e=>$("paintSizeValue").textContent=e.target.value+" px");$("paintOpacity").addEventListener("input",e=>$("paintOpacityValue").textContent=e.target.value+"%");setTool("brush");buttons();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+ window.emmoPaintSetColor=v=>{$("paintColor").value=v;};window.emmoPaintSave=save;
 })();
