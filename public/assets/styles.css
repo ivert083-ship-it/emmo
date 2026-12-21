@@ -2445,3 +2445,42 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 @media(max-width:760px){.guriya-builder-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.guriya-builder-tools{grid-template-columns:1fr 1fr}.guriya-builder-tools button{width:100%}.guriya-face-tools>*{flex:1 1 42%}}
 
 .guriya-reference-details{margin:14px 0;border:1px solid rgba(148,163,184,.3);border-radius:14px;background:rgba(255,255,255,.7);padding:10px 14px}.guriya-reference-details>summary{cursor:pointer;font-weight:800;color:#526477;padding:7px}.guriya-reference-details[open]>summary{margin-bottom:8px}
+
+
+/* Pocket Paint + lazy offline arcade */
+.pocket-paint{margin:14px 0;padding:clamp(12px,2vw,20px);border:1px solid rgba(219,39,119,.2);border-radius:20px;background:linear-gradient(145deg,#fffafd,#f5f3ff);color:#31233b;box-shadow:0 14px 36px rgba(45,20,55,.08)}
+.pocket-paint-top,.pocket-paint-history,.pocket-paint-actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.pocket-paint-top strong{display:block;font-size:1rem}.pocket-paint-top small{display:block;color:#806d85;font-size:.72rem;margin-top:3px}
+.pocket-paint-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:13px 0}
+.pocket-paint-tools button{min-height:42px;padding:7px 5px;border:1px solid #e7d8e9;border-radius:11px;background:#fff;color:#5b4561;font-size:.75rem;font-weight:800;touch-action:manipulation}
+.pocket-paint-tools button[aria-pressed="true"]{background:#fce7f3;border-color:#db6aa6;box-shadow:0 0 0 2px #db6aa622}
+.pocket-paint-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.pocket-paint-options label{display:flex;align-items:center;gap:7px;font-size:.75rem;font-weight:800;color:#614b68}
+.pocket-paint-options input[type=range]{width:100px;accent-color:#c34e91}
+.paint-color-control input{width:44px;height:38px;border:0;background:transparent;padding:0}
+.paint-palette{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.paint-palette button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--sw);box-shadow:0 0 0 1px #bba9bf;touch-action:manipulation}
+.paint-palette button.active{outline:3px solid #c34e91;outline-offset:2px}
+.paint-fill-toggle input{width:18px;height:18px;accent-color:#c34e91}
+.pocket-paint-board{width:100%;overflow:hidden;border:1px solid #e7dbe9;border-radius:15px;background:#fff;box-shadow:inset 0 0 0 1px #fff}
+#emmoPaintCanvas{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none;cursor:crosshair;background:#fff}
+.pocket-paint-actions{justify-content:flex-start;margin-top:10px}
+.pocket-paint-actions button,.pocket-paint-history button{min-height:42px}
+.paint-import-button{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:42px;padding:9px 13px;cursor:pointer}
+.paint-import-button input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.paint-note{font-size:.75rem;color:var(--text-muted);line-height:1.6;margin:12px 0}
+.offline-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.offline-game-card{display:flex;align-items:center;gap:11px;min-width:0;text-align:left;padding:13px;border:1px solid rgba(148,163,184,.22);border-radius:16px;background:linear-gradient(145deg,#fff,#f7f5ff);color:#253047;cursor:pointer;box-shadow:0 8px 22px rgba(20,30,55,.06);touch-action:manipulation}
+.offline-game-card:active{transform:scale(.985)}
+.offline-game-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:13px;background:#ede9fe;font-size:1.55rem}
+.offline-game-card-copy{display:grid;gap:3px;min-width:0}
+.offline-game-card-copy strong{font-size:.86rem}.offline-game-card-copy small{font-size:.67rem;color:#7c6b92;font-weight:800}.offline-game-card-copy>span{font-size:.7rem;color:#687386;line-height:1.35}
+.offline-game-play{margin-left:auto;flex:0 0 auto;padding:7px 9px;border-radius:9px;background:#e8e1ff;color:#5b35a4;font-size:.72rem;font-weight:900}
+.offline-game-player{margin:14px 0;padding:10px;border:1px solid rgba(148,163,184,.3);border-radius:17px;background:#111827}
+.offline-game-player-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 3px 10px;color:#fff}
+.offline-game-player-head strong,.offline-game-player-head small{display:block}.offline-game-player-head small{color:#b6c2d4;font-size:.7rem;margin-top:3px}
+.offline-game-frame{display:block;width:100%;height:min(78svh,820px);min-height:560px;border:0;border-radius:12px;background:#090b14}
+.open-source-game-shell{margin:18px 0;padding:12px;border:1px solid rgba(148,163,184,.25);border-radius:16px;background:rgba(255,255,255,.05)}
+.open-source-game-shell h3{margin:4px 4px 10px}
+@media(max-width:760px){.offline-game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.offline-game-card{padding:10px;gap:8px}.offline-game-icon{flex-basis:38px;height:38px;font-size:1.25rem}.offline-game-card-copy>span{display:none}.offline-game-play{padding:6px 7px}.offline-game-frame{height:76svh;min-height:480px}.pocket-paint-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.pocket-paint-options{align-items:flex-start}.pocket-paint-options label{flex:1 1 42%;justify-content:space-between}.paint-palette{flex:1 1 100%;order:2}.pocket-paint-actions>*{flex:1 1 42%}}
+@media(max-width:380px){.offline-game-grid{grid-template-columns:1fr}.offline-game-card-copy>span{display:block}.pocket-paint-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
