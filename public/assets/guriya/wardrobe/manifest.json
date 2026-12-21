@@ -810,6 +810,24 @@
         "ref-womens-salwar-kameez",
         "ref-mens-shalwar-kameez"
       ]
-    }
+    },
+    "researchAssets": [
+      {
+        "id": "female-adult-12-mit",
+        "name": "Female Adult 12 — external rig test base",
+        "file": "/assets/guriya/wardrobe/research/female-adult-12.glb",
+        "report": "/assets/guriya/wardrobe/research/female-adult-12.report.json",
+        "license": "MIT",
+        "sourceUrl": "https://models.codelove.in/models/female-adult-12/",
+        "bytes": 975948,
+        "sha256": "d8a5b9b86bab77e61b4223f5e8910208c21eb3381a244eec136af48f09dd6cb6",
+        "meshCount": 1,
+        "skinCount": 1,
+        "jointCount": 80,
+        "animationCount": 0,
+        "role": "alternate rig/garment-pipeline test only; not canonical Guriya",
+        "runtime": "not loaded by default; research-only lazy asset"
+      }
+    ]
   }
 }
