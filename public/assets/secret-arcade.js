@@ -108,13 +108,13 @@
     newMap();active.cleanup=()=>{};
   }
     function startPattern(stage,say,score,finish,grid,button,instruction){
-    const el=grid("pattern-grid"),seq=[];let level=1,accept=false,points=0;const names=["Rose","Sky","Violet","Mint"];
+    const el=grid("pattern-grid"),seq=[];let level=1,accept=false,points=0,step=0;const names=["Rose","Sky","Violet","Mint"];
     const flash=i=>{const b=el.children[i];b.classList.add("active");setTimeout(()=>b.classList.remove("active"),260);};
-    const next=()=>{accept=false;const input=[];seq.push(Math.floor(Math.random()*4));say("Level "+level+" · sequence dekho, phir repeat karo.");let n=0;const show=()=>{if(n>=seq.length){accept=true;say("Ab sequence repeat karo · Level "+level);return;}flash(seq[n++]);timer=setTimeout(show,520);};timer=setTimeout(show,350);
+    const next=()=>{accept=false;step=0;seq.push(Math.floor(Math.random()*4));say("Level "+level+" · sequence dekho, phir repeat karo.");let n=0;const show=()=>{if(n>=seq.length){accept=true;say("Ab sequence repeat karo · Level "+level);return;}flash(seq[n++]);timer=setTimeout(show,520);};timer=setTimeout(show,350);
       names.forEach((name,i)=>{if(!el.children[i])return;});
     };
-    names.forEach((name,i)=>{const b=button(name,()=>{if(!accept)return;flash(i);const step=window.__emmoPatternStep||0;const expected=seq[step];if(i!==expected){window.__emmoPatternStep=0;accept=false;finish(false,points,"Sequence toot gayi. Level reached: "+level);return;}window.__emmoPatternStep=step+1;if(window.__emmoPatternStep===seq.length){window.__emmoPatternStep=0;points=level*10;score(points);if(level>=8){finish(true,points,"8 patterns completed!");return;}level++;timer=setTimeout(next,450);}});b.style.background=COLORS[i];b.style.color="#111827";el.append(b);});
-    instruction("Har level par pattern ek colour lamba hota hai.");window.__emmoPatternStep=0;next();active.cleanup=()=>{accept=false;window.__emmoPatternStep=0;};
+    names.forEach((name,i)=>{const b=button(name,()=>{if(!accept)return;flash(i);const expected=seq[step];if(i!==expected){step=0;accept=false;finish(false,points,"Sequence toot gayi. Level reached: "+level);return;}step++;if(step===seq.length){step=0;points=level*10;score(points);if(level>=8){finish(true,points,"8 patterns completed!");return;}level++;timer=setTimeout(next,450);}});b.style.background=COLORS[i];b.style.color="#111827";el.append(b);});
+    instruction("Har level par pattern ek colour lamba hota hai.");next();active.cleanup=()=>{accept=false;step=0;};
   }
   function close(){stop();$("secretArcadeModal")?.classList.remove("open");document.body.style.overflow="";}
   document.addEventListener("DOMContentLoaded",mount);
