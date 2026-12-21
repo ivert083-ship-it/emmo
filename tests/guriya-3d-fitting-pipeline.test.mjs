@@ -35,4 +35,5 @@ test("Guriya wardrobe supports accessible live search, filtered surprise outfit 
   assert.ok(studio.includes('textContent = "🎲 Surprise Outfit"'));
   assert.ok(studio.includes('state.suitQuery = ""; state.suitCategory = "All"'));
   assert.ok(studio.includes('includes(query)'));
+  assert.ok(studio.includes('M.setEnabled(state.motion !== "off")'));
 });
