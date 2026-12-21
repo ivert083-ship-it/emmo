@@ -255,3 +255,24 @@ test("Blender-inspected uploaded woman base is explicitly blocked as a non-rigge
   assert.ok(gate.includes("zero armatures"));
   assert.ok(manifest.wardrobePipeline.wearableSlots.every(x => x.skinned === false && x.status === "awaiting-fitted-glb"));
 });
+
+
+test("downloaded MIT female base is present as a verified research-only rig, not canonical Guriya", async () => {
+  const [manifestText, reportText, model] = await Promise.all([
+    read("../public/assets/guriya/wardrobe/manifest.json"),
+    read("../public/assets/guriya/wardrobe/research/female-adult-12.report.json"),
+    readFile(new URL("../public/assets/guriya/wardrobe/research/female-adult-12.glb", import.meta.url))
+  ]);
+  const manifest = JSON.parse(manifestText);
+  const report = JSON.parse(reportText);
+  const candidate = manifest.wardrobePipeline.researchAssets.find(x => x.id === "female-adult-12-mit");
+  assert.ok(candidate);
+  assert.equal(candidate.role, "alternate rig/garment-pipeline test only; not canonical Guriya");
+  assert.equal(candidate.jointCount, 80);
+  assert.equal(candidate.animationCount, 0);
+  assert.equal(report.skinCount, 1);
+  assert.equal(report.jointCounts[0], 80);
+  assert.equal(report.animationCount, 0);
+  assert.equal(model.toString("ascii", 0, 4), "glTF");
+  assert.equal(model.length, 975948);
+});
