@@ -55,3 +55,5 @@ ghar me badal jata hai — pure procedural SVG/CSS, zero external assets, offlin
 - Build command: `npm run vercel-build` (= `npm run check && npm test`), Node 22.
 - Agar latest merge ke baad deploy trigger na ho to Vercel dashboard se manual
   redeploy karo, ya GitHub App connection reconnect karo.
+- Git reconnect ke baad pehla push hi pehla deploy trigger karta hai — yeh line
+  wahi reconnect-test deploy hai.
