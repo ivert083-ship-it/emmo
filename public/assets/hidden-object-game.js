@@ -132,7 +132,7 @@
     if(restoreRound()){pendingRound=false;draw();render();return;}
     const s=scenes[level],targets=s.targets.slice(0,mode.targets),occupied=[];
     objects=targets.map(([name,emoji],i)=>{const p=randomPosition(occupied);occupied.push(p);const baseSize=mode.size+Math.random()*4;return{id:"t"+i,name,emoji,target:true,x:p.x,y:p.y,baseSize,size:baseSize*zoom,rotation:(Math.random()-.5)*.35,alpha:.84+Math.random()*.16};});
-    for(let i=0;i<mode.decoys;i++){const p=randomPosition(occupied);occupied.push(p);const emoji=clutter[Math.floor(Math.random()*clutter.length)];objects.push({id:"d"+i,emoji,target:false,x:p.x,y:p.y,size:mode.size*(.72+Math.random()*.65),rotation:(Math.random()-.5)*.9,alpha:.62+Math.random()*.38});}
+    for(let i=0;i<mode.decoys;i++){const p=randomPosition(occupied);occupied.push(p);const emoji=clutter[Math.floor(Math.random()*clutter.length)];const baseSize=mode.size*(.72+Math.random()*.65);objects.push({id:"d"+i,emoji,target:false,x:p.x,y:p.y,baseSize,size:baseSize*zoom,rotation:(Math.random()-.5)*.9,alpha:.62+Math.random()*.38});}
     objects.sort((a,b)=>a.y-b.y);draw();render();saveState();
   }
   function drawObject(o){
@@ -206,7 +206,7 @@
     if(running)return;
     resizeCanvas();
     if(!startedAt)startedAt=Date.now();
-    if(mode.seconds){deadline=Date.now()+remaining*1000;timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));updateHUD();if(remaining<=0){stopTimer();setStatus("⏱️ Time up! Scene dobara try karo.");}},250);}
+    if(mode.seconds){deadline=Date.now()+remaining*1000;timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));updateHUD();if(remaining%5===0)saveState();if(remaining<=0){stopTimer();setStatus("⏱️ Time up! Scene dobara try karo.");}},250);}
     running=true;setStatus("🔎 Scene mein dhyan se dekho — chhoti details aur milte-julte decoys bhi hain.");window.EMMO_GAMEPLAY?.enter($("arcadePlayOverlay"),true);
   }
   function pick(e){
@@ -261,7 +261,7 @@
   $("hiddenZoomIn")?.addEventListener("click",()=>zoomBy(.1));
   $("hiddenZoomOut")?.addEventListener("click",()=>zoomBy(-.1));
   $("hiddenFullscreen")?.addEventListener("click",toggleFullscreen);
-  document.addEventListener("fullscreenchange",resizeCanvas);
+  document.addEventListener("fullscreenchange",()=>{zoom=1;canvas.style.width="100%";canvas.style.height="100%";resizeCanvas();});
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)stopTimer();});
   if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(()=>resizeCanvas());observer.observe(board);}
   window.addEventListener("resize",resizeCanvas);
