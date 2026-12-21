@@ -449,6 +449,7 @@ function boot() {
   W.useDefs(SVG.getDefs());
   refreshAll();
   paintTabs();
+  setFaceZoom(activeTab === "makeup");
   document.getElementById("hdFaceZoom").addEventListener("click",()=>setFaceZoom(!faceZoomed));
   if (M) M.setEnabled(state.motion !== "off");
   document.getElementById("hdRandom").addEventListener("click", randomize);
