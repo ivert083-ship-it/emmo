@@ -298,7 +298,7 @@ test("Guriya HD makeup studio supports close-up, full-view return, illustrated o
   for (const key of ["lipstick","eyeLook","eyeliner","blush","highlighter","mascara","nails","bindi"]) assert.ok(studio.includes(key));
   assert.ok(worker.includes("function renderOutfit(root, suit)"));
   assert.ok(html.includes("@media (max-width:860px)"));
-  assert.ok(sw.includes("emmo-family-world-v59"));
+  assert.ok(sw.includes("emmo-family-world-v60"));
 });
 
 test("Guriya makeup vanity offers lazy 3D CC0 brush and lipstick props with source notices", async () => {
