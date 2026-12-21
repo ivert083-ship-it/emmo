@@ -661,6 +661,30 @@
           "status": "research-reference-only-not-downloaded",
           "sourceUrl": "https://mint.gg/free-3d-models/stylized-female-base-mesh",
           "notes": "Publisher page states static one-mesh GLB, 19,254 triangles and 3 embedded textures, CC0 1.0. Not rigged, not clothing and not a runtime Guriya asset."
+        },
+        {
+          "id": "grab3d-character-mixer-198-parts-cc0",
+          "name": "Grab3D Character Mixer — 198 modular parts",
+          "license": "CC0-1.0",
+          "status": "not-downloaded-not-verified",
+          "sourceUrl": "https://grab3d.com/tools/character-mixer/",
+          "notes": "Publisher describes 198 selectable modular parts across three styles, body/head/hair/hat/top/bottom/shoes/back/right-hand/face, and a rigged one-mesh/one-skeleton GLB export with selectable clips. Generated outputs must be downloaded and inspected individually; this does not prove compatibility with any existing Guriya rig."
+        },
+        {
+          "id": "sketchfab-female-cloth-unreal-rig-ccby",
+          "name": "Free Female Cloth — Unreal Skeleton",
+          "license": "CC-BY (attribution required; exact version to verify)",
+          "status": "not-downloaded-not-verified",
+          "sourceUrl": "https://sketchfab.com/3d-models/free-female-cloth-for-unreal-skeleton-d54d12cf79344526aa330147ff2d67d3",
+          "notes": "Sketchfab page lists Creative Commons Attribution and reports 40.9k triangles. Requires attribution to Kaan Tezcan, exact licence version, file structure, bone hierarchy and skin weights inspection."
+        },
+        {
+          "id": "sketchfab-fantasy-female-cloth-unreal-rig-ccby",
+          "name": "Free Fantasy Female Cloth — Unreal Skeleton",
+          "license": "CC-BY (attribution required; exact version to verify)",
+          "status": "not-downloaded-not-verified",
+          "sourceUrl": "https://sketchfab.com/3d-models/free-fantasy-female-cloth-for-unreal-skeleton-fccbfe0cf4b34f799a3c767bbf5d0c61",
+          "notes": "Sketchfab page lists Creative Commons Attribution and reports 36.2k triangles. Requires attribution to Kaan Tezcan, exact licence version, file structure, bone hierarchy and skin weights inspection."
         }
       ]
     },
@@ -895,6 +919,48 @@
         "role": "static cartoon body proportion and topology reference only",
         "status": "research-reference-only-not-downloaded",
         "notes": "Publisher page states static one-mesh GLB, 19,254 triangles and 3 embedded textures, CC0 1.0. Not rigged, not clothing and not a runtime Guriya asset."
+      },
+      {
+        "id": "grab3d-character-mixer-198-parts-cc0",
+        "name": "Grab3D Character Mixer — 198 modular parts",
+        "sourceUrl": "https://grab3d.com/tools/character-mixer/",
+        "format": "Generated rigged GLB",
+        "reportedParts": 198,
+        "license": "CC0-1.0",
+        "reportedAnimations": [
+          "Walk",
+          "Run",
+          "Wave"
+        ],
+        "role": "modular top/bottom/shoes/accessories generator and alternate rig test source",
+        "status": "not-downloaded-not-verified",
+        "notes": "Publisher describes 198 selectable modular parts across three styles, body/head/hair/hat/top/bottom/shoes/back/right-hand/face, and a rigged one-mesh/one-skeleton GLB export with selectable clips. Generated outputs must be downloaded and inspected individually; this does not prove compatibility with any existing Guriya rig."
+      },
+      {
+        "id": "sketchfab-female-cloth-unreal-rig-ccby",
+        "name": "Free Female Cloth — Unreal Skeleton",
+        "sourceUrl": "https://sketchfab.com/3d-models/free-female-cloth-for-unreal-skeleton-d54d12cf79344526aa330147ff2d67d3",
+        "format": "Downloadable 3D model; exact file format to verify",
+        "reportedTriangles": 40900,
+        "reportedVertices": 21000,
+        "license": "CC-BY (attribution required; exact version to verify)",
+        "creator": "Kaan Tezcan",
+        "role": "separate clothing/armor mesh candidate with Unreal-skeleton target",
+        "status": "not-downloaded-not-verified",
+        "notes": "Sketchfab page lists Creative Commons Attribution and reports 40.9k triangles. Requires attribution to Kaan Tezcan, exact licence version, file structure, bone hierarchy and skin weights inspection."
+      },
+      {
+        "id": "sketchfab-fantasy-female-cloth-unreal-rig-ccby",
+        "name": "Free Fantasy Female Cloth — Unreal Skeleton",
+        "sourceUrl": "https://sketchfab.com/3d-models/free-fantasy-female-cloth-for-unreal-skeleton-fccbfe0cf4b34f799a3c767bbf5d0c61",
+        "format": "Downloadable 3D model; exact file format to verify",
+        "reportedTriangles": 36200,
+        "reportedVertices": 18600,
+        "license": "CC-BY (attribution required; exact version to verify)",
+        "creator": "Kaan Tezcan",
+        "role": "separate fantasy clothing mesh candidate with Unreal-skeleton target",
+        "status": "not-downloaded-not-verified",
+        "notes": "Sketchfab page lists Creative Commons Attribution and reports 36.2k triangles. Requires attribution to Kaan Tezcan, exact licence version, file structure, bone hierarchy and skin weights inspection."
       }
     ],
     "sourcePolicy": {
