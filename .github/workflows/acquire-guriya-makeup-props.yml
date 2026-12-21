@@ -37,10 +37,10 @@ jobs:
               assert magic==b'glTF' and version==2 and total==len(raw), name
               size,kind=struct.unpack_from('<I4s',raw,12)
               assert kind==b'JSON' and 20+size<=len(raw), name
-              doc=json.loads(raw[20:20+size].decode('utf-8').rstrip(' \\0'))
+              doc=json.loads(raw[20:20+size].decode('utf-8').rstrip())
               assert doc.get('meshes') and doc.get('materials'), name
               out.append({'file':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'meshes':len(doc['meshes']),'materials':len(doc['materials']),'textures':len(doc.get('textures',[]))})
-          (root/'manifest.json').write_text(json.dumps({'license':'CC0-1.0','source':'Grab3D Cozy Bathroom Kit','assets':out},indent=2)+'\\n')
+          (root/'manifest.json').write_text(json.dumps({'license':'CC0-1.0','source':'Grab3D Cozy Bathroom Kit','assets':out},indent=2)+'\n')
           print(json.dumps(out,indent=2))
           PY
       - name: Preserve source and license notices
