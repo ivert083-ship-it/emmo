@@ -1063,7 +1063,7 @@
         const clips = Array.from(viewer.availableAnimations || []);
         updateAnimationControls(clips);
         $("guriyaLookTitle").textContent = RIGGED_DEMO.title;
-        $("guriyaLookType").textContent = "Rigged humanoid · CC0 1.0 · 10 animation clips";
+        $("guriyaLookType").textContent = "Rigged humanoid · CC0 1.0 · " + clips.length + " detected clips";
         $("guriyaLookSource").href = RIGGED_DEMO.source;
         $("guriyaLookSource").textContent = "Original rigged model + CC0 licence ↗";
         setStatus("Rigged demo ready · " + clips.length + " animation clips detected.", "success");
@@ -1084,6 +1084,27 @@
       if (generation === state.generation) setStatus("3D viewer load nahi hua. Page refresh karke retry karo.", "error");
     }
   }
+  function playNamedAnimation(kind) {
+    const viewer = $("guriyaLookViewer");
+    const clips = Array.from(viewer?.availableAnimations || []);
+    const patterns = { idle: /idle|stand|breath/i, walk: /walk/i, run: /run|jog/i, dance: /dance|twirl|spin/i };
+    const match = clips.find(name => patterns[kind]?.test(name));
+    const status = $("guriyaAnimationStatus");
+    if (!viewer || !match) { if (status) status.textContent = "No " + kind + " clip. Available: " + clips.join(", "); return; }
+    const select = $("guriyaAnimationSelect"); if (select) select.value = match;
+    viewer.animationName = match; viewer.autoplay = true; viewer.play();
+    if (status) status.textContent = "Playing " + kind.toUpperCase() + ": " + match;
+  }
+  function toggleFaceCamera() {
+    const viewer = $("guriyaLookViewer"); if (!viewer) return;
+    const zoom = viewer.dataset.faceZoomed !== "true"; viewer.dataset.faceZoomed = String(zoom);
+    viewer.cameraTarget = zoom ? "0m 1.45m 0m" : "0m 1m 0m";
+    viewer.cameraOrbit = zoom ? "0deg 75deg 1.15m" : "35deg 75deg auto";
+    viewer.fieldOfView = zoom ? "24deg" : "30deg";
+    const button = $("guriyaFaceCameraToggle");
+    if (button) { button.textContent = zoom ? "↩ Full body" : "🔍 Face close-up"; button.setAttribute("aria-pressed", String(zoom)); }
+  }
+
   function playSelectedAnimation() {
     const viewer = $("guriyaLookViewer");
     const name = $("guriyaAnimationSelect")?.value;
@@ -1280,6 +1301,8 @@
     $("guriyaAnimationSelect")?.addEventListener("change", playSelectedAnimation);
     $("guriyaAnimationPlay")?.addEventListener("click", playSelectedAnimation);
     $("guriyaAnimationPause")?.addEventListener("click", pauseSelectedAnimation);
+    $("guriyaFaceCameraToggle")?.addEventListener("click", toggleFaceCamera);
+    document.querySelectorAll("[data-guriya-motion]").forEach(button => button.addEventListener("click", () => playNamedAnimation(button.dataset.guriyaMotion)));
     $("guriyaMaterialColor")?.addEventListener("input", event => recolorSelectedMaterial(event.target.value));
     $("guriyaMaterialReset")?.addEventListener("click", resetSelectedMaterial);
     document.querySelectorAll("[data-guriya-material-color]").forEach(button => {
