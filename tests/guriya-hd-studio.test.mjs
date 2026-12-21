@@ -40,3 +40,35 @@ test("HD beauty studio contains full makeup, Pakistani wardrobe, jewellery, moti
   for(const token of ["paintMakeup","paintWardrobe","paintJewellery","paintHair","paintPhotoshoot","exportPng","saveBtn"]) assert.ok(studio.includes(token));
   for(const token of ["hdStage","hdTabs","hdBody","hdRandom","viewport-fit=cover"]) assert.ok(page.includes(token));
 });
+
+test("Guriya wardrobe has independent tailoring controls and makeup tool motion actions", async () => {
+  const [studio, svg, motion, html] = await Promise.all([
+    read("../public/assets/guriya/hd-studio.js"),
+    read("../public/assets/guriya/hd-svg.js"),
+    read("../public/assets/guriya/hd-motion.js"),
+    read("../public/guriya-hd-studio.html")
+  ]);
+  assert.ok(studio.includes("function paintWardrobeComposer(body)"));
+  assert.ok(studio.includes("suitCustom"));
+  for (const kind of ["gharara", "sharara", "anarkali", "angarkha", "abaya"]) assert.ok(studio.includes(kind));
+  for (const part of ["topColour", "bottomColour", "dupattaColour", "accent"]) assert.ok(studio.includes(part));
+  assert.ok(studio.includes("Random Couture Mix"));
+  assert.ok(studio.includes("M.playTool"));
+  assert.ok(studio.includes("Apply Lipstick") && studio.includes("Blend Blush") && studio.includes("Brush Eye Shadow"));
+  assert.ok(svg.includes('"layerTools"'));
+  assert.ok(motion.includes("function playTool(kind, colour, skinColour)"));
+  assert.ok(motion.includes("hd-tool-reach"));
+  assert.ok(html.includes(".wardrobe-composer") && html.includes(".composer-swatch"));
+});
+
+test("Guriya research inventory adds CC0 rigged base and licensed standalone cloth candidates without runtime claims", async () => {
+  const manifest = JSON.parse(await read("../public/assets/guriya/wardrobe/manifest.json"));
+  const items = manifest.wardrobePipeline.externalResearchCandidates;
+  const base = items.find(x => x.id === "grab3d-woman-base-rigged-cc0");
+  const cloth = items.find(x => x.id === "sketchfab-female-cloth-ccby");
+  assert.ok(base && cloth);
+  assert.equal(base.license, "CC0-1.0");
+  assert.equal(base.status, "not-downloaded-not-verified");
+  assert.equal(cloth.status, "not-downloaded-not-verified");
+  assert.ok(cloth.license.includes("CC-BY"));
+});
