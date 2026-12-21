@@ -64,7 +64,7 @@ function refreshAll() {
     nosePin: state.nosePin === "none" ? "none" : byId[state.nosePin],
     hijab: hijabColour() ? "on" : "none"
   });
-  if (M) M.apply(root);
+  if (M) M.setEnabled(state.motion !== "off");
 }
 
 /* ---------- UI helpers ---------- */
