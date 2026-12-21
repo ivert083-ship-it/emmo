@@ -71,3 +71,16 @@ Source pages:
 - https://sketchfab.com/3d-models/punjabi-a-traditional-cloth-for-men-ee6d72e74761486ea8feabe4540d7d04
 - https://mint.gg/free-3d-models/stylized-female-base-mesh
 
+
+### Modular wardrobe and separate clothing sources checked 21 December 2026
+
+Additional candidates found:
+- **Grab3D Character Mixer** — publisher describes 198 modular parts, including top, bottom, shoes, hair, headwear and hand/back accessories. It can export a rigged GLB with one mesh, one skeleton and selected animation clips; the service is CC0. It is a promising modular outfit-generation/test source; the exact generated GLB still needs inspection.
+  - https://grab3d.com/tools/character-mixer/
+  - API/developer notes: https://grab3d.com/developers/
+- **Free Female Cloth — Unreal Skeleton** — a separate clothing/armor model, 40.9k triangles, CC Attribution, creator Kaan Tezcan. Verify the exact licence version, attribution, skin weights and skeleton before integrating.
+  - https://sketchfab.com/3d-models/free-female-cloth-for-unreal-skeleton-d54d12cf79344526aa330147ff2d67d3
+- **Free Fantasy Female Cloth — Unreal Skeleton** — separate clothing/armor model, 36.2k triangles, CC Attribution, creator Kaan Tezcan. Same licence and rig validation required.
+  - https://sketchfab.com/3d-models/free-fantasy-female-cloth-for-unreal-skeleton-fccbfe0cf4b34f799a3c767bbf5d0c61
+
+These are catalogued as acquisition candidates only; none of the external clothing files has been copied into the live wardrobe in this update.
