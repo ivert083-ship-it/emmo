@@ -57,4 +57,3 @@ ghar me badal jata hai — pure procedural SVG/CSS, zero external assets, offlin
   redeploy karo, ya GitHub App connection reconnect karo.
 - Git reconnect ke baad pehla push hi pehla deploy trigger karta hai — yeh line
   wahi reconnect-test deploy hai.
-- Production deploy bhi isi tarah har `main` merge par khud build hota hai.
