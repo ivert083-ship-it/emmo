@@ -99,11 +99,11 @@
     const countdown=()=>{if(ended)return;seconds--;say("Level "+level+" · time "+seconds+"s · correct matches "+points);if(seconds<=0){ended=true;finish(points>=10,points,"Correct matches: "+points+" · level "+level);return;}timer=setTimeout(countdown,1000);};round();countdown();active.cleanup=()=>{ended=true;};
   }
     function startTreasure(stage,say,score,finish,grid,button){
-    const el=grid("treasure-grid");let level=1,found=0,miss=0,gems=new Set();
+    const el=grid("treasure-grid");let level=1,found=0,totalMiss=0,mapMiss=0,gems=new Set();
     function newMap(){
-      found=0;gems=new Set();while(gems.size<3)gems.add(Math.floor(Math.random()*12));el.replaceChildren();
+      found=0;mapMiss=0;gems=new Set();while(gems.size<3)gems.add(Math.floor(Math.random()*12));el.replaceChildren();
       say("Map "+level+" / 3 · 12 chests mein 3 gems dhoondo. 6 misses allowed.");
-      for(let i=0;i<12;i++){const b=button("📦",()=>{if(b.disabled)return;b.disabled=true;if(gems.has(i)){found++;b.textContent="💎";score((level-1)*30+found*10);say("Gem mil gaya! Map "+level+" · "+found+" / 3");if(found===3){if(level<3){say("Map "+level+" complete! Next treasure map…");timer=setTimeout(()=>{level++;newMap();},700);}else finish(true,Math.max(10,90-miss*3),"All 3 maps cleared!");}}else{miss++;b.textContent="🪵";say("Empty chest. Misses "+miss+" / 6");if(miss>=6)finish(false,(level-1)*30+found*10,"Map "+level+" missed. Try again.");}});el.append(b);}
+      for(let i=0;i<12;i++){const b=button("📦",()=>{if(b.disabled)return;b.disabled=true;if(gems.has(i)){found++;b.textContent="💎";score((level-1)*30+found*10);say("Gem mil gaya! Map "+level+" · "+found+" / 3");if(found===3){if(level<3){say("Map "+level+" complete! Next treasure map…");timer=setTimeout(()=>{level++;newMap();},700);}else finish(true,Math.max(10,90-totalMiss*3),"All 3 maps cleared!");}}else{mapMiss++;totalMiss++;b.textContent="🪵";say("Empty chest. Is map par misses "+mapMiss+" / 6");if(mapMiss>=6)finish(false,(level-1)*30+found*10,"Map "+level+" missed. Try again.");}});el.append(b);}
     }
     newMap();active.cleanup=()=>{};
   }
