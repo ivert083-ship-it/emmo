@@ -85,3 +85,13 @@ test("Guriya studio cache version is bumped so updated wardrobe and animation mo
   }
   assert.ok(rig.includes("startAnimationTimelineSync"));
 });
+
+test("Guriya tailoring composer exposes visible neckline, expanded sleeves and fabric finish controls", async () => {
+  const [studio, wardrobe] = await Promise.all([
+    read("../public/assets/guriya/hd-studio.js"),
+    read("../public/assets/guriya/hd-wardrobe.js")
+  ]);
+  for (const term of ["neckline", "Fabric Finish", "Bell Sleeves", "Bishop Sleeves", "Keyhole"]) assert.ok(studio.includes(term));
+  for (const term of ['sleeve === "bell"', 'sleeve === "bishop"', 'necks = {', 'suit.neckline']) assert.ok(wardrobe.includes(term));
+  assert.ok(studio.includes('fabric: pick(["cotton","silk","velvet","organza","chiffon"])'));
+});
