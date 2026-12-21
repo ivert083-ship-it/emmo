@@ -2484,3 +2484,12 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .open-source-game-shell h3{margin:4px 4px 10px}
 @media(max-width:760px){.offline-game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.offline-game-card{padding:10px;gap:8px}.offline-game-icon{flex-basis:38px;height:38px;font-size:1.25rem}.offline-game-card-copy>span{display:none}.offline-game-play{padding:6px 7px}.offline-game-frame{height:76svh;min-height:480px}.pocket-paint-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.pocket-paint-options{align-items:flex-start}.pocket-paint-options label{flex:1 1 42%;justify-content:space-between}.paint-palette{flex:1 1 100%;order:2}.pocket-paint-actions>*{flex:1 1 42%}}
 @media(max-width:380px){.offline-game-grid{grid-template-columns:1fr}.offline-game-card-copy>span{display:block}.pocket-paint-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Mobile arcade player controls and fallback expanded play mode. */
+.offline-game-player-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.offline-game-player-actions button{min-height:44px;touch-action:manipulation}
+.offline-game-player-expanded{position:fixed;inset:0;z-index:1800;display:flex;flex-direction:column;margin:0;padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));border:0;border-radius:0;background:#070b16}
+.offline-game-player-expanded .offline-game-player-head{flex:0 0 auto}
+.offline-game-player-expanded .offline-game-frame{flex:1 1 auto;height:calc(100dvh - 82px);min-height:0;border-radius:10px}
+@media(max-width:760px){.offline-game-player-actions button{min-height:48px;padding-inline:12px}.offline-game-player-expanded .offline-game-frame{height:calc(100dvh - 88px);min-height:0}}
+@media(orientation:portrait) and (max-width:820px){.offline-game-player-expanded:after{content:"Best experience ke liye phone landscape rotate karein";display:block;color:#cbd5e1;text-align:center;font-size:.72rem;padding:4px}}

@@ -35,15 +35,41 @@
       frameHost.innerHTML = `
         <div class="offline-game-player-head">
           <div><strong>${game[2]}</strong><small>Offline game · Touch controls enabled</small></div>
-          <button type="button" id="closeOfflineGame" class="btn-glass">✕ Close</button>
+          <div class="offline-game-player-actions"><button type="button" id="fullscreenOfflineGame" class="btn-glass" aria-label="Toggle game full screen">⛶ Full screen</button><button type="button" id="closeOfflineGame" class="btn-glass">✕ Close</button></div>
         </div>
-        <iframe class="offline-game-frame" title="${game[2]}" src="/free-games/extra/${id}.html" allow="fullscreen" loading="eager"></iframe>`;
+        <iframe class="offline-game-frame" title="${game[2]}" src="/free-games/extra/${id}.html" allow="fullscreen" allowfullscreen loading="eager"></iframe>`;
       frameHost.hidden = false;
       grid.hidden = true;
       $("closeOfflineGame").addEventListener("click", closeGame);
+      $("fullscreenOfflineGame").addEventListener("click", toggleGameFullscreen);
       frameHost.scrollIntoView({behavior:"smooth",block:"start"});
     });
-    function closeGame() {
+    async function toggleGameFullscreen() {
+      const frame = frameHost.querySelector("iframe");
+      if (!frame) return;
+      if (document.fullscreenElement === frame) {
+        try { await document.exitFullscreen(); } catch (_) {}
+        try { screen.orientation?.unlock?.(); } catch (_) {}
+        return;
+      }
+      if (frame.requestFullscreen) {
+        try {
+          await frame.requestFullscreen({ navigationUI: "hide" });
+          try { await screen.orientation?.lock?.("landscape"); } catch (_) {}
+          return;
+        } catch (_) {}
+      }
+      const expanded = frameHost.classList.toggle("offline-game-player-expanded");
+      $("fullscreenOfflineGame").textContent = expanded ? "↙ Exit expanded" : "⛶ Full screen";
+      frameHost.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    async function closeGame() {
+      const frame = frameHost.querySelector("iframe");
+      if (frame && document.fullscreenElement === frame) {
+        try { await document.exitFullscreen(); } catch (_) {}
+      }
+      try { screen.orientation?.unlock?.(); } catch (_) {}
+      frameHost.classList.remove("offline-game-player-expanded");
       frameHost.innerHTML = "";
       frameHost.hidden = true;
       grid.hidden = false;
