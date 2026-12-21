@@ -1,0 +1,76 @@
+name: Acquire free CC0 makeup kit props
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/acquire-guriya-makeup-props.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download publisher CC0 GLB assets
+        run: |
+          mkdir -p public/assets/guriya/makeup
+          curl --fail --location --retry 3 --retry-all-errors --max-time 180 "https://grab3d.com/dl/makeup-brush/makeup-brush.glb" -o public/assets/guriya/makeup/makeup-brush-set.glb
+          curl --fail --location --retry 3 --retry-all-errors --max-time 180 "https://grab3d.com/dl/lipstick/lipstick.glb" -o public/assets/guriya/makeup/lipstick-set.glb
+          test "$(stat -c%s public/assets/guriya/makeup/makeup-brush-set.glb)" -gt 10000
+          test "$(stat -c%s public/assets/guriya/makeup/makeup-brush-set.glb)" -lt 5000000
+          test "$(stat -c%s public/assets/guriya/makeup/lipstick-set.glb)" -gt 10000
+          test "$(stat -c%s public/assets/guriya/makeup/lipstick-set.glb)" -lt 5000000
+      - name: Validate GLB headers and embedded glTF JSON
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, struct, hashlib
+          root=pathlib.Path('public/assets/guriya/makeup')
+          out=[]
+          for name in ['makeup-brush-set.glb','lipstick-set.glb']:
+              p=root/name; raw=p.read_bytes()
+              magic,version,total=struct.unpack_from('<4sII',raw,0)
+              assert magic==b'glTF' and version==2 and total==len(raw), name
+              size,kind=struct.unpack_from('<I4s',raw,12)
+              assert kind==b'JSON' and 20+size<=len(raw), name
+              doc=json.loads(raw[20:20+size].decode('utf-8').rstrip(' \\0'))
+              assert doc.get('meshes') and doc.get('materials'), name
+              out.append({'file':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'meshes':len(doc['meshes']),'materials':len(doc['materials']),'textures':len(doc.get('textures',[]))})
+          (root/'manifest.json').write_text(json.dumps({'license':'CC0-1.0','source':'Grab3D Cozy Bathroom Kit','assets':out},indent=2)+'\\n')
+          print(json.dumps(out,indent=2))
+          PY
+      - name: Preserve source and license notices
+        run: |
+          cat > public/assets/guriya/makeup/LICENSES.txt <<'EOF'
+          Makeup Brush Set
+          Publisher: Grab3D / Cozy Bathroom Kit
+          Source: https://grab3d.com/models/props/makeup-brush/
+          Direct GLB: https://grab3d.com/dl/makeup-brush/makeup-brush.glb
+          License: CC0 1.0 Universal, as declared on the publisher page.
+
+          Lipstick Set
+          Publisher: Grab3D / Cozy Bathroom Kit
+          Source: https://grab3d.com/models/props/lipstick/
+          Direct GLB: https://grab3d.com/dl/lipstick/lipstick.glb
+          License: CC0 1.0 Universal, as declared on the publisher page.
+          Keep this notice with redistributed assets.
+          EOF
+          cat > public/assets/guriya/makeup/README.md <<'EOF'
+          # Guriya makeup kit props
+
+          Two publisher-provided CC0 1.0 GLB props are included for the beauty-studio vanity:
+          a makeup brush set and a three-piece lipstick set. They are decorative 3D tools,
+          not animated applicators and do not themselves paint the avatar. The face makeup
+          remains driven by the local procedural makeup renderer. See LICENSES.txt and
+          manifest.json for sources, hashes and validation results.
+          EOF
+      - name: Commit verified makeup assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/guriya/makeup/
+          if git diff --cached --quiet; then echo "No makeup asset changes."; else git commit -m "Add free CC0 3D makeup kit props"; git push; fi
