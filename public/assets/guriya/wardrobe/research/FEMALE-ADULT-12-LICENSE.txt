@@ -1,0 +1,8 @@
+Asset: Female Adult 12 (rigged female character)
+Publisher: models.codelove.in
+Source: https://models.codelove.in/models/female-adult-12/
+Direct source file: https://models.codelove.in/models/female-adult-12.glb
+License: MIT, as declared by the publisher on the model page and embedded in the GLB.
+Publisher specifications: 80-bone biped, 8,774 triangles. The downloaded model-only GLB contains no embedded animation clips; use separate compatible clips only after retarget validation.
+This is an alternate technical rig/animation reference, NOT the original Guriya avatar.
+Keep this notice and the embedded license with redistributed copies.
