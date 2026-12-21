@@ -16,11 +16,15 @@ ghar me badal jata hai — pure procedural SVG/CSS, zero external assets, offlin
 
 ## Kaise chalta hai
 
-- **Kamre me bhejna**: kisi kamre ki deewar/floor par tap karo — mini Guriya walk
-  animation (leg swing) ke saath 0.9s me us kamre me chali jati hai.
+- **Kamre me bhejna**: kisi kamre ki deewar/floor par tap karo ya upar diye gaye
+  5 direct room buttons use karo — mini Guriya walk animation (leg swing) ke saath
+  0.9s me us kamre me chali jati hai.
+- **Accessible controls**: furniture actions keyboard par Enter/Space se bhi trigger
+  hote hain; unke button labels, pressed state aur live feedback screen readers ke
+  liye available hain. Har activity ka status live announce hota hai.
 - **Mini Guriya ka look**: HD Studio ka current suit + skin + hijab colour live sync
   hota hai (`lookSummary()` → `EMMO_HD_HOUSE.setLook()`). Studio me naya suit pehno,
-  ghar ki Guriya usi suit me ghoomti hai.
+  ghar ki Guriya usi palette mein update hoti hai, including while the house is open.
 - **Din / Raat**: UI chip se toggle. Raat me sky gradient crossfade, sun → moon,
   stars twinkle, windows warm glow, garden me fireflies.
 - **Reset / ← Studio** chips bhi UI bar me hain.
@@ -33,7 +37,7 @@ ghar me badal jata hai — pure procedural SVG/CSS, zero external assets, offlin
 - `public/assets/guriya/hd-house.js` — engine (rooms, painters, actions, CSS keyframes)
 - `public/guriya-hd-studio.html` — `#hdHouse` button + engine script tag
 - `public/assets/guriya/hd-studio.js` — `lookSummary()` + Ghar button wiring + motion pause
-- `public/sw.js` — cache `emmo-family-world-v60` + precache hd-house.js
+- `public/sw.js` — cache `emmo-family-world-v61` + precache hd-house.js
 - `tests/guriya-house.test.mjs` — rooms/actions/look-sync/cache assertions
 - `package.json` — `npm run check` me hd-house.js added
 

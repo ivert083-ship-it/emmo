@@ -10,7 +10,7 @@ test("PWA service worker parses and every precache asset exists", async () => {
   const sw = await read("public/sw.js");
   assert.equal(sw.includes("\\n"), false, "service worker must not contain literal escaped newlines");
   assert.doesNotMatch(sw, /emmo-family-world-v31/);
-  assert.match(sw, /emmo-family-world-v60/);
+  assert.match(sw, /emmo-family-world-v61/);
   assert.doesNotThrow(() => new vm.Script(sw, { filename: "public/sw.js" }));
   const start = sw.indexOf("const SHELL = [");
   const end = sw.indexOf("];", start);

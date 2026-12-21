@@ -749,15 +749,22 @@ function boot() {
       if (wasOn) {
         window.EMMO_HD_HOUSE.close();
       } else {
+        window.EMMO_HD_HOUSE.setLook(lookSummary());
         window.EMMO_HD_HOUSE.open(stage, {
           onExit: tabId => {
             if (tabId) { activeTab = tabId; setFaceZoom(false); paintTabs(); }
+            if (houseBtn) {
+              houseBtn.classList.remove("on");
+              houseBtn.textContent = "Guriya Ghar";
+              houseBtn.setAttribute("aria-pressed", "false");
+            }
             if (M) M.setEnabled(state.motion !== "off");
           }
         });
       }
       const nowOn = window.EMMO_HD_HOUSE.isOn();
       houseBtn.classList.toggle("on", nowOn);
+      houseBtn.setAttribute("aria-pressed", String(nowOn));
       houseBtn.textContent = nowOn ? "← Studio" : "Guriya Ghar";
       if (M) M.setEnabled(!nowOn && state.motion !== "off");
     });

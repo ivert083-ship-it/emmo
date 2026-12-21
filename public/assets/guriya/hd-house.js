@@ -42,8 +42,14 @@ const STYLE_TEXT = [
   ".hd-house-ui{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;pointer-events:none}",
   ".hd-house-ui .hh-chip{pointer-events:auto;border:1px solid #e8d5d8;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 11px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit;color:#2a1a1e}",
   ".hd-house-ui .hh-chip.on{background:#b3122e;border-color:#b3122e;color:#fff}",
+  ".hh-room-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center;width:100%;pointer-events:auto}",
+  ".hh-room-chip{border:1px solid #e8d5d8;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 9px;font-size:.62rem;font-weight:700;cursor:pointer;font-family:inherit;color:#5a3a44}",
+  ".hh-room-chip.on{background:#2a1a1e;border-color:#2a1a1e;color:#fff}",
+  ".hh-room-chip:focus-visible,.hd-house-ui .hh-chip:focus-visible{outline:3px solid #d9a53c;outline-offset:2px}",
   ".hd-house-hint{position:absolute;bottom:8px;left:10px;right:10px;font-size:.62rem;color:#8a6a72;background:rgba(255,255,255,.88);border-radius:10px;padding:4px 8px;text-align:center;pointer-events:none}",
-  "[data-house-action]{cursor:pointer}",
+  ".hh-house-status{position:absolute;bottom:38px;left:10px;right:10px;font-size:.65rem;font-weight:700;color:#2a1a1e;background:rgba(255,255,255,.94);border:1px solid #ead7c8;border-radius:10px;padding:5px 9px;text-align:center;pointer-events:none;min-height:26px}",
+  ".hd-house-wrap [data-house-action]{cursor:pointer;outline:none}",
+  ".hd-house-wrap [data-house-action]:focus-visible{filter:drop-shadow(0 0 3px #d9a53c)}",
   /* ambient keyframes (hh- prefix avoids clashes) */
   ".hh-bob{animation:hh-bob 2.6s ease-in-out infinite}",
   "@keyframes hh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}",
@@ -126,6 +132,8 @@ let stageEl = null;
 let options = {};
 let houseState = { room: "baithak", night: false, sleep: false, cook: false, bath: false, tv: false, lamp: false, fridge: false, bloom: false, swing: false };
 let oneOffTimers = [];
+let roomNavEl = null;
+let houseStatusEl = null;
 
 /* ---------- tiny helpers ---------- */
 function el(tag, attrs, parent) {
@@ -181,6 +189,17 @@ function restore() {
       houseState.night = !!saved.night;
     }
   } catch (_) { /* corrupt state ignored */ }
+}
+function announce(message) {
+  if (houseStatusEl) houseStatusEl.textContent = message;
+}
+function syncRoomControls() {
+  if (!roomNavEl) return;
+  roomNavEl.querySelectorAll("[data-house-room-btn]").forEach(button => {
+    const selected = button.getAttribute("data-house-room-btn") === houseState.room;
+    button.classList.toggle("on", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
 }
 
 /* ---------- scene painters ---------- */
@@ -275,7 +294,7 @@ function paintRoomFrame(room) {
 
 /* ---------- mini Guriya doll ---------- */
 function paintDoll(parent) {
-  const doll = group(parent); doll.id = "hhLiveDoll";
+  const doll = group(parent); doll.id = "hhLiveDoll"; doll.setAttribute("aria-hidden", "true");
   const inner = group(doll); inner.setAttribute("class", "hh-bob");
   el("ellipse", { cx: 0, cy: 2, rx: 16, ry: 4, fill: "rgba(0,0,0,.14)" }, inner);
   /* legs */
@@ -574,7 +593,14 @@ function placeDoll(instant) {
 }
 function setFlag(flag, on) {
   houseState[flag] = on;
-  if (wrap) wrap.classList.toggle("hh-" + flag, !!on);
+  if (wrap) {
+    wrap.classList.toggle("hh-" + flag, !!on);
+    const actionForFlag = { sleep: "bed", lamp: "lamp", cook: "stove", fridge: "fridge", bath: "bath", tv: "tv", swing: "swing", bloom: "flowers" }[flag];
+    if (actionForFlag) {
+      const control = wrap.querySelector('[data-house-action="' + actionForFlag + '"]');
+      if (control) control.setAttribute("aria-pressed", String(!!on));
+    }
+  }
 }
 function floatHeart(x, y) {
   if (!svgEl) return;
@@ -582,6 +608,36 @@ function floatHeart(x, y) {
   withTimer(() => { if (heart.parentNode) heart.parentNode.removeChild(heart); }, 1700);
 }
 function wireActions() {
+  const labels = {
+    bed: "Sona Ghar mein Guriya ko sulayein",
+    lamp: "Bedroom lamp on ya off karein",
+    stove: "Rasoi mein khana pakayein",
+    fridge: "Fridge se snack nikalein",
+    bath: "Salon spa bathtub bubbles chalayen",
+    sofa: "Baithak sofa par baithne jayein",
+    tv: "TV on ya off karein",
+    cat: "Billi ko pyar karein",
+    mirror: "Mirror se Makeup aur Wardrobe Studio kholein",
+    swing: "Bagicha mein jhoola chalayein",
+    flowers: "Bagicha mein phool khilayein"
+  };
+  svgEl.querySelectorAll("[data-house-action]").forEach(node => {
+    const action = node.getAttribute("data-house-action");
+    node.setAttribute("role", "button");
+    node.setAttribute("tabindex", "0");
+    node.setAttribute("focusable", "true");
+    node.setAttribute("aria-label", labels[action] || "Guriya Ghar action");
+    node.setAttribute("aria-describedby", "hhHouseStatus");
+    const stateFlag = { bed: "sleep", lamp: "lamp", stove: "cook", fridge: "fridge", bath: "bath", tv: "tv", swing: "swing", flowers: "bloom" }[action];
+    if (stateFlag) node.setAttribute("aria-pressed", String(!!houseState[stateFlag]));
+  });
+  svgEl.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const node = event.target.closest("[data-house-action]");
+    if (!node) return;
+    event.preventDefault();
+    node.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  });
   svgEl.addEventListener("click", event => {
     const node = event.target.closest("[data-house-action]");
     if (!node) return;
@@ -589,36 +645,47 @@ function wireActions() {
     if (action === "bed") {
       setFlag("sleep", !houseState.sleep);
       if (houseState.sleep) setFlag("lamp", true);
+      announce(houseState.sleep ? "Guriya aaram kar rahi hai. Zzz!" : "Guriya uth gayi hai.");
     } else if (action === "lamp") {
       setFlag("lamp", !houseState.lamp);
+      announce(houseState.lamp ? "Bedroom lamp jal gaya." : "Bedroom lamp band hai.");
     } else if (action === "stove") {
       setFlag("cook", !houseState.cook);
+      announce(houseState.cook ? "Rasoi mein khana pak raha hai." : "Chulha band kar diya.");
     } else if (action === "fridge") {
       setFlag("fridge", !houseState.fridge);
       floatHeart(172, 400);
+      announce(houseState.fridge ? "Fridge khul gaya — snack time!" : "Fridge band kar diya.");
     } else if (action === "bath") {
       setFlag("bath", !houseState.bath);
+      announce(houseState.bath ? "Spa bubbles tayyar hain." : "Spa bath complete.");
     } else if (action === "sofa") {
       if (houseState.room !== "baithak") goRoom("baithak");
-      else floatHeart(288, 470);
+      else { floatHeart(288, 470); announce("Guriya Baithak mein relax kar rahi hai."); }
     } else if (action === "tv") {
       setFlag("tv", !houseState.tv);
+      announce(houseState.tv ? "TV chala diya." : "TV band kar diya.");
     } else if (action === "cat") {
       floatHeart(346, 512);
+      announce("Billi ko pyar mila — meow!");
     } else if (action === "mirror") {
+      const onExit = options.onExit;
       close();
-      if (typeof options.onExit === "function") options.onExit("wardrobe");
+      if (typeof onExit === "function") onExit("wardrobe");
       return;
     } else if (action === "swing") {
-      setFlag("swing", !houseState.swing);
+      const wasSwinging = houseState.swing;
       if (houseState.room !== "garden") goRoom("garden");
-      else placeDoll(false);
+      setFlag("swing", !wasSwinging);
+      placeDoll(false);
+      announce(houseState.swing ? "Guriya jhoole par sawar hai." : "Guriya jhoole se utar gayi.");
     } else if (action === "flowers") {
       setFlag("bloom", !houseState.bloom);
       wrap.classList.toggle("hh-bfly", houseState.bloom);
+      announce(houseState.bloom ? "Bagicha mein phool khil gaye — titli aa gayi!" : "Phool abhi band hain.");
     }
   });
-  /* tap empty wall/floor space of a room: Guriya walks there */
+  /* Tap empty room space to move Guriya; room chips also work for precise navigation. */
   svgEl.addEventListener("click", event => {
     const roomNode = event.target.closest("[data-house-room]");
     if (!roomNode || event.target.closest("[data-house-action]")) return;
@@ -626,12 +693,15 @@ function wireActions() {
   });
 }
 function goRoom(roomId) {
-  if (!ROOMS.some(r => r.id === roomId)) return;
+  const room = ROOMS.find(item => item.id === roomId);
+  if (!room) return;
   setFlag("sleep", false);
   setFlag("swing", false);
   houseState.room = roomId;
   placeDoll(false);
+  syncRoomControls();
   store();
+  announce("Guriya ab " + room.label + " mein hai.");
 }
 function buildUi() {
   const ui = hdiv("hd-house-ui", wrap);
@@ -639,13 +709,16 @@ function buildUi() {
   dayBtn.type = "button";
   dayBtn.className = "hh-chip";
   dayBtn.setAttribute("aria-label", "Din raat badlo");
+  dayBtn.setAttribute("aria-pressed", String(houseState.night));
   dayBtn.textContent = houseState.night ? "Raat" : "Din";
   dayBtn.addEventListener("click", () => {
     houseState.night = !houseState.night;
     syncClasses();
     dayBtn.textContent = houseState.night ? "Raat" : "Din";
     dayBtn.classList.toggle("on", houseState.night);
+    dayBtn.setAttribute("aria-pressed", String(houseState.night));
     store();
+    announce(houseState.night ? "Raat ho gayi hai. Sitare aur fireflies jag gaye." : "Subah ho gayi hai.");
   });
   if (houseState.night) dayBtn.classList.add("on");
   ui.appendChild(dayBtn);
@@ -657,6 +730,7 @@ function buildUi() {
   resetBtn.addEventListener("click", () => {
     for (const flag of ["sleep", "cook", "bath", "tv", "lamp", "fridge", "bloom", "swing"]) setFlag(flag, false);
     goRoom("baithak");
+    announce("Ghar ki activities reset ho gayi hain.");
   });
   ui.appendChild(resetBtn);
   const backBtn = document.createElement("button");
@@ -665,25 +739,47 @@ function buildUi() {
   backBtn.setAttribute("aria-label", "Studio par wapas");
   backBtn.textContent = "← Studio";
   backBtn.addEventListener("click", () => {
+    const onExit = options.onExit;
     close();
-    if (typeof options.onExit === "function") options.onExit();
+    if (typeof onExit === "function") onExit();
   });
   ui.appendChild(backBtn);
+  roomNavEl = hdiv("hh-room-nav", ui);
+  roomNavEl.setAttribute("role", "group");
+  roomNavEl.setAttribute("aria-label", "Ghar ke kamre");
+  for (const room of ROOMS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "hh-room-chip";
+    button.textContent = room.label;
+    button.setAttribute("data-house-room-btn", room.id);
+    button.setAttribute("aria-label", room.label + " mein jao");
+    button.addEventListener("click", () => goRoom(room.id));
+    roomNavEl.appendChild(button);
+  }
+  syncRoomControls();
   const hint = hdiv("hd-house-hint", wrap);
-  hint.textContent = "Guriya ko kamre me bhejo: kisi kamre ki deewar par tap karo. Bistar, lamp, stove, fridge, bath tub, sofa, TV, billi, jhoola aur phool — sab tap karo. Mirror se Studio khulta hai.";
+  hint.textContent = "Kamra choose karne ke liye upar buttons dabao ya room par tap karo. Furniture aur Guriya ke saath khelo.";
+  houseStatusEl = hdiv("hh-house-status", wrap);
+  houseStatusEl.id = "hhHouseStatus";
+  houseStatusEl.setAttribute("role", "status");
+  houseStatusEl.setAttribute("aria-live", "polite");
+  houseStatusEl.setAttribute("aria-atomic", "true");
+  houseStatusEl.textContent = "Guriya ab " + (ROOMS.find(r => r.id === houseState.room) || ROOMS[3]).label + " mein hai.";
   return ui;
 }
 function syncClasses() {
   if (!wrap) return;
-  for (const flag of ["night", "sleep", "cook", "bath", "tv", "lamp", "fridge", "bloom"]) {
+  for (const flag of ["night", "sleep", "cook", "bath", "tv", "lamp", "fridge", "bloom", "swing"]) {
     wrap.classList.toggle("hh-" + flag, !!houseState[flag]);
   }
   wrap.classList.toggle("hh-bfly", !!houseState.bloom);
+  syncRoomControls();
 }
 
 /* ---------- build / open / close ---------- */
 function build() {
-  svgEl = el("svg", { viewBox: "0 0 420 760", role: "img", "aria-label": "Guriya Ghar — interactive dollhouse" });
+  svgEl = el("svg", { viewBox: "0 0 420 760", role: "group", "aria-label": "Guriya Ghar — interactive dollhouse" });
   wrap.appendChild(svgEl);
   const defs = el("defs", {}, svgEl);
   paintSky(defs);
@@ -708,6 +804,8 @@ function open(stage, opts) {
   restore();
   wrap = hdiv("hd-house-wrap", null);
   stage.appendChild(wrap);
+  const oldStyle = document.getElementById(STYLE_ID);
+  if (oldStyle) oldStyle.remove();
   const styleNode = document.createElement("style");
   styleNode.id = STYLE_ID;
   styleNode.textContent = STYLE_TEXT;
@@ -724,9 +822,12 @@ function close() {
   oneOffTimers.forEach(t => window.clearTimeout(t));
   oneOffTimers = [];
   if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
-  wrap = null; svgEl = null; stageEl = null;
+  const styleNode = document.getElementById(STYLE_ID);
+  if (styleNode) styleNode.remove();
+  wrap = null; svgEl = null; stageEl = null; roomNavEl = null; houseStatusEl = null;
   active = false;
   houseState = { room: "baithak", night: false, sleep: false, cook: false, bath: false, tv: false, lamp: false, fridge: false, bloom: false, swing: false };
+  options = {};
   return true;
 }
 function toggle(stage, opts) {
@@ -736,6 +837,15 @@ function toggle(stage, opts) {
 function setLook(next) {
   if (!next) return look;
   look = Object.assign({}, DEFAULT_LOOK, next);
+  if (active && svgEl) {
+    const currentDoll = document.getElementById("hhLiveDoll");
+    if (currentDoll && currentDoll.parentNode) {
+      const holder = currentDoll.parentNode;
+      currentDoll.remove();
+      paintDoll(holder);
+      placeDoll(true);
+    }
+  }
   return look;
 }
 function isOn() { return active; }
