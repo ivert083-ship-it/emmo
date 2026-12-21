@@ -2445,3 +2445,27 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 @media(max-width:760px){.guriya-builder-slots{grid-template-columns:repeat(2,minmax(0,1fr))}.guriya-builder-tools{grid-template-columns:1fr 1fr}.guriya-builder-tools button{width:100%}.guriya-face-tools>*{flex:1 1 42%}}
 
 .guriya-reference-details{margin:14px 0;border:1px solid rgba(148,163,184,.3);border-radius:14px;background:rgba(255,255,255,.7);padding:10px 14px}.guriya-reference-details>summary{cursor:pointer;font-weight:800;color:#526477;padding:7px}.guriya-reference-details[open]>summary{margin-bottom:8px}
+
+
+/* Guriya couture fabric and makeup studio */
+.guriya-fabric-gallery{margin:16px 0;padding:16px;border:1px solid rgba(148,163,184,.28);border-radius:18px;background:linear-gradient(145deg,#fffaf6,#f7f2fa);color:#253047}
+.guriya-fabric-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.guriya-fabric-head>div:first-child{display:grid;gap:3px}
+.guriya-fabric-head strong{font-size:1rem}
+.guriya-fabric-head small,.guriya-makeup-pro small{color:#64748b;font-size:.78rem}
+.guriya-fabric-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.guriya-fabric-tabs button{border:1px solid #d8c8d2;border-radius:999px;padding:7px 12px;background:#fff;color:#6b3650;font-weight:700;font-size:.78rem}
+.guriya-fabric-tabs button[aria-pressed=true]{background:#702b52;color:#fff;border-color:#702b52}
+.guriya-fabric-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:9px}
+.guriya-fabric-card{min-width:0;display:grid;gap:6px;padding:6px;border:1px solid #e3d9e1;border-radius:12px;background:#fff;color:#394155;text-align:center;cursor:pointer;transition:transform .16s,border-color .16s}
+.guriya-fabric-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#f4edf2}
+.guriya-fabric-card span{font-size:.67rem;line-height:1.25;overflow-wrap:anywhere}
+.guriya-fabric-card[aria-pressed=true]{border:2px solid #a33b72;box-shadow:0 0 0 2px #f8d9e8}
+.guriya-fabric-card:disabled{opacity:.42;cursor:not-allowed}
+#guriyaFabricStatus{font-size:.78rem;color:#64748b;margin:10px 0 0}
+.guriya-makeup-pro{margin:14px 0;padding:14px;border:1px solid rgba(148,163,184,.3);border-radius:16px;background:linear-gradient(145deg,#fff8fa,#f4f1fb);display:grid;gap:10px}
+.guriya-makeup-pro>strong{color:#713653}
+.guriya-makeup-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.guriya-makeup-grid label{display:grid;gap:5px;font-size:.76rem;font-weight:700;color:#594253}
+.guriya-makeup-grid input{width:100%;height:38px;padding:3px;border:1px solid #e4d2df;border-radius:9px;background:#fff}
+@media(max-width:560px){.guriya-fabric-gallery{padding:11px}.guriya-fabric-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.guriya-makeup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
