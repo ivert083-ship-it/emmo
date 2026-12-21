@@ -8,6 +8,12 @@ on:
       - "public/assets/app.js"
       - "public/assets/styles.css"
       - "public/assets/guriya-studio.js"
+      - "public/guriya-hd-studio.html"
+      - "public/assets/guriya/hd-*.js"
+      - "public/assets/guriya/makeup/**"
+      - "tools/blender/**"
+      - "tools/validate-guriya-release.mjs"
+      - "tests/guriya-3d-fitting-pipeline.test.mjs"
       - "public/assets/guriya/wardrobe/**"
       - "tests/guriya-rigged-outfit-workflow.test.mjs"
       - "docs/GURIYA_COUTURE_LIBRARY.md"
@@ -25,6 +31,17 @@ jobs:
           node-version: 22
       - name: Check Guriya 3D studio
         run: node --check public/assets/guriya-studio.js
+      - name: Check Guriya HD studio modules
+        run: |
+          node --check public/assets/guriya/hd-data.js
+          node --check public/assets/guriya/hd-svg.js
+          node --check public/assets/guriya/hd-wardrobe.js
+          node --check public/assets/guriya/hd-motion.js
+          node --check public/assets/guriya/hd-studio.js
+      - name: Run Guriya fitting pipeline tests
+        run: node --test tests/guriya-3d-fitting-pipeline.test.mjs
+      - name: Run Guriya structural release audit
+        run: npm run guriya:audit
       - name: Check mobile touch layer
         run: node --check public/assets/mobile-touch.js
       - name: Check mini games
