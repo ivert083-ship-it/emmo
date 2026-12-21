@@ -1106,7 +1106,6 @@
     const match = clips.find(name => patterns[kind]?.test(name));
     const status = $("guriyaAnimationStatus");
     if (!viewer || !match) { if (status) status.textContent = "No " + kind + " clip. Available: " + clips.join(", "); return; }
-    const select = $("guriyaAnimationSelect"); if (select) select.value = match;
     const select = $("guriyaAnimationSelect");
     if (select) select.value = match;
     playSelectedAnimation();
