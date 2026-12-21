@@ -277,3 +277,26 @@ test("downloaded MIT female base is present as a verified research-only rig, not
   assert.equal(model.toString("ascii", 0, 4), "glTF");
   assert.equal(model.length, 975948);
 });
+
+test("Guriya HD makeup studio supports close-up, full-view return, illustrated outfit cards and persistent state", async () => {
+  const [html, studio, worker, sw] = await Promise.all([
+    read("../public/guriya-hd-studio.html"),
+    read("../public/assets/guriya/hd-studio.js"),
+    read("../public/assets/guriya/hd-wardrobe.js"),
+    read("../public/sw.js")
+  ]);
+  assert.ok(html.includes('id="hdFaceZoom"'));
+  assert.ok(html.includes("stage-zoom-action"));
+  assert.ok(studio.includes("function setFaceZoom(enabled)"));
+  assert.ok(studio.includes('"126 28 168 190"'));
+  assert.ok(studio.includes('"0 0 420 760"'));
+  assert.ok(studio.includes("function makeSuitThumbnail(s)"));
+  assert.ok(studio.includes("AUTOSAVE_KEY"));
+  assert.ok(studio.includes("localStorage.setItem(AUTOSAVE_KEY"));
+  assert.ok(studio.includes("localStorage.getItem(AUTOSAVE_KEY"));
+  assert.ok(studio.includes("function paintMakeup(body)"));
+  for (const key of ["lipstick","eyeLook","eyeliner","blush","highlighter","mascara","nails","bindi"]) assert.ok(studio.includes(key));
+  assert.ok(worker.includes("function renderOutfit(root, suit)"));
+  assert.ok(html.includes("@media (max-width:860px)"));
+  assert.ok(sw.includes("emmo-family-world-v57"));
+});
