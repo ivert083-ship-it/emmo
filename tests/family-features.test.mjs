@@ -72,5 +72,5 @@ test("painting studio is a local-first pointer canvas with mobile tools", () => 
   assert.match(painting, /pointerup/);
   assert.match(painting, /toBlob/);
   assert.match(sw, /assets\/painting-studio\.js/);
-  assert.match(sw, /emmo-family-world-v58/);
+  assert.match(sw, /emmo-family-world-v59/);
 });
