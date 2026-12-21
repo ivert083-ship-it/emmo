@@ -8,6 +8,9 @@ const M = window.EMMO_HD_MOTION || null;
 
 const STORE_KEY = "emmo_hd_looks_v3";
 const MAX_SAVED = 12;
+const AUTOSAVE_KEY = "emmo_hd_current_look_v1";
+let stageSvg = null;
+let faceZoomed = false;
 
 const byId = {};
 function index(list) { for (const item of list) byId[item.id] = item; }
@@ -38,6 +41,7 @@ function hijabColour() {
 }
 
 function refreshAll() {
+  try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
   SVG.renderStage(root, byId[state.background]);
   SVG.renderBody(root, skin());
   SVG.renderFaceBase(root, skin());
@@ -110,7 +114,7 @@ function paintTabs() {
       b.type = "button";
       b.className = "tab";
       b.textContent = t.label;
-      b.addEventListener("click", () => { activeTab = t.id; paintTabs(); });
+      b.addEventListener("click", () => { activeTab = t.id; setFaceZoom(t.id === "makeup"); paintTabs(); });
       tabs.appendChild(b);
     }
   }
@@ -172,6 +176,28 @@ function nailPreview(hex) {
     '<rect x="4" y="6" width="142" height="40" rx="18" fill="#f2cfb3"/>' + nails + '</svg>';
 }
 
+function makeSuitThumbnail(s) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 96 112"); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", s.name + " outfit preview"); svg.classList.add("suit-thumb");
+  const shape = (tag, attrs) => { const n=document.createElementNS(ns,tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v))); svg.appendChild(n); };
+  shape("rect",{x:0,y:0,width:96,height:112,rx:12,fill:"#f8f1eb"});
+  shape("circle",{cx:48,cy:17,r:8,fill:"#eec39a"});
+  shape("path",{d:"M38 27 Q48 22 58 27 L65 65 Q48 70 31 65 Z",fill:s.topColour,stroke:s.accent,"stroke-width":1.5});
+  if (["lehenga","sharara","gharara"].includes(s.bottom)) shape("path",{d:"M34 62 Q48 68 62 62 L78 101 Q48 108 18 101 Z",fill:s.bottomColour,stroke:s.accent,"stroke-width":1.8});
+  else if (s.bottom !== "none") shape("path",{d:"M36 63 L47 63 L45 103 L31 103 Z M49 63 L60 63 L65 103 L51 103 Z",fill:s.bottomColour,stroke:s.accent,"stroke-width":1.3});
+  if (s.dupatta && s.dupatta !== "none") shape("path",{d:"M36 28 Q18 38 22 72 L30 78 Q31 48 42 32",fill:s.dupattaColour||s.topColour,opacity:.78,stroke:s.accent,"stroke-width":1});
+  shape("path",{d:"M37 42 L59 42 M34 63 Q48 68 62 63",stroke:s.accent,"stroke-width":2,fill:"none"});
+  return svg;
+}
+function setFaceZoom(enabled) {
+  faceZoomed=Boolean(enabled);
+  if(stageSvg){stageSvg.setAttribute("viewBox",faceZoomed?"126 28 168 190":"0 0 420 760");stageSvg.classList.toggle("face-zoomed",faceZoomed);}
+  const b=document.getElementById("hdFaceZoom");
+  if(b){b.textContent=faceZoomed?"↙ Full View":"🔍 Face Close-up";b.setAttribute("aria-pressed",faceZoomed?"true":"false");}
+}
+
 function paintWardrobe(body) {
   const cats = D.suitCategories;
   const catRow = document.createElement("div");
@@ -189,17 +215,15 @@ function paintWardrobe(body) {
   for (const s of suits) {
     const card = document.createElement("div");
     card.className = "suit-card" + (s.id === state.suit ? " on" : "");
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = s.category + " · " + s.fabric;
-    card.appendChild(tag);
-    const strong = document.createElement("strong");
-    strong.textContent = s.name;
-    card.appendChild(strong);
-    const small = document.createElement("small");
-    small.textContent = s.note;
-    card.appendChild(small);
-    card.addEventListener("click", () => { state.suit = s.id; refreshAll(); paintTabs(); });
+    const thumb = makeSuitThumbnail(s); card.appendChild(thumb);
+    const details = document.createElement("div"); details.className = "suit-card-details";
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = s.category + " · " + s.fabric; details.appendChild(tag);
+    const strong = document.createElement("strong"); strong.textContent = s.name; details.appendChild(strong);
+    const small = document.createElement("small"); small.textContent = s.note; details.appendChild(small); card.appendChild(details);
+    card.setAttribute("role","button"); card.setAttribute("tabindex","0"); card.setAttribute("aria-pressed",s.id===state.suit?"true":"false");
+    const applySuit=()=>{state.suit=s.id;setFaceZoom(false);refreshAll();paintTabs();};
+    card.addEventListener("click",applySuit);
+    card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();applySuit();}});
     body.appendChild(card);
   }
 }
@@ -415,17 +439,21 @@ function boot() {
   const stage = document.getElementById("hdStage");
   if (!stage) return;
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  stageSvg = svg;
   svg.setAttribute("viewBox", "0 0 420 760");
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Guriya HD dress-up doll");
   stage.appendChild(svg);
   root = SVG.ensureLayers(svg);
+  try { const saved=JSON.parse(localStorage.getItem(AUTOSAVE_KEY)||"null"); if(saved&&typeof saved==="object") state=Object.assign({},DEFAULT_STATE,saved); } catch { /* ignore invalid local state */ }
   W.useDefs(SVG.getDefs());
   refreshAll();
   paintTabs();
+  document.getElementById("hdFaceZoom").addEventListener("click",()=>setFaceZoom(!faceZoomed));
   if (M) M.setEnabled(state.motion !== "off");
   document.getElementById("hdRandom").addEventListener("click", randomize);
   document.getElementById("hdBack").addEventListener("click", () => {
+    if (faceZoomed) { setFaceZoom(false); return; }
     if (window.parent && window.parent !== window) {
       window.parent.postMessage({ type: "emmo-hd-studio-close" }, "*");
     } else if (document.referrer && document.referrer.indexOf(location.host) !== -1) {
