@@ -1,0 +1,102 @@
+{
+  "title": "Guriya fabric texture swatches",
+  "source": "User-uploaded Nexora Gaming HD Dress & Texture Pack HTML",
+  "verifiedCounts": {
+    "cardsInUploadedFile": 60,
+    "textureCategories": 6,
+    "selectedGuriyaFabricSwatches": 18
+  },
+  "note": "These are vector material patterns, not 3D clothing meshes or wearable outfits. Use only on an existing UV-mapped PBR material.",
+  "assets": [
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v01",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v01.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v02",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v02.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v03",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v03.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v04",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v04.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v05",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v05.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v06",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v06.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v07",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v07.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v08",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v08.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Modern_Streetwear_Techwear_ArcticFrost_v09",
+      "path": "/assets/guriya/fabric-textures/outfit_modern_streetwear_techwear_arcticfrost_v09.svg",
+      "category": "Modern Fabric"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v01",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v01.svg",
+      "category": "Royal Silk"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v02",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v02.svg",
+      "category": "Royal Silk"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v03",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v03.svg",
+      "category": "Royal Silk"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v04",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v04.svg",
+      "category": "Royal Silk"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v05",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v05.svg",
+      "category": "Royal Silk"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v06",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v06.svg",
+      "category": "Royal Silk"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v07",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v07.svg",
+      "category": "Royal Silk"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v08",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v08.svg",
+      "category": "Royal Silk"
+    },
+    {
+      "name": "Outfit_Royal_Fantasy_Velvet_Silk_ArcticFrost_v09",
+      "path": "/assets/guriya/fabric-textures/outfit_royal_fantasy_velvet_silk_arcticfrost_v09.svg",
+      "category": "Royal Silk"
+    }
+  ]
+}
