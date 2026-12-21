@@ -102,3 +102,11 @@ test("Babli offline companion can compose at least 500,000 distinct fallback rep
   assert.match(app,/\+\+offlineReplySequence \* 7919/);
   assert.match(app,/Babli, Allah tumhari zindagi mein rehmat aur noor bhar de/);
 });
+
+
+test("Guriya keeps one main character visible and tucks alternate model studies away",()=>{
+  assert.match(html,/Ahmad ki Behan/);
+  assert.match(html,/guriya-optional-model-library/);
+  assert.match(html,/<details><summary>Optional 3D asset library/);
+  assert.match(html,/One Guriya · Mix & Match Wardrobe/);
+});
