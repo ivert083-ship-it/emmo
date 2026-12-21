@@ -16,7 +16,7 @@ test("shared gameplay manager supports fullscreen, landscape and fallback", asyn
   assert.match(css, /orientation:landscape/);
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(sw, /gameplay-mobile\.js/);
-  assert.match(sw, /emmo-family-world-v54/);
+  assert.match(sw, /emmo-family-world-v55/);
   assert.match(pkg, /node --check public\/assets\/gameplay-mobile\.js/);
 });
 test("all arcade families expose fullscreen session controls", async () => {
