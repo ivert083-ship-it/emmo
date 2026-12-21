@@ -46,3 +46,11 @@ test("HD Arcade controls release held input on cancellation", async () => {
   assert.match(hd, /pointercancel/);
   assert.match(relax, /onpointercancel=\(\)=>down=false/);
 });
+
+
+test("tapping a game opens only that game and the play layer has a clear Back control",async()=>{
+  const [mini,html,css]=await Promise.all([read("../public/assets/mini-games.js"),read("../public/index.html"),read("../public/assets/styles.css")]);
+  assert.match(mini,/return window\.openArcadePlay\(id,false\)/);
+  assert.match(html,/aria-label="Back to games">← Back/);
+  assert.match(css,/#arcadeGameDeck \[data-game-card\],#hiddenGameCard\{display:none!important\}/);
+});
