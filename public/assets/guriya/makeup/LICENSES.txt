@@ -1,0 +1,12 @@
+Makeup Brush Set
+Publisher: Grab3D / Cozy Bathroom Kit
+Source: https://grab3d.com/models/props/makeup-brush/
+Direct GLB: https://grab3d.com/dl/makeup-brush/makeup-brush.glb
+License: CC0 1.0 Universal, as declared on the publisher page.
+
+Lipstick Set
+Publisher: Grab3D / Cozy Bathroom Kit
+Source: https://grab3d.com/models/props/lipstick/
+Direct GLB: https://grab3d.com/dl/lipstick/lipstick.glb
+License: CC0 1.0 Universal, as declared on the publisher page.
+Keep this notice with redistributed assets.

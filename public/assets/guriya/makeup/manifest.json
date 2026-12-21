@@ -1,0 +1,22 @@
+{
+  "license": "CC0-1.0",
+  "source": "Grab3D Cozy Bathroom Kit",
+  "assets": [
+    {
+      "file": "makeup-brush-set.glb",
+      "bytes": 863680,
+      "sha256": "5fc02ccb6645d69749314ac4c240e69ded7db9e80f2ec53c6f5bb66125814662",
+      "meshes": 1,
+      "materials": 1,
+      "textures": 3
+    },
+    {
+      "file": "lipstick-set.glb",
+      "bytes": 1889124,
+      "sha256": "6f66ff191bb6488cc5de5618f61e655ea2627f584b174509731e44b5d1a0a9c0",
+      "meshes": 7,
+      "materials": 7,
+      "textures": 21
+    }
+  ]
+}
