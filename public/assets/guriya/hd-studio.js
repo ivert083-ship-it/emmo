@@ -25,7 +25,7 @@ const DEFAULT_STATE = {
   nails: "bridal-red", bindi: "classic-red", hairstyle: "centre-part-long", hairColour: "jet-black",
   hijab: "none", hijabDrape: "classic-fold", jhumka: "gold-classic", tikka: "small-gold",
   necklace: "pearl-choker", bangles: "bridal-red-gold", nosePin: "gold-stud",
-  suit: "teal-lawn-suit", background: "pearl-studio", suitCategory: "All", suitQuery: "", motion: "on"
+  suit: "teal-lawn-suit", suitCustom: {}, background: "pearl-studio", suitCategory: "All", suitQuery: "", motion: "on"
 };
 
 let state = Object.assign({}, DEFAULT_STATE);
@@ -33,7 +33,24 @@ let root = null;
 let activeTab = "makeup";
 
 function skin() { return byId[state.skin]; }
-function suit() { return byId[state.suit]; }
+function suit() {
+  const base = byId[state.suit];
+  if (!base) return null;
+  const custom = state.suitCustom || {};
+  const result = Object.assign({}, base);
+  const allowed = {
+    top: ["kameez", "kurta", "anarkali", "pishwas", "frock", "blouse", "angarkha", "abaya"],
+    bottom: ["shalwar", "pants", "churidar", "gharara", "sharara", "lehenga", "none"],
+    sleeve: ["full", "three", "cap"],
+    dupatta: ["none", "shoulder", "head"],
+    embroidery: ["plain", "zardozi", "tilla", "gota", "phulkari", "mirror", "chikankari", "bandhani", "ajrak", "border", "printed"]
+  };
+  for (const [key, values] of Object.entries(allowed)) if (values.includes(custom[key])) result[key] = custom[key];
+  for (const key of ["topColour", "bottomColour", "dupattaColour", "accent"]) {
+    if (typeof custom[key] === "string" && /^#[0-9a-f]{6}$/i.test(custom[key])) result[key] = custom[key];
+  }
+  return result;
+}
 function hijabColour() {
   if (suit() && suit().dupatta === "head" && suit().dupattaColour) return suit().dupattaColour;
   if (state.hijab === "none") return null;
@@ -42,6 +59,7 @@ function hijabColour() {
 
 function refreshAll() {
   try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
+  if (root.layerTools) SVG.clear(root.layerTools);
   SVG.renderStage(root, byId[state.background]);
   SVG.renderBody(root, skin());
   SVG.renderFaceBase(root, skin());
@@ -212,6 +230,41 @@ function paintMakeup(body) {
   row = document.createElement("div"); row.className = "chips"; body.appendChild(row);
   chipRow(row, D.bindis, state.bindi, item => { state.bindi = item.id; }, item => item.hex || "#c41425");
   paintMakeupKitProps(body);
+  paintMakeupActions(body);
+}
+
+function paintMakeupActions(body) {
+  sectionTitle(body, "Animated Makeup Application");
+  const note = document.createElement("p");
+  note.className = "stage-note";
+  note.textContent = "Pehle shade select karo, phir lipstick ya brush action chalao. Guriya face close-up mein tool gesture aur selected makeup colour preview hoga.";
+  body.appendChild(note);
+  const row = document.createElement("div");
+  row.className = "chips makeup-actions";
+  const status = document.createElement("p");
+  status.className = "stage-note makeup-action-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  const actions = [
+    { kind: "lipstick", label: "💄 Apply Lipstick", colour: () => (byId[state.lipstick] || {}).hex || "#b3122e", message: "Selected lipstick shade apply gesture complete." },
+    { kind: "brush", label: "🖌 Blend Blush", colour: () => (byId[state.blush] || {}).hex || "#e89aa4", message: "Selected blush shade blend gesture complete." },
+    { kind: "brush", label: "✨ Brush Eye Shadow", colour: () => (byId[state.eyeLook] || {}).lid || "#d9a53c", message: "Selected eye-shadow look brush gesture complete." }
+  ];
+  for (const item of actions) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sbtn";
+    button.textContent = item.label;
+    button.addEventListener("click", () => {
+      setFaceZoom(true);
+      const tone = (skin() || {}).base || "#dcae8d";
+      const played = M && M.playTool(item.kind, item.colour(), tone);
+      status.textContent = played ? item.message : "Tool animation unavailable; selected makeup remains applied.";
+    });
+    row.appendChild(button);
+  }
+  body.appendChild(row);
+  body.appendChild(status);
 }
 
 function nailPreview(hex) {
@@ -323,6 +376,123 @@ function paintWardrobe(body) {
     card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();applySuit();}});
     body.appendChild(card);
   }
+  paintWardrobeComposer(body);
+}
+
+function paintWardrobeComposer(body) {
+  const current = suit();
+  if (!current) return;
+  const section = document.createElement("section");
+  section.className = "wardrobe-composer";
+  const heading = document.createElement("div");
+  heading.className = "wardrobe-composer-heading";
+  const title = document.createElement("strong");
+  title.textContent = "✂️ Mix & Match Tailoring Lab";
+  const sub = document.createElement("small");
+  sub.textContent = "Kameez, shalwar, sleeves, dupatta aur embroidery ko alag customize karo.";
+  heading.append(title, sub);
+  section.appendChild(heading);
+
+  const grid = document.createElement("div");
+  grid.className = "composer-grid";
+  const fields = [
+    { key: "top", label: "Kameez / Top", values: [["kameez","Straight Kameez"],["kurta","Kurta"],["anarkali","Anarkali"],["pishwas","Pishwas"],["frock","Frock"],["blouse","Blouse"],["angarkha","Angarkha"],["abaya","Abaya"]] },
+    { key: "bottom", label: "Shalwar / Bottom", values: [["shalwar","Shalwar"],["pants","Straight Pants"],["churidar","Churidar"],["gharara","Gharara"],["sharara","Sharara"],["lehenga","Lehenga"],["none","No Separate Bottom"]] },
+    { key: "sleeve", label: "Sleeve Cut", values: [["full","Full Sleeves"],["three","Three-quarter"],["cap","Cap Sleeves"]] },
+    { key: "dupatta", label: "Dupatta Drape", values: [["none","No Dupatta"],["shoulder","Shoulder Drape"],["head","Head Drape"]] },
+    { key: "embroidery", label: "Embroidery Craft", values: [["plain","Plain"],["zardozi","Zardozi"],["tilla","Tilla Work"],["gota","Gota Patti"],["phulkari","Phulkari"],["mirror","Mirror Work"],["chikankari","Chikankari"],["bandhani","Bandhani"],["ajrak","Ajrak"],["border","Border Work"],["printed","Printed"]] }
+  ];
+  for (const field of fields) {
+    const label = document.createElement("label");
+    label.className = "composer-field";
+    label.textContent = field.label;
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", field.label);
+    for (const [value, name] of field.values) {
+      const option = document.createElement("option");
+      option.value = value; option.textContent = name; select.appendChild(option);
+    }
+    select.value = current[field.key];
+    select.addEventListener("change", () => {
+      state.suitCustom = Object.assign({}, state.suitCustom || {}, { [field.key]: select.value });
+      refreshAll();
+      const note = section.querySelector(".composer-live");
+      if (note) note.textContent = field.label + " updated.";
+    });
+    label.appendChild(select);
+    grid.appendChild(label);
+  }
+  section.appendChild(grid);
+
+  const colours = [
+    { key: "topColour", label: "Kameez fabric", colors: ["#8e0f22","#c4142e","#d94f6e","#0f766e","#14523d","#2a8a8a","#172554","#6d4aa1","#e9d8c5","#f2b99b","#d9a53c","#22222a"] },
+    { key: "bottomColour", label: "Shalwar / Lehenga", colors: ["#8e0f22","#c4142e","#d94f6e","#0f766e","#14523d","#eef0f2","#172554","#6d4aa1","#e9d8c5","#f2b99b","#d9a53c","#22222a"] },
+    { key: "dupattaColour", label: "Dupatta fabric", colors: ["#8e0f22","#c4142e","#f3c1c4","#0f766e","#bfe3da","#f2ece2","#172554","#6d4aa1","#e9d8c5","#f2b99b","#d9a53c","#22222a"] },
+    { key: "accent", label: "Embroidery / border", colors: ["#d9a53c","#c9a24c","#f2ece2","#c41425","#2e8f8a","#172554","#6d4aa1","#b8bec8","#6e4a34","#ffffff"] }
+  ];
+  for (const palette of colours) {
+    const group = document.createElement("div");
+    group.className = "composer-palette";
+    const label = document.createElement("strong");
+    label.textContent = palette.label;
+    const swatches = document.createElement("div");
+    swatches.className = "composer-swatches";
+    const selectedColour = current[palette.key];
+    for (const colour of palette.colors) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "composer-swatch" + (selectedColour === colour ? " is-selected" : "");
+      button.style.setProperty("--swatch", colour);
+      button.setAttribute("aria-label", palette.label + " " + colour);
+      button.setAttribute("aria-pressed", String(selectedColour === colour));
+      button.addEventListener("click", () => {
+        state.suitCustom = Object.assign({}, state.suitCustom || {}, { [palette.key]: colour });
+        refreshAll();
+        swatches.querySelectorAll("button").forEach(node => {
+          const active = node.getAttribute("aria-label") === palette.label + " " + colour;
+          node.classList.toggle("is-selected", active);
+          node.setAttribute("aria-pressed", String(active));
+        });
+        const live = section.querySelector(".composer-live");
+        if (live) live.textContent = palette.label + " updated to " + colour + ".";
+      });
+      swatches.appendChild(button);
+    }
+    group.append(label, swatches);
+    section.appendChild(group);
+  }
+  const actions = document.createElement("div");
+  actions.className = "composer-actions";
+  const shuffle = document.createElement("button");
+  shuffle.type = "button"; shuffle.className = "sbtn on"; shuffle.textContent = "🎲 Random Couture Mix";
+  shuffle.addEventListener("click", () => {
+    state.suit = pick(D.suits).id;
+    state.suitCustom = {
+      top: pick(["kameez","kurta","anarkali","pishwas","frock","angarkha"]),
+      bottom: pick(["shalwar","pants","churidar","gharara","sharara","lehenga"]),
+      sleeve: pick(["full","three","cap"]),
+      dupatta: pick(["none","shoulder","head"]),
+      embroidery: pick(["plain","zardozi","tilla","gota","phulkari","mirror","chikankari","bandhani","ajrak","border"]),
+      topColour: pick(colours[0].colors),
+      bottomColour: pick(colours[1].colors),
+      dupattaColour: pick(colours[2].colors),
+      accent: pick(colours[3].colors)
+    };
+    refreshAll(); paintTabs();
+  });
+  actions.appendChild(shuffle);
+  const reset = document.createElement("button");
+  reset.type = "button"; reset.className = "sbtn"; reset.textContent = "Reset to Original Suit";
+  reset.addEventListener("click", () => { state.suitCustom = {}; refreshAll(); paintTabs(); });
+  actions.appendChild(reset);
+  section.appendChild(actions);
+  const live = document.createElement("p");
+  live.className = "stage-note composer-live";
+  live.setAttribute("role", "status");
+  live.setAttribute("aria-live", "polite");
+  live.textContent = "Current outfit: " + current.name + ". Every selection updates the doll immediately.";
+  section.appendChild(live);
+  body.appendChild(section);
 }
 
 function paintJewellery(body) {
@@ -499,6 +669,7 @@ function randomize() {
   state.bangles = pick(D.bangles).id;
   state.nosePin = pick(D.nosePins).id;
   state.suit = pick(D.suits).id;
+  state.suitCustom = {};
   state.suitCategory = "All"; state.suitQuery = "";
   state.background = pick(D.backgrounds).id;
   refreshAll(); paintTabs();
