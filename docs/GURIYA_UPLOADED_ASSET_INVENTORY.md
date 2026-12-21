@@ -51,3 +51,18 @@ The binary source files are preserved in the repository's source-only folder. Ch
 ## Automated Blender inspection
 
 GitHub Actions workflow `.github/workflows/guriya-blender-inspection.yml` installs Blender and Zstandard, decompresses the source into a temporary report directory (never overwriting the repository source), inspects the Blender scene, attempts to retrieve a publisher-described CC0 163-bone alternate female base candidate, scans the repository GLBs, and uploads JSON evidence as a workflow artifact. The alternate candidate is never promoted to canonical Guriya automatically.
+
+
+## Blender inspection evidence (2026-12-21)
+
+The Zstandard-wrapped Blender source was successfully decompressed to a temporary CI file and opened with Blender 5.3.0. The resulting scene report is committed at `reports/guriya-blend-inspection.json`.
+
+Measured scene contents:
+- One mesh object: `woman-base-character`.
+- 166,130 vertices, 471,518 edges and 305,702 polygons.
+- Zero armature objects, zero vertex groups, zero Armature modifiers and zero animation actions.
+- Therefore the uploaded Blender file is a high-detail static body/modeling reference, **not a rigged avatar** and cannot supply weights for independently wearable animated garments.
+
+The attempted external rigged-base download returned a publisher anti-bulk-download notice as a one-node, zero-skin GLB; it is not accepted as a rig source. The ten Quaternius models remain alternate 62-joint complete-character animation references only. No candidate inspected in this run qualifies as the canonical Guriya rig.
+
+This is a completed inspection, not a completed wardrobe. Do not run the current procedural starter generator against this static source: it requires an armature and vertex groups and should fail closed. The next valid input is the actual Guriya body-only model with its armature/weights (or an editable rigged Blender scene), plus permission to make derivative garments.
