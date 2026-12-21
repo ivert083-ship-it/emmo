@@ -80,10 +80,12 @@ def main():
         fail("No transferred vertex groups match the target armature bone names.")
 
     # Remove invalid/empty groups and normalize each vertex's influences.
-    valid_ids = {group.index for group in valid_groups}
+    valid_names = {group.name for group in valid_groups}
     for group in list(garment.vertex_groups):
-        if group.index not in valid_ids:
+        if group.name not in valid_names:
             garment.vertex_groups.remove(group)
+    valid_groups = [group for group in garment.vertex_groups if group.name in bone_names]
+    valid_ids = {group.index for group in valid_groups}
 
     weighted_vertices = 0
     max_seen = 0
