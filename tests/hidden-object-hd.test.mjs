@@ -30,5 +30,5 @@ test("Hidden Treasures renders ten detailed scenes and four difficulty tiers", a
 
 test("Hidden Treasures supports score, timer, streak, misses, hints and unlock progression", async () => {
   const game = await read("../public/assets/hidden-object-game.js");
-  for (const token of ["hiddenScore","hiddenTimer","hiddenStreak","hiddenMistakes","hiddenHintsLeft","finish()","giveHint()","missLimit:5","deadline"]) assert.ok(game.includes(token), "Missing " + token);
+  for (const token of ["hiddenScore","hiddenTimer","hiddenStreak","hiddenMistakes","hiddenHintsLeft","finish()","giveHint()","missLimit:5","deadline","pendingRound","restoreRound","retryHiddenObjectScene"]) assert.ok(game.includes(token), "Missing " + token);
 });

@@ -29,15 +29,17 @@
   const BEST_KEY="emmo_hidden_best_v2";
   const PROGRESS_KEY="emmo_hidden_progress_v2";
   const MODE_KEY="emmo_hidden_mode_v2";
+  const ROUND_KEY="emmo_hidden_round_v2";
   const read=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:v;}catch(_){return fallback;}};
   const write=(key,value)=>{try{localStorage.setItem(key,String(value));}catch(_){}};
-  let level=Math.max(0,Math.min(scenes.length-1,Number(read(PROGRESS_KEY,"0"))||0));
+  let savedRound=null;try{savedRound=JSON.parse(read(ROUND_KEY,"null"));}catch(_){}
+  let level=Math.max(0,Math.min(scenes.length-1,Number(savedRound?.level ?? read(PROGRESS_KEY,"0"))||0));
   let modeName=read(MODE_KEY,"hard");
   if(!modes[modeName])modeName="hard";
   let mode=modes[modeName],found=new Set(),objects=[],running=false,complete=false;
   let score=0,best=Number(read(BEST_KEY,"0"))||0,misses=0,streak=0,hints=mode.hints;
   let remaining=mode.seconds,deadline=0,timer=null,hintObject=null,hintTimer=null;
-  let cw=0,ch=0,dpr=1,zoom=1,expanded=false;
+  let cw=0,ch=0,dpr=1,zoom=1,expanded=false,pendingRound=false;
 
   function roundRect(x,y,w,h,r,fill,stroke){
     ctx.beginPath();
@@ -52,7 +54,14 @@
     dpr=Math.min(window.devicePixelRatio||1,2);
     const width=Math.round(rect.width*dpr),height=Math.round(rect.height*dpr);
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
-    ctx.setTransform(dpr,0,0,dpr,0,0);cw=rect.width;ch=rect.height;draw();
+    const oldW=cw,oldH=ch;
+    ctx.setTransform(dpr,0,0,dpr,0,0);cw=rect.width;ch=rect.height;
+    if(pendingRound){pendingRound=false;buildRound();return;}
+    if(oldW&&oldH&&objects.length){
+      const sx=cw/oldW,sy=ch/oldH;
+      objects.forEach(o=>{o.x*=sx;o.y*=sy;o.size=(o.baseSize||mode.size)*zoom;});
+    }
+    draw();
   }
   function drawWindow(x,y,w,h){
     const glass=ctx.createLinearGradient(x,y,x+w,y+h);glass.addColorStop(0,"#c9e8ee");glass.addColorStop(1,"#729eae");
@@ -119,8 +128,10 @@
   }
   function buildRound(){
     found=new Set();complete=false;misses=0;streak=0;hints=mode.hints;remaining=mode.seconds;hintObject=null;score=0;
+    if(!cw||!ch){objects=[];pendingRound=true;render();return;}
+    if(restoreRound()){pendingRound=false;draw();render();return;}
     const s=scenes[level],targets=s.targets.slice(0,mode.targets),occupied=[];
-    objects=targets.map(([name,emoji],i)=>{const p=randomPosition(occupied);occupied.push(p);return{id:"t"+i,name,emoji,target:true,x:p.x,y:p.y,size:mode.size+Math.random()*4,rotation:(Math.random()-.5)*.35,alpha:.84+Math.random()*.16};});
+    objects=targets.map(([name,emoji],i)=>{const p=randomPosition(occupied);occupied.push(p);const baseSize=mode.size+Math.random()*4;return{id:"t"+i,name,emoji,target:true,x:p.x,y:p.y,baseSize,size:baseSize*zoom,rotation:(Math.random()-.5)*.35,alpha:.84+Math.random()*.16};});
     for(let i=0;i<mode.decoys;i++){const p=randomPosition(occupied);occupied.push(p);const emoji=clutter[Math.floor(Math.random()*clutter.length)];objects.push({id:"d"+i,emoji,target:false,x:p.x,y:p.y,size:mode.size*(.72+Math.random()*.65),rotation:(Math.random()-.5)*.9,alpha:.62+Math.random()*.38});}
     objects.sort((a,b)=>a.y-b.y);draw();render();saveState();
   }
@@ -166,15 +177,32 @@
   function saveState(){
     write(PROGRESS_KEY,Math.max(Number(read(PROGRESS_KEY,"0"))||0,level));
     write(MODE_KEY,modeName);
+    write(ROUND_KEY,JSON.stringify({level,modeName,found:[...found],score,misses,streak,hints,remaining,complete,objects:objects.map(o=>({id:o.id,name:o.name,emoji:o.emoji,target:o.target,nx:cw?o.x/cw:0,ny:ch?o.y/ch:0,baseSize:o.baseSize||mode.size,rotation:o.rotation,alpha:o.alpha}))}));
   }
+  function restoreRound(){
+    if(!cw||!ch)return false;
+    try{
+      const data=JSON.parse(read(ROUND_KEY,"null"));
+      if(!data||data.level!==level||data.modeName!==modeName||!Array.isArray(data.objects)||!data.objects.length)return false;
+      found=new Set(Array.isArray(data.found)?data.found:[]);
+      score=Number(data.score)||0;misses=Number(data.misses)||0;streak=Number(data.streak)||0;
+      hints=Number.isFinite(data.hints)?data.hints:mode.hints;remaining=Number.isFinite(data.remaining)?data.remaining:mode.seconds;
+      complete=!!data.complete;
+      objects=data.objects.map(o=>({...o,x:o.nx*cw,y:o.ny*ch,size:(Number(o.baseSize)||mode.size)*zoom}));
+      return true;
+    }catch(_){return false;}
+  }
+  function clearSavedRound(){try{localStorage.removeItem(ROUND_KEY);}catch(_){}}
   function setStatus(message){const node=$("hiddenStatus");if(node)node.textContent=message;}
   function stopTimer(){
     if(timer){clearInterval(timer);timer=null;}
     if(running&&mode.seconds){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));}
-    running=false;updateHUD();
+    running=false;updateHUD();saveState();
   }
   function start(){
     if(complete){setStatus("Scene complete! Next Scene unlock ho chuki hai.");return;}
+    if(mode.missLimit&&misses>=mode.missLimit){setStatus("Expert run fail ho chuki hai. Retry Scene dabao.");return;}
+    if(mode.seconds&&remaining<=0){setStatus("Time up! Retry Scene dabao.");return;}
     if(running)return;
     resizeCanvas();
     if(!startedAt)startedAt=Date.now();
@@ -186,32 +214,36 @@
     const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left),y=(e.clientY-rect.top);
     let pick=null,bestDistance=Infinity;
     for(const o of objects){if(!o.target||found.has(o.name))continue;const dist=Math.hypot(x-o.x,y-o.y);const radius=Math.max(17,o.size*.62);if(dist<=radius&&dist<bestDistance){pick=o;bestDistance=dist;}}
-    if(!pick){misses++;streak=0;score=Math.max(0,score-8);setStatus("❌ Ye target nahi tha. Scene ke clues ko dhyan se dekho.");if(mode.missLimit&&misses>=mode.missLimit){stopTimer();setStatus("Expert run failed — 5 wrong taps! Restart karke dobara try karo.");}updateHUD();return;}
+    if(!pick){misses++;streak=0;score=Math.max(0,score-8);setStatus("❌ Ye target nahi tha. Scene ke clues ko dhyan se dekho.");if(mode.missLimit&&misses>=mode.missLimit){stopTimer();setStatus("Expert run failed — 5 wrong taps! Retry Scene dabao.");}updateHUD();saveState();return;}
     found.add(pick.name);streak++;score+=100+Math.min(50,(streak-1)*10);draw();render();
     setStatus("✨ "+pick.name+" mil gaya! +"+(100+Math.min(50,(streak-1)*10))+" points.");
-    if(found.size===Math.min(mode.targets,scenes[level].targets.length))finish();
+    saveState();if(found.size===Math.min(mode.targets,scenes[level].targets.length))finish();
   }
   function finish(){
     complete=true;stopTimer();const bonus=mode.seconds?Math.max(0,remaining)*2:Math.max(0,180-elapsedSeconds());score+=bonus;best=Math.max(best,score);write(BEST_KEY,best);
-    const unlocked=Math.max(Number(read(PROGRESS_KEY,"0"))||0,Math.min(scenes.length-1,level+1));write(PROGRESS_KEY,unlocked);
+    const unlocked=Math.max(Number(read(PROGRESS_KEY,"0"))||0,Math.min(scenes.length-1,level+1));write(PROGRESS_KEY,unlocked);saveState();
     setStatus("🏆 "+scenes[level].name+" complete! "+score+" points · "+bonus+" time bonus. Next scene unlocked.");render();
   }
   function giveHint(){
     if(!running){setStatus("Pehle Play / Resume dabao.");return;}
     if(hints<=0){setStatus("Hints khatam — ab scene khud solve karo.");return;}
     const next=objects.find(o=>o.target&&!found.has(o.name));if(!next)return;
-    hints--;score=Math.max(0,score-60);hintObject=next.id;draw();render();setStatus("💡 Hint: golden ring kuch lamhon ke liye target ke gird hai. -60 points.");
+    hints--;score=Math.max(0,score-60);hintObject=next.id;draw();render();saveState();setStatus("💡 Hint: golden ring kuch lamhon ke liye target ke gird hai. -60 points.");
     clearTimeout(hintTimer);hintTimer=setTimeout(()=>{hintObject=null;draw();},1400);
   }
   function next(){
     if(!complete){setStatus("Pehle tamam listed objects dhoondo.");return;}
-    level=Math.min(scenes.length-1,level+1);startedAt=0;pausedMs=0;buildRound();setStatus("New scene unlocked! Play dabao aur dhoondo.");
+    if(level>=scenes.length-1){setStatus("🏆 Saari 10 scenes complete! Restart Campaign se dobara khelo.");return;}
+    clearSavedRound();level++;startedAt=0;pausedMs=0;buildRound();setStatus("New scene unlocked! Play dabao aur dhoondo.");
+  }
+  function retry(){
+    stopTimer();clearSavedRound();startedAt=0;pausedMs=0;buildRound();setStatus("Current scene fresh layout ke saath retry ke liye ready hai.");
   }
   function reset(){
-    stopTimer();level=0;startedAt=0;pausedMs=0;buildRound();setStatus("Campaign restart ho gayi. Hard mode default hai.");
+    stopTimer();clearSavedRound();level=0;startedAt=0;pausedMs=0;buildRound();setStatus("Campaign restart ho gayi. Hard mode default hai.");
   }
   function setMode(value){
-    if(!modes[value])return;stopTimer();modeName=value;mode=modes[value];startedAt=0;pausedMs=0;buildRound();setStatus(mode.label+" mode ready — scene fresh layout ke saath reset hui.");
+    if(!modes[value])return;stopTimer();clearSavedRound();modeName=value;mode=modes[value];startedAt=0;pausedMs=0;buildRound();setStatus(mode.label+" mode ready — scene fresh layout ke saath reset hui.");
   }
   function zoomBy(delta){
     zoom=Math.max(1,Math.min(1.8,Math.round((zoom+delta)*10)/10));
@@ -223,7 +255,7 @@
     if(board.requestFullscreen){try{await board.requestFullscreen();return;}catch(_){}}
     expanded=!expanded;board.classList.toggle("hidden-object-expanded",expanded);resizeCanvas();
   }
-  canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;try{canvas.setPointerCapture(e.pointerId);}catch(_){}pick(e);e.preventDefault();});
+  canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;try{canvas.setPointerCapture(e.pointerId);}catch(_){}pick(e);});
   canvas.addEventListener("pointercancel",()=>{});
   $("hiddenDifficulty")?.addEventListener("change",e=>setMode(e.target.value));
   $("hiddenZoomIn")?.addEventListener("click",()=>zoomBy(.1));
@@ -238,6 +270,7 @@
   window.hintHiddenObject=giveHint;
   window.nextHiddenScene=next;
   window.resetHiddenObjectGame=reset;
+  window.retryHiddenObjectScene=retry;
   window.setHiddenObjectDifficulty=setMode;
   document.addEventListener("DOMContentLoaded",()=>{if($("hiddenDifficulty"))$("hiddenDifficulty").value=modeName;buildRound();resizeCanvas();});
   if(document.readyState!=="loading"){if($("hiddenDifficulty"))$("hiddenDifficulty").value=modeName;buildRound();resizeCanvas();}
