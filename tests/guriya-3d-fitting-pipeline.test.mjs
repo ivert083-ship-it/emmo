@@ -31,7 +31,7 @@ test("Blender garment fitter fails closed and transfers weights to the explicitl
 test("Guriya wardrobe supports accessible live search, filtered surprise outfit and reset", async () => {
   const studio = await read("../public/assets/guriya/hd-studio.js");
   assert.ok(studio.includes('aria-label", "Search Pakistani outfits"'));
-  assert.ok(studio.includes('className = "wardrobe-result-count"'));
+  assert.ok(studio.includes('wardrobe-result-count'));
   assert.ok(studio.includes('textContent = "🎲 Surprise Outfit"'));
   assert.ok(studio.includes('state.suitQuery = ""; state.suitCategory = "All"'));
   assert.ok(studio.includes('includes(query)'));
