@@ -8,6 +8,9 @@ const M = window.EMMO_HD_MOTION || null;
 
 const STORE_KEY = "emmo_hd_looks_v3";
 const MAX_SAVED = 12;
+const AUTOSAVE_KEY = "emmo_hd_current_look_v1";
+let stageSvg = null;
+let faceZoomed = false;
 
 const byId = {};
 function index(list) { for (const item of list) byId[item.id] = item; }
@@ -38,6 +41,7 @@ function hijabColour() {
 }
 
 function refreshAll() {
+  try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
   SVG.renderStage(root, byId[state.background]);
   SVG.renderBody(root, skin());
   SVG.renderFaceBase(root, skin());
@@ -61,6 +65,21 @@ function refreshAll() {
     hijab: hijabColour() ? "on" : "none"
   });
   if (M) M.apply(root);
+  if (window.EMMO_HD_HOUSE) window.EMMO_HD_HOUSE.setLook(lookSummary());
+}
+
+/* Guriya Ghar ke mini doll ke liye current look ka colour summary. */
+function lookSummary() {
+  const s = suit() || {};
+  const h = hijabColour();
+  const sk = skin() || {};
+  return {
+    skin: sk.base || sk.hex || "#e8c49e",
+    topColour: s.topColour || "#2a8a8a",
+    bottomColour: s.bottomColour || s.topColour || "#eef0f2",
+    dupattaColour: h || s.dupattaColour || "",
+    accent: s.accent || "#d9a53c"
+  };
 }
 
 /* ---------- UI helpers ---------- */
@@ -110,7 +129,7 @@ function paintTabs() {
       b.type = "button";
       b.className = "tab";
       b.textContent = t.label;
-      b.addEventListener("click", () => { activeTab = t.id; paintTabs(); });
+      b.addEventListener("click", () => { activeTab = t.id; setFaceZoom(t.id === "makeup"); paintTabs(); });
       tabs.appendChild(b);
     }
   }
@@ -122,6 +141,54 @@ function paintTabs() {
   else if (activeTab === "hairhijab") paintHair(body);
   else if (activeTab === "photoshoot") paintPhotoshoot(body);
   else paintSaved(body);
+}
+
+async function ensureModelViewer() {
+  if (customElements.get("model-viewer")) return;
+  if (window.__emmoModelViewerPromise) return window.__emmoModelViewerPromise;
+  window.__emmoModelViewerPromise = new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.type="module";
+    script.src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js";
+    script.onload=resolve; script.onerror=()=>reject(new Error("3D viewer library load nahi hui."));
+    document.head.appendChild(script);
+  });
+  return window.__emmoModelViewerPromise;
+}
+
+function paintMakeupKitProps(body) {
+  sectionTitle(body, "3D Makeup Kit — Vanity Tools");
+  const note=document.createElement("p"); note.className="stage-note";
+  note.textContent="Yeh real 3D CC0 tools vanity par preview honge. Face par makeup neeche diye gaye makeup controls se apply hota hai."; body.appendChild(note);
+  const props=[
+    {id:"brushes",name:"Makeup Brush Set",emoji:"🖌️",file:"/assets/guriya/makeup/makeup-brush-set.glb",source:"Grab3D · CC0 1.0"},
+    {id:"lipsticks",name:"Lipstick Collection",emoji:"💄",file:"/assets/guriya/makeup/lipstick-set.glb",source:"Grab3D · CC0 1.0"}
+  ];
+  for(const item of props){
+    const card=document.createElement("article"); card.className="makeup-prop-card";
+    const head=document.createElement("div"); head.className="makeup-prop-head";
+    const icon=document.createElement("span"); icon.className="makeup-prop-emoji"; icon.textContent=item.emoji;
+    const title=document.createElement("div"); const strong=document.createElement("strong"); strong.textContent=item.name;
+    const small=document.createElement("small"); small.textContent=item.source; title.append(strong,small); head.append(icon,title); card.appendChild(head);
+    const action=document.createElement("button"); action.type="button"; action.className="sbtn"; action.textContent="3D preview kholo"; card.appendChild(action);
+    const slot=document.createElement("div"); slot.className="makeup-prop-view"; slot.hidden=true; card.appendChild(slot);
+    action.addEventListener("click",async()=>{
+      if(!slot.hidden){slot.hidden=true;slot.replaceChildren();action.textContent="3D preview kholo";return;}
+      action.disabled=true; action.textContent="Loading 3D…";
+      try{
+        await ensureModelViewer();
+        const viewer=document.createElement("model-viewer"); viewer.setAttribute("src",item.file);
+        viewer.setAttribute("alt",item.name+" 3D model"); viewer.setAttribute("camera-controls","");
+        viewer.setAttribute("touch-action","pan-y"); viewer.setAttribute("shadow-intensity","0.8");
+        viewer.setAttribute("exposure","1"); viewer.setAttribute("loading","lazy");
+        viewer.style.cssText="display:block;width:100%;height:220px;background:#fff7f4;border-radius:12px;";
+        viewer.addEventListener("error",()=>{slot.textContent="3D asset abhi available nahi. Internet connection check karein.";},{once:true});
+        slot.replaceChildren(viewer); slot.hidden=false; action.textContent="3D preview band karo";
+      }catch(error){slot.hidden=false;slot.textContent=error.message||"3D viewer load nahi hui.";action.textContent="Dobara koshish karein";}
+      finally{action.disabled=false;}
+    });
+    body.appendChild(card);
+  }
 }
 
 function paintMakeup(body) {
@@ -159,6 +226,7 @@ function paintMakeup(body) {
   sectionTitle(body, "Bindi");
   row = document.createElement("div"); row.className = "chips"; body.appendChild(row);
   chipRow(row, D.bindis, state.bindi, item => { state.bindi = item.id; }, item => item.hex || "#c41425");
+  paintMakeupKitProps(body);
 }
 
 function nailPreview(hex) {
@@ -170,6 +238,28 @@ function nailPreview(hex) {
   }
   return '<svg viewBox="0 0 150 52" style="width:150px;height:52px;display:block;margin:6px 0">' +
     '<rect x="4" y="6" width="142" height="40" rx="18" fill="#f2cfb3"/>' + nails + '</svg>';
+}
+
+function makeSuitThumbnail(s) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 96 112"); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", s.name + " outfit preview"); svg.classList.add("suit-thumb");
+  const shape = (tag, attrs) => { const n=document.createElementNS(ns,tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v))); svg.appendChild(n); };
+  shape("rect",{x:0,y:0,width:96,height:112,rx:12,fill:"#f8f1eb"});
+  shape("circle",{cx:48,cy:17,r:8,fill:"#eec39a"});
+  shape("path",{d:"M38 27 Q48 22 58 27 L65 65 Q48 70 31 65 Z",fill:s.topColour,stroke:s.accent,"stroke-width":1.5});
+  if (["lehenga","sharara","gharara"].includes(s.bottom)) shape("path",{d:"M34 62 Q48 68 62 62 L78 101 Q48 108 18 101 Z",fill:s.bottomColour,stroke:s.accent,"stroke-width":1.8});
+  else if (s.bottom !== "none") shape("path",{d:"M36 63 L47 63 L45 103 L31 103 Z M49 63 L60 63 L65 103 L51 103 Z",fill:s.bottomColour,stroke:s.accent,"stroke-width":1.3});
+  if (s.dupatta && s.dupatta !== "none") shape("path",{d:"M36 28 Q18 38 22 72 L30 78 Q31 48 42 32",fill:s.dupattaColour||s.topColour,opacity:.78,stroke:s.accent,"stroke-width":1});
+  shape("path",{d:"M37 42 L59 42 M34 63 Q48 68 62 63",stroke:s.accent,"stroke-width":2,fill:"none"});
+  return svg;
+}
+function setFaceZoom(enabled) {
+  faceZoomed=Boolean(enabled);
+  if(stageSvg){stageSvg.setAttribute("viewBox",faceZoomed?"126 28 168 190":"0 0 420 760");stageSvg.classList.toggle("face-zoomed",faceZoomed);}
+  const b=document.getElementById("hdFaceZoom");
+  if(b){b.textContent=faceZoomed?"↙ Full View":"🔍 Face Close-up";b.setAttribute("aria-pressed",faceZoomed?"true":"false");}
 }
 
 function paintWardrobe(body) {
@@ -189,17 +279,15 @@ function paintWardrobe(body) {
   for (const s of suits) {
     const card = document.createElement("div");
     card.className = "suit-card" + (s.id === state.suit ? " on" : "");
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = s.category + " · " + s.fabric;
-    card.appendChild(tag);
-    const strong = document.createElement("strong");
-    strong.textContent = s.name;
-    card.appendChild(strong);
-    const small = document.createElement("small");
-    small.textContent = s.note;
-    card.appendChild(small);
-    card.addEventListener("click", () => { state.suit = s.id; refreshAll(); paintTabs(); });
+    const thumb = makeSuitThumbnail(s); card.appendChild(thumb);
+    const details = document.createElement("div"); details.className = "suit-card-details";
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = s.category + " · " + s.fabric; details.appendChild(tag);
+    const strong = document.createElement("strong"); strong.textContent = s.name; details.appendChild(strong);
+    const small = document.createElement("small"); small.textContent = s.note; details.appendChild(small); card.appendChild(details);
+    card.setAttribute("role","button"); card.setAttribute("tabindex","0"); card.setAttribute("aria-pressed",s.id===state.suit?"true":"false");
+    const applySuit=()=>{state.suit=s.id;setFaceZoom(false);refreshAll();paintTabs();};
+    card.addEventListener("click",applySuit);
+    card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();applySuit();}});
     body.appendChild(card);
   }
 }
@@ -415,17 +503,43 @@ function boot() {
   const stage = document.getElementById("hdStage");
   if (!stage) return;
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  stageSvg = svg;
   svg.setAttribute("viewBox", "0 0 420 760");
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Guriya HD dress-up doll");
   stage.appendChild(svg);
   root = SVG.ensureLayers(svg);
+  try { const saved=JSON.parse(localStorage.getItem(AUTOSAVE_KEY)||"null"); if(saved&&typeof saved==="object") state=Object.assign({},DEFAULT_STATE,saved); } catch { /* ignore invalid local state */ }
   W.useDefs(SVG.getDefs());
   refreshAll();
   paintTabs();
+  setFaceZoom(activeTab === "makeup");
+  document.getElementById("hdFaceZoom").addEventListener("click",()=>setFaceZoom(!faceZoomed));
   if (M) M.setEnabled(state.motion !== "off");
+  const houseBtn = document.getElementById("hdHouse");
+  if (houseBtn && window.EMMO_HD_HOUSE) {
+    houseBtn.addEventListener("click", () => {
+      const wasOn = window.EMMO_HD_HOUSE.isOn();
+      if (wasOn) {
+        window.EMMO_HD_HOUSE.close();
+      } else {
+        window.EMMO_HD_HOUSE.open(stage, {
+          onExit: tabId => {
+            if (tabId) { activeTab = tabId; setFaceZoom(false); paintTabs(); }
+            if (M) M.setEnabled(state.motion !== "off");
+          }
+        });
+      }
+      const nowOn = window.EMMO_HD_HOUSE.isOn();
+      houseBtn.classList.toggle("on", nowOn);
+      houseBtn.textContent = nowOn ? "← Studio" : "Guriya Ghar";
+      if (M) M.setEnabled(!nowOn && state.motion !== "off");
+    });
+    window.EMMO_HD_HOUSE.setLook(lookSummary());
+  }
   document.getElementById("hdRandom").addEventListener("click", randomize);
   document.getElementById("hdBack").addEventListener("click", () => {
+    if (faceZoomed) { setFaceZoom(false); return; }
     if (window.parent && window.parent !== window) {
       window.parent.postMessage({ type: "emmo-hd-studio-close" }, "*");
     } else if (document.referrer && document.referrer.indexOf(location.host) !== -1) {
