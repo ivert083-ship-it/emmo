@@ -13,7 +13,7 @@ def inspect(path: Path):
         if offset + 8 > total: raise SystemExit("Truncated GLB chunk header")
         size, kind = struct.unpack_from("<I4s", raw, offset); offset += 8; end = offset + size
         if end > total: raise SystemExit("Truncated GLB chunk")
-        if kind == b"JSON": doc = json.loads(raw[offset:end].decode("utf-8").rstrip(" \\0"))
+        if kind == b"JSON": doc = json.loads(raw[offset:end].decode("utf-8").rstrip(" \0"))
         offset = end
     if not doc: raise SystemExit("Missing GLB JSON chunk")
     nodes, skins = doc.get("nodes", []), doc.get("skins", [])
@@ -26,4 +26,4 @@ def inspect(path: Path):
 if __name__ == "__main__":
     p=argparse.ArgumentParser(); p.add_argument("glb",type=Path); p.add_argument("--output",type=Path); a=p.parse_args()
     result=inspect(a.glb); rendered=json.dumps(result,indent=2); print(rendered)
-    if a.output: a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(rendered+"\\n",encoding="utf-8")
+    if a.output: a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(rendered+"\n",encoding="utf-8")
