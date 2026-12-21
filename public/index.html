@@ -509,6 +509,7 @@
             <button type="button" data-guriya-stage="midnight" aria-label="Midnight background">Night</button>
             <button type="button" data-guriya-stage="warm" aria-label="Warm background">Warm</button>
           </div>
+          <button type="button" class="guriya-fullscreen" id="guriyaFaceCameraToggle" aria-pressed="false">🔍 Face close-up</button>
           <button type="button" class="guriya-fullscreen" id="guriyaFullscreen">⛶ Full screen</button>
         </div>
         <label class="guriya-spin-toggle"><input id="guriyaAutoRotate" type="checkbox"> Auto rotate</label>
@@ -590,6 +591,12 @@
           <label>Animation clip<select id="guriyaAnimationSelect" disabled><option>Load rig demo first…</option></select></label>
           <button type="button" class="btn-glass" id="guriyaAnimationPlay" disabled>▶ Play</button>
           <button type="button" class="btn-glass" id="guriyaAnimationPause" disabled>Ⅱ Pause</button>
+          <div class="guriya-motion-presets" role="group" aria-label="Quick rig motion tests">
+            <button type="button" class="btn-glass" data-guriya-motion="idle">Idle</button>
+            <button type="button" class="btn-glass" data-guriya-motion="walk">Walk</button>
+            <button type="button" class="btn-glass" data-guriya-motion="run">Run</button>
+            <button type="button" class="btn-glass" data-guriya-motion="dance">Dance</button>
+          </div>
         </div>
         <p id="guriyaAnimationStatus" role="status" aria-live="polite">Quaternius CC0 collection: 10 full-body variants share a 62-bone rig and 24 clips. Load the local Suit model to test animation playback. These are complete character variants, not yet separate Pakistani garments fitted to the original Guriya body.</p>
         <a href="https://quaternius.com/packs/ultimatemodularwomen.html" target="_blank" rel="noopener noreferrer">Open Quaternius collection + CC0 licence ↗</a>
