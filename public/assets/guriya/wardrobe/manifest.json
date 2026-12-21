@@ -632,13 +632,35 @@
       "newFindings": [
         {
           "id": "grab3d-woman-base-rigged-cc0",
-          "status": "research-only-not-downloaded",
-          "why": "Rigged Walk/Run version is separately selectable; page lists CC0. Actual file and skeleton must be inspected before integration."
+          "name": "Woman Base Mesh — CC0 rigged Walk/Run option",
+          "license": "CC0-1.0",
+          "status": "not-downloaded-not-verified",
+          "sourceUrl": "https://grab3d.com/models/characters/woman-base-character/",
+          "notes": "Current publisher listing offers Static and Rigged Walk/Run variants, full 306k-triangle/4K and light 153k-triangle/1K quality. CC0 and no attribution stated. Exact selected rigged download, bone hierarchy, skin weights, file hash and actual size still need local validation."
         },
         {
-          "id": "sketchfab-female-cloth-ccby",
-          "status": "research-only-not-downloaded",
-          "why": "Potential standalone clothing geometry; attribution license and rig data require verification before use."
+          "id": "sketchfab-shalwar-kameez-scan",
+          "name": "Scanned Shalwar Kameez",
+          "license": "not-verified-on-source-page",
+          "status": "not-downloaded-not-verified",
+          "sourceUrl": "https://sketchfab.com/3d-models/shalwar-kameez-7bb79397467c46ddb2180a98191f88ed",
+          "notes": "Publisher describes a photogrammetry scan of a typical Pakistani shalwar kameez. Search result reports 55.9k triangles. Download availability and redistribution license must be checked before use."
+        },
+        {
+          "id": "sketchfab-punjabi-traditional-cloth-mixamo",
+          "name": "Punjabi Traditional Cloth for Men",
+          "license": "not-verified-on-source-page",
+          "status": "not-downloaded-not-verified",
+          "sourceUrl": "https://sketchfab.com/3d-models/punjabi-a-traditional-cloth-for-men-ee6d72e74761486ea8feabe4540d7d04",
+          "notes": "Publisher describes two polycount variants and an included Mixamo rig. Page license and exact file packaging must be checked before acquisition or redistribution; male-proportion cloth is not automatically usable on Guriya."
+        },
+        {
+          "id": "mint-stylized-female-base-cc0",
+          "name": "Stylized Female Base Mesh",
+          "license": "CC0-1.0",
+          "status": "research-reference-only-not-downloaded",
+          "sourceUrl": "https://mint.gg/free-3d-models/stylized-female-base-mesh",
+          "notes": "Publisher page states static one-mesh GLB, 19,254 triangles and 3 embedded textures, CC0 1.0. Not rigged, not clothing and not a runtime Guriya asset."
         }
       ]
     },
@@ -806,20 +828,20 @@
       },
       {
         "id": "grab3d-woman-base-rigged-cc0",
-        "name": "Woman Base Mesh — rigged Walk / Run variant",
+        "name": "Woman Base Mesh — CC0 rigged Walk/Run option",
         "sourceUrl": "https://grab3d.com/models/characters/woman-base-character/",
-        "format": "GLB / FBX / BLEND",
-        "reportedBytes": 12000000,
+        "format": "GLB/FBX/BLEND/ USDZ/OBJ",
+        "reportedBytes": 13000000,
         "reportedTriangles": 305702,
-        "lightVariantBytes": 4600000,
+        "lightVariantTriangles": 152851,
         "license": "CC0-1.0",
         "reportedAnimations": [
           "Walk",
           "Run"
         ],
-        "role": "alternate clothed female rig and animation reference; not a Pakistani clothing asset and not canonical Guriya",
+        "role": "alternate clothing-fit and humanoid animation test reference; not a Pakistani clothing asset",
         "status": "not-downloaded-not-verified",
-        "notes": "Publisher page advertises a distinct rigged Walk/Run download variant, full and light quality. Use only after downloading the chosen rigged file, measuring actual skeleton, clips, file hash and mobile performance."
+        "notes": "Current publisher listing offers Static and Rigged Walk/Run variants, full 306k-triangle/4K and light 153k-triangle/1K quality. CC0 and no attribution stated. Exact selected rigged download, bone hierarchy, skin weights, file hash and actual size still need local validation."
       },
       {
         "id": "sketchfab-female-cloth-ccby",
@@ -831,6 +853,48 @@
         "role": "separate female clothing / armor geometry reference; not confirmed rig-compatible",
         "status": "not-downloaded-not-verified",
         "notes": "Publisher describes free female clothing/armor. Sketchfab page lists Creative Commons Attribution; confirm exact license, attribution, source file, skeleton and skinning before redistribution or fitting."
+      },
+      {
+        "id": "sketchfab-shalwar-kameez-scan",
+        "name": "Scanned Shalwar Kameez",
+        "sourceUrl": "https://sketchfab.com/3d-models/shalwar-kameez-7bb79397467c46ddb2180a98191f88ed",
+        "format": "3D scan; download format to verify",
+        "reportedTriangles": 55900,
+        "license": "not-verified-on-source-page",
+        "role": "Pakistani garment silhouette and surface reference only",
+        "status": "not-downloaded-not-verified",
+        "notes": "Publisher describes a photogrammetry scan of a typical Pakistani shalwar kameez. Search result reports 55.9k triangles. Download availability and redistribution license must be checked before use."
+      },
+      {
+        "id": "sketchfab-punjabi-traditional-cloth-mixamo",
+        "name": "Punjabi Traditional Cloth for Men",
+        "sourceUrl": "https://sketchfab.com/3d-models/punjabi-a-traditional-cloth-for-men-ee6d72e74761486ea8feabe4540d7d04",
+        "format": "FBX/GLB/OBJ/BLEND claimed by publisher",
+        "reportedTriangles": 59700,
+        "reportedLodTriangles": [
+          47740,
+          11934
+        ],
+        "reportedTextures": "8K PBR",
+        "license": "not-verified-on-source-page",
+        "role": "traditional cloth silhouette reference; publisher reports Mixamo rig included",
+        "status": "not-downloaded-not-verified",
+        "notes": "Publisher describes two polycount variants and an included Mixamo rig. Page license and exact file packaging must be checked before acquisition or redistribution; male-proportion cloth is not automatically usable on Guriya."
+      },
+      {
+        "id": "mint-stylized-female-base-cc0",
+        "name": "Stylized Female Base Mesh",
+        "sourceUrl": "https://mint.gg/free-3d-models/stylized-female-base-mesh",
+        "format": "GLB",
+        "reportedBytes": 1233848,
+        "reportedTriangles": 19254,
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "license": "CC0-1.0",
+        "role": "static cartoon body proportion and topology reference only",
+        "status": "research-reference-only-not-downloaded",
+        "notes": "Publisher page states static one-mesh GLB, 19,254 triangles and 3 embedded textures, CC0 1.0. Not rigged, not clothing and not a runtime Guriya asset."
       }
     ],
     "sourcePolicy": {
