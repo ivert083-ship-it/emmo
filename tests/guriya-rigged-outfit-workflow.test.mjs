@@ -346,3 +346,19 @@ test("Guriya animation timeline follows playback and cleans up its animation fra
   assert.ok(studio.includes("startAnimationTimelineSync()"));
   assert.ok(studio.includes("stopAnimationTimelineSync()"));
 });
+
+test("Guriya modular and standalone clothing research has clear licensing and integration gates", async () => {
+  const manifest = JSON.parse(await read("../public/assets/guriya/wardrobe/manifest.json"));
+  const c = manifest.wardrobePipeline.externalResearchCandidates;
+  const mixer = c.find(x => x.id === "grab3d-character-mixer-198-parts-cc0");
+  const female = c.find(x => x.id === "sketchfab-female-cloth-unreal-rig-ccby");
+  const fantasy = c.find(x => x.id === "sketchfab-fantasy-female-cloth-unreal-rig-ccby");
+  assert.ok(mixer && female && fantasy);
+  assert.equal(mixer.reportedParts, 198);
+  assert.equal(mixer.license, "CC0-1.0");
+  for (const x of [mixer, female, fantasy]) assert.equal(x.status, "not-downloaded-not-verified");
+  assert.equal(female.creator, "Kaan Tezcan");
+  assert.equal(fantasy.creator, "Kaan Tezcan");
+  assert.ok(female.license.includes("CC-BY"));
+  assert.ok(fantasy.license.includes("CC-BY"));
+});
