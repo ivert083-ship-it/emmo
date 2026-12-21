@@ -9,7 +9,7 @@ const css = await readFile(new URL("../public/assets/styles.css", import.meta.ur
 test("single-avatar builder edits the existing Guriya viewer, not a second character", () => {
   assert.match(html, /id="guriyaLookViewer"/);
   assert.match(html, /One Guriya · Mix & Match Wardrobe/);
-  assert.ok(js.includes("const viewer = () => $(\"guriyaLookViewer\")"));
+  assert.ok(js.includes('viewer=()=>$("guriyaLookViewer")'));
   assert.doesNotMatch(js, /createElement\(["']model-viewer/);
 });
 
@@ -23,15 +23,17 @@ test("wardrobe categories cover Pakistani suit components and modest base layers
 test("only existing named PBR materials can be changed", () => {
   assert.match(js, /v\?\.model\?\.materials/);
   assert.match(js, /filter\(x=>x\.pbr\)/);
-  assert.match(js, /No separately named material|separately named material/i);
-  assert.match(js, /fake garment show nahi kiya/);
+  assert.match(js, /baseColorTexture/);
+  assert.match(js, /Guriya ka original model safe rakha hai/);
 });
 
 test("face camera and face-material tint controls are available", () => {
   assert.match(html, /id="guriyaFaceZoom"/);
   assert.match(html, /id="guriyaMakeupApply"/);
   assert.match(js, /getBoundingBoxCenter/);
-  assert.match(js, /Face\/skin material/);
+  assert.match(js, /Face close-up active/);
+  assert.match(js, /MAKEUP_KEY/);
+  assert.match(js, /restoreSavedMakeup/);
 });
 
 test("static reference gallery is optional and collapsed by default", () => {
