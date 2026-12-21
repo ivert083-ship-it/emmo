@@ -258,7 +258,7 @@ function paintRoomFrame(room) {
     }
     /* skirting */
     rect(g, room.x + 4, room.y + room.h - 34, room.w - 8, 4, "#c9a189");
-    /* window (with night glow handled by #hhWindowGlow overlay group) */
+    /* window (night glow handled by #hhWindowGlow overlay group) */
     const wx = room.x + room.w - 62, wy = room.y + 24;
     rect(g, wx, wy, 46, 44, "#9fd0e8", 3);
     el("line", { x1: wx + 23, y1: wy, x2: wx + 23, y2: wy + 44, stroke: "#fff", "stroke-width": 3 }, g);
@@ -326,7 +326,7 @@ function paintBedroom(room) {
   rect(bed, 22, room.y + 118, 8, 76, "#8a5a44", 3);
   rect(bed, 130, room.y + 138, 8, 56, "#8a5a44", 3);
   txt(bed, 80, room.y + 172, "Sona ka bistar", 8, "#8a6a72");
-  /* sleeping doll + Zzz (hidden until hh-sleep) */
+  /* sleeping doll + Zzz (shown when hh-sleep) */
   const sd = group(g); sd.id = "hhSleepDoll";
   const bedY = room.y + 146;
   el("circle", { cx: 62, cy: bedY + 2, r: 9, fill: look.skin }, sd);
