@@ -87,6 +87,7 @@ Free sources researched for future original assets:
 - The first three rooms are available immediately. Star Catcher unlocks after one win, Treasure Vault after three wins, and Magic Pattern after five wins.
 - The games use Canvas/DOM, native Pointer Events and locally generated visuals. No third-party game embeds, remote art or external audio are loaded.
 - Wins, stars, plays and best scores are stored in localStorage. The vault module is loaded from the local app and included in the service-worker shell cache.
+- Level progression: Bubble Pop increases speed every 10 bubbles; Star Catcher increases falling speed every five catches; Color Dash tightens colour similarity every five correct taps; Memory Garden and Treasure Vault each contain three sequential maps; Magic Pattern contains eight sequence levels.
 - Mobile layouts use large touch targets, pointer input, safe-area spacing and a viewport-sized game modal. Backgrounding the app closes the mini-game to avoid runaway animation loops.
 
 ### Guriya Look Preset Atelier
