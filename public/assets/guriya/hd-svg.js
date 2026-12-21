@@ -376,7 +376,7 @@ window.EMMO_HD_SVG = {
     clear(svgRoot);
     defs = el("defs", {});
     add(svgRoot, defs);
-    const names = ["layerStage", "layerHijabBack", "layerHairBack", "layerBody", "layerFace", "layerMakeup", "layerOutfitBottom", "layerDupattaBack", "layerOutfitTop", "layerDupattaFront", "layerJewellery", "layerHairFront", "layerHijabFront"];
+    const names = ["layerStage", "layerHijabBack", "layerHairBack", "layerBody", "layerFace", "layerMakeup", "layerOutfitBottom", "layerDupattaBack", "layerOutfitTop", "layerDupattaFront", "layerJewellery", "layerHairFront", "layerHijabFront", "layerTools"];
     layers = {};
     for (const name of names) layers[name] = add(svgRoot, el("g", { "data-layer": name }));
     return layers;
