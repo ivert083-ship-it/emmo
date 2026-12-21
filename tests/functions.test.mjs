@@ -97,9 +97,10 @@ test("image endpoint returns actual Gemini image bytes", async () => {
   global.fetch = async (_url, options) => {
     const body = JSON.parse(options.body);
     assert.equal(body.model, "gemini-3.1-flash-lite-image");
-    assert.equal(body.response_format.image_size, "1K");
+    assert.equal(body.response_format, undefined);
     return new Response(JSON.stringify({
-      steps: [{ type: "model_output", content: [{ type: "image", mime_type: "image/png", data: fakeImage }] }]
+      status: "completed",
+      output_image: { mime_type: "image/png", data: fakeImage }
     }), { status: 200 });
   };
   const response = await imageHandler(request("/api/image", "POST", {
