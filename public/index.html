@@ -453,6 +453,7 @@
     <span class="pill-tag">EMMO · GURIYA COUTURE HOUSE</span>
     <h2>Guriya ka 3D Fashion Studio</h2>
     <p class="section-intro">Explore real 3D looks with pro camera, studio-light presets, stage moods and mobile-friendly controls. Asset type aur licence har model ke saath clear hai.</p>
+    <div class="guriya-hd-launch"><a class="btn-luxury" href="/guriya-hd-studio.html">💄 Open HD Makeup &amp; Dress Studio</a><span>22 Pakistani looks · full makeup kit · jewellery · hijab · PNG export</span></div>
     <div class="guriya-couture-stats">
       <div><strong>15</strong><span>3D assets</span></div>
       <div><strong>25</strong><span>Couture briefs</span></div>
@@ -727,11 +728,15 @@
       
 <article class="game-card game-card-premium hidden-object-card" id="hiddenGameCard" data-game-card="hidden">
  <div class="game-card-heading"><div><span>04 • OBSERVATION + ADVENTURE</span><h3>🔎 Emmo's Hidden Treasures</h3></div><strong id="hiddenBest">Best 0</strong></div>
- <p class="hidden-object-intro">Cozy Pakistani ghar, bazaar aur garden scenes mein chhupi cheezein dhoondo. Hints aur saved progress available.</p>
- <div class="hidden-object-toolbar"><span id="hiddenLevelLabel">Scene 1 / 10</span><span id="hiddenFoundCount">0 / 6 found</span><span id="hiddenTimer">00:00</span></div>
+ <p class="hidden-object-intro">Illustrated Pakistani rooms, bazaar, Eid lounge aur garden scenes. 8 targets, dozens of decoys, timer, streaks aur Expert challenge.</p>
+ <div class="hidden-object-toolbar"><span id="hiddenLevelLabel">Scene 1 / 10</span><span id="hiddenFoundCount">0 / 8 found</span><span id="hiddenTimer">04:00</span><span id="hiddenScore">Score 0</span><span id="hiddenMistakes">Misses 0</span><span id="hiddenStreak">Streak 0</span><span id="hiddenHintsLeft">Hints 2</span></div>
+ <div class="hidden-object-settings">
+  <label>Difficulty <select id="hiddenDifficulty"><option value="easy">Easy · relaxed</option><option value="normal">Normal</option><option value="hard" selected>Hard · recommended</option><option value="expert">Expert · 108 decoys</option></select></label>
+  <div class="hidden-object-zoom"><button class="btn-glass" id="hiddenZoomOut" type="button" aria-label="Zoom out">−</button><button class="btn-glass" id="hiddenZoomIn" type="button" aria-label="Zoom in">＋</button><button class="btn-glass" id="hiddenFullscreen" type="button">⛶ Full screen</button></div>
+ </div>
  <div class="hidden-object-progress"><i id="hiddenProgressBar"></i></div>
- <canvas id="hiddenObjectCanvas" width="900" height="560" aria-label="Hidden object scene"></canvas>
- <div class="hidden-object-status" id="hiddenStatus" aria-live="polite">Scene start karo aur list mein diye gaye objects dhoondo.</div>
+ <div class="hidden-object-board" id="hiddenObjectBoard"><canvas id="hiddenObjectCanvas" tabindex="0" width="900" height="560" aria-label="Illustrated hidden object scene"></canvas></div>
+ <div class="hidden-object-status" id="hiddenStatus" aria-live="polite">Play dabao aur scene mein chhupi cheezein dhoondo.</div>
  <div class="hidden-object-targets" id="hiddenTargetList"></div>
  <div class="hidden-object-actions">
   <button class="btn-luxury" type="button" onclick="openArcadePlay('hidden',false);startHiddenObjectGame()">▶ Play / Resume</button>
@@ -739,7 +744,6 @@
   <button class="btn-glass" type="button" onclick="nextHiddenScene()">Next Scene →</button>
   <button class="btn-glass" type="button" onclick="resetHiddenObjectGame()">↻ Restart</button>
  </div>
- <small class="hidden-object-credit">Original Emmo mini-game. Open-source inspiration: Whimsy Hollow (MIT); no third-party art copied.</small>
 </article>
 <div class="game-section-heading"><div><span class="home-eyebrow">APNA RECORD</span><h2>🏆 Local Champions</h2></div><span class="small-muted">High scores isi device par save hain</span></div>
       <div class="games-leaderboard" id="gamesLeaderboard"></div>

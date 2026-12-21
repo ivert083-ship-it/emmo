@@ -15,3 +15,6 @@
 
 /free-games/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/guriya-hd-studio.html
+  Cache-Control: public, max-age=0, must-revalidate

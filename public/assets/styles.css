@@ -2493,3 +2493,38 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .offline-game-player-expanded .offline-game-frame{flex:1 1 auto;height:calc(100dvh - 82px);min-height:0;border-radius:10px}
 @media(max-width:760px){.offline-game-player-actions button{min-height:48px;padding-inline:12px}.offline-game-player-expanded .offline-game-frame{height:calc(100dvh - 88px);min-height:0}}
 @media(orientation:portrait) and (max-width:820px){.offline-game-player-expanded:after{content:"Best experience ke liye phone landscape rotate karein";display:block;color:#cbd5e1;text-align:center;font-size:.72rem;padding:4px}}
+
+/* Hidden Treasures: high-detail scene board, difficulty controls and mobile game overlay. */
+.hidden-object-card{background:linear-gradient(145deg,rgba(255,250,246,.98),rgba(246,239,249,.98));color:#382b36}
+.hidden-object-card .hidden-object-intro{color:#766574;font-size:.82rem}
+.hidden-object-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hidden-object-toolbar span{padding:7px 10px;border:1px solid rgba(155,107,131,.2);border-radius:999px;background:rgba(255,255,255,.78);color:#584455;font-variant-numeric:tabular-nums}
+.hidden-object-settings{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.hidden-object-settings label{display:flex;align-items:center;gap:9px;color:#654f61;font-size:.78rem;font-weight:850}
+.hidden-object-settings select{min-height:42px;padding:8px 12px;border:1px solid #dbc8d6;border-radius:11px;background:#fff;color:#493748;font-weight:750}
+.hidden-object-zoom{display:flex;gap:7px;flex-wrap:wrap}
+.hidden-object-zoom button{min-width:44px;min-height:44px;color:#513c50}
+.hidden-object-board{width:100%;height:clamp(280px,52vw,540px);overflow:auto;overscroll-behavior:contain;border:1px solid #cbb5c4;border-radius:17px;background:#241c27;box-shadow:0 14px 32px rgba(49,31,48,.18);touch-action:pan-x pan-y}
+#hiddenObjectCanvas{display:block;width:100%;height:100%;min-height:0;max-height:none;border:0;border-radius:0;touch-action:pan-x pan-y;cursor:crosshair}
+.hidden-object-board:fullscreen{width:100vw;height:100dvh;border:0;border-radius:0}
+.hidden-object-board:fullscreen #hiddenObjectCanvas{width:100%;height:100%}
+.hidden-object-board.hidden-object-expanded{position:fixed;inset:0;z-index:1900;width:100vw;height:100dvh;border:0;border-radius:0}
+.hidden-object-status{background:linear-gradient(100deg,rgba(255,255,255,.9),rgba(250,238,245,.94));border:1px solid rgba(177,135,165,.2);color:#5b4558}
+.hidden-object-targets{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hidden-target{min-height:42px;background:rgba(255,255,255,.84);color:#574455;border-color:rgba(163,125,153,.24)}
+.hidden-target.found{background:#e9f5eb;color:#39744b;opacity:1;text-decoration:line-through}
+.hidden-target span:first-child{font-size:1.1rem}
+.hidden-object-actions button{min-height:46px}
+.guriya-hd-launch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.guriya-hd-launch span{color:#d9c99f;font-size:.76rem;font-weight:750}
+@media(max-width:760px){
+ .hidden-object-settings{align-items:stretch}
+ .hidden-object-settings label{width:100%;justify-content:space-between}
+ .hidden-object-settings select{flex:1;max-width:68%}
+ .hidden-object-zoom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .hidden-object-zoom button{min-height:48px}
+ .hidden-object-board{height:clamp(280px,72vw,430px)}
+ .hidden-object-targets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hidden-object-toolbar span{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){.hidden-object-board,.hidden-object-actions button{scroll-behavior:auto;transition:none}}

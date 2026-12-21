@@ -169,7 +169,7 @@
     const stageSelectors=id==="ttt"
       ?[".ttt-score-strip",".ttt-streak-banner","#tttScore","#tttBoard","#tttStatus"]
       :id==="hidden"
-        ?[".hidden-object-toolbar",".hidden-object-progress","#hiddenObjectCanvas","#hiddenStatus","#hiddenTargetList"]
+        ?[".hidden-object-toolbar",".hidden-object-settings",".hidden-object-progress","#hiddenObjectBoard","#hiddenStatus","#hiddenTargetList"]
         :id==="memory"
           ?[".game-mini-stats",".game-settings-row","#memoryBoard","#memoryStatus",".game-hint-row"]
           :[".game-mini-stats",".game-progress",id==="snake"?"#snakeCanvas":"#ballCanvas",id==="snake"?"#snakeStatus":"#ballStatus"];
