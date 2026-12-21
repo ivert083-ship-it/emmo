@@ -271,7 +271,7 @@ test("downloaded MIT female base is present as a verified research-only rig, not
   assert.equal(candidate.role, "alternate rig/garment-pipeline test only; not canonical Guriya");
   assert.equal(candidate.jointCount, 80);
   assert.equal(candidate.animationCount, 0);
-  assert.equal(report.skinCount, 1);
+  assert.equal(report.skins, 1);
   assert.equal(report.jointCounts[0], 80);
   assert.equal(report.animationCount, 0);
   assert.equal(model.toString("ascii", 0, 4), "glTF");
