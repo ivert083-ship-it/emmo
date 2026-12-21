@@ -23,7 +23,7 @@ jobs:
           curl --fail --location --retry 3 --retry-all-errors --max-time 180 "https://models.codelove.in/models/female-adult-12.glb" --output /tmp/female-adult-12.glb
           test "$(stat -c%s /tmp/female-adult-12.glb)" -gt 100000
           test "$(stat -c%s /tmp/female-adult-12.glb)" -lt 10000000
-      - name: Verify GLB header, skin, joints and animations
+      - name: Verify GLB header, skin and joint hierarchy
         run: |
           python3 tools/blender/validate_downloaded_glb.py /tmp/female-adult-12.glb --output public/assets/guriya/wardrobe/research/female-adult-12.report.json
       - name: Add verified model and license notice
@@ -35,7 +35,7 @@ jobs:
           Source: https://models.codelove.in/models/female-adult-12/
           Direct source file: https://models.codelove.in/models/female-adult-12.glb
           License: MIT, as declared by the publisher on the model page and embedded in the GLB.
-          Publisher specifications: 80-bone biped, 10 animation clips, 8,774 triangles.
+          Publisher specifications: 80-bone biped, 8,774 triangles. The downloaded model-only GLB contains no embedded animation clips; use separate compatible clips only after retarget validation.
           This is an alternate technical rig/animation reference, NOT the original Guriya avatar.
           Keep this notice and the embedded license with redistributed copies.
           EOF
