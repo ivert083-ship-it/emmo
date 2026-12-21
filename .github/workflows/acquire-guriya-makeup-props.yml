@@ -73,4 +73,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/assets/guriya/makeup/
-          if git diff --cached --quiet; then echo "No makeup asset changes."; else git commit -m "Add free CC0 3D makeup kit props"; git push; fi
+          if git diff --cached --quiet; then echo "No makeup asset changes."; else git commit -m "Add free CC0 3D makeup kit props"; fi
+          git pull --rebase origin main
+          git push origin HEAD:main
