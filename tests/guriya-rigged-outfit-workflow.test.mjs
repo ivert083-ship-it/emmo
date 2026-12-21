@@ -300,3 +300,21 @@ test("Guriya HD makeup studio supports close-up, full-view return, illustrated o
   assert.ok(html.includes("@media (max-width:860px)"));
   assert.ok(sw.includes("emmo-family-world-v57"));
 });
+
+test("Guriya makeup vanity offers lazy 3D CC0 brush and lipstick props with source notices", async () => {
+  const [studio, html, workflow] = await Promise.all([
+    read("../public/assets/guriya/hd-studio.js"),
+    read("../public/guriya-hd-studio.html"),
+    read("../.github/workflows/acquire-guriya-makeup-props.yml")
+  ]);
+  assert.ok(studio.includes("function paintMakeupKitProps(body)"));
+  assert.ok(studio.includes("/assets/guriya/makeup/makeup-brush-set.glb"));
+  assert.ok(studio.includes("/assets/guriya/makeup/lipstick-set.glb"));
+  assert.ok(studio.includes("ensureModelViewer()"));
+  assert.ok(studio.includes("camera-controls"));
+  assert.ok(html.includes(".makeup-prop-card"));
+  assert.ok(workflow.includes("https://grab3d.com/dl/makeup-brush/makeup-brush.glb"));
+  assert.ok(workflow.includes("https://grab3d.com/dl/lipstick/lipstick.glb"));
+  assert.ok(workflow.includes("CC0 1.0 Universal"));
+  assert.ok(workflow.includes("sha256"));
+});
