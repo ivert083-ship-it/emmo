@@ -17,6 +17,9 @@ test("secret arcade registers six original playable rooms", () => {
   assert.match(arcade, /localStorage/);
   assert.match(arcade, /visibilitychange/);
   assert.match(arcade, /requestAnimationFrame/);
+  assert.match(arcade, /level<3/);
+  assert.match(arcade, /level>=8/);
+  assert.match(arcade, /Math\.floor\(points\/10\)/);
 });
 
 test("secret arcade gates hidden rooms by earned wins", () => {
