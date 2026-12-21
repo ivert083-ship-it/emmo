@@ -12,6 +12,7 @@
   const FAVORITES_KEY = "emmo_guriya_favorites_v2";
   const HISTORY_KEY = "emmo_guriya_history_v1";
   const ANIMATION_SPEED_KEY = "emmo_guriya_animation_speed_v1";
+  let animationTimelineFrame = 0;
 
   const MODELS = {
     riggedAdventurer: {
@@ -1085,6 +1086,7 @@
         if (clips.length) {
           viewer.autoplay = true;
           viewer.play();
+          startAnimationTimelineSync();
         }
       }, { once: true });
       viewer.addEventListener("error", () => {
@@ -1121,6 +1123,30 @@
     if (button) { button.textContent = zoom ? "↩ Full body" : "🔍 Face close-up"; button.setAttribute("aria-pressed", String(zoom)); }
   }
 
+  function stopAnimationTimelineSync() {
+    if (animationTimelineFrame) window.cancelAnimationFrame(animationTimelineFrame);
+    animationTimelineFrame = 0;
+  }
+  function syncAnimationTimeline() {
+    const viewer = $("guriyaLookViewer");
+    const seek = $("guriyaAnimationSeek");
+    if (!viewer || !seek || viewer.paused) {
+      stopAnimationTimelineSync();
+      return;
+    }
+    const duration = Number(viewer.duration);
+    if (Number.isFinite(duration) && duration > 0) {
+      const ratio = Math.min(1, Math.max(0, Number(viewer.currentTime || 0) / duration));
+      seek.value = String(Math.round(ratio * 1000));
+      const output = $("guriyaAnimationSeekOutput");
+      if (output) output.textContent = Math.round(ratio * 100) + "%";
+    }
+    animationTimelineFrame = window.requestAnimationFrame(syncAnimationTimeline);
+  }
+  function startAnimationTimelineSync() {
+    stopAnimationTimelineSync();
+    animationTimelineFrame = window.requestAnimationFrame(syncAnimationTimeline);
+  }
   function selectedAnimationOptions() {
     const mode = $("guriyaAnimationMode")?.value || "loop";
     if (mode === "once") return { repetitions: 1 };
@@ -1131,6 +1157,7 @@
     const viewer = $("guriyaLookViewer");
     const name = $("guriyaAnimationSelect")?.value;
     if (!viewer || !name || !viewer.availableAnimations?.length) return;
+    stopAnimationTimelineSync();
     viewer.autoplay = false;
     viewer.animationName = name;
     const speed = Number($("guriyaAnimationSpeed")?.value || "1");
@@ -1140,10 +1167,12 @@
     if (mode === "once") {
       viewer.addEventListener("finished", () => {
         const status = $("guriyaAnimationStatus");
-        if (status) status.textContent = "Clip complete · " + name;
+        stopAnimationTimelineSync();
+      if (status) status.textContent = "Clip complete · " + name;
       }, { once: true });
     }
     viewer.play(selectedAnimationOptions());
+    startAnimationTimelineSync();
     const status = $("guriyaAnimationStatus");
     if (status) status.textContent = "Playing " + name + " · " + viewer.timeScale + "× · " + mode;
   }
@@ -1180,6 +1209,7 @@
   function pauseSelectedAnimation() {
     const viewer = $("guriyaLookViewer");
     if (viewer) viewer.pause();
+    stopAnimationTimelineSync();
   }
 
   // Material Lab: recolours one actual GLB material at a time. It never
@@ -1373,6 +1403,7 @@
     $("guriyaAnimationSeek")?.addEventListener("input", seekAnimation);
     $("guriyaAnimationRestart")?.addEventListener("click", restartAnimation);
     $("guriyaFaceCameraToggle")?.addEventListener("click", toggleFaceCamera);
+    window.addEventListener("pagehide", stopAnimationTimelineSync, { once: true });
     document.querySelectorAll("[data-guriya-motion]").forEach(button => button.addEventListener("click", () => playNamedAnimation(button.dataset.guriyaMotion)));
     $("guriyaMaterialColor")?.addEventListener("input", event => recolorSelectedMaterial(event.target.value));
     $("guriyaMaterialReset")?.addEventListener("click", resetSelectedMaterial);
