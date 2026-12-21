@@ -231,3 +231,27 @@ test("Guriya Blender source inspection decompresses the source wrapper and inven
   assert.match(workflow, /inspect_guriya_blend_scene.py/);
   assert.match(workflow, /inspect_guriya_rig_sources.py/);
 });
+
+
+test("Blender-inspected uploaded woman base is explicitly blocked as a non-rigged source", async () => {
+  const [manifestText, inventory, evidence, gate] = await Promise.all([
+    read("../public/assets/guriya/wardrobe/manifest.json"),
+    read("../docs/GURIYA_UPLOADED_ASSET_INVENTORY.md"),
+    read("../reports/guriya-blend-inspection.json"),
+    read("../docs/GURIYA_WEARABLE_GLB_RELEASE_GATE.md")
+  ]);
+  const manifest = JSON.parse(manifestText);
+  const canonical = manifest.wardrobePipeline.canonicalAvatar;
+  assert.equal(canonical.status, "blocked-uploaded-source-has-no-armature");
+  assert.equal(canonical.inspectionEvidence, "reports/guriya-blend-inspection.json");
+  const report = JSON.parse(evidence);
+  assert.equal(report.blenderVersion, "5.3.0");
+  assert.equal(report.meshCount, 1);
+  assert.equal(report.armatureCount, 0);
+  assert.equal(report.actionCount, 0);
+  assert.equal(report.meshes[0].weightedVertexCount, 0);
+  assert.ok(inventory.includes("305,702 polygons"));
+  assert.ok(inventory.includes("not a rigged avatar"));
+  assert.ok(gate.includes("zero armatures"));
+  assert.ok(manifest.wardrobePipeline.wearableSlots.every(x => x.skinned === false && x.status === "awaiting-fitted-glb"));
+});
