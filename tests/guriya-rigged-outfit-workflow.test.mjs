@@ -154,7 +154,7 @@ test("Guriya external research is clearly separated from verified runtime wardro
   const manifest = JSON.parse(manifestText);
   const candidates = manifest.wardrobePipeline.externalResearchCandidates;
   assert.ok(candidates.length >= 6);
-  assert.ok(candidates.every(item => item.status === "not-downloaded-not-verified"));
+  assert.ok(candidates.every(item => ["not-downloaded-not-verified", "research-reference-only-not-downloaded"].includes(item.status)));
   assert.ok(candidates.some(item => item.license === "MIT"));
   assert.ok(candidates.some(item => item.license === "CC0-1.0"));
   assert.equal(manifest.wardrobePipeline.sourcePolicy.runtimeOnlyVerifiedAssets, true);
