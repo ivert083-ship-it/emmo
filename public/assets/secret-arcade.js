@@ -70,34 +70,44 @@
     if(id==="pattern")startPattern(stage,say,score,finish,grid,button,instruction);
   }
   function startBubble(stage,say,score,finish){
-    const c=document.createElement("canvas");c.width=520;c.height=340;stage.append(c);const ctx=c.getContext("2d");let bubbles=[],points=0,seconds=25,last=performance.now(),running=true;
-    const spawn=()=>bubbles.push({x:30+Math.random()*460,y:30+Math.random()*280,r:13+Math.random()*18,h:Math.random()*300});for(let i=0;i<10;i++)spawn();
-    say("25 seconds mein bubbles par tap karo.");
+    const c=document.createElement("canvas");c.width=520;c.height=340;stage.append(c);const ctx=c.getContext("2d");let bubbles=[],points=0,seconds=30,last=performance.now(),running=true,level=1;
+    const spawn=()=>bubbles.push({x:30+Math.random()*460,y:30+Math.random()*280,r:Math.max(8,13+Math.random()*18-level*1.2),h:Math.random()*300});for(let i=0;i<12;i++)spawn();
+    say("Level 1 · bubbles tap karo. Har 10 pops par speed barhegi.");
     c.addEventListener("pointerdown",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*c.width,y=(e.clientY-r.top)/r.height*c.height;for(let i=bubbles.length-1;i>=0;i--){const b=bubbles[i];if(Math.hypot(x-b.x,y-b.y)<b.r+8){bubbles.splice(i,1);points++;score(points);spawn();if(navigator.vibrate)navigator.vibrate(12);break;}}});
-    function loop(now){if(!running||!active||active.id!=="bubble")return;const dt=Math.min(.05,(now-last)/1000);last=now;seconds-=dt;ctx.clearRect(0,0,520,340);ctx.fillStyle="#111827";ctx.fillRect(0,0,520,340);bubbles.forEach((b,i)=>{b.y-=22*dt;b.x+=Math.sin(now/400+i)*10*dt;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fillStyle="hsla("+b.h+",85%,65%,.72)";ctx.fill();ctx.strokeStyle="#ffffffaa";ctx.lineWidth=3;ctx.stroke();if(b.y<-30){bubbles.splice(i,1);spawn();}});ctx.fillStyle="#fff";ctx.font="bold 19px sans-serif";ctx.fillText("TIME "+Math.max(0,Math.ceil(seconds)),18,28);ctx.fillText("SCORE "+points,410,28);if(seconds<=0){running=false;finish(points>=8,points,points+" bubbles popped");return;}frame=requestAnimationFrame(loop);}
+    function loop(now){if(!running||!active||active.id!=="bubble")return;const dt=Math.min(.05,(now-last)/1000);last=now;seconds-=dt;level=1+Math.floor(points/10);ctx.clearRect(0,0,520,340);ctx.fillStyle="#111827";ctx.fillRect(0,0,520,340);bubbles.forEach((b,i)=>{b.y-=(22+level*5)*dt;b.x+=Math.sin(now/400+i)*10*dt;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fillStyle="hsla("+b.h+",85%,65%,.72)";ctx.fill();ctx.strokeStyle="#ffffffaa";ctx.lineWidth=3;ctx.stroke();if(b.y<-30){bubbles.splice(i,1);spawn();}});ctx.fillStyle="#fff";ctx.font="bold 19px sans-serif";ctx.fillText("TIME "+Math.max(0,Math.ceil(seconds)),18,28);ctx.fillText("SCORE "+points,410,28);ctx.fillText("LEVEL "+level,18,58);if(seconds<=0){running=false;finish(points>=10,points,points+" bubbles · level "+level);return;}frame=requestAnimationFrame(loop);}
     frame=requestAnimationFrame(loop);active.cleanup=()=>{running=false;};
   }
-  function startStars(stage,say,score,finish){
-    const c=document.createElement("canvas");c.width=520;c.height=340;stage.append(c);const ctx=c.getContext("2d");let x=260,points=0,seconds=30,last=performance.now(),drops=[],running=true;
+    function startStars(stage,say,score,finish){
+    const c=document.createElement("canvas");c.width=520;c.height=340;stage.append(c);const ctx=c.getContext("2d");let x=260,points=0,seconds=35,last=performance.now(),drops=[],running=true,level=1;
     const move=e=>{const r=c.getBoundingClientRect();x=Math.max(35,Math.min(485,(e.clientX-r.left)/r.width*520));};c.addEventListener("pointermove",move);c.addEventListener("pointerdown",move);
-    say("Finger se basket left/right move karo aur stars pakro.");
-    function loop(now){if(!running||!active||active.id!=="stars")return;const dt=Math.min(.05,(now-last)/1000);last=now;seconds-=dt;if(Math.random()<.055)drops.push({x:20+Math.random()*480,y:-15,v:80+Math.random()*90});drops.forEach((d,i)=>{d.y+=d.v*dt;if(d.y>270&&d.y<310&&Math.abs(d.x-x)<34){points++;score(points);drops.splice(i,1);}else if(d.y>355)drops.splice(i,1);});ctx.clearRect(0,0,520,340);ctx.fillStyle="#0f172a";ctx.fillRect(0,0,520,340);ctx.fillStyle="#fde68a";ctx.font="bold 22px sans-serif";drops.forEach(d=>ctx.fillText("⭐",d.x,d.y));ctx.fillStyle="#c4b5fd";ctx.fillRect(x-38,300,76,16);ctx.fillStyle="#fff";ctx.font="bold 18px sans-serif";ctx.fillText("TIME "+Math.ceil(seconds),16,25);ctx.fillText("SCORE "+points,420,25);if(seconds<=0){running=false;finish(points>=5,points,"Stars caught: "+points);return;}frame=requestAnimationFrame(loop);}
+    say("Basket ko finger se left/right move karo aur falling stars pakro.");
+    function loop(now){if(!running||!active||active.id!=="stars")return;const dt=Math.min(.05,(now-last)/1000);last=now;seconds-=dt;level=1+Math.floor(points/5);if(Math.random()<.055+level*.004)drops.push({x:20+Math.random()*480,y:-15,v:80+Math.random()*90+level*12});drops.forEach((d,i)=>{d.y+=d.v*dt;if(d.y>270&&d.y<310&&Math.abs(d.x-x)<34){points++;score(points);drops.splice(i,1);}else if(d.y>355)drops.splice(i,1);});ctx.clearRect(0,0,520,340);ctx.fillStyle="#0f172a";ctx.fillRect(0,0,520,340);ctx.fillStyle="#fde68a";ctx.font="bold 22px sans-serif";drops.forEach(d=>ctx.fillText("⭐",d.x,d.y));ctx.fillStyle="#c4b5fd";ctx.fillRect(x-38,300,76,16);ctx.fillStyle="#fff";ctx.font="bold 18px sans-serif";ctx.fillText("TIME "+Math.ceil(seconds),16,25);ctx.fillText("SCORE "+points,420,25);ctx.fillText("LEVEL "+level,16,52);if(seconds<=0){running=false;finish(points>=8,points,"Stars caught: "+points+" · level "+level);return;}frame=requestAnimationFrame(loop);}
     frame=requestAnimationFrame(loop);active.cleanup=()=>{running=false;c.removeEventListener("pointermove",move);};
   }
-  function startMemory(stage,say,score,finish,grid,button){
-    const deck=[...PAIRS,...PAIRS].sort(()=>Math.random()-.5),el=grid("memory-grid");let open=[],matched=new Set(),moves=0,lock=false;say("16 cards mein 8 matching pairs dhoondo.");
-    deck.forEach((emoji,i)=>{const b=button("❔",()=>{if(lock||matched.has(i)||open.includes(i))return;b.textContent=emoji;b.classList.add("memory-card");open.push(i);if(open.length===2){moves++;if(deck[open[0]]===deck[open[1]]){open.forEach(n=>matched.add(n));open=[];score(matched.size/2*10);if(matched.size===16)finish(true,Math.max(10,100-moves*3),moves+" moves");}else{lock=true;const pair=[...open];timer=setTimeout(()=>{pair.forEach(n=>{if(!matched.has(n))el.children[n].textContent="❔";});open=[];lock=false;},650);}}});el.append(b);});
+    function startMemory(stage,say,score,finish,grid,button){
+    const el=grid("memory-grid");let level=1,moves=0,deck=[],open=[],matched=new Set(),lock=false;
+    function newBoard(){
+      deck=[...PAIRS,...PAIRS].sort(()=>Math.random()-.5);open=[];matched=new Set();el.replaceChildren();
+      say("Level "+level+" / 3 · 16 cards mein 8 pairs dhoondo.");
+      deck.forEach((emoji,i)=>{const b=button("❔",()=>{if(lock||matched.has(i)||open.includes(i))return;b.textContent=emoji;b.classList.add("memory-card");open.push(i);if(open.length===2){moves++;if(deck[open[0]]===deck[open[1]]){open.forEach(n=>matched.add(n));open=[];score((level-1)*30+matched.size/2*10);if(matched.size===16){if(level<3){say("Level "+level+" complete! Agla garden khul raha hai…");lock=true;timer=setTimeout(()=>{level++;lock=false;newBoard();},750);}else finish(true,Math.max(10,120-moves*2),moves+" moves · all 3 levels complete");}}else{lock=true;const pair=[...open];timer=setTimeout(()=>{pair.forEach(n=>{if(!matched.has(n))el.children[n].textContent="❔";});open=[];lock=false;},650);}}});el.append(b);});
+    }
+    newBoard();active.cleanup=()=>{lock=true;};
   }
-  function startColor(stage,say,score,finish,grid,button){
-    const el=grid("color-grid");let points=0,seconds=25,ended=false;const target=document.createElement("div");target.className="stage-instruction";stage.append(target);
-    function round(){if(ended)return;const correct=Math.floor(Math.random()*9),hue=Math.floor(Math.random()*360);target.textContent="Target colour: match the exact tile";el.replaceChildren();for(let i=0;i<9;i++){const delta=i===correct?0:(35+Math.random()*130)*(Math.random()<.5?-1:1),color="hsl("+((hue+delta+360)%360)+" 82% 58%)";const b=button(" ",()=>{if(ended)return;if(i===correct){points++;score(points);round();}else{points=Math.max(0,points-1);score(points);b.animate([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],{duration:160});}});b.style.background=color;b.setAttribute("aria-label","Colour option");el.append(b);}target.style.color="hsl("+hue+" 82% 72%)";target.textContent="Find this colour: ●";}
-    const countdown=()=>{if(ended)return;seconds--;say("Time left: "+seconds+" seconds · correct taps: "+points);if(seconds<=0){ended=true;finish(points>=8,points,"Correct matches: "+points);return;}timer=setTimeout(countdown,1000);};round();countdown();active.cleanup=()=>{ended=true;};
+    function startColor(stage,say,score,finish,grid,button){
+    const el=grid("color-grid");let points=0,seconds=30,ended=false,level=1;const target=document.createElement("div");target.className="stage-instruction";stage.append(target);
+    function round(){if(ended)return;level=1+Math.floor(points/5);const correct=Math.floor(Math.random()*9),hue=Math.floor(Math.random()*360);target.textContent="LEVEL "+level+" · target colour match karo";el.replaceChildren();for(let i=0;i<9;i++){const gap=Math.max(8,35-level*4+Math.random()*100),delta=i===correct?0:gap*(Math.random()<.5?-1:1),color="hsl("+((hue+delta+360)%360)+" 82% 58%)";const b=button(" ",()=>{if(ended)return;if(i===correct){points++;score(points);round();}else{points=Math.max(0,points-1);score(points);b.animate?.([{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],{duration:160});}});b.style.background=color;b.setAttribute("aria-label","Colour option");el.append(b);}target.style.color="hsl("+hue+" 82% 72%)";target.textContent="LEVEL "+level+" · Find this colour: ●";}
+    const countdown=()=>{if(ended)return;seconds--;say("Level "+level+" · time "+seconds+"s · correct matches "+points);if(seconds<=0){ended=true;finish(points>=10,points,"Correct matches: "+points+" · level "+level);return;}timer=setTimeout(countdown,1000);};round();countdown();active.cleanup=()=>{ended=true;};
   }
-  function startTreasure(stage,say,score,finish,grid,button){
-    const el=grid("treasure-grid"),gems=new Set();while(gems.size<3)gems.add(Math.floor(Math.random()*12));let found=0,miss=0;say("12 chests mein 3 gems hain. 6 empty chests se pehle dhoondo.");
-    for(let i=0;i<12;i++){const b=button("📦",()=>{if(b.disabled)return;b.disabled=true;if(gems.has(i)){found++;b.textContent="💎";score(found*10);say("Gem mil gaya! "+found+" / 3");if(found===3)finish(true,30-miss*3,"All three gems found!");}else{miss++;b.textContent="🪵";say("Empty chest. Misses "+miss+" / 6");if(miss>=6)finish(false,found*10,"Try a new treasure map.");}});el.append(b);}
+    function startTreasure(stage,say,score,finish,grid,button){
+    const el=grid("treasure-grid");let level=1,found=0,miss=0,gems=new Set();
+    function newMap(){
+      found=0;gems=new Set();while(gems.size<3)gems.add(Math.floor(Math.random()*12));el.replaceChildren();
+      say("Map "+level+" / 3 · 12 chests mein 3 gems dhoondo. 6 misses allowed.");
+      for(let i=0;i<12;i++){const b=button("📦",()=>{if(b.disabled)return;b.disabled=true;if(gems.has(i)){found++;b.textContent="💎";score((level-1)*30+found*10);say("Gem mil gaya! Map "+level+" · "+found+" / 3");if(found===3){if(level<3){say("Map "+level+" complete! Next treasure map…");timer=setTimeout(()=>{level++;newMap();},700);}else finish(true,Math.max(10,90-miss*3),"All 3 maps cleared!");}}else{miss++;b.textContent="🪵";say("Empty chest. Misses "+miss+" / 6");if(miss>=6)finish(false,(level-1)*30+found*10,"Map "+level+" missed. Try again.");}});el.append(b);}
+    }
+    newMap();active.cleanup=()=>{};
   }
-  function startPattern(stage,say,score,finish,grid,button,instruction){
+    function startPattern(stage,say,score,finish,grid,button,instruction){
     const el=grid("pattern-grid"),seq=[];let level=1,accept=false,points=0;const names=["Rose","Sky","Violet","Mint"];
     const flash=i=>{const b=el.children[i];b.classList.add("active");setTimeout(()=>b.classList.remove("active"),260);};
     const next=()=>{accept=false;const input=[];seq.push(Math.floor(Math.random()*4));say("Level "+level+" · sequence dekho, phir repeat karo.");let n=0;const show=()=>{if(n>=seq.length){accept=true;say("Ab sequence repeat karo · Level "+level);return;}flash(seq[n++]);timer=setTimeout(show,520);};timer=setTimeout(show,350);
