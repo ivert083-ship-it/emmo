@@ -69,7 +69,7 @@ An image-generation request may be billable depending on the selected model and 
 - `POST /api/chat` — general text chat, recent text history and optional image understanding.
 - `POST /api/image` — true Gemini image generation/editing. The response must contain actual image data or an error is shown.
 
-The backend uses Google's Gemini Interactions API. API keys are sent with the `x-goog-api-key` request header and never put in the URL. Requests use a server-side timeout under Netlify’s synchronous function limit, strict model allow-lists, file MIME checks, a 4 MB photo-upload limit and Netlify per-IP throttling (20 chat requests/minute, 5 image requests/minute). The Netlify environment variables are the only place to store the production secrets.
+The backend uses Google's Gemini Interactions API. API keys are sent with the `x-goog-api-key` request header and never put in the URL. Requests use a server-side timeout under Netlify's synchronous function limit, strict model allow-lists, file MIME checks, a 4 MB photo-upload limit and Netlify per-IP throttling (20 chat requests/minute, 5 image requests/minute). The Netlify environment variables are the only place to store the production secrets.
 
 ## Privacy and limitations
 
@@ -94,14 +94,26 @@ Calendar estimates must be checked against Central Ruet-e-Hilal Committee announ
 - A local leaderboard keeps scores on the current browser/device. No accounts or online competition are used.
 
 ## Guriya Couture House — 3D Fashion Library
-- The Guriya tab is now a searchable, filterable 3D couture catalogue with **15 real CC0 GLB references**: 9 complete dressed characters, 5 garment studies and 1 hijab accessory bust.
+- The Guriya tab is now a searchable, filterable 3D couture catalogue with **28 real GLB references**: 10 local rigged Quaternius characters (62-bone CharacterArmature, 24 embedded clips each), 3 web-sourced rigged animation samples (Khronos Fox, three.js Soldier, Khronos CesiumMan) and 15 static garment/character studies.
 - It includes Pakistani shalwar kameez, teal salwar kameez, red bridal lehenga character, embroidered dress character, black abaya character, woman in hijab, Indian salwar kameez character, fuchsia lehenga dancer in a static pose, red sari character, purple Maharani lehenga character, red bridal lehenga mannequin, green Anarkali mannequin, mustard cotton kurti mannequin, charcoal abaya garment and teal hijab bust.
+- **Movement lab (aik aik motion):** every embedded animation clip becomes its own labelled movement button (Idle, Walk, Run, Wave, Punch, Kick, Roll, Sword_Slash and all 24 Quaternius clips, plus Survey/Walk/Run on the Fox, Idle/Walk/Run/TPose on the Soldier). Buttons play that single movement; a "Sab movements aik aik karke" chain plays the full list one by one with a live progress readout, and Stop cancels. The old dropdown/Play/Pause controls remain.
 - Catalogue cards use the original Mint GLB rendered preview images. Favourites are saved locally. Search and filters separate full characters, garment-only meshes and accessory studies.
 - The viewer has front / three-quarter / side / back camera presets, optional auto-rotate, retry, model facts, fabric/silhouette notes and per-model source/licence links.
 - A **25-look Pakistani couture design book** adds fabric, cut/silhouette, embroidery placement, dupatta, shalwar/trouser, palette and construction notes for Peshwas, gharara, sharara, Anarkali, angrakha, phulkari, mirrorwork, tilla, Ajrak, sozni, lawn day suits, kurtis, abayas and bridal looks. Each design brief can be copied or downloaded as a TXT file.
 - The first Pakistani GLB and model-viewer runtime are warmed early; the first GLB is preloaded with high fetch priority. Other GLBs download only when selected and are stored in Cache Storage after a successful CORS-readable download. Existing v1 cached models are migrated into v2 when opened.
-- **Capability boundary:** all 12 current GLBs are static meshes. Complete-character models are not interchangeable clothing layers; garment studies are on a display form or garment-only, and the hijab is on a bust. No walk/run clips, skeleton, garment skin weights, cloth simulation, automatic fit or live recolouring is claimed.
+- **Capability boundary:** the 10 Quaternius characters and 3 web samples are complete rigged characters with real skeletal clips — not fitted Pakistani garment layers. The 15 static studies have no skeleton or clips. No garment skin weights, cloth simulation, automatic fit or body rigging is claimed.
 - Detailed source register, licence notes, model facts and future rigged try-on workflow: [docs/GURIYA_COUTURE_LIBRARY.md](docs/GURIYA_COUTURE_LIBRARY.md).
+
+
+## Guriya HD Beauty Studio v3 — procedural makeup and wardrobe
+- A new full-screen **HD Beauty Studio** opens from the Guriya tab ("Studio kholo" launcher card). It runs on `/guriya-hd-studio.html` inside an iframe overlay and is fully procedural — no external images, no model downloads, no API calls, works offline.
+- **Full makeup kit:** 6 Pakistani skin tones that repaint the whole doll, 24 lipstick shades (matte/satin/velvet/gloss), 10 eyeshadow looks, 6 eyeliner styles (wing, cat-eye, double-wing, kajal smoky), 4 brow styles, 8 blushes, 4 highlighters, 3 mascara levels, 16 nail polishes with a manicure preview and 8 bindi shapes.
+- **22 HD Pakistani suits** in four categories (Bridal, Festive, Casual, Modest): bridal zardozi lehenga, ivory nikah gharara, velvet peshwas, tissue anarkali, emerald sharara, haldi angarkha, lawn suits, kurtis, chikankari abayas and more — each with fabric finish (silk, velvet, chiffon, organza, cotton) and 8 procedural embroidery engines (zardozi, tilla, gota, phulkari, mirror sheesha, chikankari, bandhani, ajrak).
+- **Jewellery and modest wear:** 6 jhumka sets, 5 maang tikkas, 7 necklaces including rani haar, 7 bangle stacks, 4 nose pins, 8 hairstyles, 6 hair colours, 7 hijab colours with 3 drape styles. Head-drape dupatta suits render their dupatta as a hijab; tikka/jhumka hide automatically under a hijab.
+- **Photoshoot and looks:** 8 stage backgrounds, one-tap PNG export (840x1520), a Random Look generator, and up to 12 named saved looks per device in `localStorage` (`emmo_hd_looks_v3`). No accounts, no network sync.
+- The layered SVG doll uses 13 independently re-rendered layers; the service worker (cache v53) precaches the studio page and its five asset files; `npm run check` syntax-checks all new files and `tests/guriya-hd-studio.test.mjs` asserts catalogue counts and wiring.
+- **Motion engine (`hd-motion.js`):** 13 movements on the 2D doll. Idle life — calm breathing (~4.6s cycle), auto-blink (random 2.6–5.8s interval, ~160ms), head/body sway with delayed hair follow-through, dupatta flow, jhumka swing from the ear pivot, necklace bob, tikka sway, bindi glint and stage sparkles. Interactive taps — Salam (arm wave from the shoulder), Ghoomo (full-doll twirl), Hanso (giggle nod + blush pop + double blink), Aankh jhapkao (instant blink). Motion On/Off chip persists in the saved look; `prefers-reduced-motion` disables all loops.
+- **Capability boundary:** this is procedural 2D SVG artwork, not a rigged 3D model or cloth simulation, and it is never presented as one. The 3D GLB viewer remains a separate feature. Future CC0 GLB sourcing notes: [docs/GURIYA_HD_STUDIO.md](docs/GURIYA_HD_STUDIO.md).
 
 
 ## Offline Replies and Arcade Career
