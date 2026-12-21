@@ -11,6 +11,7 @@
   const MAX_MODEL_CACHE_ENTRIES = 32;
   const FAVORITES_KEY = "emmo_guriya_favorites_v2";
   const HISTORY_KEY = "emmo_guriya_history_v1";
+  const ANIMATION_SPEED_KEY = "emmo_guriya_animation_speed_v1";
 
   const MODELS = {
     riggedAdventurer: {
@@ -1013,6 +1014,11 @@
     const play = $("guriyaAnimationPlay");
     const pause = $("guriyaAnimationPause");
     const status = $("guriyaAnimationStatus");
+    const speed = $("guriyaAnimationSpeed");
+    const mode = $("guriyaAnimationMode");
+    const seek = $("guriyaAnimationSeek");
+    const seekOutput = $("guriyaAnimationSeekOutput");
+    const restart = $("guriyaAnimationRestart");
     if (!select) return;
     select.replaceChildren();
     if (!clips.length) {
@@ -1023,6 +1029,7 @@
       if (play) play.disabled = true;
       if (pause) pause.disabled = true;
       if (status) status.textContent = "Selected GLB mein embedded skeletal animation clips nahi mile.";
+      [speed, mode, seek, restart].forEach(control => { if (control) control.disabled = true; });
       return;
     }
     clips.forEach(name => {
@@ -1034,13 +1041,21 @@
     select.disabled = false;
     if (play) play.disabled = false;
     if (pause) pause.disabled = false;
+    [speed, mode, seek, restart].forEach(control => { if (control) control.disabled = false; });
+    let storedSpeed = 1;
+    try { storedSpeed = Number(localStorage.getItem(ANIMATION_SPEED_KEY) || "1"); } catch (_) {}
+    if (speed) speed.value = String([0.5, 0.75, 1, 1.25, 1.5, 2].includes(storedSpeed) ? storedSpeed : 1);
+    if (mode && !mode.value) mode.value = "loop";
     const preferred = clips.find(name => /idle/i.test(name)) || clips.find(name => /walk/i.test(name)) || clips[0];
     select.value = preferred;
     const viewer = $("guriyaLookViewer");
     if (viewer) {
       viewer.animationName = preferred;
       viewer.autoplay = false;
+      viewer.timeScale = speed ? Number(speed.value) : storedSpeed;
     }
+    if (seek) seek.value = "0";
+    if (seekOutput) seekOutput.textContent = "0%";
     if (status) status.textContent = clips.length + " embedded animation clip(s) found: " + clips.slice(0, 5).join(", ") + (clips.length > 5 ? "…" : "");
   }
   async function loadRiggedDemo() {
@@ -1092,7 +1107,9 @@
     const status = $("guriyaAnimationStatus");
     if (!viewer || !match) { if (status) status.textContent = "No " + kind + " clip. Available: " + clips.join(", "); return; }
     const select = $("guriyaAnimationSelect"); if (select) select.value = match;
-    viewer.animationName = match; viewer.autoplay = true; viewer.play();
+    const select = $("guriyaAnimationSelect");
+    if (select) select.value = match;
+    playSelectedAnimation();
     if (status) status.textContent = "Playing " + kind.toUpperCase() + ": " + match;
   }
   function toggleFaceCamera() {
@@ -1105,13 +1122,61 @@
     if (button) { button.textContent = zoom ? "↩ Full body" : "🔍 Face close-up"; button.setAttribute("aria-pressed", String(zoom)); }
   }
 
-  function playSelectedAnimation() {
+  function selectedAnimationOptions() {
+    const mode = $("guriyaAnimationMode")?.value || "loop";
+    if (mode === "once") return { repetitions: 1 };
+    if (mode === "pingpong") return { pingpong: true };
+    return {};
+  }
+  async function playSelectedAnimation() {
     const viewer = $("guriyaLookViewer");
     const name = $("guriyaAnimationSelect")?.value;
-    if (!viewer || !name) return;
+    if (!viewer || !name || !viewer.availableAnimations?.length) return;
+    viewer.autoplay = false;
     viewer.animationName = name;
-    viewer.autoplay = true;
-    viewer.play();
+    const speed = Number($("guriyaAnimationSpeed")?.value || "1");
+    viewer.timeScale = Number.isFinite(speed) ? speed : 1;
+    if (viewer.updateComplete) await viewer.updateComplete;
+    const mode = $("guriyaAnimationMode")?.value || "loop";
+    if (mode === "once") {
+      viewer.addEventListener("finished", () => {
+        const status = $("guriyaAnimationStatus");
+        if (status) status.textContent = "Clip complete · " + name;
+      }, { once: true });
+    }
+    viewer.play(selectedAnimationOptions());
+    const status = $("guriyaAnimationStatus");
+    if (status) status.textContent = "Playing " + name + " · " + viewer.timeScale + "× · " + mode;
+  }
+  function applyAnimationSpeed() {
+    const viewer = $("guriyaLookViewer");
+    const control = $("guriyaAnimationSpeed");
+    if (!viewer || !control) return;
+    const value = Number(control.value);
+    if (!Number.isFinite(value)) return;
+    viewer.timeScale = value;
+    try { localStorage.setItem(ANIMATION_SPEED_KEY, String(value)); } catch (_) {}
+    const status = $("guriyaAnimationStatus");
+    if (status) status.textContent = "Animation speed set to " + value + "×.";
+  }
+  function seekAnimation() {
+    const viewer = $("guriyaLookViewer");
+    const control = $("guriyaAnimationSeek");
+    if (!viewer || !control || !Number.isFinite(viewer.duration) || viewer.duration <= 0) return;
+    const ratio = Math.min(1, Math.max(0, Number(control.value) / 1000));
+    viewer.currentTime = viewer.duration * ratio;
+    const output = $("guriyaAnimationSeekOutput");
+    if (output) output.textContent = Math.round(ratio * 100) + "%";
+  }
+  function restartAnimation() {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer || !viewer.availableAnimations?.length) return;
+    viewer.currentTime = 0;
+    const seek = $("guriyaAnimationSeek");
+    const output = $("guriyaAnimationSeekOutput");
+    if (seek) seek.value = "0";
+    if (output) output.textContent = "0%";
+    playSelectedAnimation();
   }
   function pauseSelectedAnimation() {
     const viewer = $("guriyaLookViewer");
@@ -1301,6 +1366,13 @@
     $("guriyaAnimationSelect")?.addEventListener("change", playSelectedAnimation);
     $("guriyaAnimationPlay")?.addEventListener("click", playSelectedAnimation);
     $("guriyaAnimationPause")?.addEventListener("click", pauseSelectedAnimation);
+    $("guriyaAnimationSpeed")?.addEventListener("change", applyAnimationSpeed);
+    $("guriyaAnimationMode")?.addEventListener("change", () => {
+      const status = $("guriyaAnimationStatus");
+      if (status) status.textContent = "Playback mode: " + $("guriyaAnimationMode").value + ". Press Play to apply.";
+    });
+    $("guriyaAnimationSeek")?.addEventListener("input", seekAnimation);
+    $("guriyaAnimationRestart")?.addEventListener("click", restartAnimation);
     $("guriyaFaceCameraToggle")?.addEventListener("click", toggleFaceCamera);
     document.querySelectorAll("[data-guriya-motion]").forEach(button => button.addEventListener("click", () => playNamedAnimation(button.dataset.guriyaMotion)));
     $("guriyaMaterialColor")?.addEventListener("input", event => recolorSelectedMaterial(event.target.value));
