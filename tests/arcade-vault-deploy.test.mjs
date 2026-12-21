@@ -21,7 +21,7 @@ test("six additional offline arcade rooms are wired, responsive and locally pers
   assert.ok(arcade.includes("unlock:1") && arcade.includes("unlock:3") && arcade.includes("unlock:5"));
   assert.ok(html.includes('/assets/secret-arcade.js'));
   assert.ok(sw.includes('/assets/secret-arcade.js'));
-  assert.ok(sw.includes("emmo-family-world-v55"));
+  assert.ok(sw.includes("emmo-family-world-v56"));
   assert.ok(pkg.includes("node --check public/assets/secret-arcade.js"));
 });
 
