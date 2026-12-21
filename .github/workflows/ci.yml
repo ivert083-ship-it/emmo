@@ -23,3 +23,5 @@ jobs:
         run: npm run check
       - name: Run automated tests
         run: npm test
+      - name: Run Guriya structural release audit
+        run: npm run guriya:audit
