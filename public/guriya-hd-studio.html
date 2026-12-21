@@ -69,6 +69,22 @@ main{flex:1;display:flex;gap:12px;padding:12px;max-width:1180px;margin:0 auto;wi
 .mini-btn{border:none;border-radius:9px;padding:6px 10px;font-size:.68rem;font-weight:700;cursor:pointer;font-family:inherit;background:var(--panel-2);color:var(--ink)}
 .mini-btn.danger{background:#fbe4e4;color:#a31212}
 .look-name{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.8rem;font-family:inherit;margin-bottom:8px}.wardrobe-search{position:sticky;top:0;z-index:2;background:#fff;padding:2px 0 5px}.wardrobe-search-input{margin:0}.wardrobe-actions{margin:6px 0 10px}.wardrobe-result-count{font-weight:700;margin:5px 2px}
+.wardrobe-composer{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#fffdf9,#f8eef0)}
+.wardrobe-composer-heading{display:flex;flex-direction:column;gap:3px;margin-bottom:11px}
+.wardrobe-composer-heading strong{font-size:.85rem;color:var(--rose)}
+.wardrobe-composer-heading small{font-size:.66rem;color:var(--muted)}
+.composer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.composer-field{display:flex;flex-direction:column;gap:5px;font-size:.67rem;font-weight:700;color:var(--muted)}
+.composer-field select{width:100%;min-width:0;padding:8px 7px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.composer-palette{margin-top:11px}
+.composer-palette>strong{font-size:.68rem;color:var(--ink)}
+.composer-swatches{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.composer-swatch{width:27px;height:27px;border-radius:50%;border:2px solid #fff;background:var(--swatch);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.composer-swatch.is-selected{box-shadow:0 0 0 2px var(--rose),0 0 0 4px #fff}
+.composer-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.makeup-actions{margin:8px 0}
+.makeup-action-status{padding:6px 8px;background:#fff7f0;border-radius:9px}
+@media(max-width:420px){.composer-grid{grid-template-columns:1fr}.composer-swatch{width:25px;height:25px}}
 footer{padding:8px 14px;text-align:center;font-size:.62rem;color:var(--muted)}
 @media (max-width:860px){
   main{flex-direction:column;padding:8px;gap:8px}
