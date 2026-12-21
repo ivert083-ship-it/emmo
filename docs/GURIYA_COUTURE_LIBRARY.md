@@ -83,7 +83,7 @@ These pages are visual/craft references, not files copied into this repository. 
 - The model-viewer 4.4.0 runtime and first Pakistani GLB are warmed early; the first GLB also has high-priority preload in the document head.
 - Other GLBs download only when the user selects them. After a successful CORS-readable download, the file is stored in Cache Storage under emmo-guriya-models-v2.
 - Existing files in emmo-guriya-models-v1 are checked and migrated to v2 when accessed, so the previous offline cache is not discarded.
-- The service worker app-shell version is emmo-family-world-v52; both Guriya model caches survive shell upgrades.
+- The service worker app-shell version is emmo-family-world-v59; both Guriya model caches survive shell upgrades.
 - The model viewer is loaded from jsDelivr with unpkg fallback. Direct Mint source loading remains as a fallback if the local Blob/cache route fails.
 - First-ever downloads still need a network connection. A successful cache lets that selected model reopen offline on the same browser/device, subject to browser storage policy.
 - Model thumbnails are source GLB renders. They are not fabricated 2D dress drawings.
@@ -105,6 +105,21 @@ The app labels complete-character models, garment studies and accessory busts se
 - Google model-viewer runtime 4.4.0: https://modelviewer.dev/
 - Runtime package is Apache-2.0; each GLB has its own licence noted above.
 - CC0 1.0 Universal deed: https://creativecommons.org/publicdomain/zero/1.0/
+
+## New HD Studio tailoring and interaction controls
+
+The separate HD Beauty Studio now includes a custom look layer for:
+- kameez/kurta/anarkali/pishwas/frock/blouse/angarkha/abaya silhouettes;
+- shalwar, pants, churidar, gharara, sharara and lehenga bottoms;
+- full, three-quarter, cap, bell and bishop sleeves;
+- round, V, square, boat and keyhole neckline trims;
+- cotton/lawn, silk, velvet, organza and chiffon fabric finishes;
+- independent kameez, lower garment, dupatta and embroidery colours;
+- zardozi, tilla, gota, phulkari, mirror, chikankari, bandhani, ajrak and border craft treatments.
+
+The makeup panel also contains lipstick, blush and eyeshadow brush gestures with the selected colour. The 3D tool GLBs remain user-triggered previews.
+
+The main 3D rig test includes clip playback speed, Loop / Play once / Ping-pong, a live timeline scrubber and restart. The service-worker shell was advanced to v59 so the updated UI modules are refreshed on installed clients.
 
 ## Additional rig and garment research
 
