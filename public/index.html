@@ -598,6 +598,22 @@
             <button type="button" class="btn-glass" data-guriya-motion="dance">Dance</button>
           </div>
         </div>
+        <div class="guriya-animation-timeline" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0;padding:12px;border:1px solid rgba(148,163,184,.28);border-radius:14px;background:#f8fafc;">
+          <label>Playback speed
+            <select id="guriyaAnimationSpeed" disabled style="display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #cbd5e1;border-radius:9px;">
+              <option value="0.5">0.5× · Slow</option><option value="0.75">0.75×</option><option value="1" selected>1× · Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2× · Fast</option>
+            </select>
+          </label>
+          <label>Playback mode
+            <select id="guriyaAnimationMode" disabled style="display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #cbd5e1;border-radius:9px;">
+              <option value="loop">Loop</option><option value="once">Play once</option><option value="pingpong">Ping-pong</option>
+            </select>
+          </label>
+          <label style="grid-column:span 2;">Animation timeline <output id="guriyaAnimationSeekOutput" for="guriyaAnimationSeek">0%</output>
+            <input id="guriyaAnimationSeek" type="range" min="0" max="1000" step="1" value="0" disabled style="display:block;width:100%;margin-top:7px;">
+          </label>
+          <button type="button" class="btn-glass" id="guriyaAnimationRestart" disabled>↺ Restart clip</button>
+        </div>
         <p id="guriyaAnimationStatus" role="status" aria-live="polite">Quaternius CC0 collection: 10 full-body variants share a 62-bone rig and 24 clips. Load the local Suit model to test animation playback. These are complete character variants, not yet separate Pakistani garments fitted to the original Guriya body.</p>
         <a href="https://quaternius.com/packs/ultimatemodularwomen.html" target="_blank" rel="noopener noreferrer">Open Quaternius collection + CC0 licence ↗</a>
       </section>
