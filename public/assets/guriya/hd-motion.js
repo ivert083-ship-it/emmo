@@ -90,7 +90,11 @@ function ensureStyle() {
     "@keyframes hd-blush-pop{0%,100%{opacity:1}50%{opacity:0.45}}",
     ".hd-twirl{transform-box:view-box;transform-origin:210px 745px;animation:hd-twirl 1.9s cubic-bezier(0.45,0,0.55,1) 1}",
     "@keyframes hd-twirl{0%{transform:rotate(0deg)}40%{transform:rotate(9deg)}70%{transform:rotate(-6deg)}100%{transform:rotate(0deg)}}",
-    "@media (prefers-reduced-motion:reduce){.hd-sway,.hd-breath,.hd-dupatta,.hd-jewel,.hd-jhumka,.hd-tikka,.hd-glint,.hd-lid,.hd-spark,.hd-wave,.hd-giggle,.hd-blush-pop,.hd-twirl{animation:none!important}}"
+    ".hd-tool-reach{transform-box:view-box;transform-origin:268px 222px;animation:hd-tool-reach 1.7s cubic-bezier(.2,.75,.25,1) both}",
+    "@keyframes hd-tool-reach{0%{opacity:0;transform:translate(24px,54px) rotate(17deg)}18%{opacity:1}56%{transform:translate(0,0) rotate(-2deg)}68%{transform:translate(0,-2px) rotate(2deg)}82%,100%{opacity:1;transform:translate(0,0) rotate(0deg)}}",
+    ".hd-tool-glint{transform-box:fill-box;transform-origin:center;animation:hd-tool-glint .45s ease-in-out 3}",
+    "@keyframes hd-tool-glint{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}",
+    "@media (prefers-reduced-motion:reduce){.hd-sway,.hd-breath,.hd-dupatta,.hd-jewel,.hd-jhumka,.hd-tikka,.hd-glint,.hd-lid,.hd-spark,.hd-wave,.hd-giggle,.hd-blush-pop,.hd-twirl,.hd-tool-reach,.hd-tool-glint{animation:none!important}}"
   ].join("\n");
   document.head.appendChild(style);
 }
@@ -237,8 +241,50 @@ function setEnabled(on) {
 }
 function isOn() { return enabled; }
 
+function playTool(kind, colour, skinColour) {
+  if (!root || !root.layerTools || !window.EMMO_HD_SVG) return false;
+  const SVG = window.EMMO_HD_SVG;
+  SVG.clear(root.layerTools);
+  const actor = SVG.el("g", { class: "hd-tool-reach", "data-tool-action": kind });
+  const skin = /^#[0-9a-f]{6}$/i.test(skinColour || "") ? skinColour : "#dcae8d";
+  const shade = /^#[0-9a-f]{6}$/i.test(colour || "") ? colour : "#b3122e";
+  SVG.path(actor, "M268 220 C292 220 296 195 278 179 C264 167 250 160 238 153", {
+    fill: "none", stroke: skin, "stroke-width": 19, "stroke-linecap": "round", "stroke-linejoin": "round"
+  });
+  SVG.path(actor, "M268 220 C292 220 296 195 278 179", {
+    fill: "none", stroke: SVG.lighten(skin, 0.13), "stroke-width": 5, "stroke-linecap": "round", opacity: 0.75
+  });
+  SVG.ellipse(actor, 238, 153, 9, 10, { fill: skin, stroke: SVG.darken(skin, 0.14), "stroke-width": 1 });
+  if (kind === "lipstick") {
+    const prop = SVG.el("g", { transform: "rotate(-34 235 151)" });
+    SVG.el("rect", { x: 231, y: 145, width: 9, height: 27, rx: 2, fill: "#3b2630" });
+    SVG.path(prop, "M232 145 L232 133 Q236 127 240 133 L240 145 Z", { fill: shade, stroke: SVG.darken(shade, 0.25), "stroke-width": 1 });
+    SVG.el("rect", { x: 231, y: 144, width: 9, height: 3, rx: 1, fill: "#d9a53c" });
+    SVG.add(actor, prop);
+    SVG.path(actor, "M224 157 Q230 151 236 155", { fill: "none", stroke: shade, "stroke-width": 3, "stroke-linecap": "round", opacity: 0.8 });
+  } else {
+    const brush = SVG.el("g", { transform: "rotate(27 235 151)" });
+    SVG.path(brush, "M235 155 L235 118", { fill: "none", stroke: "#9b704b", "stroke-width": 4, "stroke-linecap": "round" });
+    SVG.path(brush, "M229 121 Q235 109 241 121 L239 132 Q235 135 231 132 Z", { fill: shade, stroke: SVG.darken(shade, 0.2), "stroke-width": 1 });
+    SVG.path(brush, "M232 122 Q235 115 238 122", { fill: "none", stroke: "#f6e6d4", "stroke-width": 2 });
+    SVG.add(actor, brush);
+  }
+  for (const [x, y] of [[222, 139], [250, 129], [245, 174]]) {
+    SVG.path(actor, "M" + x + " " + (y - 5) + " L" + x + " " + (y + 5) + " M" + (x - 5) + " " + y + " L" + (x + 5) + " " + y, {
+      class: "hd-tool-glint", stroke: "#d9a53c", "stroke-width": 1.8, "stroke-linecap": "round"
+    });
+  }
+  SVG.add(root.layerTools, actor);
+  if (enabled && !reducedMotion()) actor.classList.add("hd-tool-reach");
+  else actor.classList.remove("hd-tool-reach");
+  window.setTimeout(() => {
+    if (actor.parentNode) actor.parentNode.removeChild(actor);
+  }, reducedMotion() ? 950 : 2200);
+  return true;
+}
+
 window.EMMO_HD_MOTION = {
-  NAMES, apply, play, setEnabled, isOn,
-  version: "1.0.0"
+  NAMES, apply, play, playTool, setEnabled, isOn,
+  version: "1.1.0"
 };
 })();
