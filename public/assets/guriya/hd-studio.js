@@ -25,7 +25,7 @@ const DEFAULT_STATE = {
   nails: "bridal-red", bindi: "classic-red", hairstyle: "centre-part-long", hairColour: "jet-black",
   hijab: "none", hijabDrape: "classic-fold", jhumka: "gold-classic", tikka: "small-gold",
   necklace: "pearl-choker", bangles: "bridal-red-gold", nosePin: "gold-stud",
-  suit: "teal-lawn-suit", background: "pearl-studio", suitCategory: "All", motion: "on"
+  suit: "teal-lawn-suit", background: "pearl-studio", suitCategory: "All", suitQuery: "", motion: "on"
 };
 
 let state = Object.assign({}, DEFAULT_STATE);
@@ -248,6 +248,22 @@ function setFaceZoom(enabled) {
 }
 
 function paintWardrobe(body) {
+  const searchWrap = document.createElement("div");
+  searchWrap.className = "wardrobe-search";
+  const search = document.createElement("input");
+  search.type = "search";
+  search.className = "look-name wardrobe-search-input";
+  search.placeholder = "Suit, fabric ya style search karein…";
+  search.setAttribute("aria-label", "Search Pakistani outfits");
+  search.value = state.suitQuery || "";
+  search.addEventListener("input", () => {
+    state.suitQuery = search.value;
+    paintTabs();
+    const next = document.querySelector(".wardrobe-search-input");
+    if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+  });
+  searchWrap.appendChild(search);
+  body.appendChild(searchWrap);
   const cats = D.suitCategories;
   const catRow = document.createElement("div");
   catRow.className = "cat-row";
@@ -260,7 +276,39 @@ function paintWardrobe(body) {
     catRow.appendChild(b);
   }
   body.appendChild(catRow);
-  const suits = D.suits.filter(s => state.suitCategory === "All" || s.category === state.suitCategory);
+  const query = String(state.suitQuery || "").trim().toLowerCase();
+  const suits = D.suits.filter(s => (state.suitCategory === "All" || s.category === state.suitCategory) &&
+    (!query || [s.name, s.category, s.fabric, s.note, s.bottom].filter(Boolean).join(" ").toLowerCase().includes(query)));
+  const summary = document.createElement("p");
+  summary.className = "stage-note wardrobe-result-count";
+  summary.setAttribute("aria-live", "polite");
+  summary.textContent = suits.length + " of " + D.suits.length + " outfits · selected: " + ((suit() || {}).name || "None");
+  body.appendChild(summary);
+  const actions = document.createElement("div");
+  actions.className = "chips wardrobe-actions";
+  const surprise = document.createElement("button");
+  surprise.type = "button"; surprise.className = "sbtn";
+  surprise.textContent = "🎲 Surprise Outfit";
+  surprise.addEventListener("click", () => {
+    const pool = suits.length ? suits : D.suits;
+    state.suit = pick(pool).id;
+    state.suitQuery = "";
+    state.suitCategory = "All";
+    setFaceZoom(false); refreshAll(); paintTabs();
+  });
+  actions.appendChild(surprise);
+  const clear = document.createElement("button");
+  clear.type = "button"; clear.className = "sbtn";
+  clear.textContent = "Clear Filters";
+  clear.addEventListener("click", () => { state.suitQuery = ""; state.suitCategory = "All"; paintTabs(); });
+  actions.appendChild(clear);
+  body.appendChild(actions);
+  if (!suits.length) {
+    const empty = document.createElement("p");
+    empty.className = "stage-note";
+    empty.textContent = "Is search ya category mein suit nahi mila. Search badlein ya filters clear karein.";
+    body.appendChild(empty);
+  }
   for (const s of suits) {
     const card = document.createElement("div");
     card.className = "suit-card" + (s.id === state.suit ? " on" : "");
@@ -451,6 +499,7 @@ function randomize() {
   state.bangles = pick(D.bangles).id;
   state.nosePin = pick(D.nosePins).id;
   state.suit = pick(D.suits).id;
+  state.suitCategory = "All"; state.suitQuery = "";
   state.background = pick(D.backgrounds).id;
   refreshAll(); paintTabs();
 }
