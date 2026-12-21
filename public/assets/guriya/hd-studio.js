@@ -128,6 +128,54 @@ function paintTabs() {
   else paintSaved(body);
 }
 
+async function ensureModelViewer() {
+  if (customElements.get("model-viewer")) return;
+  if (window.__emmoModelViewerPromise) return window.__emmoModelViewerPromise;
+  window.__emmoModelViewerPromise = new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.type="module";
+    script.src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js";
+    script.onload=resolve; script.onerror=()=>reject(new Error("3D viewer library load nahi hui."));
+    document.head.appendChild(script);
+  });
+  return window.__emmoModelViewerPromise;
+}
+
+function paintMakeupKitProps(body) {
+  sectionTitle(body, "3D Makeup Kit — Vanity Tools");
+  const note=document.createElement("p"); note.className="stage-note";
+  note.textContent="Yeh real 3D CC0 tools vanity par preview honge. Face par makeup neeche diye gaye makeup controls se apply hota hai."; body.appendChild(note);
+  const props=[
+    {id:"brushes",name:"Makeup Brush Set",emoji:"🖌️",file:"/assets/guriya/makeup/makeup-brush-set.glb",source:"Grab3D · CC0 1.0"},
+    {id:"lipsticks",name:"Lipstick Collection",emoji:"💄",file:"/assets/guriya/makeup/lipstick-set.glb",source:"Grab3D · CC0 1.0"}
+  ];
+  for(const item of props){
+    const card=document.createElement("article"); card.className="makeup-prop-card";
+    const head=document.createElement("div"); head.className="makeup-prop-head";
+    const icon=document.createElement("span"); icon.className="makeup-prop-emoji"; icon.textContent=item.emoji;
+    const title=document.createElement("div"); const strong=document.createElement("strong"); strong.textContent=item.name;
+    const small=document.createElement("small"); small.textContent=item.source; title.append(strong,small); head.append(icon,title); card.appendChild(head);
+    const action=document.createElement("button"); action.type="button"; action.className="sbtn"; action.textContent="3D preview kholo"; card.appendChild(action);
+    const slot=document.createElement("div"); slot.className="makeup-prop-view"; slot.hidden=true; card.appendChild(slot);
+    action.addEventListener("click",async()=>{
+      if(!slot.hidden){slot.hidden=true;slot.replaceChildren();action.textContent="3D preview kholo";return;}
+      action.disabled=true; action.textContent="Loading 3D…";
+      try{
+        await ensureModelViewer();
+        const viewer=document.createElement("model-viewer"); viewer.setAttribute("src",item.file);
+        viewer.setAttribute("alt",item.name+" 3D model"); viewer.setAttribute("camera-controls","");
+        viewer.setAttribute("touch-action","pan-y"); viewer.setAttribute("shadow-intensity","0.8");
+        viewer.setAttribute("exposure","1"); viewer.setAttribute("loading","lazy");
+        viewer.style.cssText="display:block;width:100%;height:220px;background:#fff7f4;border-radius:12px;";
+        viewer.addEventListener("error",()=>{slot.textContent="3D asset abhi available nahi. Internet connection check karein.";},{once:true});
+        slot.replaceChildren(viewer); slot.hidden=false; action.textContent="3D preview band karo";
+      }catch(error){slot.hidden=false;slot.textContent=error.message||"3D viewer load nahi hui.";action.textContent="Dobara koshish karein";}
+      finally{action.disabled=false;}
+    });
+    body.appendChild(card);
+  }
+}
+
 function paintMakeup(body) {
   let row;
   sectionTitle(body, "Foundation — Skin Tone");
@@ -163,6 +211,7 @@ function paintMakeup(body) {
   sectionTitle(body, "Bindi");
   row = document.createElement("div"); row.className = "chips"; body.appendChild(row);
   chipRow(row, D.bindis, state.bindi, item => { state.bindi = item.id; }, item => item.hex || "#c41425");
+  paintMakeupKitProps(body);
 }
 
 function nailPreview(hex) {
