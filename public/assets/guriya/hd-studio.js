@@ -41,7 +41,9 @@ function suit() {
   const allowed = {
     top: ["kameez", "kurta", "anarkali", "pishwas", "frock", "blouse", "angarkha", "abaya"],
     bottom: ["shalwar", "pants", "churidar", "gharara", "sharara", "lehenga", "none"],
-    sleeve: ["full", "three", "cap"],
+    sleeve: ["full", "three", "cap", "bell", "bishop"],
+    neckline: ["round", "v", "square", "boat", "keyhole"],
+    fabric: ["cotton", "silk", "velvet", "organza", "chiffon"],
     dupatta: ["none", "shoulder", "head"],
     embroidery: ["plain", "zardozi", "tilla", "gota", "phulkari", "mirror", "chikankari", "bandhani", "ajrak", "border", "printed"]
   };
@@ -398,7 +400,9 @@ function paintWardrobeComposer(body) {
   const fields = [
     { key: "top", label: "Kameez / Top", values: [["kameez","Straight Kameez"],["kurta","Kurta"],["anarkali","Anarkali"],["pishwas","Pishwas"],["frock","Frock"],["blouse","Blouse"],["angarkha","Angarkha"],["abaya","Abaya"]] },
     { key: "bottom", label: "Shalwar / Bottom", values: [["shalwar","Shalwar"],["pants","Straight Pants"],["churidar","Churidar"],["gharara","Gharara"],["sharara","Sharara"],["lehenga","Lehenga"],["none","No Separate Bottom"]] },
-    { key: "sleeve", label: "Sleeve Cut", values: [["full","Full Sleeves"],["three","Three-quarter"],["cap","Cap Sleeves"]] },
+    { key: "sleeve", label: "Sleeve Cut", values: [["full","Full Sleeves"],["three","Three-quarter"],["cap","Cap Sleeves"],["bell","Bell Sleeves"],["bishop","Bishop Sleeves"]] },
+    { key: "neckline", label: "Neckline", values: [["round","Classic Round"],["v","V Neck"],["square","Square Neck"],["boat","Boat Neck"],["keyhole","Keyhole"]] },
+    { key: "fabric", label: "Fabric Finish", values: [["cotton","Cotton / Lawn"],["silk","Silk"],["velvet","Velvet"],["organza","Organza"],["chiffon","Chiffon"]] },
     { key: "dupatta", label: "Dupatta Drape", values: [["none","No Dupatta"],["shoulder","Shoulder Drape"],["head","Head Drape"]] },
     { key: "embroidery", label: "Embroidery Craft", values: [["plain","Plain"],["zardozi","Zardozi"],["tilla","Tilla Work"],["gota","Gota Patti"],["phulkari","Phulkari"],["mirror","Mirror Work"],["chikankari","Chikankari"],["bandhani","Bandhani"],["ajrak","Ajrak"],["border","Border Work"],["printed","Printed"]] }
   ];
@@ -470,7 +474,9 @@ function paintWardrobeComposer(body) {
     state.suitCustom = {
       top: pick(["kameez","kurta","anarkali","pishwas","frock","angarkha"]),
       bottom: pick(["shalwar","pants","churidar","gharara","sharara","lehenga"]),
-      sleeve: pick(["full","three","cap"]),
+      sleeve: pick(["full","three","cap","bell","bishop"]),
+      neckline: pick(["round","v","square","boat","keyhole"]),
+      fabric: pick(["cotton","silk","velvet","organza","chiffon"]),
       dupatta: pick(["none","shoulder","head"]),
       embroidery: pick(["plain","zardozi","tilla","gota","phulkari","mirror","chikankari","bandhani","ajrak","border"]),
       topColour: pick(colours[0].colors),
