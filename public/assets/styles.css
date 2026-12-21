@@ -2528,3 +2528,11 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
  .hidden-object-toolbar span{font-size:.7rem}
 }
 @media(prefers-reduced-motion:reduce){.hidden-object-board,.hidden-object-actions button{scroll-behavior:auto;transition:none}}
+
+
+/* One active game at a time: picker opens the selected game in the play layer. */
+#arcadeGameDeck [data-game-card],#hiddenGameCard{display:none!important}
+.guriya-optional-model-library>details>summary{cursor:pointer;padding:13px 15px;border:1px solid rgba(232,198,111,.28);border-radius:14px;color:var(--text-primary,#f7f2e8);font-weight:800;background:rgba(255,255,255,.04)}
+.guriya-optional-model-library>details[open]>summary{margin-bottom:14px}
+.arcade-close-button{min-width:76px;width:auto;padding:0 12px;font-size:.78rem;white-space:nowrap}
+@media(max-width:760px){.arcade-play-header{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.arcade-play-close-button{min-height:44px}}
