@@ -1,4 +1,4 @@
-/* EMMO Guriya Couture Studio 2.4 — local-first rigged character collection.
+/* EMMO Guriya Couture Studio 2.5 — local-first rigged character collection.
    The Quaternius variants are complete CC0 characters sharing a 62-bone rig
    and 24 clips. They are not represented as individual fitted Pakistani
    garments. Existing static garment studies remain clearly labelled. */
@@ -170,6 +170,54 @@
       preview: "https://raw.githubusercontent.com/agentkaerf/FreeModels/main/Ultimate%20Modular%20Women%20-%20April%202022/Preview.jpg",
       alt: "Quaternius Worker full-body rigged female 3D character",
       rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
+    },
+    animatedFox: {
+      title: "Rigged Fox — Khronos Sample",
+      short: "24-joint rig · 3 clips · web GLB",
+      description: "Official Khronos glTF sample fox, streamed from the Khronos GitHub CDN and cached on the device after first load. Survey, Walk and Run clips drive one 24-joint skin. A quadruped demo so movement testing is not limited to humanoid characters.",
+      type: "character", typeLabel: "Rigged & animated · 24 joints",
+      silhouette: "Low-poly quadruped fox",
+      fabric: "Flat vertex colours, no textures",
+      craft: "1 skinned mesh · 3 embedded clips (Survey, Walk, Run)",
+      occasion: "Motion demo library",
+      facts: "0.16 MB · 24-joint rig · 3 animations · CC0 model + CC-BY 4.0 rigging",
+      source: "https://github.com/KhronosGroup/glTF-Sample-Models/tree/main/2.0/Fox",
+      src: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/Fox/glTF-Binary/Fox.glb",
+      preview: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/Fox/screenshot/screenshot.jpg",
+      alt: "Khronos glTF sample rigged fox with Survey, Walk and Run animation clips",
+      rigged: true, animationCount: 3, skeleton: "Fox armature · 24 joints"
+    },
+    animatedSoldier: {
+      title: "Rigged Soldier — three.js Sample",
+      short: "49-joint rig · 4 clips · web GLB",
+      description: "The classic three.js example soldier with Idle, Walk, Run and TPose skeletal clips, streamed from the three.js GitHub CDN and cached on the device. A second independent humanoid rig to compare clip playback against the Quaternius characters.",
+      type: "character", typeLabel: "Rigged & animated · 49 joints",
+      silhouette: "Low-poly military humanoid",
+      fabric: "Simple painted materials",
+      craft: "2 skinned meshes · 4 embedded clips (Idle, Walk, Run, TPose)",
+      occasion: "Motion demo library",
+      facts: "2.2 MB · 49-joint rig · 4 animations · MIT-licensed three.js repo asset",
+      source: "https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/Soldier.glb",
+      src: "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Soldier.glb",
+      preview: "https://threejs.org/examples/screenshots/webgl_animation_skinning_blending.jpg",
+      alt: "three.js example rigged soldier character with Idle, Walk and Run clips",
+      rigged: true, animationCount: 4, skeleton: "Soldier armature · 49 joints"
+    },
+    animatedCesiumMan: {
+      title: "Rigged Cesium Man — Khronos Sample",
+      short: "19-joint rig · 1 walk clip · web GLB",
+      description: "The historic CesiumMan glTF testing asset: a 19-joint character with a single looping walk cycle. Streamed from the Khronos GitHub CDN and cached locally; useful as the smallest working example of skeletal playback.",
+      type: "character", typeLabel: "Rigged & animated · 19 joints",
+      silhouette: "Low-poly walking man",
+      fabric: "Flat painted materials",
+      craft: "1 skinned mesh · 1 embedded looping walk clip",
+      occasion: "Motion demo library",
+      facts: "0.5 MB · 19-joint rig · 1 walk animation · CC-BY 4.0 (Cesium)",
+      source: "https://github.com/KhronosGroup/glTF-Sample-Models/tree/main/2.0/CesiumMan",
+      src: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/CesiumMan/glTF-Binary/CesiumMan.glb",
+      preview: "",
+      alt: "Khronos glTF sample CesiumMan walking character",
+      rigged: true, animationCount: 1, skeleton: "CesiumMan rig · 19 joints"
     },
     pakistani: {
       title: "Burgundy Pakistani Shalwar Kameez",
@@ -972,6 +1020,165 @@
     source: "https://quaternius.com/packs/ultimatemodularwomen.html",
     title: "Quaternius Suit · 62-bone rig test"
   };
+
+  /* ---- Movement lab: har embedded clip ka apna one-by-one movement button ---- */
+  const MOVEMENT_LABELS = {
+    "Death": "Gir jaana (Death)",
+    "Gun_Shoot": "Bandook chalana",
+    "HitRecieve": "Chot khana 1",
+    "HitRecieve_2": "Chot khana 2",
+    "Idle": "Aaram (Idle)",
+    "Idle_Gun": "Gun ke saath aaram",
+    "Idle_Gun_Pointing": "Gun point karna",
+    "Idle_Gun_Shoot": "Aim aur shoot",
+    "Idle_Neutral": "Neutral khari",
+    "Idle_Sword": "Talwar ke saath aaram",
+    "Interact": "Cheez uthana (Interact)",
+    "Kick_Left": "Laat — left",
+    "Kick_Right": "Laat — right",
+    "Punch_Left": "Punch — left",
+    "Punch_Right": "Punch — right",
+    "Roll": "Zameen par roll",
+    "Run": "Daurna",
+    "Run_Back": "Peche daurna",
+    "Run_Left": "Left side daurna",
+    "Run_Right": "Right side daurna",
+    "Run_Shoot": "Daur kar shoot",
+    "Sword_Slash": "Talwar slash",
+    "Walk": "Chalna",
+    "Wave": "Salam karna (Wave)",
+    "Survey": "Nazar pherna (Survey)",
+    "TPose": "T-pose (rest)"
+  };
+  const MOVEMENT_PLAY_ORDER = ["Idle", "Idle_Neutral", "Idle_Sword", "Idle_Gun", "Idle_Gun_Pointing", "Idle_Gun_Shoot", "Wave", "Interact", "Walk", "Run", "Run_Back", "Run_Left", "Run_Right", "Roll", "Kick_Left", "Kick_Right", "Punch_Left", "Punch_Right", "Sword_Slash", "Gun_Shoot", "Run_Shoot", "HitRecieve", "HitRecieve_2", "Death", "Survey", "TPose"];
+  const MOVEMENT_STEP_MS = 3400;
+  let movementChainTimer = 0;
+  let movementChainIndex = 0;
+
+  function movementLabel(name) {
+    if (!name || !name.trim()) return "Chalna (walk cycle)";
+    return MOVEMENT_LABELS[name] || name.replace(/_/g, " ");
+  }
+  function movementOrder(clips) {
+    return [...MOVEMENT_PLAY_ORDER.filter(n => clips.includes(n)), ...clips.filter(n => !MOVEMENT_PLAY_ORDER.includes(n))];
+  }
+  function ensureMovementLab() {
+    const lab = document.querySelector(".guriya-animation-lab");
+    if (!lab || document.getElementById("guriyaMovementGrid")) return;
+    const style = document.createElement("style");
+    style.id = "guriyaMovementLabStyle";
+    style.textContent =
+      ".guriya-movement-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}" +
+      ".guriya-movement-progress{font-size:.7rem;opacity:.8}" +
+      ".guriya-movement-grid{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}" +
+      ".guriya-movement-grid .mv-btn{border:1.5px solid rgba(0,0,0,.14);background:rgba(255,255,255,.6);color:inherit;border-radius:999px;padding:7px 12px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit}" +
+      ".guriya-movement-grid .mv-btn.on{background:#b3122e;border-color:#b3122e;color:#fff}" +
+      ".guriya-movement-grid .mv-btn:disabled{opacity:.4;cursor:default}";
+    lab.appendChild(style);
+    const actions = document.createElement("div");
+    actions.className = "guriya-movement-actions";
+    const playAll = document.createElement("button");
+    playAll.type = "button"; playAll.className = "btn-glass"; playAll.id = "guriyaMovementPlayAll";
+    playAll.disabled = true; playAll.textContent = "▶▶ Sab movements aik aik karke";
+    const stopBtn = document.createElement("button");
+    stopBtn.type = "button"; stopBtn.className = "btn-glass"; stopBtn.id = "guriyaMovementStop";
+    stopBtn.disabled = true; stopBtn.textContent = "■ Stop";
+    const progress = document.createElement("span");
+    progress.className = "guriya-movement-progress"; progress.id = "guriyaMovementProgress";
+    progress.textContent = "Koi rigged model load karo — har clip apna movement button banega.";
+    actions.append(playAll, stopBtn, progress);
+    const grid = document.createElement("div");
+    grid.id = "guriyaMovementGrid";
+    grid.className = "guriya-movement-grid";
+    grid.setAttribute("aria-label", "Har movement ka alag button");
+    const controls = lab.querySelector(".guriya-animation-controls");
+    if (controls) controls.after(actions, grid); else lab.append(actions, grid);
+    playAll.addEventListener("click", playAllMovements);
+    stopBtn.addEventListener("click", () => { stopMovementChain(true); });
+  }
+  function stopMovementChain(clearActive) {
+    if (movementChainTimer) { window.clearTimeout(movementChainTimer); movementChainTimer = 0; }
+    const progress = $("guriyaMovementProgress");
+    if (clearActive) {
+      document.querySelectorAll("#guriyaMovementGrid .mv-btn.on").forEach(b => b.classList.remove("on"));
+      if (progress) progress.textContent = "Chain roka gaya. Koi bhi movement button dobara dabao.";
+    }
+  }
+  function markMovementActive(name) {
+    document.querySelectorAll("#guriyaMovementGrid .mv-btn").forEach(btn => {
+      btn.classList.toggle("on", btn.dataset.guriyaMove === name);
+    });
+  }
+  function playMovement(name, fromChain) {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer) return;
+    if (!fromChain) stopMovementChain(false);
+    const clips = Array.from(viewer.availableAnimations || []);
+    viewer.animationName = name || clips[0] || "";
+    viewer.autoplay = true;
+    viewer.play();
+    markMovementActive(name);
+    const select = $("guriyaAnimationSelect");
+    if (select && Array.from(select.options).some(o => o.value === name)) select.value = name;
+    if (!fromChain) {
+      const progress = $("guriyaMovementProgress");
+      if (progress) progress.textContent = "Abhi chal raha hai: " + movementLabel(name);
+    }
+  }
+  function playAllMovements() {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer) return;
+    const clips = Array.from(viewer.availableAnimations || []);
+    if (!clips.length) return;
+    stopMovementChain(false);
+    const ordered = movementOrder(clips);
+    movementChainIndex = 0;
+    const progress = $("guriyaMovementProgress");
+    const step = () => {
+      if (movementChainIndex >= ordered.length) {
+        movementChainTimer = 0;
+        markMovementActive("");
+        if (progress) progress.textContent = "Poori movement list mukammal — " + ordered.length + "/" + ordered.length + " clips chal gaye. Dobara Play All dabao.";
+        return;
+      }
+      const name = ordered[movementChainIndex];
+      movementChainIndex += 1;
+      playMovement(name, true);
+      if (progress) progress.textContent = "Movement " + movementChainIndex + "/" + ordered.length + " — " + movementLabel(name);
+      movementChainTimer = window.setTimeout(step, MOVEMENT_STEP_MS);
+    };
+    step();
+  }
+  function renderMovementGrid(clips = []) {
+    ensureMovementLab();
+    const grid = $("guriyaMovementGrid");
+    const playAll = $("guriyaMovementPlayAll");
+    const stopBtn = $("guriyaMovementStop");
+    const progress = $("guriyaMovementProgress");
+    if (!grid) return;
+    stopMovementChain(false);
+    grid.replaceChildren();
+    if (playAll) playAll.disabled = !clips.length;
+    if (stopBtn) stopBtn.disabled = !clips.length;
+    if (!clips.length) {
+      const note = document.createElement("span");
+      note.className = "guriya-movement-progress";
+      note.textContent = "Is model mein koi skeletal clip nahi — rotate/zoom hi available hai.";
+      if (progress) progress.textContent = "Static model: koi movement clip nahi mili.";
+      grid.append(note);
+      return;
+    }
+    if (progress) progress.textContent = clips.length + " movement(s) taiyar — kisi bhi button par tap karo.";
+    for (const name of movementOrder(clips)) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mv-btn";
+      btn.dataset.guriyaMove = name;
+      btn.textContent = movementLabel(name);
+      btn.addEventListener("click", () => playMovement(name));
+      grid.append(btn);
+    }
+  }
   function updateAnimationControls(clips = []) {
     const select = $("guriyaAnimationSelect");
     const play = $("guriyaAnimationPlay");
@@ -987,6 +1194,7 @@
       if (play) play.disabled = true;
       if (pause) pause.disabled = true;
       if (status) status.textContent = "Selected GLB mein embedded skeletal animation clips nahi mile.";
+      renderMovementGrid([]);
       return;
     }
     clips.forEach(name => {
@@ -1006,6 +1214,7 @@
       viewer.autoplay = false;
     }
     if (status) status.textContent = clips.length + " embedded animation clip(s) found: " + clips.slice(0, 5).join(", ") + (clips.length > 5 ? "…" : "");
+    renderMovementGrid(clips);
   }
   async function loadRiggedDemo() {
     const viewer = $("guriyaLookViewer");
@@ -1027,7 +1236,7 @@
         const clips = Array.from(viewer.availableAnimations || []);
         updateAnimationControls(clips);
         $("guriyaLookTitle").textContent = RIGGED_DEMO.title;
-        $("guriyaLookType").textContent = "Rigged humanoid · CC0 1.0 · 10 animation clips";
+        $("guriyaLookType").textContent = "Rigged humanoid · CC0 1.0 · 24 animation clips";
         $("guriyaLookSource").href = RIGGED_DEMO.source;
         $("guriyaLookSource").textContent = "Original rigged model + CC0 licence ↗";
         setStatus("Rigged demo ready · " + clips.length + " animation clips detected.", "success");
@@ -1255,7 +1464,9 @@
   window.EMMO_GURIYA_COUTURE = Object.freeze({
     models: Object.keys(MODELS).length,
     designBriefs: DESIGNS.length,
-    version: "2.4.0",
+    version: "2.5.0",
+    movementLabels: { ...MOVEMENT_LABELS },
+    movementPlayOrder: [...MOVEMENT_PLAY_ORDER],
     getModel: id => MODELS[id] ? { ...MODELS[id] } : null,
     getDesignBrief: id => {
       const design = DESIGNS.find(x => x.id === id);
@@ -1267,6 +1478,7 @@
     renderModels();
     renderDesigns();
     wireControls();
+    ensureMovementLab();
     applyLighting(localStorage.getItem("emmo_guriya_lighting") || "soft");
     applyStage(localStorage.getItem("emmo_guriya_stage") || "pearl");
     if (!navigator.connection?.saveData) {
