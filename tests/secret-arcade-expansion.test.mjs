@@ -30,7 +30,7 @@ test("Guriya look presets are material-only and persist locally", () => {
   assert.match(presets, /guriyaLookViewer/);
   assert.match(presets, /pbrMetallicRoughness/);
   assert.match(presets, /localStorage/);
-  assert.match(presets, /does not create clothing meshes/i);
+  assert.match(presets, /never creates clothing meshes/i);
   assert.match(presets, /Missing materials ko touch nahi kiya/);
 });
 
