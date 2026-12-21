@@ -59,6 +59,20 @@ function hijabColour() {
   return byId[state.hijab].hex;
 }
 
+/* Guriya Ghar ke mini doll ke liye current look ka colour summary. */
+function lookSummary() {
+  const s = suit() || {};
+  const h = hijabColour();
+  const sk = skin() || {};
+  return {
+    skin: sk.base || sk.hex || "#e8c49e",
+    topColour: s.topColour || "#2a8a8a",
+    bottomColour: s.bottomColour || s.topColour || "#eef0f2",
+    dupattaColour: h || s.dupattaColour || "",
+    accent: s.accent || "#d9a53c"
+  };
+}
+
 function refreshAll() {
   try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
   if (root.layerTools) SVG.clear(root.layerTools);
@@ -85,6 +99,7 @@ function refreshAll() {
     hijab: hijabColour() ? "on" : "none"
   });
   if (M) M.setEnabled(state.motion !== "off");
+  if (window.EMMO_HD_HOUSE) window.EMMO_HD_HOUSE.setLook(lookSummary());
 }
 
 /* ---------- UI helpers ---------- */
@@ -727,6 +742,27 @@ function boot() {
   setFaceZoom(activeTab === "makeup");
   document.getElementById("hdFaceZoom").addEventListener("click",()=>setFaceZoom(!faceZoomed));
   if (M) M.setEnabled(state.motion !== "off");
+  const houseBtn = document.getElementById("hdHouse");
+  if (houseBtn && window.EMMO_HD_HOUSE) {
+    houseBtn.addEventListener("click", () => {
+      const wasOn = window.EMMO_HD_HOUSE.isOn();
+      if (wasOn) {
+        window.EMMO_HD_HOUSE.close();
+      } else {
+        window.EMMO_HD_HOUSE.open(stage, {
+          onExit: tabId => {
+            if (tabId) { activeTab = tabId; setFaceZoom(false); paintTabs(); }
+            if (M) M.setEnabled(state.motion !== "off");
+          }
+        });
+      }
+      const nowOn = window.EMMO_HD_HOUSE.isOn();
+      houseBtn.classList.toggle("on", nowOn);
+      houseBtn.textContent = nowOn ? "← Studio" : "Guriya Ghar";
+      if (M) M.setEnabled(!nowOn && state.motion !== "off");
+    });
+    window.EMMO_HD_HOUSE.setLook(lookSummary());
+  }
   document.getElementById("hdRandom").addEventListener("click", randomize);
   document.getElementById("hdBack").addEventListener("click", () => {
     if (faceZoomed) { setFaceZoom(false); return; }

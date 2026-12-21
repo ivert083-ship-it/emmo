@@ -1,0 +1,46 @@
+# Guriya Ghar — Dream House (hd-house.js)
+
+Guriya HD Beauty Studio v3 ab ek **fully interactive dollhouse** ke saath aata hai:
+"Guriya Ghar" button header par tap karo aur HD doll stage ek professional cutaway
+ghar me badal jata hai — pure procedural SVG/CSS, zero external assets, offline-ready.
+
+## Kya hai isme (5 living areas)
+
+| Area | Furniture / interactions |
+| --- | --- |
+| **Sona Ghar (Bedroom)** | Bistar par tap → Guriya let jati hai, Zzz bubbles + lamp khud jal jata hai. Lamp tap → glow on/off. Wall clock, rug, window. |
+| **Salon & Spa** | Mirror tap → Studio ka Wardrobe tab khulta hai. Dress stand par current suit ka colour swatch. Bath tub tap → bubbles + duck. Perfume bottles. |
+| **Rasoi (Kitchen)** | Stove tap → flame + steam (Pakao). Fridge tap → door khulta hai + snack heart. Shelf jars. |
+| **Baithak (Living)** | Sofa, TV tap → screen glow + static. Billi tap → heart (tail sway ambient). Bookshelf. |
+| **Bagicha (Garden)** | Jhoola tap → Guriya jhoole par sawar. Phool tap → flowers bloom + butterfly udta hai. Tree, bird, fence. |
+
+## Kaise chalta hai
+
+- **Kamre me bhejna**: kisi kamre ki deewar/floor par tap karo — mini Guriya walk
+  animation (leg swing) ke saath 0.9s me us kamre me chali jati hai.
+- **Mini Guriya ka look**: HD Studio ka current suit + skin + hijab colour live sync
+  hota hai (`lookSummary()` → `EMMO_HD_HOUSE.setLook()`). Studio me naya suit pehno,
+  ghar ki Guriya usi suit me ghoomti hai.
+- **Din / Raat**: UI chip se toggle. Raat me sky gradient crossfade, sun → moon,
+  stars twinkle, windows warm glow, garden me fireflies.
+- **Reset / ← Studio** chips bhi UI bar me hain.
+- **State persist**: kamra + din/raat `localStorage` key `emmo_hd_house_v1` me save.
+- **Reduced motion**: `prefers-reduced-motion` par saari ambient animations band,
+  doll instant teleport — functionality intact.
+
+## Files
+
+- `public/assets/guriya/hd-house.js` — engine (rooms, painters, actions, CSS keyframes)
+- `public/guriya-hd-studio.html` — `#hdHouse` button + engine script tag
+- `public/assets/guriya/hd-studio.js` — `lookSummary()` + Ghar button wiring + motion pause
+- `public/sw.js` — cache `emmo-family-world-v60` + precache hd-house.js
+- `tests/guriya-house.test.mjs` — rooms/actions/look-sync/cache assertions
+- `package.json` — `npm run check` me hd-house.js added
+
+## Design notes
+
+- Keyframes `hh-` prefix — motion engine (`hd-` prefix) se koi clash nahi.
+- House apna SVG overlay `#hdStage` ke andar inject karta hai; studio ka doll SVG
+  untouched rehta hai (PNG export ab bhi studio doll ko capture karta hai).
+- Har interaction visible feedback deta hai (steam, bubbles, hearts, Zzz, bloom) —
+  dollhouse game conventions ke mutabiq.

@@ -13,7 +13,7 @@ test("Brain & Reflex Challenge is wired into the app and PWA offline shell", asy
   ]);
   assert.match(html, /challenge-arcade\.js/);
   assert.match(sw, /\/assets\/challenge-arcade\.js/);
-  assert.match(sw, /emmo-family-world-v59/);
+  assert.match(sw, /emmo-family-world-v60/);
   assert.match(pkg, /node --check public\/assets\/challenge-arcade\.js/);
   for (const name of ["math", "words", "reflex", "pattern"]) assert.ok(game.includes('id: "' + name + '"'));
   assert.match(game, /Math Sprint/);

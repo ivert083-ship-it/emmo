@@ -78,7 +78,7 @@ test("Guriya studio cache version is bumped so updated wardrobe and animation mo
     read("../public/sw.js"),
     read("../public/assets/guriya-studio.js")
   ]);
-  assert.ok(sw.includes('emmo-family-world-v59'));
+  assert.ok(sw.includes('emmo-family-world-v60'));
   assert.ok(sw.includes('/assets/guriya-studio.js'));
   for (const file of ["hd-data.js", "hd-svg.js", "hd-wardrobe.js", "hd-motion.js", "hd-studio.js"]) {
     assert.ok(sw.includes('/assets/guriya/' + file));

@@ -18,6 +18,7 @@ header h1{font-size:1.02rem;margin:0;font-weight:700;letter-spacing:.2px;flex:1;
 header .hd-sub{font-size:.66rem;color:var(--muted);display:block;font-weight:500}
 .hbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 13px;font-size:.8rem;font-weight:600;color:var(--rose);cursor:pointer;font-family:inherit}
 .hbtn.gold{background:linear-gradient(135deg,#d9a53c,#c98a3c);color:#fff;border-color:#c98a3c}
+.hbtn.on{background:var(--rose);border-color:var(--rose);color:#fff}
 main{flex:1;display:flex;gap:12px;padding:12px;max-width:1180px;margin:0 auto;width:100%}
 .stage-wrap{flex:1.15;min-width:0;display:flex;flex-direction:column;gap:8px}
 .stage{position:relative;border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 30px rgba(179,18,46,.10)}
@@ -103,7 +104,8 @@ footer{padding:8px 14px;text-align:center;font-size:.62rem;color:var(--muted)}
 <body>
 <header>
   <button class="hbtn" id="hdBack" type="button">← Wapas</button>
-  <h1>Guriya HD Beauty Studio<span class="hd-sub">Makeup kit · 22 HD suits · jewellery · hijab · motion engine</span></h1>
+  <h1>Guriya HD Beauty Studio<span class="hd-sub">Makeup kit · 22 HD suits · jewellery · hijab · motion · Guriya Ghar</span></h1>
+  <button class="hbtn" id="hdHouse" type="button" aria-pressed="false">Guriya Ghar</button>
   <button class="hbtn gold" id="hdRandom" type="button">Random Look</button>
 </header>
 <main>
@@ -125,6 +127,7 @@ footer{padding:8px 14px;text-align:center;font-size:.62rem;color:var(--muted)}
 <script src="/assets/guriya/hd-svg.js"></script>
 <script src="/assets/guriya/hd-wardrobe.js"></script>
 <script src="/assets/guriya/hd-motion.js"></script>
+<script src="/assets/guriya/hd-house.js"></script>
 <script src="/assets/guriya/hd-studio.js"></script>
 </body>
 </html>

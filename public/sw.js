@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v59";
+const CACHE_NAME = "emmo-family-world-v60";
 const SHELL = [
   "/",
   "/index.html",
@@ -34,6 +34,7 @@ const SHELL = [
   "/assets/guriya/hd-svg.js",
   "/assets/guriya/hd-wardrobe.js",
   "/assets/guriya/hd-motion.js",
+  "/assets/guriya/hd-house.js",
   "/assets/guriya/hd-studio.js",
   "/assets/guriya-studio.js",
   "/assets/guriya-look-builder.js",
@@ -66,7 +67,7 @@ const SHELL = [
   "/free-games/2048/js/tile.js",
   "/free-games/2048/js/local_storage_manager.js",
   "/free-games/2048/js/game_manager.js",
-  "/free-games/2048/js/application.js",
+  "/free-games/2048/js/application.js"
 ];
 
 self.addEventListener("install", event => {
