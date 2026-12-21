@@ -62,12 +62,15 @@ test("Islamic companion composes exactly 200,000 varied longer personal duas", (
   assert.match(html, /200,000 possible combinations/);
 });
 
-test("painting studio uses the bundled MIT acrylic engine offline", () => {
-  assert.match(html, /id="emmoPaintCanvasWrap"/);
-  assert.match(html, /assets\/vendor\/paint-engine\.js/);
-  assert.match(painting, /PaintEngine\.mount/);
-  assert.match(painting, /paint\.flush\(\)/);
-  assert.match(paintEngine, /Paint Engine v1\.0\.2/);
-  assert.match(sw, /assets\/vendor\/paint-engine\.js/);
-  assert.match(sw, /emmo-family-world-v53/);
+test("painting studio is a local-first pointer canvas with mobile tools", () => {
+  assert.match(html, /id="emmoPaintCanvas"/);
+  assert.match(html, /data-paint-tool="marker"/);
+  assert.match(html, /data-paint-tool="highlighter"/);
+  assert.match(html, /data-paint-tool="eraser"/);
+  assert.match(painting, /pointerdown/);
+  assert.match(painting, /pointermove/);
+  assert.match(painting, /pointerup/);
+  assert.match(painting, /toBlob/);
+  assert.match(sw, /assets\/painting-studio\.js/);
+  assert.match(sw, /emmo-family-world-v54/);
 });
