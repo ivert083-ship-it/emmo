@@ -1,0 +1,50 @@
+{
+  "blendFile": "source-assets/guriya/woman-base-character/woman-base-character.blend",
+  "blenderVersion": "5.3.0",
+  "scene": "Scene",
+  "frameRange": [
+    1,
+    250
+  ],
+  "objectCount": 1,
+  "objects": [
+    {
+      "name": "woman-base-character",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "vertices": 166130,
+      "edges": 471518,
+      "polygons": 305702,
+      "materials": [
+        "Material_0"
+      ],
+      "vertexGroups": [],
+      "armatureModifiers": [],
+      "weightedVertexCount": 0
+    }
+  ],
+  "meshCount": 1,
+  "meshes": [
+    {
+      "name": "woman-base-character",
+      "type": "MESH",
+      "vertices": 166130,
+      "edges": 471518,
+      "polygons": 305702,
+      "materials": [
+        "Material_0"
+      ],
+      "vertexGroups": [],
+      "armatureModifiers": [],
+      "weightedVertexCount": 0
+    }
+  ],
+  "armatureCount": 0,
+  "armatures": [],
+  "actionCount": 0,
+  "actions": [],
+  "result": "NOT_A_RIGGED_AVATAR"
+}
