@@ -72,3 +72,16 @@ test("Guriya research inventory adds CC0 rigged base and licensed standalone clo
   assert.equal(cloth.status, "not-downloaded-not-verified");
   assert.ok(cloth.license.includes("CC-BY"));
 });
+
+test("Guriya studio cache version is bumped so updated wardrobe and animation modules refresh on clients", async () => {
+  const [sw, rig] = await Promise.all([
+    read("../public/sw.js"),
+    read("../public/assets/guriya-studio.js")
+  ]);
+  assert.ok(sw.includes('emmo-family-world-v59'));
+  assert.ok(sw.includes('/assets/guriya-studio.js'));
+  for (const file of ["hd-data.js", "hd-svg.js", "hd-wardrobe.js", "hd-motion.js", "hd-studio.js"]) {
+    assert.ok(sw.includes('/assets/guriya/' + file));
+  }
+  assert.ok(rig.includes("startAnimationTimelineSync"));
+});
