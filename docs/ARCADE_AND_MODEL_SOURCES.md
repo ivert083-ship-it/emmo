@@ -105,3 +105,12 @@ Free sources researched for future original assets:
 ### Validation boundaries
 - Automated tests verify module registration, local persistence, unlock gates, service-worker precache and material-only Guriya preset boundaries.
 - Actual Android/iOS device testing, browser fullscreen/orientation behavior and visual review on physical devices still need separate QA.
+
+
+## User-uploaded Guriya texture pack review
+
+- Inspected index(1).html in full: the document contains **60 embedded SVG swatches across 6 categories**, not 500+ separate 3D outfits. It has no GLB/GLTF/FBX garment meshes, no rig, no sewing patterns and no wearable clothing geometry.
+- Added 18 relevant vector swatches from the Royal Fantasy Velvet/Silk and Modern Streetwear categories to public/assets/guriya/fabric-textures/.
+- The Guriya studio now displays these swatches as a mobile-friendly fabric library. A swatch is applied only when the selected material already exposes a baseColorTexture slot; the model needs valid UVs. If not, the UI disables the swatches rather than applying a misleading whole-character texture.
+- Makeup controls now support blush, eyes, lips and skin tint when the loaded model exposes separately named matching materials. Face close-up camera is tighter, and makeup colours persist locally per model.
+- These changes do not turn a static fully dressed reference model into a separate wearable suit. Real clothing changes still require individual garment meshes fitted and skinned to the same canonical Guriya armature.
