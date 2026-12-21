@@ -100,10 +100,12 @@ function renderBody(root, tone) {
   /* arms as rounded strokes */
   const armAttrs = { fill: "none", stroke: "url(#" + skin + ")", "stroke-width": 23, "stroke-linecap": "round" };
   path(g, "M152 216 C138 258 132 306 131 348 C130 398 131 434 133 456", armAttrs);
-  path(g, "M268 216 C282 258 288 306 289 348 C290 398 289 434 287 456", armAttrs);
+  /* right arm wrapped so the motion engine can wave it from the shoulder */
+  const armR = add(g, el("g", { "data-m": "armR", "data-ox": "268", "data-oy": "222" }));
+  path(armR, "M268 216 C282 258 288 306 289 348 C290 398 289 434 287 456", armAttrs);
   /* hands */
   ellipse(g, 133, 470, 12, 16, { fill: "url(#" + skinFlat + ")" });
-  ellipse(g, 287, 470, 12, 16, { fill: "url(#" + skinFlat + ")" });
+  ellipse(armR, 287, 470, 12, 16, { fill: "url(#" + skinFlat + ")" });
   /* ears */
   ellipse(g, GEO.earL.cx, GEO.earL.cy, 9, 13, { fill: "url(#" + skinFlat + ")" });
   ellipse(g, GEO.earR.cx, GEO.earR.cy, 9, 13, { fill: "url(#" + skinFlat + ")" });
@@ -231,8 +233,9 @@ function renderFaceMakeup(root, state) {
   /* blush */
   if (state.blush && state.blush !== "none") {
     const blushId = radGrad(defs, nextId("blush"), [["0", state.blushHex + ""], ["1", state.blushHex], [1, state.blushHex]], "0.5", "0.5", "0.6");
-    ellipse(g, 172, 140, 15, 9, { fill: "url(#" + blushId + ")", opacity: 0.34 });
-    ellipse(g, 248, 140, 15, 9, { fill: "url(#" + blushId + ")", opacity: 0.34 });
+    const blushG = add(g, el("g", { "data-m": "blush" }));
+    ellipse(blushG, 172, 140, 15, 9, { fill: "url(#" + blushId + ")", opacity: 0.34 });
+    ellipse(blushG, 248, 140, 15, 9, { fill: "url(#" + blushId + ")", opacity: 0.34 });
   }
 
   /* highlighter */
@@ -247,18 +250,42 @@ function renderFaceMakeup(root, state) {
   const bindi = state.bindi;
   if (bindi && bindi !== "none") {
     const bx = 210, by = 104, s = bindi.size;
-    if (bindi.shape === "dot") ellipse(g, bx, by, s, s, { fill: bindi.hex });
+    const bindiG = add(g, el("g", { "data-m": "bindi" }));
+    if (bindi.shape === "dot") ellipse(bindiG, bx, by, s, s, { fill: bindi.hex });
     else if (bindi.shape === "gem") {
-      add(g, el("rect", { x: bx - s, y: by - s, width: 2 * s, height: 2 * s, fill: bindi.hex, transform: "rotate(45 " + bx + " " + by + ")" }));
-      ellipse(g, bx - s * 0.3, by - s * 0.3, s * 0.28, s * 0.28, { fill: "#ffffff", opacity: 0.8 });
+      add(bindiG, el("rect", { x: bx - s, y: by - s, width: 2 * s, height: 2 * s, fill: bindi.hex, transform: "rotate(45 " + bx + " " + by + ")" }));
+      ellipse(bindiG, bx - s * 0.3, by - s * 0.3, s * 0.28, s * 0.28, { fill: "#ffffff", opacity: 0.8 });
     } else if (bindi.shape === "star") {
-      path(g, "M" + bx + " " + (by - s * 1.4) + " L" + (bx + s * 0.45) + " " + (by - s * 0.45) + " L" + (bx + s * 1.4) + " " + by + " L" + (bx + s * 0.45) + " " + (by + s * 0.45) + " L" + bx + " " + (by + s * 1.4) + " L" + (bx - s * 0.45) + " " + (by + s * 0.45) + " L" + (bx - s * 1.4) + " " + by + " L" + (bx - s * 0.45) + " " + (by - s * 0.45) + " Z", { fill: bindi.hex });
+      path(bindiG, "M" + bx + " " + (by - s * 1.4) + " L" + (bx + s * 0.45) + " " + (by - s * 0.45) + " L" + (bx + s * 1.4) + " " + by + " L" + (bx + s * 0.45) + " " + (by + s * 0.45) + " L" + bx + " " + (by + s * 1.4) + " L" + (bx - s * 0.45) + " " + (by + s * 0.45) + " L" + (bx - s * 1.4) + " " + by + " L" + (bx - s * 0.45) + " " + (by - s * 0.45) + " Z", { fill: bindi.hex });
     } else if (bindi.shape === "teardrop") {
-      path(g, "M" + bx + " " + (by - s * 1.3) + " C" + (bx + s) + " " + by + " " + (bx + s * 0.7) + " " + (by + s) + " " + bx + " " + (by + s) + " C" + (bx - s * 0.7) + " " + (by + s) + " " + (bx - s) + " " + by + " " + bx + " " + (by - s * 1.3) + " Z", { fill: bindi.hex });
+      path(bindiG, "M" + bx + " " + (by - s * 1.3) + " C" + (bx + s) + " " + by + " " + (bx + s * 0.7) + " " + (by + s) + " " + bx + " " + (by + s) + " C" + (bx - s * 0.7) + " " + (by + s) + " " + (bx - s) + " " + by + " " + bx + " " + (by - s * 1.3) + " Z", { fill: bindi.hex });
     } else if (bindi.shape === "crescent") {
-      path(g, "M" + bx + " " + (by - s) + " A" + s + " " + s + " 0 1 0 " + bx + " " + (by + s) + " A" + (s * 0.62) + " " + (s * 0.62) + " 0 1 1 " + bx + " " + (by - s) + " Z", { fill: bindi.hex });
+      path(bindiG, "M" + bx + " " + (by - s) + " A" + s + " " + s + " 0 1 0 " + bx + " " + (by + s) + " A" + (s * 0.62) + " " + (s * 0.62) + " 0 1 1 " + bx + " " + (by - s) + " Z", { fill: bindi.hex });
     }
   }
+
+  /* blinking eyelids — skin rects clipped to the eye area, slid down by the motion engine */
+  ensureEyeClips();
+  for (const eye of [eyeL, eyeR]) {
+    const side = eye === eyeL ? "L" : "R";
+    const lidG = add(g, el("g", { "class": "hd-lid", "clip-path": "url(#hdEyeClip" + side + ")" }));
+    drawLid(lidG, eye, tone);
+  }
+}
+
+/* eye clip defs (rebuilt whenever defs is rebuilt) + closed-lid shapes */
+function ensureEyeClips() {
+  if (!defs || defs.querySelector("#hdEyeClipL")) return;
+  for (const side of ["L", "R"]) {
+    const eye = side === "L" ? GEO.eyeL : GEO.eyeR;
+    const clip = el("clipPath", { id: "hdEyeClip" + side });
+    add(clip, el("rect", { x: eye.cx - 18, y: eye.cy - 16, width: 36, height: 27 }));
+    add(defs, clip);
+  }
+}
+function drawLid(lidG, eye, tone) {
+  add(lidG, el("rect", { x: eye.cx - 17, y: eye.cy - 20, width: 34, height: 32, fill: lighten(tone.base, 0.12) }));
+  path(lidG, "M" + (eye.cx - 13) + " " + (eye.cy + 2) + " Q" + eye.cx + " " + (eye.cy + 8) + " " + (eye.cx + 13) + " " + (eye.cy + 2), { fill: "none", stroke: darken(tone.shade, 0.25), "stroke-width": 1.6, "stroke-linecap": "round", opacity: 0.85 });
 }
 
 /* ---------- Hair ---------- */
