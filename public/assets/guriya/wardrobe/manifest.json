@@ -626,9 +626,21 @@
       }
     ],
     "assetResearch": {
-      "checkedOn": "2026-12-18",
+      "checkedOn": "2026-12-21",
       "summary": "Web research found relevant Pakistani outfit references, but not a verified female canonical-rig wearable garment set. Static full-character GLBs are references only; no external binary was copied into the repository in this change.",
-      "policy": "Only redistribute binaries after verifying source terms and obtaining the actual file. Never mark static full-character scans as skinned Guriya wearables."
+      "policy": "Only redistribute binaries after verifying source terms and obtaining the actual file. Never mark static full-character scans as skinned Guriya wearables.",
+      "newFindings": [
+        {
+          "id": "grab3d-woman-base-rigged-cc0",
+          "status": "research-only-not-downloaded",
+          "why": "Rigged Walk/Run version is separately selectable; page lists CC0. Actual file and skeleton must be inspected before integration."
+        },
+        {
+          "id": "sketchfab-female-cloth-ccby",
+          "status": "research-only-not-downloaded",
+          "why": "Potential standalone clothing geometry; attribution license and rig data require verification before use."
+        }
+      ]
     },
     "sourceAssetInventory": [
       {
@@ -791,6 +803,34 @@
         "role": "alternate-rig-base-body-candidate",
         "status": "not-downloaded-not-verified",
         "notes": "Publisher describes a neutral A-pose female base with 163-bone skin weights, approximately 109k triangles and CC0 dedication. This is not the original Guriya body or 24-bone rig; download bytes and inspect actual joint hierarchy before any use."
+      },
+      {
+        "id": "grab3d-woman-base-rigged-cc0",
+        "name": "Woman Base Mesh — rigged Walk / Run variant",
+        "sourceUrl": "https://grab3d.com/models/characters/woman-base-character/",
+        "format": "GLB / FBX / BLEND",
+        "reportedBytes": 12000000,
+        "reportedTriangles": 305702,
+        "lightVariantBytes": 4600000,
+        "license": "CC0-1.0",
+        "reportedAnimations": [
+          "Walk",
+          "Run"
+        ],
+        "role": "alternate clothed female rig and animation reference; not a Pakistani clothing asset and not canonical Guriya",
+        "status": "not-downloaded-not-verified",
+        "notes": "Publisher page advertises a distinct rigged Walk/Run download variant, full and light quality. Use only after downloading the chosen rigged file, measuring actual skeleton, clips, file hash and mobile performance."
+      },
+      {
+        "id": "sketchfab-female-cloth-ccby",
+        "name": "Female Cloth",
+        "sourceUrl": "https://sketchfab.com/3d-models/female-cloth-b884e723ab674d6ebb9b29e544789297",
+        "format": "Downloadable 3D model (format to verify)",
+        "reportedTriangles": 56100,
+        "license": "CC-BY (exact version and attribution text to verify)",
+        "role": "separate female clothing / armor geometry reference; not confirmed rig-compatible",
+        "status": "not-downloaded-not-verified",
+        "notes": "Publisher describes free female clothing/armor. Sketchfab page lists Creative Commons Attribution; confirm exact license, attribution, source file, skeleton and skinning before redistribution or fitting."
       }
     ],
     "sourcePolicy": {
