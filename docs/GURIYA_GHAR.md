@@ -48,3 +48,10 @@ ghar me badal jata hai — pure procedural SVG/CSS, zero external assets, offlin
   untouched rehta hai (PNG export ab bhi studio doll ko capture karta hai).
 - Har interaction visible feedback deta hai (steam, bubbles, hearts, Zzz, bloom) —
   dollhouse game conventions ke mutabiq.
+
+## Deployment
+
+- Vercel project `emmobablii` is repo ke `main` branch se auto-deploy hota hai.
+- Build command: `npm run vercel-build` (= `npm run check && npm test`), Node 22.
+- Agar latest merge ke baad deploy trigger na ho to Vercel dashboard se manual
+  redeploy karo, ya GitHub App connection reconnect karo.
