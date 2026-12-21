@@ -215,21 +215,14 @@
     if(!ballRunning)window.startBallGame();
   };
 
-  window.selectArcadeGame=function(id,scroll){
-    const valid=["snake","ttt","ball","hidden","memory"];if(!valid.includes(id))return;
+  window.selectArcadeGame=function(id){
+    const valid=["snake","ttt","ball","hidden","memory"];if(!valid.includes(id))return false;
     if(arcadeCurrentGame&&arcadeCurrentGame!==id)window.closeArcadePlay();
     renderArcadeGuide(id);
     document.querySelectorAll("[data-game-select]").forEach(btn=>btn.classList.toggle("active",btn.dataset.gameSelect===id));
-    document.querySelectorAll("[data-game-card]").forEach(card=>{
-      const match=card.dataset.gameCard===id;
-      card.classList.toggle("mobile-game-hidden",!match);
-      card.classList.toggle("mobile-game-active",match);
-    });
-    if(scroll!==false){
-      const card=$(id+"GameCard");
-      if(card&&window.matchMedia("(max-width: 760px)").matches)card.scrollIntoView({behavior:"smooth",block:"start"});
-    }
     sound("tap");
+    // A game-picker tap opens only that game in the dedicated play layer.
+    return window.openArcadePlay(id,false);
   };
   window.toggleGameFullscreen=async function(id){
     const card=$(id);if(!card)return;
