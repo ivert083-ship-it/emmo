@@ -105,9 +105,10 @@
       "id": "guriya-base-v1",
       "path": null,
       "skeletonId": "unverified-canonical-guriya-rig",
-      "status": "blocked-uploaded-source-has-no-armature",
+      "status": "missing-from-repository-inventory",
       "inspectionEvidence": "reports/guriya-blend-inspection.json",
-      "note": "The uploaded woman-base-character Blender scene was inspected with Blender 5.3.0: one static mesh, 166130 vertices, 305702 polygons, zero armatures, zero vertex groups, zero armature modifiers, zero actions. It is not a rigged canonical Guriya avatar."
+      "note": "The uploaded woman-base-character Blender scene was inspected with Blender 5.3.0: one static mesh, 166130 vertices, 305702 polygons, zero armatures, zero vertex groups, zero armature modifiers, zero actions. It is not a rigged canonical Guriya avatar.",
+      "inspectionStatus": "blocked-uploaded-source-has-no-armature"
     },
     "deliveryPolicy": {
       "cacheName": "emmo-guriya-wearables-v1",
