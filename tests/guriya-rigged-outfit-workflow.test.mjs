@@ -242,7 +242,8 @@ test("Blender-inspected uploaded woman base is explicitly blocked as a non-rigge
   ]);
   const manifest = JSON.parse(manifestText);
   const canonical = manifest.wardrobePipeline.canonicalAvatar;
-  assert.equal(canonical.status, "blocked-uploaded-source-has-no-armature");
+  assert.equal(canonical.status, "missing-from-repository-inventory");
+  assert.equal(canonical.inspectionStatus, "blocked-uploaded-source-has-no-armature");
   assert.equal(canonical.inspectionEvidence, "reports/guriya-blend-inspection.json");
   const report = JSON.parse(evidence);
   assert.equal(report.blenderVersion, "5.3.0");
