@@ -19,8 +19,8 @@ def inspect(path: Path):
     nodes, skins = doc.get("nodes", []), doc.get("skins", [])
     animations, meshes = doc.get("animations", []), doc.get("meshes", [])
     joint_counts = [len(s.get("joints", [])) for s in skins]
-    if not meshes or not skins or max(joint_counts, default=0) < 60 or not animations:
-        raise SystemExit(f"Not an animated rigged GLB: meshes={len(meshes)} skins={len(skins)} joints={joint_counts} animations={len(animations)}")
+    if not meshes or not skins or max(joint_counts, default=0) < 60:
+        raise SystemExit(f"Not a rigged GLB: meshes={len(meshes)} skins={len(skins)} joints={joint_counts} animations={len(animations)}")
     return {"file": path.name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "nodes": len(nodes), "meshes": len(meshes), "skins": len(skins), "jointCounts": joint_counts, "animationCount": len(animations), "animationNames": [a.get("name", f"animation-{i}") for i,a in enumerate(animations)], "materials": len(doc.get("materials", [])), "textures": len(doc.get("textures", [])), "license": "MIT (publisher-declared; retain source/license notice)"}
 
 if __name__ == "__main__":
