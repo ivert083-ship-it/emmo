@@ -47,11 +47,7 @@ the wearable GLBs need compatible skinning, not duplicated animation tracks.
 
 ## Current blocker
 
-As of the 2026-12-18 repository audit, the original body-only Guriya source and
-its verified 24-bone hierarchy were not found in tracked assets. The existing
-Quaternius assets have a different 62-bone CharacterArmature. Obtain the
-canonical source and ownership/license confirmation before generating or
-approving fitted wearables.
+The uploaded woman-base-character Blender source has now been inspected with Blender 5.3.0. It contains one static mesh (166,130 vertices; 305,702 polygons), zero armatures, zero vertex groups, zero Armature modifiers and zero animation actions. It is therefore not a rigged canonical Guriya source. The external candidate download also returned a publisher notice with zero skins. The existing Quaternius assets have a different 62-bone CharacterArmature. Obtain the actual canonical Guriya body/rig and ownership/license confirmation before generating or approving fitted wearables.
 
 
 ## Explicit project checklist and final target (2026-12-18)
@@ -120,3 +116,8 @@ full-character reference (no skeleton, weights or animations); the male Mint
 model is also static. The TurboSquid Kurta/Shalwar base has a Standard License
 and is not redistributed by this PR. These sources are not interchangeable
 with the original Guriya rig or final wearable meshes.
+
+
+## Completed source inspection evidence (2026-12-21)
+
+The Blender CI inspection successfully completed and its compact report is stored at `reports/guriya-blend-inspection.json`. The uploaded Blender source is conclusively static; the wardrobe generator must not be run against it as if it were rigged. The release gate remains closed for all wearable slots until a canonical skinned Guriya source is supplied and visually verified.
