@@ -53,6 +53,8 @@ test("Guriya wardrobe has independent tailoring controls and makeup tool motion 
   for (const kind of ["gharara", "sharara", "anarkali", "angarkha", "abaya"]) assert.ok(studio.includes(kind));
   for (const part of ["topColour", "bottomColour", "dupattaColour", "accent"]) assert.ok(studio.includes(part));
   assert.ok(studio.includes("Random Couture Mix"));
+  assert.ok(studio.includes("Outfit Inspirations"));
+  for (const preset of ["Bridal Gharara","Mehndi Sharara","Velvet Pishwas","Everyday Lawn","Classic Anarkali","Modest Abaya"]) assert.ok(studio.includes(preset));
   assert.ok(studio.includes("M.playTool"));
   assert.ok(studio.includes("Apply Lipstick") && studio.includes("Blend Blush") && studio.includes("Brush Eye Shadow"));
   assert.ok(svg.includes('"layerTools"'));

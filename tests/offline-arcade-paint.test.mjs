@@ -27,7 +27,7 @@ test("painting studio has pointer-first mobile tools and local export", async ()
   const html = await read("public/index.html");
   const js = await read("public/assets/painting-studio.js");
   const css = await read("public/assets/styles.css");
-  for (const tool of ["brush","pencil","marker","highlighter","eraser","spray","line","rect","ellipse","pointer"]) {
+  for (const tool of ["brush","pencil","marker","highlighter","eraser","spray","airbrush","watercolor","calligraphy","bucket","eyedropper","line","rect","ellipse","arrow","text","pointer"]) {
     assert.match(html, new RegExp(`data-paint-tool="${tool}"`));
   }
   assert.match(js, /pointerdown/);
@@ -35,6 +35,11 @@ test("painting studio has pointer-first mobile tools and local export", async ()
   assert.match(js, /pointerup/);
   assert.match(js, /toBlob/);
   assert.match(js, /localStorage/);
+  assert.match(js, /destination-out/);
+  assert.match(js, /function flood/);
+  assert.match(js, /function picker/);
+  assert.match(js, /pressure/);
+  for (const id of ["paintBrushType","paintFlow","paintSmoothing","paintZoom","paintTransparentExport"]) assert.match(html, new RegExp('id="'+id+'"'));
   assert.match(css, /touch-action:none/);
   assert.match(html, /id="imageModelSelect"/);
   assert.doesNotMatch(html, /vendor\/paint-engine\.js/);

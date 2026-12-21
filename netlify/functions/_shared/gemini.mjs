@@ -3,8 +3,8 @@ import { HttpError } from "./http.mjs";
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
 
-export const DEFAULT_TEXT_MODEL = "gemini-3.5-flash-lite";
-export const DEFAULT_IMAGE_MODEL = "gemini-3.1-flash-lite-image";
+export const DEFAULT_TEXT_MODEL = "gemini-3.8-flash";
+export const DEFAULT_IMAGE_MODEL = "gemini-nano-banana-3";
 
 const TEXT_MODELS = new Set([
   "gemini-3.5-flash-lite",
@@ -53,7 +53,8 @@ function cleanImage(image) {
 
 function statusMessage(status, detail) {
   const text = String(detail || "").slice(0, 500);
-  if (status === 401 || status === 403) return "Google rejected the API key or its permissions. Check both deployment environment variables and rotate any exposed keys.";
+  if (status === 401) return "Google did not accept this Gemini API key. Create a fresh key in Google AI Studio and replace GEMINI_API_KEY in your hosting environment.";
+  if (status === 403) return "Google blocked this key or project permissions. Unrestricted Gemini API keys stopped working on 19 June 2026. Create a fresh Google AI Studio key (Gemini API restricted by default), or restrict a Cloud Console key to the Generative Language API, then redeploy.";
   if (status === 404) return "The selected Gemini model is unavailable for this Google project. Try another model from the selector.";
   if (status === 429) return "This Google project has reached its quota or rate limit. The backup key was also tried (when configured). Check AI Studio usage and limits.";
   if (status >= 500) return "Google Gemini is temporarily unavailable. Please retry shortly.";
@@ -146,11 +147,11 @@ export function extractText(data) {
 function modelTextFallbacks(requested) {
   // Automatic model substitution is reserved for 404/model-unavailable errors;
   // quota errors try the second user-supplied Google project, not a pricier model.
-  return [...new Set([requested, DEFAULT_TEXT_MODEL, "gemini-3.1-flash-lite", "gemini-3.8-flash"].filter(name => TEXT_MODELS.has(name)))];
+  return [...new Set([requested, DEFAULT_TEXT_MODEL, "gemini-3.1-flash-lite"].filter(name => TEXT_MODELS.has(name)))];
 }
 
 function modelImageFallbacks(requested) {
-  return [...new Set([requested, DEFAULT_IMAGE_MODEL, "gemini-3.1-flash-image", "gemini-nano-banana-3"].filter(name => IMAGE_MODELS.has(name)))];
+  return [...new Set([requested, DEFAULT_IMAGE_MODEL, "gemini-3.1-flash-image", "gemini-3.1-flash-lite-image"].filter(name => IMAGE_MODELS.has(name)))];
 }
 
 async function runModelFallback(models, buildBody) {
@@ -212,24 +213,32 @@ export async function generateImage(body) {
   const result = await runModelFallback(models, model => ({
     model,
     input,
-    store: false,
-    response_format: {
-      type: "image",
-      mime_type: "image/png",
-      aspect_ratio: "1:1",
-      image_size: "1K"
-    }
+    store: false
   }));
   const blocks = outputBlocks(result.data);
-  const generated = blocks.find(item => item?.type === "image" && typeof item.data === "string" && item.data.length > 100);
+  const generated = (typeof result.data?.output_image?.data === "string" && result.data.output_image.data.length > 100)
+    ? result.data.output_image
+    : blocks.find(item => item?.type === "image" && typeof item.data === "string" && item.data.length > 100);
   if (!generated) throw new HttpError(502, "Gemini did not return an image. No placeholder or third-party image was substituted.");
   const text = blocks.filter(item => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n").trim();
   return {
-    image: { mimeType: generated.mime_type || "image/png", data: generated.data },
+    image: { mimeType: generated.mime_type || generated.mimeType || "image/png", data: generated.data },
     text,
     modelUsed: result.modelUsed,
     keyUsed: result.keyIndex === 1 ? "backup" : "primary"
   };
+}
+
+export async function testGeminiConnection() {
+  const result = await runModelFallback([DEFAULT_TEXT_MODEL], model => ({
+    model,
+    input: "Reply with exactly: EMMO AI connection OK",
+    store: false,
+    generation_config: { max_output_tokens: 24, thinking_level: "low" }
+  }));
+  if (!extractText(result.data)) throw new HttpError(502, "Google received the test request but returned no text. Check project model access.");
+  return { ok: true, configured: true, provider: "Google Gemini", modelUsed: result.modelUsed,
+    keyUsed: result.keyIndex === 1 ? "backup" : "primary", message: "Google Gemini se real API response receive ho gaya." };
 }
 
 export function geminiHealth() {

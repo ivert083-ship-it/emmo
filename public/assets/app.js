@@ -75,8 +75,8 @@
     let responseVisibleCount = 18;
 
     let state = {
-      model: localStorage.getItem("emmo_model") === "gemini-3.1-flash-lite" ? "gemini-3.5-flash-lite" : (localStorage.getItem("emmo_model") || "gemini-3.5-flash-lite"),
-      imageModel: localStorage.getItem("emmo_image_model") || "gemini-3.1-flash-lite-image",
+      model: ["gemini-3.8-flash","gemini-3.1-flash-lite"].includes(localStorage.getItem("emmo_model")) ? localStorage.getItem("emmo_model") : "gemini-3.8-flash",
+      imageModel: ["gemini-nano-banana-3","gemini-3.1-flash-image","gemini-3.1-flash-lite-image"].includes(localStorage.getItem("emmo_image_model")) ? localStorage.getItem("emmo_image_model") : "gemini-nano-banana-3",
       apiConfigured: false,
       context: localStorage.getItem("emmo_context") || DEFAULT_CONTEXT,
       theme: localStorage.getItem("emmo_theme") || "theme-emerald",
@@ -326,18 +326,38 @@
 
     async function refreshApiStatus() {
       const statusEls = [document.getElementById("apiStatus"), document.getElementById("aboutApiStatus")].filter(Boolean);
-      statusEls.forEach(el => { el.textContent = "Checking secure backend…"; el.className = "status-line"; });
+      statusEls.forEach(el => { el.textContent = "Secure AI backend check ho raha hai…"; el.className = "status-line"; });
       try {
-        const response = await fetch("/api/health", { headers: { "Accept": "application/json" } });
+        const response = await fetch("/api/health", { headers: { "Accept": "application/json" }, cache: "no-store" });
         const data = await response.json();
         state.apiConfigured = Boolean(response.ok && data.configured);
         const message = state.apiConfigured
-          ? `Sab theek hai. Text: ${data.textModel}; image: ${data.imageModel}. API key remains server-side.`
-          : "Abhi baat cheet ki service tayyar nahi.";
+          ? `Server par ${data.availableKeys} Gemini key(s) configured hain. Google se live connection abhi verify nahi hui — Test Google Connection dabao.`
+          : "GEMINI_API_KEY server par missing hai. Vercel Environment Variables mein add karke redeploy karo.";
         statusEls.forEach(el => { el.textContent = message; el.className = `status-line ${state.apiConfigured ? "good" : "bad"}`; });
       } catch (error) {
         state.apiConfigured = false;
-        statusEls.forEach(el => { el.textContent = "Cannot reach /api/health. Use the Render Node service or Netlify deployment with APIs enabled; opening index.html directly will not activate AI."; el.className = "status-line bad"; });
+        statusEls.forEach(el => { el.textContent = "AI backend /api/health tak pohanch nahi rahi. Vercel ya Netlify deployment par app kholo; local HTML se server API nahi chalegi."; el.className = "status-line bad"; });
+      }
+      updateModelLabel();
+    }
+
+    async function testAIConnection() {
+      const statusEls = [document.getElementById("apiStatus"), document.getElementById("aboutApiStatus")].filter(Boolean);
+      statusEls.forEach(el => { el.textContent = "Google Gemini ko real test request bheji ja rahi hai…"; el.className = "status-line"; });
+      try {
+        const response = await fetch("/api/test", { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: "{}", cache: "no-store" });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) throw new Error(data.message || "Gemini connection failed (HTTP " + response.status + ").");
+        state.apiConfigured = true;
+        const message = "Connected ✓ " + data.provider + " · " + data.modelUsed + " · " + data.keyUsed + " key";
+        statusEls.forEach(el => { el.textContent = message + ". " + data.message; el.className = "status-line good"; });
+        window.showToast?.("Google Gemini connection successful ✅");
+      } catch (error) {
+        state.apiConfigured = false;
+        const message = error && error.message ? error.message : "Gemini connection test failed.";
+        statusEls.forEach(el => { el.textContent = message; el.className = "status-line bad"; });
+        window.showToast?.("AI connection issue: " + message);
       }
       updateModelLabel();
     }
@@ -703,7 +723,7 @@
 
     async function postStudioApi(path, payload) {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 32_000);
+      const timeout = setTimeout(() => controller.abort(), 58_000);
       try {
         const response = await fetch(path, {
           method: "POST",

@@ -404,11 +404,36 @@ function paintWardrobeComposer(body) {
   const heading = document.createElement("div");
   heading.className = "wardrobe-composer-heading";
   const title = document.createElement("strong");
-  title.textContent = "✂️ Mix & Match Tailoring Lab";
+  title.textContent = "✂️ EMMO Couture Designer";
   const sub = document.createElement("small");
-  sub.textContent = "Kameez, shalwar, sleeves, dupatta aur embroidery ko alag customize karo.";
+  sub.textContent = "Pakistani silhouettes, neckline, sleeves, fabrics, dupatta aur hand-work ko detail mein design karo.";
   heading.append(title, sub);
   section.appendChild(heading);
+
+  const presetPanel=document.createElement("div");
+  presetPanel.className="composer-presets";
+  const presetTitle=document.createElement("strong");presetTitle.textContent="✦ Outfit Inspirations";
+  const presetHint=document.createElement("small");presetHint.textContent="Pakistani looks ko one-tap apply karo, phir har detail customize karo.";
+  const presetGrid=document.createElement("div");presetGrid.className="composer-preset-grid";
+  const presets=[
+   {name:"Bridal Gharara",emoji:"👑",style:{top:"pishwas",bottom:"gharara",sleeve:"bell",neckline:"round",fabric:"silk",dupatta:"shoulder",embroidery:"zardozi",topColour:"#8e0f22",bottomColour:"#8e0f22",dupattaColour:"#e9d8c5",accent:"#d9a53c"}},
+   {name:"Mehndi Sharara",emoji:"🌿",style:{top:"anarkali",bottom:"sharara",sleeve:"three",neckline:"square",fabric:"organza",dupatta:"head",embroidery:"gota",topColour:"#14523d",bottomColour:"#14523d",dupattaColour:"#f2b99b",accent:"#d9a53c"}},
+   {name:"Velvet Pishwas",emoji:"✨",style:{top:"pishwas",bottom:"churidar",sleeve:"full",neckline:"v",fabric:"velvet",dupatta:"shoulder",embroidery:"tilla",topColour:"#172554",bottomColour:"#172554",dupattaColour:"#6d4aa1",accent:"#d9a53c"}},
+   {name:"Everyday Lawn",emoji:"🌸",style:{top:"kameez",bottom:"shalwar",sleeve:"three",neckline:"round",fabric:"cotton",dupatta:"shoulder",embroidery:"printed",topColour:"#f2b99b",bottomColour:"#eef0f2",dupattaColour:"#f3c1c4",accent:"#0f766e"}},
+   {name:"Classic Anarkali",emoji:"💗",style:{top:"anarkali",bottom:"pants",sleeve:"bishop",neckline:"boat",fabric:"chiffon",dupatta:"head",embroidery:"chikankari",topColour:"#d94f6e",bottomColour:"#e9d8c5",dupattaColour:"#f3c1c4",accent:"#f2ece2"}},
+   {name:"Modest Abaya",emoji:"🕊️",style:{top:"abaya",bottom:"none",sleeve:"full",neckline:"round",fabric:"chiffon",dupatta:"head",embroidery:"border",topColour:"#22222a",bottomColour:"#22222a",dupattaColour:"#22222a",accent:"#d9a53c"}}
+  ];
+  presetPanel.append(presetTitle,presetHint,presetGrid);
+  for(const preset of presets){
+   const button=document.createElement("button");button.type="button";button.className="composer-preset";
+   const icon=document.createElement("span");icon.textContent=preset.emoji;icon.setAttribute("aria-hidden","true");
+   const title=document.createElement("strong");title.textContent=preset.name;
+   const label=document.createElement("small");label.textContent="Apply look";
+   button.append(icon,title,label);
+   button.addEventListener("click",()=>{state.suitCustom=Object.assign({},preset.style);refreshAll();paintTabs()});
+   presetGrid.appendChild(button);
+  }
+  section.appendChild(presetPanel);
 
   const grid = document.createElement("div");
   grid.className = "composer-grid";

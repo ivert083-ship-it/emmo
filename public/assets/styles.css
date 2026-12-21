@@ -2536,3 +2536,27 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .guriya-optional-model-library>details[open]>summary{margin-bottom:14px}
 .arcade-close-button{min-width:76px;width:auto;padding:0 12px;font-size:.78rem;white-space:nowrap}
 @media(max-width:760px){.arcade-play-header{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.arcade-play-close-button{min-height:44px}}
+
+
+/* EMMO Paint Lab v4 — responsive professional creative workspace */
+.pocket-paint-pro{border:1px solid rgba(106,74,156,.18);background:radial-gradient(circle at 0 0,rgba(255,202,225,.55),transparent 32%),linear-gradient(145deg,#fff,#f7f3ff 62%,#fff5f8);box-shadow:0 22px 54px rgba(39,30,71,.1)}
+.paint-workspace-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0 8px;padding:9px 12px;border-radius:12px;background:#17172d;color:#fff}
+.paint-workspace-tag{font-size:.66rem;font-weight:900;letter-spacing:.16em;color:#f9c2db}.paint-workspace-hint{font-size:.7rem;color:#c9c8dc}
+.pocket-paint-pro .pocket-paint-tools{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.pocket-paint-pro .pocket-paint-tools button{min-height:46px;border:1px solid #e4def0;border-radius:12px;background:rgba(255,255,255,.92);color:#37334d;font-weight:850;box-shadow:0 3px 10px rgba(50,38,80,.045)}
+.pocket-paint-pro .pocket-paint-tools button[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,#6e4bad,#b04e91);border-color:#8154b5;box-shadow:0 6px 16px rgba(104,73,165,.24)}
+.paint-control-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.paint-control-card{min-width:0;padding:12px;border:1px solid #e7e0f0;border-radius:15px;background:rgba(255,255,255,.86);box-shadow:0 6px 18px rgba(51,36,83,.045)}
+.paint-control-title{display:flex;flex-direction:column;gap:3px;margin-bottom:11px}.paint-control-title strong{font-size:.83rem;color:#39294e}.paint-control-title small{font-size:.66rem;color:#887b9a}
+.paint-setting{display:flex!important;align-items:center;gap:8px!important;flex-wrap:wrap;margin:8px 0;font-size:.7rem!important;color:#594d69!important}
+.paint-setting>input[type=range]{flex:1 1 90px;width:auto!important;min-width:75px;accent-color:#8757b5}.paint-setting output{min-width:42px;text-align:right;font-size:.66rem;font-variant-numeric:tabular-nums;color:#79539d}
+.paint-setting select{min-width:0;max-width:100%;padding:7px 9px;border:1px solid #e5dcec;border-radius:9px;background:#fff;color:#453954;font:inherit}
+.paint-colour-card .paint-palette{gap:8px}.paint-colour-card .paint-palette button{width:29px;height:29px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c8bfd4}.paint-colour-card .paint-palette button.active{outline:3px solid #9461bd;outline-offset:2px}
+.paint-setting input[type=checkbox],.paint-export-toggle input{width:17px;height:17px;accent-color:#8b55b7}
+.pocket-paint-board-pro{position:relative;max-height:72vh;overflow:auto;overscroll-behavior:contain;border:1px solid #d9d2e4;border-radius:17px;background:#fff;box-shadow:0 14px 34px rgba(42,34,65,.11)}
+.pocket-paint-board-pro.show-grid{background-image:linear-gradient(rgba(137,112,166,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(137,112,166,.12) 1px,transparent 1px);background-size:24px 24px}
+#emmoPaintCanvas{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none;cursor:crosshair;background:transparent}
+.paint-export-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #e3daed;border-radius:10px;background:#fff;font-size:.7rem;font-weight:800;color:#574a68}
+.pocket-paint-pro .paint-note{padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.76);color:#71657f}
+@media(max-width:900px){.paint-control-deck{grid-template-columns:repeat(2,minmax(0,1fr))}.paint-control-card:first-child{grid-column:1/-1}}
+@media(max-width:560px){.paint-control-deck{grid-template-columns:1fr}.paint-control-card:first-child{grid-column:auto}.pocket-paint-pro .pocket-paint-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.pocket-paint-board-pro{max-height:60vh}}
