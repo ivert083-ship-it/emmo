@@ -154,7 +154,7 @@ test("Guriya external research is clearly separated from verified runtime wardro
   const manifest = JSON.parse(manifestText);
   const candidates = manifest.wardrobePipeline.externalResearchCandidates;
   assert.ok(candidates.length >= 6);
-  assert.ok(candidates.every(item => ["not-downloaded-not-verified", "research-reference-only-not-downloaded"].includes(item.status)));
+  assert.ok(candidates.every(item => ["not-downloaded-not-verified", "research-reference-only-not-downloaded", "acquisition-blocked-placeholder-not-a-rig"].includes(item.status)));
   assert.ok(candidates.some(item => item.license === "MIT"));
   assert.ok(candidates.some(item => item.license === "CC0-1.0"));
   assert.equal(manifest.wardrobePipeline.sourcePolicy.runtimeOnlyVerifiedAssets, true);
@@ -224,12 +224,24 @@ test("Guriya Blender source inspection decompresses the source wrapper and inven
   assert.ok(candidate);
   assert.equal(candidate.license, "CC0-1.0");
   assert.equal(candidate.reportedBones, 163);
-  assert.equal(candidate.status, "not-downloaded-not-verified");
+  assert.equal(candidate.status, "acquisition-blocked-placeholder-not-a-rig");
+  assert.equal(candidate.inspectionReport, "reports/innerscene-rig-inspection.json");
+  assert.equal(candidate.acquisitionAttempt.skinCount, 0);
+  assert.equal(candidate.acquisitionAttempt.animationCount, 0);
+  const evidence = JSON.parse(await readFile(resolve("reports/innerscene-rig-inspection.json"), "utf8"));
+  assert.equal(evidence.retrievedFile.bytes, 237664);
+  assert.equal(evidence.retrievedFile.skinCount, 0);
+  assert.equal(evidence.retrievedFile.animationCount, 0);
+  assert.equal(evidence.decision, "BLOCKED_NOT_A_RIGGED_MODEL");
+  assert.match(evidence.retrievedFile.meshNodes[0].name, /BULK DOWNLOADS ARE NOT ALLOWED/);
   assert.equal(manifest.wardrobePipeline.canonicalAvatar.status, "missing-from-repository-inventory");
   const workflow = await readFile(resolve(".github/workflows/guriya-blender-inspection.yml"), "utf8");
   assert.match(workflow, /zstd --decompress/);
   assert.match(workflow, /inspect_guriya_blend_scene.py/);
   assert.match(workflow, /inspect_guriya_rig_sources.py/);
+  assert.match(workflow, /skinCount/);
+  assert.match(workflow, /animationCount/);
+  assert.match(workflow, /do not accept it as a clothing-fit base/);
 });
 
 

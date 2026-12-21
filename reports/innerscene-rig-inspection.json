@@ -1,0 +1,31 @@
+{
+  "sourceUrl": "https://www.innerscene.com/tools/library/3d-parts/female-base-mesh-3d-person-rigged-a-pose-dba97ed5",
+  "downloadUrl": "https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download",
+  "publisherClaims": {
+    "license": "CC0-1.0",
+    "reportedBones": 163,
+    "reportedTriangles": 109000,
+    "reportedBytes": 4300000,
+    "description": "Rigged female base mesh in A-pose"
+  },
+  "checkedOn": "2026-12-21",
+  "workflowRunId": 50822820696,
+  "retrievedFile": {
+    "bytes": 237664,
+    "sceneNodeCount": 1,
+    "meshCount": 1,
+    "meshNodes": [
+      {
+        "name": "BULK DOWNLOADS ARE NOT ALLOWED. INNERSCENE.COM/TOOLS/LIBRARY. REF 85607-23E0B",
+        "mesh": 0
+      }
+    ],
+    "skinCount": 0,
+    "skins": [],
+    "animationCount": 0,
+    "animationNames": [],
+    "extensionsUsed": []
+  },
+  "decision": "BLOCKED_NOT_A_RIGGED_MODEL",
+  "reason": "The publisher download endpoint returned an anti-bulk-download placeholder GLB. A syntactically valid GLB file is not evidence of a rig: it contains one mesh and no skin or animation data. It is not accepted for rigging, animation retargeting or garment fitting."
+}

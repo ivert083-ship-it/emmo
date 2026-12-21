@@ -128,6 +128,10 @@ These external sources were evaluated for later wardrobe development:
 - Vinish.Dev animation mannequins: 65-bone Mixamo-style rig; CC BY 4.0 attribution required. https://vinish.dev/free-3d-models/character-animations
 - Grab3D Woman Base Mesh: CC0 base mesh with a separate rigged walk/run variant. https://grab3d.com/models/characters/woman-base-character/
 
+## Rig-source acquisition audit — 21 December 2026
+
+The Innerscene CC0 female-base listing advertises 163 bones and an A-pose rig, but the publisher download endpoint returned an anti-bulk-download placeholder rather than the advertised model. Inspection found one mesh node, zero skins and zero animation clips. The measured response is preserved in `reports/innerscene-rig-inspection.json`, the wardrobe manifest marks the candidate as blocked, and the Blender acquisition workflow now checks for a real skin and animation before considering a downloaded rig usable.
+
 ## Local rigged character collection — 2.4
 
 The studio now ships ten local GLB character variants from Quaternius' **Ultimate Modular Women Pack**: Adventurer, Casual, Formal, Medieval, Punk, Sci-Fi, Soldier, Suit, Witch and Worker.

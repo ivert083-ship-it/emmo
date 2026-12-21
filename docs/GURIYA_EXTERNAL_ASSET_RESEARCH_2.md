@@ -55,7 +55,7 @@ The publisher identifies all three GLBs as static single-mesh models. They are c
 - License: CC0 1.0, as stated on the source page.
 - Download endpoint: https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download
 - Use: alternate base-body and clothing-pipeline candidate only. It is not the original Guriya body or 24-bone skeleton.
-- The CI workflow attempts to download and inspect the exact GLB, but no downloaded/verified status is claimed until the artifact contains a valid inspection report.
+- Acquisition was attempted on 21 December 2026. The publisher endpoint returned a 237,664-byte anti-bulk-download placeholder GLB, with one mesh node, zero skins and zero animations. The file was rejected as a rig source; permanent evidence is stored in `reports/innerscene-rig-inspection.json`. The advertised 163-bone rig has not been acquired.
 
 ## Newly discovered source packaging detail
 

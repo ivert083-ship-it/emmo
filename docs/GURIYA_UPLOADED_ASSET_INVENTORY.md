@@ -63,6 +63,6 @@ Measured scene contents:
 - Zero armature objects, zero vertex groups, zero Armature modifiers and zero animation actions.
 - Therefore the uploaded Blender file is a high-detail static body/modeling reference, **not a rigged avatar** and cannot supply weights for independently wearable animated garments.
 
-The attempted external rigged-base download returned a publisher anti-bulk-download notice as a one-node, zero-skin GLB; it is not accepted as a rig source. The ten Quaternius models remain alternate 62-joint complete-character animation references only. No candidate inspected in this run qualifies as the canonical Guriya rig.
+The attempted external rigged-base download returned a 237,664-byte publisher anti-bulk-download placeholder: one mesh node, zero skins and zero animations. The permanent measured response is stored in `reports/innerscene-rig-inspection.json`; the acquisition workflow now checks for both a skin and an animation before treating any response as a usable rig candidate. The ten Quaternius models remain alternate 62-joint complete-character animation references only. No candidate inspected in this run qualifies as the canonical Guriya rig.
 
 This is a completed inspection, not a completed wardrobe. Do not run the current procedural starter generator against this static source: it requires an armature and vertex groups and should fail closed. The next valid input is the actual Guriya body-only model with its armature/weights (or an editable rigged Blender scene), plus permission to make derivative garments.

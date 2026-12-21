@@ -686,6 +686,17 @@
           "sourceUrl": "https://sketchfab.com/3d-models/free-fantasy-female-cloth-for-unreal-skeleton-fccbfe0cf4b34f799a3c767bbf5d0c61",
           "notes": "Sketchfab page lists Creative Commons Attribution and reports 36.2k triangles. Requires attribution to Kaan Tezcan, exact licence version, file structure, bone hierarchy and skin weights inspection."
         }
+      ],
+      "inspectionUpdates": [
+        {
+          "id": "innerscene-cc0-female-base-163",
+          "status": "acquisition-blocked-placeholder-not-a-rig",
+          "report": "reports/innerscene-rig-inspection.json",
+          "workflowRunId": 50822820696,
+          "observedSkinCount": 0,
+          "observedAnimationCount": 0,
+          "decision": "not-accepted"
+        }
       ]
     },
     "sourceAssetInventory": [
@@ -847,8 +858,18 @@
         "reportedBones": 163,
         "reportedTriangles": 109000,
         "role": "alternate-rig-base-body-candidate",
-        "status": "not-downloaded-not-verified",
-        "notes": "Publisher describes a neutral A-pose female base with 163-bone skin weights, approximately 109k triangles and CC0 dedication. This is not the original Guriya body or 24-bone rig; download bytes and inspect actual joint hierarchy before any use."
+        "status": "acquisition-blocked-placeholder-not-a-rig",
+        "notes": "Publisher page advertises a CC0 neutral A-pose female base with a 163-bone skeleton, but the attempted download endpoint returned a 237,664-byte anti-bulk-download placeholder GLB: one mesh node, zero skins and zero animations. Permanent inspection evidence: reports/innerscene-rig-inspection.json. Do not use this response as a rig or outfit source.",
+        "inspectionReport": "reports/innerscene-rig-inspection.json",
+        "acquisitionAttempt": {
+          "checkedOn": "2026-12-21",
+          "workflowRunId": 50822820696,
+          "downloadedBytes": 237664,
+          "meshCount": 1,
+          "skinCount": 0,
+          "animationCount": 0,
+          "acceptedAsRig": false
+        }
       },
       {
         "id": "grab3d-woman-base-rigged-cc0",

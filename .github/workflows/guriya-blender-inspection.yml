@@ -57,6 +57,16 @@ jobs:
         run: |
           curl --fail --location --retry 3 --max-time 120 'https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download' --output reports/innerscene-female-base.glb
           python3 tools/blender/inspect_guriya_rig_sources.py reports/innerscene-female-base.glb --output reports/innerscene-rig-inspection.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("reports/innerscene-rig-inspection.json").read_text())
+          candidates = report.get("candidates", [])
+          rigged = [item for item in candidates if item.get("skinCount", 0) > 0 and item.get("animationCount", 0) > 0]
+          if not rigged:
+              raise SystemExit("Publisher response is not a rigged animated GLB; do not accept it as a clothing-fit base.")
+          print("Verified skinned and animated candidates:", len(rigged))
+          PY
       - name: Scan all repository GLB rigs
         run: |
           python3 tools/blender/inspect_guriya_rig_sources.py public/assets/guriya/wardrobe source-assets/guriya --output reports/repository-rig-inventory.json
