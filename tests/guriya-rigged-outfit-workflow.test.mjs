@@ -318,3 +318,20 @@ test("Guriya makeup vanity offers lazy 3D CC0 brush and lipstick props with sour
   assert.ok(workflow.includes("CC0 1.0 Universal"));
   assert.ok(workflow.includes("sha256"));
 });
+
+test("Guriya rig motion lab supports persistent speed, clip seeking, restart and playback modes", async () => {
+  const [html, studio] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/guriya-studio.js")
+  ]);
+  for (const id of ["guriyaAnimationSpeed", "guriyaAnimationMode", "guriyaAnimationSeek", "guriyaAnimationSeekOutput", "guriyaAnimationRestart"]) {
+    assert.ok(html.includes('id="' + id + '"'), "Missing " + id);
+  }
+  assert.ok(studio.includes("viewer.timeScale"));
+  assert.ok(studio.includes("viewer.currentTime = viewer.duration * ratio"));
+  assert.ok(studio.includes("viewer.currentTime = 0"));
+  assert.ok(studio.includes("ANIMATION_SPEED_KEY"));
+  assert.ok(studio.includes("repetitions: 1"));
+  assert.ok(studio.includes("pingpong: true"));
+  assert.ok(studio.includes("await viewer.updateComplete"));
+});
