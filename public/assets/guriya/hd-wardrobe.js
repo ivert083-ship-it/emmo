@@ -159,6 +159,17 @@ function renderOutfit(root, suit) {
     } else if (sleeve === "cap") {
       path(gT, "M152 216 C142 234 138 248 137 258", { fill: "none", stroke: "url(#" + sleeveGrad + ")", "stroke-width": 31, "stroke-linecap": "round" });
       path(gT, "M268 216 C278 234 282 248 283 258", { fill: "none", stroke: "url(#" + sleeveGrad + ")", "stroke-width": 31, "stroke-linecap": "round" });
+    } else if (sleeve === "bell" || sleeve === "bishop") {
+      const thickness = sleeve === "bell" ? 24 : 30;
+      path(gT, "M152 216 C138 258 132 306 131 348 C130 398 131 434 133 450", { fill: "none", stroke: "url(#" + sleeveGrad + ")", "stroke-width": thickness, "stroke-linecap": "round" });
+      path(gT, "M268 216 C282 258 288 306 289 348 C290 398 289 434 287 450", { fill: "none", stroke: "url(#" + sleeveGrad + ")", "stroke-width": thickness, "stroke-linecap": "round" });
+      if (sleeve === "bell") {
+        path(gT, "M122 426 Q132 438 144 426 L148 458 Q132 472 118 458 Z", { fill: "url(#" + sleeveGrad + ")", stroke: darken(tc, 0.28), "stroke-width": 1.2 });
+        path(gT, "M278 426 Q288 438 298 426 L302 458 Q288 472 272 458 Z", { fill: "url(#" + sleeveGrad + ")", stroke: darken(tc, 0.28), "stroke-width": 1.2 });
+      } else {
+        path(gT, "M124 442 Q133 450 142 442 L142 456 Q133 464 124 456 Z", { fill: acc, stroke: darken(acc, 0.18), "stroke-width": 1 });
+        path(gT, "M278 442 Q287 450 296 442 L296 456 Q287 464 278 456 Z", { fill: acc, stroke: darken(acc, 0.18), "stroke-width": 1 });
+      }
     }
   }
   if (suit.top === "kameez") {
@@ -212,6 +223,24 @@ function renderOutfit(root, suit) {
     }
     hemBand(gT, "M126 694 Q210 714 294 694", acc);
     path(gT, "M186 200 Q210 212 234 200", { fill: "none", stroke: acc, "stroke-width": 4, opacity: 0.8 });
+  }
+
+  /* ---- neckline finish ---- */
+  if (suit.top !== "abaya" && suit.neckline && suit.neckline !== "round") {
+    const necks = {
+      v: "M181 205 L210 238 L239 205",
+      square: "M188 204 L188 226 Q210 234 232 226 L232 204",
+      boat: "M176 207 Q210 220 244 207",
+      keyhole: "M193 205 Q210 228 227 205"
+    };
+    const d = necks[suit.neckline];
+    if (d) {
+      path(gT, d, { fill: "none", stroke: darken(tc, 0.25), "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" });
+      path(gT, d, { fill: "none", stroke: acc, "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.9 });
+      if (suit.neckline === "keyhole") {
+        ellipse(gT, 210, 222, 4.5, 6.5, { fill: "#f8eef0", stroke: acc, "stroke-width": 1.5 });
+      }
+    }
   }
 
   /* ---- dupatta ---- */
