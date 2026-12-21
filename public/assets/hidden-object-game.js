@@ -252,6 +252,7 @@
   }
   async function toggleFullscreen(){
     if(document.fullscreenElement===board){try{await document.exitFullscreen();}catch(_){}return;}
+    zoom=1;canvas.style.width="100%";canvas.style.height="100%";
     if(board.requestFullscreen){try{await board.requestFullscreen();return;}catch(_){}}
     expanded=!expanded;board.classList.toggle("hidden-object-expanded",expanded);resizeCanvas();
   }
