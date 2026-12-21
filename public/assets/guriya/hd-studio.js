@@ -4,6 +4,7 @@
 const SVG = window.EMMO_HD_SVG;
 const W = window.EMMO_HD_WARDROBE;
 const D = window.EMMO_HD_DATA;
+const M = window.EMMO_HD_MOTION || null;
 
 const STORE_KEY = "emmo_hd_looks_v3";
 const MAX_SAVED = 12;
@@ -21,7 +22,7 @@ const DEFAULT_STATE = {
   nails: "bridal-red", bindi: "classic-red", hairstyle: "centre-part-long", hairColour: "jet-black",
   hijab: "none", hijabDrape: "classic-fold", jhumka: "gold-classic", tikka: "small-gold",
   necklace: "pearl-choker", bangles: "bridal-red-gold", nosePin: "gold-stud",
-  suit: "teal-lawn-suit", background: "pearl-studio", suitCategory: "All"
+  suit: "teal-lawn-suit", background: "pearl-studio", suitCategory: "All", motion: "on"
 };
 
 let state = Object.assign({}, DEFAULT_STATE);
@@ -59,6 +60,7 @@ function refreshAll() {
     nosePin: state.nosePin === "none" ? "none" : byId[state.nosePin],
     hijab: hijabColour() ? "on" : "none"
   });
+  if (M) M.apply(root);
 }
 
 /* ---------- UI helpers ---------- */
@@ -267,6 +269,26 @@ function paintPhotoshoot(body) {
   btn("Reset Look", () => { state = Object.assign({}, DEFAULT_STATE); refreshAll(); paintTabs(); });
   btn("Download PNG", () => exportPng());
   body.appendChild(actions);
+  sectionTitle(body, "Motion");
+  const mrow = document.createElement("div"); mrow.className = "chips"; body.appendChild(mrow);
+  chipRow(mrow, [{ id: "on", name: "Motion On" }, { id: "off", name: "Motion Off" }], state.motion, item => {
+    state.motion = item.id;
+    if (M) M.setEnabled(item.id === "on");
+  }, () => "");
+  if (M) {
+    sectionTitle(body, "Interactive Movements");
+    const moves = document.createElement("div"); moves.className = "chips"; body.appendChild(moves);
+    for (const mv of M.NAMES.filter(n => n.kind === "interactive")) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "sbtn"; b.textContent = mv.label;
+      b.addEventListener("click", () => M.play(mv.id));
+      moves.appendChild(b);
+    }
+    const mnote = document.createElement("p");
+    mnote.className = "stage-note";
+    mnote.textContent = "Motion On hone par idle movements (saans, sar ka jhoolna, dupatta flow, jhumka swing, auto blink, bindi chamak, stage sparkles) har waqt chalte hain — interactive buttons tap par chalte hain.";
+    body.appendChild(mnote);
+  }
 }
 
 /* ---------- Saved looks ---------- */
@@ -401,6 +423,7 @@ function boot() {
   W.useDefs(SVG.getDefs());
   refreshAll();
   paintTabs();
+  if (M) M.setEnabled(state.motion !== "off");
   document.getElementById("hdRandom").addEventListener("click", randomize);
   document.getElementById("hdBack").addEventListener("click", () => {
     if (window.parent && window.parent !== window) {
