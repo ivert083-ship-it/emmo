@@ -298,7 +298,7 @@ test("Guriya HD makeup studio supports close-up, full-view return, illustrated o
   for (const key of ["lipstick","eyeLook","eyeliner","blush","highlighter","mascara","nails","bindi"]) assert.ok(studio.includes(key));
   assert.ok(worker.includes("function renderOutfit(root, suit)"));
   assert.ok(html.includes("@media (max-width:860px)"));
-  assert.ok(sw.includes("emmo-family-world-v58"));
+  assert.ok(sw.includes("emmo-family-world-v59"));
 });
 
 test("Guriya makeup vanity offers lazy 3D CC0 brush and lipstick props with source notices", async () => {
@@ -334,4 +334,15 @@ test("Guriya rig motion lab supports persistent speed, clip seeking, restart and
   assert.ok(studio.includes("repetitions: 1"));
   assert.ok(studio.includes("pingpong: true"));
   assert.ok(studio.includes("await viewer.updateComplete"));
+});
+
+test("Guriya animation timeline follows playback and cleans up its animation frame", async () => {
+  const studio = await read("../public/assets/guriya-studio.js");
+  assert.ok(studio.includes("function syncAnimationTimeline()"));
+  assert.ok(studio.includes("viewer.currentTime || 0"));
+  assert.ok(studio.includes("viewer.duration"));
+  assert.ok(studio.includes("window.requestAnimationFrame(syncAnimationTimeline)"));
+  assert.ok(studio.includes("window.cancelAnimationFrame(animationTimelineFrame)"));
+  assert.ok(studio.includes("startAnimationTimelineSync()"));
+  assert.ok(studio.includes("stopAnimationTimelineSync()"));
 });
