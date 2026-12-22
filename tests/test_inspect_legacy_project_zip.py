@@ -40,6 +40,7 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
             result = inspect_archive(archive, root)
             self.assertTrue(result["secretFindings"])
             self.assertNotIn("AIza", json_dumps(result))
+            self.assertIn("[REDACTED]", result["secretFindings"][0]["redactedContext"])
 
     def test_detects_secret_file_names(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -71,6 +72,19 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
             self.assertEqual(len(result["secretFindings"]), 1)
             self.assertEqual(result["secretFindings"][0]["match"], "Gemini key assignment (redacted)")
             self.assertNotIn("unclassifiedvalue", json_dumps(result))
+            self.assertIn("[REDACTED]", result["secretFindings"][0]["redactedContext"])
+
+
+    def test_strips_single_project_root_for_working_tree_comparison(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "README.md").write_text("same", encoding="utf-8")
+            archive = self.write_zip(root, {"emmo/README.md": b"same"})
+            result = inspect_archive(archive, root)
+            self.assertEqual(result["archiveRoot"], "emmo")
+            self.assertEqual(result["comparisonSummary"]["same"], 1)
+            self.assertEqual(result["entries"][0]["logicalPath"], "README.md")
+            self.assertEqual(result["entries"][0]["workingTreeComparison"], "same")
 
     def test_rejects_path_traversal(self):
         with tempfile.TemporaryDirectory() as temp:
