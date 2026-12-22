@@ -9,7 +9,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   // Load a reviewed local asset. Never fetch the Grab3D download endpoint from the client.
   const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
-  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyTorsoSurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], panelVisible:true, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
+  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyTorsoSurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], panelVisible:true, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, cameraTarget:0.85, loaded:false, generation:0 };
   const palettes = {
     ruby:{main:"#a51f42",trim:"#f4d18a"}, emerald:{main:"#176b55",trim:"#d9c79a"},
     cobalt:{main:"#244f91",trim:"#f1d18a"}, blush:{main:"#d98da4",trim:"#fff0e4"},
@@ -599,7 +599,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     if(!state.panelVisible)return;
     state.raf=requestAnimationFrame(frame);
     const dt=Math.min(state.clock.getDelta(),.05);if(pose.manual)applyPose();else if(state.mixer)state.mixer.update(dt);
-    if(state.root){state.root.rotation.y=state.yaw;state.camera.position.set(Math.sin(state.yaw)*state.distance,0.85+state.pitch,Math.cos(state.yaw)*state.distance);state.camera.lookAt(0,.85,0);}
+    if(state.root){state.root.rotation.y=state.yaw;state.camera.position.set(Math.sin(state.yaw)*state.distance,state.cameraTarget+state.pitch,Math.cos(state.yaw)*state.distance);state.camera.lookAt(0,state.cameraTarget,0);}
     state.renderer?.render(state.scene,state.camera);
   }
   function initRenderer() {
@@ -731,6 +731,17 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     setStatus("Playing "+clip.name+" · weighted 3D garments are following the same skeleton.","success");
   };
   window.setGuriya3DZoom=value=>{state.distance=Math.max(1.8,Math.min(5,Number(value)||3.2));};
+  window.setGuriya3DView=view=>{
+    const presets={full:{distance:3.2,target:.85,pitch:.05},threequarter:{distance:2.55,target:1.02,pitch:.08},portrait:{distance:1.95,target:1.42,pitch:.1}};
+    const preset=presets[view];if(!preset)return;
+    state.distance=preset.distance;state.cameraTarget=preset.target;state.pitch=preset.pitch;
+    const zoom=document.querySelector('#guriyaRiggedWardrobePanel input[type="range"][oninput*="setGuriya3DZoom"]');
+    if(zoom)zoom.value=String(preset.distance);
+    document.querySelectorAll('[data-guriya-camera-view]').forEach(button=>{
+      const active=button.dataset.guriyaCameraView===view;
+      button.setAttribute('aria-pressed',String(active));
+    });
+  };
   window.setGuriya3DWardrobeVisible=visible=>{
     state.panelVisible=!!visible;
     if(!state.panelVisible){
