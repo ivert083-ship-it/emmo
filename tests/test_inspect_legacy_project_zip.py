@@ -48,6 +48,30 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
             result = inspect_archive(archive, root)
             self.assertEqual(result["secretFindings"][0]["match"], "Secret-like file name")
 
+    def test_classifies_placeholder_gemini_assignment_without_leaking_value(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            value = b"GEMINI_API_KEY=YOUR_DEVELOPMENT_KEY_CHANGE_ME"
+            archive = self.write_zip(root, {"tests/functions.test.mjs": value})
+            result = inspect_archive(archive, root)
+            self.assertEqual(result["secretFindings"], [])
+            self.assertEqual(len(result["placeholderAssignments"]), 1)
+            self.assertEqual(
+                result["placeholderAssignments"][0]["classification"],
+                "placeholder-like; value withheld",
+            )
+            self.assertNotIn("YOUR_DEVELOPMENT_KEY", json_dumps(result))
+
+    def test_flags_unclassified_gemini_assignment_without_returning_value(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            value = b"GEMINI_API_KEY=unclassifiedvalue123456789"
+            archive = self.write_zip(root, {"config.js": value})
+            result = inspect_archive(archive, root)
+            self.assertEqual(len(result["secretFindings"]), 1)
+            self.assertEqual(result["secretFindings"][0]["match"], "Gemini key assignment (redacted)")
+            self.assertNotIn("unclassifiedvalue", json_dumps(result))
+
     def test_rejects_path_traversal(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
