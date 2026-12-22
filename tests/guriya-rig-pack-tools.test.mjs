@@ -16,7 +16,7 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(qa.includes('path.resolve(here, "../reference/guriya-3d-wardrobe.reference.js")'));
   assert.ok(qa.includes("wardrobe-under-test-"));
   assert.ok(qa.includes("INCONCLUSIVE - no comparable body vertices moved."));
-  assert.ok(qa.includes("Grab3D basewear split did not create a permanent skin-weighted full-coverage mesh."));
+  assert.ok(qa.includes("Grab3D basewear split did not create a substantial permanent skin-weighted full-coverage mesh."));
   assert.ok(qa.includes("A non-Grab3D technical rig received an unsupported basewear split."));
   assert.ok(qa.includes("permanentBasewearTriangles"));
   assert.ok(qa.includes("remainingOriginalTriangles"));
