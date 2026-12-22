@@ -1502,7 +1502,6 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 /* Acrylic paint engine canvas host */
 /* Painting Studio uses the real #emmoPaintBoard wrapper. */
 #emmoPaintBoard{position:relative;isolation:isolate;touch-action:pan-y;}
-#emmoPaintCanvas{touch-action:none;}
 
 
 /* EMMO HD Arcade Collection — responsive premium game room */
@@ -2568,5 +2567,4 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .paint-starter-aids button{min-height:38px}
 .paint-mirror-toggle input{width:17px;height:17px;accent-color:#c34e91}
 #emmoPaintBoard{touch-action:pan-y}
-#emmoPaintCanvas{touch-action:none}
 @media(max-width:560px){.paint-starter-aids{display:grid;grid-template-columns:1fr 1fr}.paint-starter-aids label{min-width:0;flex-wrap:wrap}.paint-starter-aids select{max-width:100%;width:100%}}
