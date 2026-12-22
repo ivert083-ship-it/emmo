@@ -367,7 +367,14 @@
         if (checklist) {
           checklist.innerHTML = rows.map(([label, ok]) =>
             '<div class="ai-diagnostic-row"><span>' + (ok ? "✓" : "✕") + " " + label + '</span><strong>' + (ok ? "PASS" : "FAIL") + "</strong></div>"
-          ).join("") + '<div class="ai-diagnostic-last-error"><strong>Last error:</strong> ' +
+          ).join("") + (data.deep.keys || []).filter(key => key.present).map(key => {
+            const text = key.textTest || {};
+            const image = key.imageTest || {};
+            const esc = value => String(value || "Not available").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+            return '<div class="ai-diagnostic-last-error"><strong>' + esc(key.label) + ':</strong> Text ' +
+              esc(text.model) + ' · HTTP ' + esc(text.status) + ' · ' + esc(text.latencyMs) +
+              'ms; Image ' + esc(image.model) + ' · HTTP ' + esc(image.status) + ' · ' + esc(image.latencyMs) + 'ms</div>';
+          }).join("") + '<div class="ai-diagnostic-last-error"><strong>Last error:</strong> ' +
             (summary.lastError ? String(summary.lastError).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])) : "None") + "</div>";
         }
         const reportText = rows.map(([label, ok]) => (ok ? "✓ " : "✕ ") + label).join(" · ");
