@@ -37,3 +37,11 @@ test("UI exposes selectable chisel and square nibs", async () => {
   assert.match(html, /value="chisel">Chisel \/ Flat Marker/);
   assert.match(html, /value="square">Square Pixel/);
 });
+
+test("Painting Studio exposes keyboard shortcuts for tools, size, undo, redo and export", async () => {
+  const paint = await read("../public/assets/painting-studio.js");
+  assert.match(paint, /const shortcuts=\{b:"brush",p:"pencil",m:"marker"/);
+  assert.match(paint, /key==="\["\|\|key==="\]"/);
+  assert.match(paint, /if\(key==="s"\)\{e\.preventDefault\(\);exportPng\(\)/);
+  assert.match(paint, /if\(key==="z"\).*e\.shiftKey\?redo\(\):undo\(\)/);
+});
