@@ -104,6 +104,8 @@ Publisher-declared licence: **CC0 1.0**. The publisher lists a distinct rigged W
 
 Acquired on 22 Dec 2026 through GitHub Actions workflow [50974410456](https://github.com/ivert083-ship-it/emmo/actions/runs/50974410456) and committed at source-assets/guriya/woman-base-character/woman-base-character-rigged.glb.
 
+The same 12,902,608-byte GLB is mirrored for the user-opened wardrobe panel at `public/assets/guriya/woman-base-character-rigged.glb`. Git tree verification on the current branch showed an identical blob SHA for source and preview: `ac71d9525a2e81ef9a37734a33d501dd0b63d202`. The 12.9 MB asset is not part of the PWA install precache; it is requested only when the user opens Rigged Wearable Wardrobe, then the service worker may cache that fetched response.
+
 | Measurement | Observed result |
 |---|---:|
 | GLB file size | 12,902,608 bytes (12.90 MB) |
