@@ -392,6 +392,15 @@
    </div>
   </div>
   <div id="emmoPaintBoard" class="pocket-paint-board pocket-paint-board-pro"><canvas id="emmoPaintCanvas" aria-label="Drawing canvas"></canvas></div>
+  <div class="paint-starter-aids" aria-label="Creative drawing aids">
+   <label>Stamp <select id="paintStamp"><option value="heart">Heart</option><option value="star">Star</option><option value="flower">Flower</option></select></label>
+   <button id="paintStampAdd" class="btn-glass" type="button">Add stamp</button>
+   <label class="paint-mirror-toggle"><input id="paintMirror" type="checkbox"> Mirror drawing</label>
+   <label>Colouring page <select id="paintTemplate"><option value="flower">Flower</option><option value="house">Little house</option><option value="butterfly">Butterfly</option><option value="rocket">Rocket</option></select></label>
+   <button id="paintTemplateAdd" class="btn-glass" type="button">Load outline</button>
+   <label>Background <select id="paintBackground"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#fff1f7">Pink</option><option value="#e8f7ff">Sky</option><option value="#fff8d9">Cream</option><option value="#eaffea">Mint</option></select></label>
+   <button id="paintBackgroundApply" class="btn-glass" type="button">Apply background</button>
+  </div>
   <div class="pocket-paint-actions"><label class="btn-glass paint-import-button">🖼️ Import photo <input id="paintImport" type="file" accept="image/*"></label><button id="paintText" class="btn-glass" type="button">T Add text</button><button id="paintClear" class="btn-glass" type="button">🗑️ Clear canvas</button><button id="paintSave" class="btn-luxury" type="button">⬇️ Export PNG</button><label class="paint-export-toggle"><input id="paintTransparentExport" type="checkbox"> Transparent PNG</label></div>
   <p class="paint-note">True transparent eraser · pressure-aware strokes · round / soft / ink / calligraphy tips · airbrush · watercolour · spray · fill bucket · colour picker · arrows and shapes · text · photo import · undo / redo · zoom / grid · local auto-save.</p>
  </div>
