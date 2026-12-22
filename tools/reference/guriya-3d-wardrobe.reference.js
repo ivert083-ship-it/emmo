@@ -103,6 +103,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   }
 
   function captureBodySurfaceSamples() {
+    if(state.bodySurfaceSamples?.length)return;
     state.bodySurfaceSamples=[];
     if(!state.root)return;
     state.root.updateMatrixWorld(true);
