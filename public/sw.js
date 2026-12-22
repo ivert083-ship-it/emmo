@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v62-game-frames";
+const CACHE_NAME = "emmo-family-world-v63-offline-vault";
 const SHELL = [
   "/",
   "/index.html",
