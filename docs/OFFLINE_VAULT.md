@@ -18,7 +18,7 @@ The offline composer has seven topic banks: funny, Islamic, study, tech, emotion
 
 The old `VARIANT_COUNT` is calculated by multiplying the lengths of the phrase arrays for each topic bank and summing those products. That is a theoretical combination count. It is not a count of stored replies, and it does not prove every combination is grammatical or unique after text normalization. The response library's 5,000 playbooks are also generated instruction objects, not a prewritten answer corpus.
 
-The audit script samples 20,000 outputs and reports observed duplicate and 30-message-window repeat rates. Sampling is evidence about that sample only; it is not exhaustive enumeration of the complete output space.
+The audit script exhaustively enumerates the composable grammar (up to 500,001 funny outputs and 100,001 for each other bank), hashes normalized text to detect collisions, and reports whether each threshold is met. It also samples 20,000 outputs for one fixed prompt and reports observed duplicate and 30-message-window repeat rates. The exhaustive result applies to this phrase-combination grammar, not to stored complete answers or open-ended language generation.
 
 ## Memory
 
@@ -41,6 +41,6 @@ The module is currently referenced by the app shell and listed in `public/sw.js`
 
 ## Known gaps / acceptance status
 
-This audit does **not** claim 500,000 genuinely distinct funny answers or 100,000 distinct answers per other mode. The current count is combinatorial and the current bank does not meet the requested proof standard. A grammar generator with exhaustive collision checks and a measured 20,000-output quality test is still required before those thresholds can be claimed.
+The repository now includes a bounded grammar enumerator and normalized collision audit for the requested thresholds. The thresholds are not claimed as passed until `npm run offline:audit` completes and reports `allRequestedThresholdsPassed: true`; no run output is currently available in this environment. A successful grammar count proves distinct composed strings in this grammar, not 600,000 individually authored answers or full AI-equivalent reasoning.
 
 The connectivity state machine in `app.js` now uses browser online/offline events and a bounded `/api/health` probe. Offline messages bypass the AI request; restored connectivity is checked without reloading, and the last offline text answer offers **Ask AI again**. Image generation remains online-only and explicitly says no image was generated while offline.
