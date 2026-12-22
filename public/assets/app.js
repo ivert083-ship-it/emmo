@@ -117,6 +117,14 @@
       initEditor();
       addWelcomeMessage();
 
+      // Bind core chat/image actions explicitly (avoid fragile inline handlers).
+      window.handleSend = handleSend;
+      window.toggleImageMode = toggleImageMode;
+      document.getElementById("sendBtn")?.addEventListener("click", handleSend);
+      ["nanoModePill", "headerImgBtn"].forEach(id => {
+        document.getElementById(id)?.addEventListener("click", () => toggleImageMode());
+      });
+
       // Enter key to send
       const chatInput = document.getElementById("chatInput");
       chatInput.addEventListener("keydown", (e) => {
