@@ -75,8 +75,30 @@ test("all open-source games render inside the app iframe and remain available of
       await page.locator("#closeOfflineGame").click();
     }
     assert.deepEqual(gameErrors, [], "offline games emitted browser errors");
+    const offline2048 = page.frameLocator("#openGamesTab iframe.open-source-game-frame");
+    await offline2048.locator("body").waitFor({ state: "visible", timeout: 10000 });
+    assert.ok(await offline2048.locator("canvas, #game-container, .game-container, body > *").count() > 0, "2048 failed offline");
+    await offline2048.locator("body").tap({ position: { x: 120, y: 120 } }).catch(() => {});
+    assert.deepEqual(gameErrors, [], "offline games emitted browser errors");
     assert.deepEqual(externalGameRequests, [], "offline games requested external dependencies");
     await context.close();
+
+    const desktop = await browser.newContext({ viewport: { width: 1366, height: 768 } });
+    const desktopPage = await desktop.newPage();
+    await desktopPage.goto(origin + "/index.html");
+    await desktopPage.evaluate(() => {
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
+      document.querySelector("#openGamesTab").classList.add("active");
+      document.querySelector("#openGamesTab").style.display = "block";
+    });
+    for (const id of gameIds) {
+      await desktopPage.locator(`#offlineGameGrid [data-game="${id}"]`).click();
+      const desktopFrame = desktopPage.frameLocator("#offlineGamePlayer iframe");
+      await desktopFrame.locator("body").waitFor({ state: "visible", timeout: 10000 });
+      assert.ok(await desktopFrame.locator("canvas, body > *, #game, .game, .game-container").count() > 0, `${id} failed at desktop viewport`);
+      await desktopPage.locator("#closeOfflineGame").click();
+    }
+    await desktop.close();
   } finally {
     if (browser) await browser.close();
     server.kill("SIGTERM");
