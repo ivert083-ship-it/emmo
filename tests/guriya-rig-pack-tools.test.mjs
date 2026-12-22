@@ -5,11 +5,12 @@ import { readFile, stat } from "node:fs/promises";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
 test("rig pack tools are stored outside public runtime assets", async () => {
-  const [inspector, qa, reference, archiveReadme] = await Promise.all([
+  const [inspector, qa, reference, archiveReadme, browserQa] = await Promise.all([
     read("../tools/inspect_glb.py"),
     read("../tools/qa/headless-wardrobe-qa.mjs"),
     read("../tools/reference/guriya-3d-wardrobe.reference.js"),
-    read("../docs/archive/GURIYA_RIG_PACK_README.md")
+    read("../docs/archive/GURIYA_RIG_PACK_README.md"),
+    read("../tools/qa/browser-wardrobe-qa.mjs")
   ]);
   assert.ok(inspector.includes("skeleton joints"));
   assert.ok(qa.includes('path.resolve(here, "../reference/guriya-3d-wardrobe.reference.js")'));
@@ -20,6 +21,9 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.equal(reference.includes("https://grab3d.com/dl/"), false);
   assert.ok(reference.includes("window.scanGuriya3DRig"));
   assert.ok(archiveReadme.includes("do not call the Grab3D test candidate the final Guriya appearance"));
+  assert.ok(browserQa.includes("Playwright Chromium with SwiftShader software WebGL"));
+  assert.ok(browserQa.includes("screenshotStyles"));
+  assert.ok(browserQa.includes("window.GURIYA_RIG_URL"));
 });
 
 test("the uploaded rig-pack archive is preserved as source material", async () => {
@@ -64,4 +68,24 @@ test("the real Grab3D rigged GLB stays in source-assets, not the production publ
   assert.equal(source.size, 12902608);
   assert.match(license, /CC0 1.0/);
   assert.doesNotMatch(html, /woman-base-character-rigged\.glb/);
+});
+
+test("legacy ZIP snapshots have redacted inventories and are kept out of the live app", async () => {
+  const [outerText, nestedText, placementDoc] = await Promise.all([
+    read("../reports/rig-pack-qa/emmo-final-zip-inventory.json"),
+    read("../reports/rig-pack-qa/netlify-zip-inventory.json"),
+    read("../docs/LEGACY_ARCHIVE_REVIEW.md")
+  ]);
+  const outer = JSON.parse(outerText);
+  const nested = JSON.parse(nestedText);
+  assert.equal(outer.entryCount, 349);
+  assert.equal(outer.secretFindings.length, 0);
+  assert.equal(outer.unsafeEntries.length, 0);
+  assert.equal(outer.duplicateNames.length, 0);
+  assert.equal(outer.placeholderAssignments.length, 3);
+  assert.equal(outer.variableAssignments.length, 1);
+  assert.equal(nested.entryCount, 21);
+  assert.equal(nested.secretFindings.length, 0);
+  assert.deepEqual(nested.assetCandidates, []);
+  assert.match(placementDoc, /Do not copy these older files over/);
 });
