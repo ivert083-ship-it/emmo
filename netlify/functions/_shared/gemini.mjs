@@ -188,13 +188,14 @@ async function catalogsForKeys(keys, options = {}) {
   return result;
 }
 
-function rankModels(models, type) {
+function rankModels(models, type, requested = "") {
   const preferred = type === "image" ? IMAGE_PREFERENCE : TEXT_PREFERENCE;
   const candidates = models.filter(model => type === "image"
     ? /image|nano-banana/i.test(model.id)
     : model.methods.includes("generateContent"));
   const unique = [...new Map(candidates.map(model => [model.id, model])).values()];
   return unique.sort((a, b) => {
+    if (requested && (a.id === requested || b.id === requested)) return a.id === requested ? -1 : 1;
     const ai = preferred.indexOf(a.id), bi = preferred.indexOf(b.id);
     if (ai >= 0 || bi >= 0) return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
     const score = model => {
@@ -205,10 +206,10 @@ function rankModels(models, type) {
   });
 }
 
-function modelOrder(catalogs, type) {
+function modelOrder(catalogs, type, requested = "") {
   const all = catalogs.flatMap(item => item.models);
   const deduped = [...new Map(all.map(model => [model.id, model])).values()];
-  return rankModels(deduped, type);
+  return rankModels(deduped, type, requested);
 }
 
 function canFailoverKey(error) {
@@ -255,7 +256,7 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
   const keys = apiKeys();
   if (!keys.length) throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY and redeploy.", { category: "not_configured" });
   const catalogs = await catalogsForKeys(keys);
-  const models = modelOrder(catalogs, type);
+  const models = modelOrder(catalogs, type, options.preferredModel || "");
   if (!models.length) {
     const firstError = catalogs.find(item => item.error)?.error;
     if (firstError) throw firstError;
@@ -321,7 +322,7 @@ export async function generateChat(body) {
     systemInstruction: { parts: [{ text: systemInstruction }] },
     contents: [{ role: "user", parts }],
     generationConfig: { maxOutputTokens: 4096, temperature: 0.7 }
-  }));
+  }), { preferredModel: typeof body.model === "string" ? body.model : "" });
   const text = contentText(result.data);
   if (!text) {
     const reason = result.data?.promptFeedback?.blockReason || result.data?.candidates?.[0]?.finishReason || "empty response";
@@ -336,7 +337,7 @@ export async function generateImage(body) {
   const input = [];
   if (image) input.push({ type: "image", mime_type: image.mime_type, data: image.data });
   input.push({ type: "text", text: prompt });
-  const result = await executeWithFallback("image", () => input);
+  const result = await executeWithFallback("image", () => input, { preferredModel: typeof body.model === "string" ? body.model : "" });
   const generated = imageFromInteraction(result.data);
   if (!generated) {
     throw new HttpError(502, "Google accepted the image request but returned no image data. Try a different prompt or image model.", {
