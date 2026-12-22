@@ -366,7 +366,7 @@
         ];
         if (checklist) {
           checklist.innerHTML = rows.map(([label, ok]) =>
-            '<div class="ai-diagnostic-row"><span>' + (ok ? "✓" : "✕") + " " + label + '</span><strong>' + (ok ? "PASS" : "FAIL") + "</strong></div>"
+            '<div class="ai-diagnostic-row ' + (ok ? "pass" : "fail") + '"><span>' + (ok ? "✓" : "✕") + " " + label + '</span><strong>' + (ok ? "PASS" : "FAIL") + "</strong></div>"
           ).join("") + (data.deep.keys || []).filter(key => key.present).map(key => {
             const text = key.textTest || {};
             const image = key.imageTest || {};
