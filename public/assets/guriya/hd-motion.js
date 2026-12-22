@@ -94,6 +94,8 @@ function ensureStyle() {
     "@keyframes hd-tool-reach{0%{opacity:0;transform:translate(24px,54px) rotate(17deg)}18%{opacity:1}56%{transform:translate(0,0) rotate(-2deg)}68%{transform:translate(0,-2px) rotate(2deg)}82%,100%{opacity:1;transform:translate(0,0) rotate(0deg)}}",
     ".hd-tool-glint{transform-box:fill-box;transform-origin:center;animation:hd-tool-glint .45s ease-in-out 3}",
     "@keyframes hd-tool-glint{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}",
+    ".hd-tool-apply{transform-box:fill-box;transform-origin:center;animation:hd-tool-apply .9s ease-out both}",
+    "@keyframes hd-tool-apply{0%{opacity:0;transform:scale(.55)}28%{opacity:.85;transform:scale(1.12)}62%{opacity:.58;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}",
     "@media (prefers-reduced-motion:reduce){.hd-sway,.hd-breath,.hd-dupatta,.hd-jewel,.hd-jhumka,.hd-tikka,.hd-glint,.hd-lid,.hd-spark,.hd-wave,.hd-giggle,.hd-blush-pop,.hd-twirl,.hd-tool-reach,.hd-tool-glint{animation:none!important}}"
   ].join("\n");
   document.head.appendChild(style);
@@ -274,8 +276,20 @@ function playTool(kind, colour, skinColour) {
       class: "hd-tool-glint", stroke: "#d9a53c", "stroke-width": 1.8, "stroke-linecap": "round"
     });
   }
-  SVG.add(root.layerTools, actor);
-  if (enabled && !reducedMotion()) actor.classList.add("hd-tool-reach");
+  const applyMark = SVG.el("g", { class: "hd-tool-apply", "aria-hidden": "true" });
+  if (kind === "lipstick") {
+    SVG.path(applyMark, "M196 157 Q210 151 224 157 Q210 168 196 157 Z", { fill: shade, opacity: 0.68 });
+  } else if (kind === "blush") {
+    SVG.ellipse(applyMark, 174, 137, 12, 6, { fill: shade, opacity: 0.48 });
+    SVG.ellipse(applyMark, 246, 137, 12, 6, { fill: shade, opacity: 0.48 });
+  } else {
+    SVG.path(applyMark, "M174 105 Q186 94 202 103 M218 103 Q234 94 246 105", { fill: "none", stroke: shade, "stroke-width": 5, "stroke-linecap": "round", opacity: 0.55 });
+  }
+  SVG.add(root.layerTools, applyMark);
+  if (enabled && !reducedMotion()) {
+    actor.classList.add("hd-tool-reach");
+    applyMark.classList.add("hd-tool-apply");
+  }
   else actor.classList.remove("hd-tool-reach");
   window.setTimeout(() => {
     if (actor.parentNode) actor.parentNode.removeChild(actor);
@@ -285,6 +299,6 @@ function playTool(kind, colour, skinColour) {
 
 window.EMMO_HD_MOTION = {
   NAMES, apply, play, playTool, setEnabled, isOn,
-  version: "1.1.0"
+  version: "1.2.0"
 };
 })();
