@@ -45,3 +45,11 @@ test("Painting Studio exposes keyboard shortcuts for tools, size, undo, redo and
   assert.match(paint, /if\(key==="s"\)\{e\.preventDefault\(\);exportPng\(\)/);
   assert.match(paint, /if\(key==="z"\).*e\.shiftKey\?redo\(\):undo\(\)/);
 });
+
+test("Shift constrains line angles and keeps rectangles and ellipses proportional", async () => {
+  const paint = await read("../public/assets/painting-studio.js");
+  assert.match(paint, /if\(constrain&&start\)/);
+  assert.match(paint, /Math\.round\(Math\.atan2\(dy,dx\)\/\(Math\.PI\/4\)\)/);
+  assert.match(paint, /const side=Math\.max\(Math\.abs\(dx\),Math\.abs\(dy\)\)/);
+  assert.match(paint, /preview\(s,e\.shiftKey\)/);
+});
