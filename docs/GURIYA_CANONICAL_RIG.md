@@ -49,3 +49,45 @@ Before fix 2: arm median 12 cm (7 % within 5 cm). The numbers are noisy near joi
 2. `python3 tools/inspect_glb.py <that file>` and paste the output below this section.
 3. `node tools/qa/headless-wardrobe-qa.mjs <that file>`; fix bone mappings if "MISSING" appears.
 4. Decide the canonical body (appearance + compatibility with the studio) and then do basewear, garments and visual QA.
+
+
+## Reproduced rig-pack inspection — Quaternius casual test body only
+
+Run on 22 Dec 2026 in GitHub Actions run [50970963427](https://github.com/ivert083-ship-it/emmo/actions/runs/50970963427), commit `26b35f8075dc846a2eb89c139120e0d878a4cae9`.
+
+This is a reproducible measurement of the existing Quaternius technical test character. It is **not** the Grab3D model and is **not** approved as Guriya's canonical body.
+
+| Measurement | Observed result |
+|---|---:|
+| Input | `public/assets/guriya/wardrobe/casual.glb` |
+| GLB bytes | 1,668,252 |
+| Generator | Khronos glTF Blender I/O v1.7.33 |
+| Skins | 1 |
+| Joints | 62 |
+| Animation clips | 24 |
+| Triangles | 6,424 |
+| Primitive entries | 9; each reports JOINTS_0 and WEIGHTS_0 |
+| Textures | 0 |
+| Local source-space bounds | x [-0.8251, 0.8251], y [-0.0086, 1.8435], z [-0.0995, 0.2708] |
+| Normalised headless scene bounds | x [-0.25, 0.25], y [0.00, 1.72], z [-0.29, 0.29] |
+
+The complete 62-joint list, parent node for each joint, and the GLB's explicit local translation / rotation / scale fields are recorded in `reports/rig-pack-qa/quaternius-casual-rig.json`. Omitted TRS fields remain omitted in the source report; this report does not fabricate transforms or claim to contain world-space matrices.
+
+### Headless wardrobe run
+
+`node tools/qa/headless-wardrobe-qa.mjs public/assets/guriya/wardrobe/casual.glb` completed successfully in the same workflow.
+
+- The test loaded 62 bones and 24 clips.
+- All 14 prototype style recipes returned a successful generated-mesh status: basewear, shalwar, peshwas, gharara, sharara, lehenga, maxi, skirt/blouse, jeans, hoodie, nightwear, abaya, kurti, and winter.
+- The eight pose-control mappings resolved: Left/Right arm, Left/Right elbow, Left/Right leg, Head, and Waist.
+- Additional rig scans found hips, feet, hands, and neck.
+- Follow-the-body samples: left arm 90° median 4.9 cm (57% within 5 cm); right leg 40° median 3.5 cm (62%); left elbow 90° median 2.8 cm (80%); waist twist 30° median 0.7 cm (96%).
+- Head turn mapped to the Head bone, but the sampler found zero comparable moved body vertices. It is therefore **INCONCLUSIVE**, not a passing deformation measurement.
+
+The exact console output is stored in `reports/rig-pack-qa/quaternius-casual-wardrobe.txt`.
+
+### Release boundary
+
+These results test procedural mesh generation and skeleton-following calculations against a Quaternius character whose clothing is baked into its body meshes. They do not establish garment fit, skin coverage, non-removability of the permanent basewear, lack of poke-through, or mobile visual quality. No procedural style is promoted to a release wearable by this run. `fittedWearables` remains 0.
+
+The rigged Grab3D Woman Base GLB is still absent from this repository. Its bone names, hierarchy, rest pose, animation clips, skin weights, and scale remain **NOT INSPECTED**. Do not copy the Quaternius report into the Grab3D section or identify this test body as Guriya.
