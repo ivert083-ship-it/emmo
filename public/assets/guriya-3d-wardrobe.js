@@ -9,7 +9,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   // Load a reviewed local asset. Never fetch the Grab3D download endpoint from the client.
   const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
-  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], panelVisible:true, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
+  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyTorsoSurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], panelVisible:true, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
   const palettes = {
     ruby:{main:"#a51f42",trim:"#f4d18a"}, emerald:{main:"#176b55",trim:"#d9c79a"},
     cobalt:{main:"#244f91",trim:"#f1d18a"}, blush:{main:"#d98da4",trim:"#fff0e4"},
@@ -105,6 +105,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   function captureBodySurfaceSamples() {
     if(state.bodySurfaceSamples?.length&&state.bodyWeightGrid)return;
     state.bodySurfaceSamples=[];
+    state.bodyTorsoSurfaceSamples=[];
     state.bodyWeightGrid=null;
     if(!state.root)return;
     state.root.updateMatrixWorld(true);
@@ -118,6 +119,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       const skinIndex=geometry?.attributes?.skinIndex;
       const skinWeight=geometry?.attributes?.skinWeight;
       if(!positions||!skinIndex||!skinWeight)return;
+      const boneNames=(object.skeleton?.bones||state.skeleton.bones).map(b=>String(b.name||"").toLowerCase().replace(/[^a-z0-9]/g,""));
       const stride=Math.max(1,Math.floor(positions.count/36000));
       for(let i=0;i<positions.count;i+=stride){
         object.getVertexPosition(i,point);
@@ -125,11 +127,12 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
         if(!Number.isFinite(point.x)||!Number.isFinite(point.y)||!Number.isFinite(point.z))continue;
         const p=point.clone();
         state.bodySurfaceSamples.push(p);
-        const sample={
-          p,
-          idx:[skinIndex.getX(i),skinIndex.getY(i),skinIndex.getZ(i),skinIndex.getW(i)],
-          w:[skinWeight.getX(i),skinWeight.getY(i),skinWeight.getZ(i),skinWeight.getW(i)]
-        };
+        const idx=[skinIndex.getX(i),skinIndex.getY(i),skinIndex.getZ(i),skinIndex.getW(i)];
+        const w=[skinWeight.getX(i),skinWeight.getY(i),skinWeight.getZ(i),skinWeight.getW(i)];
+        let torsoInfluence=0;
+        for(let j=0;j<4;j++)if(/hips|pelvis|spine|abdomen|torso|chest/.test(boneNames[idx[j]]||""))torsoInfluence+=w[j];
+        if(torsoInfluence>=.32)state.bodyTorsoSurfaceSamples.push(p.clone());
+        const sample={p,idx,w};
         const cell=[Math.floor(p.x/cellSize),Math.floor(p.y/cellSize),Math.floor(p.z/cellSize)].join("|");
         if(!bins.has(cell))bins.set(cell,[]);
         bins.get(cell).push(sample);
@@ -246,16 +249,16 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     return values[Math.max(0,Math.min(values.length-1,Math.round((values.length-1)*fraction)))];
   }
   function bodyProfileAtY(y,centerX,width,depth,height) {
-    const samples=state.bodySurfaceSamples||[];
+    const samples=state.bodyTorsoSurfaceSamples?.length?state.bodyTorsoSurfaceSamples:(state.bodySurfaceSamples||[]);
     if(samples.length<20)return null;
-    const band=Math.max(.022,height*.018),xLimit=width*.42;
+    const band=Math.max(.028,height*.022),xLimit=width*.24;
     let selected=samples.filter(p=>Math.abs(p.y-y)<=band&&Math.abs(p.x-centerX)<=xLimit);
-    if(selected.length<12)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.8&&Math.abs(p.x-centerX)<=width*.48);
+    if(selected.length<12)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.6&&Math.abs(p.x-centerX)<=width*.32);
     if(selected.length<8)return null;
     const xs=selected.map(p=>p.x),zs=selected.map(p=>p.z);
     const minX=samplePercentile(xs,.03),maxX=samplePercentile(xs,.97);
     const minZ=samplePercentile(zs,.03),maxZ=samplePercentile(zs,.97);
-    const easeX=Math.max(.018,width*.028),easeZ=Math.max(.016,depth*.10);
+    const easeX=Math.max(.009,width*.016),easeZ=Math.max(.01,depth*.055);
     return {
       cx:(minX+maxX)/2,cz:(minZ+maxZ)/2,
       rx:Math.max(width*.055,(maxX-minX)*.5+easeX),
@@ -344,7 +347,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     return true;
   }
   function bodyFrontAt(x,y,width,height){
-    const samples=state.bodySurfaceSamples||[];
+    const samples=state.bodyTorsoSurfaceSamples?.length?state.bodyTorsoSurfaceSamples:(state.bodySurfaceSamples||[]);
     const band=Math.max(.022,height*.018),xBand=width*.12;
     let selected=samples.filter(p=>Math.abs(p.y-y)<=band&&Math.abs(p.x-x)<=xBand);
     if(selected.length<5)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.8&&Math.abs(p.x-x)<=width*.18);
@@ -356,7 +359,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const verts=[],idx=[],uvs=[],rows=26,cols=16;
     for(let r=0;r<=rows;r++){
       const t=r/rows,y=top-(top-bottom)*t;
-      const pathX=cx+leftSign*w*(.20-.12*t)+Math.sin(t*Math.PI*1.2)*w*.018;
+      const pathX=cx+leftSign*w*(.22-.48*t)+Math.sin(t*Math.PI*1.2)*w*.018;
       const halfW=w*(.045-.012*t);
       for(let c=0;c<=cols;c++){
         const u=c/cols,x=pathX+(u-.5)*halfW*2;
