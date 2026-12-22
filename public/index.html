@@ -373,6 +373,12 @@
    <button data-paint-tool="eraser">🧽 Eraser</button><button data-paint-tool="airbrush">🌫️ Airbrush</button><button data-paint-tool="watercolor">🎨 Watercolour</button><button data-paint-tool="calligraphy">🖋️ Calligraphy</button>
    <button data-paint-tool="spray">✨ Spray</button><button data-paint-tool="bucket">🪣 Fill</button><button data-paint-tool="eyedropper">💧 Picker</button><button data-paint-tool="text">T Text</button>
    <button data-paint-tool="line">／ Line</button><button data-paint-tool="arrow">↗ Arrow</button><button data-paint-tool="rect">▱ Rectangle</button><button data-paint-tool="ellipse">◯ Ellipse</button><button data-paint-tool="pointer">👆 Pointer</button>
+   <button data-paint-tool="select">▧ Select</button><button data-paint-tool="gradient">🌈 Gradient</button><button data-paint-tool="blur">◌ Blur</button><button data-paint-tool="smudge">☝️ Smudge</button>
+  </div>
+  <div class="paint-layer-dock">
+   <div class="paint-layer-heading"><div><strong>Layers</strong><small>Har layer alag edit karo</small></div><div><button id="paintAddLayer" type="button">＋ Add</button><button id="paintLayerUp" type="button" title="Move layer up">↑</button><button id="paintLayerDown" type="button" title="Move layer down">↓</button></div></div>
+   <div id="paintLayersList" class="paint-layers-list" aria-live="polite"></div>
+   <div class="paint-layer-actions"><label>Gradient end <input id="paintGradientEnd" type="color" value="#ffffff"></label><button id="paintCrop" type="button">Crop selection</button><button id="paintResize" type="button">Resize artwork</button></div>
   </div>
   <div class="paint-control-deck">
    <div class="paint-control-card paint-colour-card"><div class="paint-control-title"><strong>Colour Studio</strong><small>Primary drawing colour</small></div><label class="paint-color-control">Custom colour <input id="paintColor" type="color" value="#ec4899"></label>
@@ -394,7 +400,7 @@
   </div>
   <div id="emmoPaintBoard" class="pocket-paint-board pocket-paint-board-pro"><canvas id="emmoPaintCanvas" aria-label="Drawing canvas"></canvas></div>
   <div class="pocket-paint-actions"><label class="btn-glass paint-import-button">🖼️ Import photo <input id="paintImport" type="file" accept="image/*"></label><button id="paintText" class="btn-glass" type="button">T Add text</button><button id="paintClear" class="btn-glass" type="button">🗑️ Clear canvas</button><button id="paintSave" class="btn-luxury" type="button">⬇️ Export PNG</button><label class="paint-export-toggle"><input id="paintTransparentExport" type="checkbox"> Transparent PNG</label></div>
-  <p class="paint-note">Marker chisel tip · pointer se canvas pan · pressure-aware brush · airbrush · watercolour · spray · fill bucket · colour picker · shapes · text · photo import · undo / redo · zoom / grid · local auto-save. Keyboard: B brush, M marker, E eraser, V pointer, Ctrl+Z undo, Ctrl+Y redo, Ctrl+S export.</p>
+  <p class="paint-note">Layers · selection/move · crop · resize · gradient · blur · smudge · marker chisel tip · pointer se canvas pan · pressure-aware brush · airbrush · watercolour · spray · fill bucket · colour picker · shapes · text · photo import · undo / redo · zoom / grid · local auto-save. Keyboard: B brush, M marker, E eraser, V pointer, G gradient, U blur, J smudge, Ctrl+Z undo, Ctrl+Y redo, Ctrl+S export.</p>
  </div>
 </section>
 <section id="openGamesTab" class="tab-panel">
