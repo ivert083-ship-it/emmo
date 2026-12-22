@@ -89,7 +89,7 @@ export async function generateCloudflareImage({ prompt }) {
 async function hmacBuffer(key, value) {
   return createHmac("sha256", key).update(value).digest();
 }
-async function storeImageInR2(image) {
+export async function storeImageInR2(image) {
   const c = config();
   if (!c.endpoint || !c.accessKey || !c.secretKey || !c.bucket) {
     return { saved: false, reason: "R2 needs R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET_NAME." };
