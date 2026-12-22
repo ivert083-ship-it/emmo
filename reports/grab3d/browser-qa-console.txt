@@ -1,0 +1,16 @@
+GitHub Actions run: 50975406330
+Chromium visual QA status: PASS
+Source: source-assets/guriya/woman-base-character/woman-base-character-rigged.glb
+Rendering: Playwright Chromium with SwiftShader software WebGL
+Styles: 14/14 passed
+Pose mappings: 8/8 passed
+Animations: walk, run
+Canvas: 758x918
+Unique color buckets: 931
+Non-background samples: 28375
+Canvas screenshot bytes: 159986
+Console errors: 0
+Screenshot evidence: reports/grab3d/browser-visual/loaded-avatar.png, reports/grab3d/browser-visual/basewear.png, reports/grab3d/browser-visual/shalwar.png, reports/grab3d/browser-visual/lehenga.png, reports/grab3d/browser-visual/abaya.png, reports/grab3d/browser-visual/animation-walk.png, reports/grab3d/browser-visual/animation-run.png
+
+Result: Real Grab3D GLB rendered in Chromium; 14 style recipes, 8 pose mappings, Walk/Run selectors and screenshot evidence passed. Human review is still required for cloth/body intersections.
+Release boundary: manual human review for body/garment intersections, poke-through, dupatta/hem motion and mobile performance remains required.
