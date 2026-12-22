@@ -9,6 +9,12 @@
   NODE_VERSION = "22"
 
 [[headers]]
+  for = "/free-games/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+
+[[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
