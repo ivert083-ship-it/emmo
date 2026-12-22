@@ -1,7 +1,7 @@
 /* EMMO PWA worker — small critical shell, lazy optional assets, bounded runtime cache. */
 const CACHE_NAME = "emmo-family-world-v62-fast-shell";
 const MODEL_CACHES = new Set(["emmo-guriya-models-v1","emmo-guriya-models-v2"]);
-const SHELL = [
+const CORE_SHELL = [
   "/", "/index.html", "/assets/styles.css", "/manifest.webmanifest", "/assets/favicon.svg",
   "/assets/gallery-data.js", "/assets/skills.js", "/assets/response-library.js",
   "/assets/islamic-companion.js", "/assets/painting-studio.js", "/assets/open-games.js",
@@ -21,7 +21,7 @@ const NEVER_CACHE = /(^|\\/)(?:api)(?:\\/|$)/;
 
 async function trimRuntimeCache(cache) {
   const keys = await cache.keys();
-  const protectedUrls = new Set(SHELL.map(path => new URL(path, self.location.origin).href));
+  const protectedUrls = new Set(CACHE_PATHS.map(path => new URL(path, self.location.origin).href));
   const removable = keys.filter(request => !protectedUrls.has(request.url));
   const excess = keys.length - MAX_RUNTIME_ENTRIES;
   if (excess <= 0) return;
@@ -36,7 +36,8 @@ async function storeResponse(cache, request, response) {
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(SHELL);
+    await cache.addAll(CORE_SHELL);
+    await Promise.allSettled(OPTIONAL_SHELL.map(path => cache.add(path)));
     self.skipWaiting();
   })());
 });
@@ -51,7 +52,7 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || request.headers.has("range")) return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || NEVER_CACHE.test(url.pathname)) return;
+  if (url.origin !== self.location.origin || NEVER_CACHE(url.pathname)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     if (request.mode === "navigate") {
