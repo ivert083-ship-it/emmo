@@ -7,7 +7,8 @@ A responsive personal family app for Emmo with duas, messages, memories, calenda
 - **General-purpose AI chat** — handles everyday questions, learning, research, writing, translation, coding and more. The Ahmad–Imama (Emmo) family context is added to a request only when the visitor mentions that family context; it is not sent with unrelated questions.
 - **Gemini text models** — default `gemini-3.5-flash-lite`; selectable `gemini-3.1-flash-lite` and `gemini-3.8-flash`.
 - **Nano Banana image generation/editing** — default `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite), with Nano Banana 2 and Nano Banana 3 choices.
-- **Two-key server-side rotation** — `GEMINI_API_KEY` and optional `GEMINI_API_KEY_BACKUP`; credentials stay in Netlify Function environment variables and are sent to Google in a request header, never in a public URL or browser bundle.
+- **Multi-key server-side rotation** — `GEMINI_API_KEY`, optional `GEMINI_API_KEY_BACKUP`, `GEMINI_API_KEY_3`, `GEMINI_API_KEY_4` and a comma-separated `GEMINI_API_KEYS` list. Keys are tried in order (primary → backup → key3 → key4 → list) on auth, quota and temporary service errors. Credentials stay in Vercel/Netlify/Render serverless environment variables and are sent to Google in a request header, never in a public URL or browser bundle.
+- **Offline Reply Vault** — when AI or the network is unavailable, the chat composes varied Roman Urdu answers from local phrase banks (multiple layouts, echo variants and a no-repeat guard) instead of repeating one placeholder line. Offline image requests return a text brief instead of a fake picture.
 - **Model fallback policy** — a backup Google project is tried on authentication, model, quota/rate-limit and temporary service errors. Switching to a different model only happens after a provider `404` (model unavailable), not when the selected model has exhausted quota; this avoids silently switching to a potentially more expensive model.
 - **Emmo ki Duniya** — a left-side menu with personal sections and mobile drawer.
 - **Pakistan dual calendar** — Gregorian and estimated Hijri dates from December 2026 to December 2027, based on PMD lunar forecast and local moon-sighting updates.
@@ -17,6 +18,9 @@ A responsive personal family app for Emmo with duas, messages, memories, calenda
 - **Dua library** — Qur'anic supplications show Surah references. Personal family duas are labelled as personal wording, not presented as Qur'an or Hadith.
 - **PWA shell** — installable manifest and a small offline cache for the static UI. AI requires an active connection and working Render Node API or Netlify Functions.
 
+## AI & API Keys — Bhtreen Guide (Gemini)
+
+The complete Roman Urdu reference for the AI connection lives in [docs/AI_SETUP.md](docs/AI_SETUP.md). It covers: how the keys stay server-side only, how to create fresh Google AI Studio keys (one key per Google project so each has its own quota), the supported environment variables and rotation order, exact Vercel/Netlify/Render setup steps, what every Gemini error message means (401 invalid key, 403 blocked/unrestricted key, 404 missing model, 429 quota, 5xx temporary outage), why a redeploy is required after changing any environment variable, and how the Offline Reply Vault behaves when the AI is unreachable. Read it before rotating or adding keys.
 
 ## 5,000-response playbook vault (v2.1)
 
@@ -37,6 +41,7 @@ The previous one-file HTML contained a visible hard-coded API key. This rebuild 
 5. In Netlify, open **Site configuration → Environment variables**. Add:
    - `GEMINI_API_KEY` = your newly rotated primary Google AI Studio API key
    - `GEMINI_API_KEY_BACKUP` = your newly rotated second-account API key (optional but recommended for account fallback)
+   - `GEMINI_API_KEY_3` / `GEMINI_API_KEY_4` = optional extra Google-project keys for the rotation chain
 6. Where the Netlify UI offers scopes, make the key available to **Functions**. Do not add the values to `netlify.toml`.
 7. Trigger a fresh deploy after saving the environment variables. The app status should say the secure backend is configured. Open the AI Chat and test a short text prompt, then test image generation separately.
 
@@ -141,6 +146,7 @@ The repository includes `render.yaml` and `server.mjs`. Render runs the same `pu
 4. Before or after the first deploy, open the Render service **Environment** page and add:
    - `GEMINI_API_KEY` — a newly rotated Google AI Studio key.
    - `GEMINI_API_KEY_BACKUP` — optional second project key.
+   - `GEMINI_API_KEY_3` / `GEMINI_API_KEY_4` — optional extra keys for the rotation chain.
    Keep both values in Render Environment only. Never commit them to GitHub or put them in browser code.
 5. Save changes and trigger **Manual Deploy → Deploy latest commit** if needed. Automatic deploys are enabled for later pushes to `main`.
 6. Open the generated `onrender.com` URL. Check `/healthz` for server health and `/api/health` for safe Gemini configuration status. Test chat and image generation from the app.
