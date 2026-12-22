@@ -121,8 +121,15 @@ jobs:
         run: |
           set -euo pipefail
           DEST="source-assets/guriya/woman-base-character/woman-base-character-rigged.glb"
-          mkdir -p "$(dirname "$DEST")"
+          PUBLIC_DEST="public/assets/guriya/woman-base-character-rigged.glb"
+          mkdir -p "$(dirname "$DEST")" "$(dirname "$PUBLIC_DEST")"
           if [ ! -s "$DEST" ]; then cp /tmp/woman-base-character-rigged.glb "$DEST"; fi
+          if [ ! -s "$PUBLIC_DEST" ]; then
+            cp "$DEST" "$PUBLIC_DEST"
+          elif ! cmp -s "$DEST" "$PUBLIC_DEST"; then
+            echo "Public preview GLB differs from inspected source; refusing to overwrite it silently."
+            exit 1
+          fi
           cat > source-assets/guriya/woman-base-character/GRAB3D-WOMAN-BASE-LICENSE.md <<'EOF'
           # Grab3D Woman Base Mesh — rigged source
 
@@ -132,14 +139,15 @@ jobs:
           Publisher-described animation set: Walk and Run.
           Downloaded and validated by the guriya-grab3d-acquisition GitHub Actions workflow.
 
-          This file is a candidate for the Guriya wardrobe pipeline, not an automatic production
-          release. Preserve the inspection report and headless QA output with any later promotion.
-          Do not copy it into public/ until visual fit, garment coverage, clipping, mobile
-          performance and final-avatar approval have been completed.
+          This file is the source candidate for the Guriya wardrobe pipeline. The same validated
+          bytes are mirrored to public/assets/guriya/woman-base-character-rigged.glb solely for the
+          user-opened preview panel. The preview is not an automatic production garment release.
+          Preserve the inspection, headless and browser QA evidence with any later promotion.
+          Final garment/body intersection, mobile performance and final-avatar approval remain open.
           EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$DEST" source-assets/guriya/woman-base-character/GRAB3D-WOMAN-BASE-LICENSE.md
+          git add "$DEST" "$PUBLIC_DEST" source-assets/guriya/woman-base-character/GRAB3D-WOMAN-BASE-LICENSE.md
           if git diff --cached --quiet; then
             echo "Candidate already staged."
           else
