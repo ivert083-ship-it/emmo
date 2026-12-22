@@ -1,0 +1,4041 @@
+{
+  "archive": "emmo-final (1).zip",
+  "archiveBytes": 3705576,
+  "entryCount": 349,
+  "totalUncompressedBytes": 4584506,
+  "archiveRoot": "emmo",
+  "comparisonSummary": {
+    "same": 72,
+    "different": 37,
+    "notInWorkingTree": 240,
+    "skipped": 0
+  },
+  "secretFindings": [],
+  "placeholderAssignments": [
+    {
+      "path": "emmo/tests/functions.test.mjs",
+      "lineNumber": 47,
+      "redactedContext": "test(\"chat uses the secret header and returns provider text\", async () => {\n  process.env.GEMINI_API_KEY = \"[REDACTED]\";\n  delete process.env.GEMINI_API_KEY_BACKUP;",
+      "valueLength": 24,
+      "classification": "placeholder-like; value withheld"
+    },
+    {
+      "path": "emmo/tests/functions.test.mjs",
+      "lineNumber": 74,
+      "redactedContext": "test(\"chat tries the backup account after primary quota failure\", async () => {\n  process.env.GEMINI_API_KEY = \"[REDACTED]\";\n  process.env.GEMINI_API_KEY_BACKUP = \"unit-test-backup-secret\";",
+      "valueLength": 24,
+      "classification": "placeholder-like; value withheld"
+    },
+    {
+      "path": "emmo/tests/functions.test.mjs",
+      "lineNumber": 94,
+      "redactedContext": "test(\"image endpoint returns actual Gemini image bytes\", async () => {\n  process.env.GEMINI_API_KEY = \"[REDACTED]\";\n  delete process.env.GEMINI_API_KEY_BACKUP;",
+      "valueLength": 24,
+      "classification": "placeholder-like; value withheld"
+    }
+  ],
+  "variableAssignments": [
+    {
+      "path": "emmo/tests/functions.test.mjs",
+      "lineNumber": 21,
+      "redactedContext": "  global.fetch = originalFetch;\n  if (originalPrimary === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = [REDACTED];\n  if (originalBackup === undefined) delete process.env.GEMINI_API_KEY_BACKUP; else process.env.GEMINI_API_KEY_BACKUP = originalBackup;",
+      "valueLength": 15,
+      "classification": "variable-reference; no inline secret value"
+    }
+  ],
+  "assetCandidates": [
+    "Emmo-AI-Studio-Netlify.zip"
+  ],
+  "unsafeEntries": [],
+  "duplicateNames": [],
+  "workingTreeDifferences": [
+    {
+      "path": "public/sw.js",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/styles.css",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/painting-studio.js",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/app.js",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/guriya-3d-wardrobe.js",
+      "status": "not in working tree"
+    },
+    {
+      "path": "public/assets/hd-arcade.js",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/mini-games.js",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/hidden-object-game.js",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/fashion-doll.js",
+      "status": "not in working tree"
+    },
+    {
+      "path": "public/assets/doll-models.js",
+      "status": "not in working tree"
+    },
+    {
+      "path": "public/assets/doll-3d-look.js",
+      "status": "not in working tree"
+    },
+    {
+      "path": "public/assets/guriya-motion.js",
+      "status": "not in working tree"
+    },
+    {
+      "path": "public/index.html",
+      "status": "different"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "status": "different"
+    },
+    {
+      "path": ".github/workflows/doll-site-check.yml",
+      "status": "different"
+    },
+    {
+      "path": "README.md",
+      "status": "different"
+    },
+    {
+      "path": ".git/config",
+      "status": "different"
+    },
+    {
+      "path": ".git/hooks/fsmonitor-watchman.sample",
+      "status": "different"
+    },
+    {
+      "path": ".git/hooks/commit-msg.sample",
+      "status": "different"
+    },
+    {
+      "path": ".git/hooks/pre-commit.sample",
+      "status": "different"
+    },
+    {
+      "path": ".git/packed-refs",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/8c/c6fd2ff9c4e9e4538752d1805e2b0f1d5a697b",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/8c/029f98140d015a811f285290cf0a7b73ad5b6e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/fb/02d997ff9468447329dbafafb85e0ba8ede69a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/84/6253ed679e997d8f602fc7a993dc140638cc1a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/84/78102a66a9f4c34993612002a636186713ab86",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/84/605eef0b8d561d482af28b049da88a858ec239",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ad/e287a89ec6bb6f630179ecb451e8469eade3ff",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ad/e1cddd9954ee4739611fe0a7a9ed1479dcaa3c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/7a/dfba9741f70af06fa9e74363168f15668fd0d3",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/87/9a5742f24fd3b7ec93724c1e118156f6b7252c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/d6/bc724bcaf489a5289e7a36896541d1b037d93b",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/d6/6ea035135908eadd60b25d75a3d9ea5ad5892d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/64/6edd0097a53c549dc322e71a7845d34d5d539e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/e6/7a81166aaf5afa7a97ed79e976d0f5384bd10b",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/e6/bacfce6c9b9282513ff862ed7c66799ce42805",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/6f/6719aee4db90cc9e5e35f6513f09ab6618fd24",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/6f/45f7ba7f71b043a0d28575feffe13fa6eda958",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c5/6416afa487bed8c8e7d424c654deb5fa0bd2cb",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c5/ad827636fce0680fc5762a6fbab535ca785f4f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/d8/e1555ecd1ddef9903a7f207fe5925425457c82",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/d8/c8f9268b6b3503610efaede5e5b1590c94b7e2",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/d7/a59752d351a26562cbcc407737ca4f1ea4b24a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/7b/a95909415da42e8d02c6b539fb4c9138daaee6",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/3b/40c9638abfed26bd85bdeb390d6c40070671d2",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/eb/ecbc5eb78ee5facf624edfa5f01eb470b3d9d4",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/d9/64c031f3c77716429564864c5fb39dde995604",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/d9/10902c271a7dd637c7e6c8819189e68a46c803",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/af/cef23e81ce1ed55ed16e7def51015b4aca867c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/23/b7bebf0bfc0c7b1bb945b83fb5c32c39d16147",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/23/efdaf09e7eb9ca3e72f73fd11d2fcb7e67466c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ed/7f2ea3292e01ab8519b88b6ee6f65952a46e0e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ed/10a0856992de1bc60846942fab99c882d241e9",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/e0/947d0f60edba5891df3ce0f731e8fca11f23cb",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/be/5cc69dfd78d1953084461bb489ffeecf22c7c0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/be/5af880b4d515fef3814b03f98fa1f58fb30e47",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/33/d8657aa824380538029218fc9b0501a696cb15",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/93/92562ac6b2fc7c83874a3ed4efc60354417d1d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/93/3817524fcfa88b512edcf17a6312a1dbc54213",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ce/c32d7854ced3b15a126ba4f483b6de5214515d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ce/5e3df0f6cc31ff02a24fdea7c634db6726e8d2",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ba/c1b28e50796d9b06a14a9e6cd91132125aee59",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ba/5ea5191062d93f93bd62580d00fe7b8d77cfd8",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ba/5bffd3a307c7d5defc2a7d9d59f889a5e5b183",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ba/92230dd8ffb88591f6ab907ca50b7dc3e7144e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/5a/d2dc57e192608220f0b16269a98fd0726e498d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/5a/36c116a6dd2faac77c6fa50afc5f5fdc44728b",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/5b/34901694c2a07c5b4715250121cb4fd61fd910",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/f9/440ba2fdd74958f313317e70df2684d0bfa7eb",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/f7/09ca669bc1213717acfea438ea601d3311e1c4",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/9d/7cc57446e29e0afdb37ff4867db80656949af7",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/98/68f6dcb59a8a861b0f6a5417ced73a245d5ca3",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/4f/5731f7778f9017197736616092018c5f6e0bcf",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/5c/1f7b235d9cb25ce551e0d871060e310f61101a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/5c/d2054c2e179c811138fff3372443e6615c27b0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/b3/12f3e4ba2576ad345152ee9e016bf2cc426d78",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ca/c0213fea05f66c194feffa883c93a8c4277f6f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/79/708671afdd953217dd386bacba13e50f7bf39d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c3/ea2eb5fccfadeaff4f5088ce0bcf2373e7d0f4",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/4a/e0cc905343380f90237868da8706ae5ac045cd",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/76/0e1e5b96b20b53ec1eaa5c34877806df77a6d0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/e9/bf189d05a55608f90d2112b93ef4e142052fb5",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/74/2ce63754f2da7564de1a656e18b082825cbdf9",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/74/00a1c83aa3070d3a51e7f29e5cb599618321a1",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/2e/c5e941d0cb5d891af361902e7752b8a219e209",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/27/83fd7d6dd56bf56328e227fd7ac21084f9078e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/46/b79883899c198ffb437b4e4d0b9a108e0f33a5",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/6a/35a2982a7baa963c197eaa797f618baf43766f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/63/2988fca68130c12ef06adb9fcafa1625f8c7b4",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/63/7f4c89fe2e547da500d343dd002cb45ed23267",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/1a/c41606ff3ca2f2cfc28142b16fbd2cd83b226a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/21/1dec1bfbc43ab052dca1a18e8765c3d4ae2cac",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/8a/5844417df0fc257808ad89228e55dfbff6e64f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/8a/094ec70bc5b15a841b44c712b9ef9fc6691a13",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/71/845130955167baa363d0afd019bc4331682aaf",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/71/d4ce415af40bb9501306d0877952bf05fb16a2",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/00/e6c5f9988d045648cc4377d0fe1281aa6ca3ce",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/00/f7b64d278b8431ce928af8ebeeb264f11e6728",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/00/3c3eafd7af49fbe98eee33925793a585313a61",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/a6/141170c6b7f3c4efd871aeafd368a3ad2d5a23",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/48/3aaa803cabea59eb12a7632ff88463b0492413",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/68/ea5c9000ccc0cec586f3f7d22d4a7634a7064a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/b7/d71a5a68d99522ca3b0c069e6e3b90256b11a0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c6/4a8dfd2602e4a1f4d31faf5a0db9e2044acc59",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/57/e345bddbdc3283181a610dee6a10c3da0089d9",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/57/4b88a780ecc736688e98d912ac0777839b73ee",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/aa/08db41baa68c0d14f312dc34c35f9eca8e399c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/90/36e2f8384c20e04b7314d42aebbad39611c08f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/11/4b2f2104a9d3b6dad8e73d9240cf7c506a9c6c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/11/9f37ab5210333a683d33a1269aec3a3a0c1e4f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/11/ec325084bed1525c9973aaab96ec0ac93cbf43",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/13/79002f36e0ca8ebadb064164993bd1391dd0c6",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/bf/c169fba18195310c990178af47225efd94c434",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/14/b5365c218f196f0e55804c04f4d5ca24116328",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/e8/e66e6740e0ecc0d87468d05b6735eca47dce35",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/2b/40eaa72099dcf7b21878604060b3e6ef7cb235",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/85/f1fcc21a1049f16e4204a0599bd036fd0eef26",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/85/6c692b2cd3f2ac73c9ab3db7ad97ff6f6e67cf",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/9b/47fe45415d151f8ceb80a6bb84acf9866eebc8",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/9b/11a068347edd5a3a1a6229956b8ff07ff3e389",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/0d/8d67dc1cc745162225c468e1847d9e3b90f2d3",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/2c/41e80ba3899598e15c75e82f95191c6bd7ffe3",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/3c/0428c181617b86daf4afe81ee4136c95b08835",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/3c/db4456e6b3b495a33c8e859b5d06eb3cabb802",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/3c/27303e0291192fd16a88fc3b3559e12afb23c3",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/65/1720d30a45f26b1b7b2c22238e6fb84262a441",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/29/8ea435a8bbefeb7d3981e47841f2e911bdeb87",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/dc/14a821fcbb28e44d9115fd9f9c208aa1ef3713",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ae/7a82d78cf2d5f50a7d2ea432087c4f04a9fa9e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ae/a2393ebae2df2c1b13673b80d2bb48613f1dba",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/9a/46a0744d623faa6bea2fab26a60a286f925e00",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/9a/ae9c2af9fd33e8d2dc6a326b515daaa5e36891",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/f1/0d5f43cbdcd47941c6059221301bdb7c79a442",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/07/409c5bff2e09b178612df3cbe4fc017aca301f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/60/dab7cd13cc061c1a577cd54ba5934db5233fe5",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/30/3d4f55e3ed4122ebb1786637afaf16e2a4fde2",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/30/cdd2263e5e0f5c02dbf786a53d9c26a8ae4f19",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/09/67a3dc6879d61e97d3f7a3b62ecd6ecf1197ed",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/72/e8a2c5bdf99df4a0289d8940fc500373c2e1d9",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/72/b587c47e2c7cbabfc5498f05d9e78803020552",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/53/e29145dc479867724f4392d841aa5141f27df5",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/53/0133033882cd031c3febad63696bf7bebc1886",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/d4/68361423e01f8dd01c8ed27877ab7c95ade42f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/49/4bbe4239378ab5aa950a2b48fe5c5395dda8d6",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/f0/fe4c00797d97df5014db3410c2950e3eba2cb1",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/24/4eba59720fae8e83dd4f605d2c85a7290f1525",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/24/e681a08b3d5a94da882aebc38fe783699dd98a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/55/be4606d6a91f81a3e6d62feea7fca0dcb1c7f9",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/5f/16ee1e1c0b3d0255ed5e72407fe22384e664e4",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/51/b4f24044c00e048474b9980cef20d78ee5fd6d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/51/c1ee44514d8d1d0324b125b00d13c0d1ea22b1",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/3d/3e4f55c0a71e771d25dbe625fc12dbc433c39a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/36/ffd2c92b543e84deb654031e6113b98bb8548e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/6c/7dcec16b8f6e5b9d9a2a71655fbe980dc6a3a4",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/6c/2f271f580f1cc2e856c479d5ddebff12b8122e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/05/f75ee13fdf7552f0a1de09122121fa145ee3c0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/e7/82787e7d4855e40affd486a48e0721e7fc0b61",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/f3/ac350df6e6135d999c89db858d7ae6437f3796",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/df/a076e8b9c5e46143b066561e926dbb92b9ff28",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/59/b9a690faec90a58ac562b8d9b2ea9d64443074",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c9/80e06581f13bad21b4253ab8efd37b65df9e5f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ac/d6005e8321c0b646dd6b46a84c99e1e309c5ef",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ac/472ac43d0474952457c116686f09d5b466135d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ac/a7cb4c50b5f4913f7c7f6e23b2b440ea1638d8",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/2d/59aa06a7bb3fbf8d683d8136130829e8cdea19",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/0a/d6b0be37bd92ec5452613319df3df68b4af91e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/0a/d58fff3c7a694658600350a595ecd03d2f094e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ee/53da3e84045fcc197be7829ceea9be6c4b20ff",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ee/4c0f2dc2a23368bb0b3466e32993800f472dbc",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/f2/7e7a23661fcb1512c595cb792980dbb6b88be8",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/a0/d30a3e4480a585fe072fa4a841f5ec4d8e20f5",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/66/30e3c2e1296aa87c1419989393865ac58021a8",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/66/9740b4db6b236d2c42bf4f6c2a0b062cfc1494",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c2/dc22883c63e6cc05ca58dbff0cf469ee9098a8",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/7e/acf01f9273610bd3f7a7e710f1ee04ee4ff453",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c7/72d2a65698eeeb5437304ee307e653ffc0f9bc",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c7/f78ca740cc51be56e4b6dbaafb9b26928df2c5",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/c7/0289948555a02566fbadd2cc063e34527dc243",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/b5/dbd144c1bbacd8a1796cb117e377aeac420581",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/31/627c169a629f06395b383a911a20a0c2cd44b8",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/04/eb04a2083d6d60ce8185e26bac3d988b94f9b7",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/44/3397cd9335780b865cb585f69bd2f4e384a468",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/44/9cae25967e7d741b8eae0301b8bf69b046c4bd",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/1b/bf1b8e2953ad5964bd6d321a4bc6c698bd4e76",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/1b/24cd597d891879a7cb7d2ed275256698c03945",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/1b/93ced1dd02d20e5e481512210013d0ae544260",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/1e/d01c164b9a612e6bad5e8097442bfa5cd482b0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/96/a43aeee0ff6507365717d8185327811e74469c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/96/66f16cf64181379628c680692559c1d991297f",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/9f/015e9a21635029b2b2294c27400011eee08324",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/10/a374c47117c3f0b52c97e05e2d3f3921481a47",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/0f/7d221404deff2a1af36a9726bafa1a3842e252",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/18/944a06d1f2b90e53d14392b7f7ff35a54a0fc0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/18/d2f6b317f6a8fef22a41f20e9160ebbed0f7c3",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/fc/e30309ec53a4be5dce5752f26e5b47231df3f3",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/fc/51bac0b6b32bba046b7725901aa524405333b7",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/fc/06b31b3dad7cc0323c86cb62e192090e8fcdb7",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/5e/217cd9b1d34fbf1d6eda537887587b2eb19b79",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/43/7b90a6dfe0c2bfeecd814dbfeaf52f45920806",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/43/b41b4bf99e5afb7a586f1d7cd2eb6f0eb5c7be",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/b6/fa2b833b8aab6e3207ff3b5c5e7ade7402cb6a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ea/a9e427a1d435651b218c6b581416c49b6608a7",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ea/dbe6582f08c5a6995bfb997a080f7724bb0743",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/91/6fbcbc7f1272b306951673650223dd8fffdbb0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/32/26e622a165fbd3130675b9b868911b76db59e5",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/47/691545905a84f9e61a5af5d370aaf4cbc067d6",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/47/46df1ee40f8ed183709034e617142092e4996b",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/bd/8e546cb3419c06471cf26af0d2cabcf5dccab7",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/bd/c3ae31e2811ad243443852bda924717fbf1693",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/88/e0627c9e77b13afa5c801e98d1c15256782230",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/45/781fdfcf2a771b012390f4f26e1508fe19523a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/45/a12a03eb27bdb1bc24c4df2d1cdce1ccb49fb1",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/37/9a5b33a121011307d768641af4f988641a031d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/16/725adb690b425acf0fdb3851561f5d67d2915d",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/50/f135343decd649d98a27a42ec15a8beec22f3c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/6b/798a01679156d05601994d65d8adb73c2f01b9",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/78/b10b070f35c28784736ffa40cd664641ac3744",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/78/614d10bba4faffd444dff76b695c0f6ef76b67",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/f5/fa52e94882913ec6b5b03c40ec684920cca953",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/38/8519ef58fd51e7afe19922ab94af95b5a324f0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ab/94cf823d6183bbb89f9000709e98240a1f6835",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ab/e2fdd301fae91deaf5f64f501dc90f06b50e1b",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ab/d0171e6d721a8df38aad93564e23d7ce526120",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/01/594b56abbbaf0fdfe74ed9b890be5e1bbbfd72",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/01/47ca0c23150d37277ecb06229a00061e45d3c0",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/92/a5c021488ecdcd4582dbd5856a29dc690943ec",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/92/72b1d67b9d20915dbf1aa5dffc3415a1247661",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/cc/53551ce439d41265048b7a0b37330857912793",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/61/06adba8312a4f0aafdd2e18354eb39bc057a9e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/b0/02abd837e6ada807b441c9ff6812a684783d31",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/b0/b626e5e093cc61fa972ab2d3c0975b6882308e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.rev",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.idx",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.pack",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/4d/27ccbce091640650e7b58e6a28cb13d6e73b0c",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/28/21dfdc380e486ff5177334de31def525db927e",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/82/60221c747dbbbde28149c30e01431e126a3654",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/82/f340585ac93ca2568479b012ea02019b22c3fa",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/b4/af1f872462dbae716fd0ce6f2c602653c16665",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/ef/56258d48c83a150407c6636a9c6230b65ded9a",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/objects/34/4090e262009451b335ab0cf8e617b8ff296ed3",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/FETCH_HEAD",
+      "status": "different"
+    },
+    {
+      "path": ".git/COMMIT_EDITMSG",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/refs/heads/main",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/refs/heads/merged-all",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/refs/remotes/origin/deploy/vercel-production",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/refs/remotes/origin/HEAD",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/refs/remotes/origin/main",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/logs/refs/heads/main",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/logs/refs/heads/merged-all",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/logs/refs/remotes/origin/deploy/vercel-production",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/logs/refs/remotes/origin/HEAD",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/logs/refs/remotes/origin/main",
+      "status": "not in working tree"
+    },
+    {
+      "path": ".git/logs/HEAD",
+      "status": "different"
+    },
+    {
+      "path": ".git/HEAD",
+      "status": "different"
+    },
+    {
+      "path": ".git/index",
+      "status": "different"
+    },
+    {
+      "path": ".git/ORIG_HEAD",
+      "status": "not in working tree"
+    },
+    {
+      "path": "VERCEL-DEPLOY-ROMAN-URDU.md",
+      "status": "different"
+    },
+    {
+      "path": "vercel.json",
+      "status": "different"
+    },
+    {
+      "path": "netlify.toml",
+      "status": "different"
+    },
+    {
+      "path": "tests/gameplay-mobile.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/guriya-wardrobe-expansion.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/studio-expansion.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/arcade-fashion.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/mobile-touch.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/mobile-arcade.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/doll-3d-look-and-designs.test.mjs",
+      "status": "not in working tree"
+    },
+    {
+      "path": "tests/functions.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/challenge-arcade.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/guriya-rigged-outfit-workflow.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/pwa-integrity.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/guriya-motion.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "tests/guriya-3d-studio-features.test.mjs",
+      "status": "not in working tree"
+    },
+    {
+      "path": "tests/family-features.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "package.json",
+      "status": "different"
+    },
+    {
+      "path": ".env.example",
+      "status": "different"
+    },
+    {
+      "path": "netlify/functions/_shared/gemini.mjs",
+      "status": "different"
+    }
+  ],
+  "entries": [
+    {
+      "path": "emmo/SECURITY.md",
+      "logicalPath": "SECURITY.md",
+      "compressedBytes": 599,
+      "uncompressedBytes": 1050,
+      "crc32": "a83e2505",
+      "workingTreeComparison": "same",
+      "sha256": "b5d229f30b528fa89ddf0710e6ff259d5779074a30e8e02d5f1f1a1ea884ce38"
+    },
+    {
+      "path": "emmo/public/sw.js",
+      "logicalPath": "public/sw.js",
+      "compressedBytes": 902,
+      "uncompressedBytes": 2570,
+      "crc32": "8f00c164",
+      "workingTreeComparison": "different",
+      "sha256": "988a133738adfd234ed2e24483a5f4d68ed460d3d808f711dd66d4432d5a224c"
+    },
+    {
+      "path": "emmo/public/assets/game-guides.js",
+      "logicalPath": "public/assets/game-guides.js",
+      "compressedBytes": 2558,
+      "uncompressedBytes": 5420,
+      "crc32": "aef81dcb",
+      "workingTreeComparison": "same",
+      "sha256": "8278861fc73e1d53fd06e434fbfb734b8bb9412dc33f208f778c65f1640af44f"
+    },
+    {
+      "path": "emmo/public/assets/relax-arcade.js",
+      "logicalPath": "public/assets/relax-arcade.js",
+      "compressedBytes": 6841,
+      "uncompressedBytes": 18355,
+      "crc32": "3dc80a9e",
+      "workingTreeComparison": "same",
+      "sha256": "d4f38f758bdaec83fb2aeea21ce7ba9429447541b4a1e683da9329003329c18e"
+    },
+    {
+      "path": "emmo/public/assets/memory-game.js",
+      "logicalPath": "public/assets/memory-game.js",
+      "compressedBytes": 1636,
+      "uncompressedBytes": 3595,
+      "crc32": "b4173b77",
+      "workingTreeComparison": "same",
+      "sha256": "7cb1853e1dbb27ee6d8a4283c997daa724acfca272286e711da5853fcd853095"
+    },
+    {
+      "path": "emmo/public/assets/response-library.js",
+      "logicalPath": "public/assets/response-library.js",
+      "compressedBytes": 2604,
+      "uncompressedBytes": 5381,
+      "crc32": "6ae62ee9",
+      "workingTreeComparison": "same",
+      "sha256": "37d4acda17abf0e4c38de7e7660214ff252c0c0cbfc5cee19ab123c260ba64fe"
+    },
+    {
+      "path": "emmo/public/assets/styles.css",
+      "logicalPath": "public/assets/styles.css",
+      "compressedBytes": 22782,
+      "uncompressedBytes": 115625,
+      "crc32": "94f563de",
+      "workingTreeComparison": "different",
+      "sha256": "0b1c04d1df77ef4fd9e546310c82dcca5c203a84eeffb345bf08d63bdf837721"
+    },
+    {
+      "path": "emmo/public/assets/painting-studio.js",
+      "logicalPath": "public/assets/painting-studio.js",
+      "compressedBytes": 945,
+      "uncompressedBytes": 2142,
+      "crc32": "6df57f51",
+      "workingTreeComparison": "different",
+      "sha256": "b6653681fa3b91b5239bac54d7197a5c0e9167ad5a38b003fc9e4133b1f0d5ae"
+    },
+    {
+      "path": "emmo/public/assets/gallery-data.js",
+      "logicalPath": "public/assets/gallery-data.js",
+      "compressedBytes": 489082,
+      "uncompressedBytes": 669059,
+      "crc32": "d697df1c",
+      "workingTreeComparison": "same",
+      "sha256": "e2227fffa3ba14b8257cf1c206847b83c616af1f869f473dee9da6ed537612e1"
+    },
+    {
+      "path": "emmo/public/assets/app.js",
+      "logicalPath": "public/assets/app.js",
+      "compressedBytes": 19897,
+      "uncompressedBytes": 61893,
+      "crc32": "cc390b9e",
+      "workingTreeComparison": "different",
+      "sha256": "8a81417f73175acb5fd94961eacd633494c19bcb5ed062084c68c6f54b229cf9"
+    },
+    {
+      "path": "emmo/public/assets/guriya-3d-wardrobe.js",
+      "logicalPath": "public/assets/guriya-3d-wardrobe.js",
+      "compressedBytes": 12023,
+      "uncompressedBytes": 40649,
+      "crc32": "dfe39c73",
+      "workingTreeComparison": "not in working tree",
+      "sha256": "3ee8f319fd5782046b3c021c3d27f58b1fa2d489db334276a1d2a3d4005084eb"
+    },
+    {
+      "path": "emmo/public/assets/islamic-companion.js",
+      "logicalPath": "public/assets/islamic-companion.js",
+      "compressedBytes": 3234,
+      "uncompressedBytes": 7992,
+      "crc32": "aa5dae8d",
+      "workingTreeComparison": "same",
+      "sha256": "a4a00a659f9833a2b67b1433f378092a70986d5ca730866e88dfb9dfbbde209d"
+    },
+    {
+      "path": "emmo/public/assets/favicon.svg",
+      "logicalPath": "public/assets/favicon.svg",
+      "compressedBytes": 322,
+      "uncompressedBytes": 535,
+      "crc32": "6dcb1ab2",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/public/assets/hd-arcade.js",
+      "logicalPath": "public/assets/hd-arcade.js",
+      "compressedBytes": 7676,
+      "uncompressedBytes": 22078,
+      "crc32": "a2f6b0dc",
+      "workingTreeComparison": "different",
+      "sha256": "ebc1e5a98a3d97bbd530a5cab85f0387163e090d779a2d341a075b0078a525c8"
+    },
+    {
+      "path": "emmo/public/assets/challenge-arcade.js",
+      "logicalPath": "public/assets/challenge-arcade.js",
+      "compressedBytes": 5951,
+      "uncompressedBytes": 17979,
+      "crc32": "0b5ae5f0",
+      "workingTreeComparison": "same",
+      "sha256": "090126909777ed14b045f0ad49d69f3cb56fbf30d642c2c87b209220d2495c97"
+    },
+    {
+      "path": "emmo/public/assets/mini-games.js",
+      "logicalPath": "public/assets/mini-games.js",
+      "compressedBytes": 12957,
+      "uncompressedBytes": 43554,
+      "crc32": "45175b72",
+      "workingTreeComparison": "different",
+      "sha256": "fe7fdddb344e9bdf2bc956ae718570c5d369b5a7ea0d2691159a7e9523c7ce34"
+    },
+    {
+      "path": "emmo/public/assets/game-packs/ball-pack.js",
+      "logicalPath": "public/assets/game-packs/ball-pack.js",
+      "compressedBytes": 1493,
+      "uncompressedBytes": 6160,
+      "crc32": "16e308e8",
+      "workingTreeComparison": "same",
+      "sha256": "9027879f63eeb502d639ee0fd81467f3175c4348e919a54137fba4754ae49088"
+    },
+    {
+      "path": "emmo/public/assets/game-packs/memory-pack.js",
+      "logicalPath": "public/assets/game-packs/memory-pack.js",
+      "compressedBytes": 239,
+      "uncompressedBytes": 387,
+      "crc32": "69290849",
+      "workingTreeComparison": "same",
+      "sha256": "a3a953e71f15cd4da32dea65fcc737cd5ecadc90237b230e27e3960a77eba8ea"
+    },
+    {
+      "path": "emmo/public/assets/game-packs/snake-pack.js",
+      "logicalPath": "public/assets/game-packs/snake-pack.js",
+      "compressedBytes": 1362,
+      "uncompressedBytes": 5395,
+      "crc32": "9db33c32",
+      "workingTreeComparison": "same",
+      "sha256": "118bec8b6924507186d4f6d4c4cf20c75c02aaa62bef292526753bf2d00cea38"
+    },
+    {
+      "path": "emmo/public/assets/game-packs/ttt-pack.js",
+      "logicalPath": "public/assets/game-packs/ttt-pack.js",
+      "compressedBytes": 560,
+      "uncompressedBytes": 1256,
+      "crc32": "a3a627dc",
+      "workingTreeComparison": "same",
+      "sha256": "483d7e98e631625839c614b693d3614dd6ed93d40391096295abcee242dbd70e"
+    },
+    {
+      "path": "emmo/public/assets/love-world.js",
+      "logicalPath": "public/assets/love-world.js",
+      "compressedBytes": 5833,
+      "uncompressedBytes": 21219,
+      "crc32": "c906a3a1",
+      "workingTreeComparison": "same",
+      "sha256": "8e0d46588dd0d20f04d1de8304c9badbdd4253ee68bd49eb3c1d27b05125ed07"
+    },
+    {
+      "path": "emmo/public/assets/app-tools.js",
+      "logicalPath": "public/assets/app-tools.js",
+      "compressedBytes": 1835,
+      "uncompressedBytes": 4362,
+      "crc32": "facf01ab",
+      "workingTreeComparison": "same",
+      "sha256": "97a978b9c2c4de15340feaafb98c0c035a214d56edd115a8585d059c6985ec3b"
+    },
+    {
+      "path": "emmo/public/assets/skills.js",
+      "logicalPath": "public/assets/skills.js",
+      "compressedBytes": 4271,
+      "uncompressedBytes": 10824,
+      "crc32": "3840f656",
+      "workingTreeComparison": "same",
+      "sha256": "ffb0dcad2f72c15ee2b34d42eab1da5f6b767f1bce91fdcaa9059e205036ef01"
+    },
+    {
+      "path": "emmo/public/assets/mobile-touch.js",
+      "logicalPath": "public/assets/mobile-touch.js",
+      "compressedBytes": 564,
+      "uncompressedBytes": 1255,
+      "crc32": "ccf1f306",
+      "workingTreeComparison": "same",
+      "sha256": "5c080bc021e8374e74bb2e33fba8a0dffd504770f6ead8e1ae41f84af18b7c2d"
+    },
+    {
+      "path": "emmo/public/assets/story-world.js",
+      "logicalPath": "public/assets/story-world.js",
+      "compressedBytes": 5846,
+      "uncompressedBytes": 14288,
+      "crc32": "94386a16",
+      "workingTreeComparison": "same",
+      "sha256": "e729901281e0b7c93582082adcdf15947438f9848250aa8ab9e58966d8dc4f75"
+    },
+    {
+      "path": "emmo/public/assets/hidden-object-game.js",
+      "logicalPath": "public/assets/hidden-object-game.js",
+      "compressedBytes": 3767,
+      "uncompressedBytes": 9525,
+      "crc32": "05b05026",
+      "workingTreeComparison": "different",
+      "sha256": "cddff8cab9be374a58450ae2282befcdaea8642dfece8cb4c5ffd1a8c9a3914a"
+    },
+    {
+      "path": "emmo/public/assets/fashion-doll.js",
+      "logicalPath": "public/assets/fashion-doll.js",
+      "compressedBytes": 14576,
+      "uncompressedBytes": 51094,
+      "crc32": "352a3691",
+      "workingTreeComparison": "not in working tree",
+      "sha256": "23c95d9b53beec88702b517123cd57c1f4e7319d0c3d62cdf4bcfe773faefa86"
+    },
+    {
+      "path": "emmo/public/assets/doll-models.js",
+      "logicalPath": "public/assets/doll-models.js",
+      "compressedBytes": 4236,
+      "uncompressedBytes": 14231,
+      "crc32": "3a89760a",
+      "workingTreeComparison": "not in working tree",
+      "sha256": "45d073d4d94538cd604e264d49a1372aac8a2c435ba2c337884f3a5295d1cd00"
+    },
+    {
+      "path": "emmo/public/assets/vendor/paint-engine.js",
+      "logicalPath": "public/assets/vendor/paint-engine.js",
+      "compressedBytes": 43571,
+      "uncompressedBytes": 139127,
+      "crc32": "7c447b63",
+      "workingTreeComparison": "same",
+      "sha256": "0c753411d8709ed3a18a7dc54cf61611944439573156fd5f6abf9440b8ed9c5b"
+    },
+    {
+      "path": "emmo/public/assets/vendor/PAINT-ENGINE-LICENSE.txt",
+      "logicalPath": "public/assets/vendor/PAINT-ENGINE-LICENSE.txt",
+      "compressedBytes": 633,
+      "uncompressedBytes": 1074,
+      "crc32": "87d165c1",
+      "workingTreeComparison": "same",
+      "sha256": "a50028fea00f201b3c317fbc0c228ba4b173c383d35ce328cd032d7bd7f6b512"
+    },
+    {
+      "path": "emmo/public/assets/gameplay-mobile.js",
+      "logicalPath": "public/assets/gameplay-mobile.js",
+      "compressedBytes": 818,
+      "uncompressedBytes": 2597,
+      "crc32": "1caa9597",
+      "workingTreeComparison": "same",
+      "sha256": "33c363e87e4209f35ebe87c0fcf6817ffe70d89db44f738ed8ef120edc3ec1e5"
+    },
+    {
+      "path": "emmo/public/assets/doll-3d-look.js",
+      "logicalPath": "public/assets/doll-3d-look.js",
+      "compressedBytes": 5487,
+      "uncompressedBytes": 18916,
+      "crc32": "31c7583b",
+      "workingTreeComparison": "not in working tree",
+      "sha256": "0f4d0ff476993777a367df72f49c810e8ed5b9e79f0e09b3347aeeb0c8796fde"
+    },
+    {
+      "path": "emmo/public/assets/guriya-motion.js",
+      "logicalPath": "public/assets/guriya-motion.js",
+      "compressedBytes": 2361,
+      "uncompressedBytes": 8216,
+      "crc32": "6001d9e7",
+      "workingTreeComparison": "not in working tree",
+      "sha256": "cbfc47498103f86655e91899cb90ddacfa819422c951aad17edc9c505051ab70"
+    },
+    {
+      "path": "emmo/public/assets/dil-ki-kahaniyan.js",
+      "logicalPath": "public/assets/dil-ki-kahaniyan.js",
+      "compressedBytes": 17562,
+      "uncompressedBytes": 29418,
+      "crc32": "afbaf467",
+      "workingTreeComparison": "same",
+      "sha256": "4def550b9f95c7da1694cc9321e3cc011ba22ac0c42351aacf5478b2975a408c"
+    },
+    {
+      "path": "emmo/public/free-games/2048/index.html",
+      "logicalPath": "public/free-games/2048/index.html",
+      "compressedBytes": 1320,
+      "uncompressedBytes": 4158,
+      "crc32": "81f7542b",
+      "workingTreeComparison": "same",
+      "sha256": "0a6b3686fd2f167c491a08996b091d08aad1d0d9911020c1b57e1f738a224333"
+    },
+    {
+      "path": "emmo/public/free-games/2048/style/main.css",
+      "logicalPath": "public/free-games/2048/style/main.css",
+      "compressedBytes": 3451,
+      "uncompressedBytes": 22254,
+      "crc32": "f9808dce",
+      "workingTreeComparison": "same",
+      "sha256": "f398421743dcaf0a1b2d6719ae819ee3d79047bbf901741aa2e51e157f8bb26e"
+    },
+    {
+      "path": "emmo/public/free-games/2048/LICENSE.txt",
+      "logicalPath": "public/free-games/2048/LICENSE.txt",
+      "compressedBytes": 638,
+      "uncompressedBytes": 1083,
+      "crc32": "525534bb",
+      "workingTreeComparison": "same",
+      "sha256": "57e12c39a6ad9d98b2e451065bfdfbd15fc9e0c2ed3bf4dc1d09acab41ff02fc"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/local_storage_manager.js",
+      "logicalPath": "public/free-games/2048/js/local_storage_manager.js",
+      "compressedBytes": 515,
+      "uncompressedBytes": 1606,
+      "crc32": "5d416c36",
+      "workingTreeComparison": "same",
+      "sha256": "a3eeb87a1fe9cabe303ed4f34682820d7e8e74718f5f556d889b2484a2d9d033"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/bind_polyfill.js",
+      "logicalPath": "public/free-games/2048/js/bind_polyfill.js",
+      "compressedBytes": 139,
+      "uncompressedBytes": 220,
+      "crc32": "05fb256d",
+      "workingTreeComparison": "same",
+      "sha256": "90e671a58a24122ffac4fc28b9a967a3769398c906c348568bf731118d7fdf52"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/tile.js",
+      "logicalPath": "public/free-games/2048/js/tile.js",
+      "compressedBytes": 233,
+      "uncompressedBytes": 594,
+      "crc32": "7b8bd356",
+      "workingTreeComparison": "same",
+      "sha256": "13699e51d62179a6d36874108831a29901a98d6e11329918e64cfb5ee82d58e3"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/game_manager.js",
+      "logicalPath": "public/free-games/2048/js/game_manager.js",
+      "compressedBytes": 2278,
+      "uncompressedBytes": 7627,
+      "crc32": "ca34db9f",
+      "workingTreeComparison": "same",
+      "sha256": "b02baa6b75f8c8cad8606e680b6f73b7c843c61e3a643ee48410022499a649f0"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/classlist_polyfill.js",
+      "logicalPath": "public/free-games/2048/js/classlist_polyfill.js",
+      "compressedBytes": 640,
+      "uncompressedBytes": 1794,
+      "crc32": "49e13309",
+      "workingTreeComparison": "same",
+      "sha256": "6abb09a37567fb3735e95d7096d30a01190a8eee016c781d51ae6b8b037261cd"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/keyboard_input_manager.js",
+      "logicalPath": "public/free-games/2048/js/keyboard_input_manager.js",
+      "compressedBytes": 1230,
+      "uncompressedBytes": 4030,
+      "crc32": "274933a5",
+      "workingTreeComparison": "same",
+      "sha256": "ba814689c8ecb5578555a4465a243781b6db01b0d2c44cb622cf7b915ba1ab8c"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/html_actuator.js",
+      "logicalPath": "public/free-games/2048/js/html_actuator.js",
+      "compressedBytes": 1245,
+      "uncompressedBytes": 4040,
+      "crc32": "3e318ea3",
+      "workingTreeComparison": "same",
+      "sha256": "67b796d4f640b927e517b2281f8230c4f65c08b07558001e2c0dc9ea2e2145cf"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/grid.js",
+      "logicalPath": "public/free-games/2048/js/grid.js",
+      "compressedBytes": 719,
+      "uncompressedBytes": 2526,
+      "crc32": "d6709a36",
+      "workingTreeComparison": "same",
+      "sha256": "169428f5ff7f726c38112fcf1c918028cbca3a1d9f9239838fbc7eb4396b9f9a"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/animframe_polyfill.js",
+      "logicalPath": "public/free-games/2048/js/animframe_polyfill.js",
+      "compressedBytes": 320,
+      "uncompressedBytes": 890,
+      "crc32": "957dba8a",
+      "workingTreeComparison": "same",
+      "sha256": "b97db8f8973c6c883d415e376f15ba657971e5704c8ecfd62e62a9adfec2792e"
+    },
+    {
+      "path": "emmo/public/free-games/2048/js/application.js",
+      "logicalPath": "public/free-games/2048/js/application.js",
+      "compressedBytes": 156,
+      "uncompressedBytes": 197,
+      "crc32": "5224a3e4",
+      "workingTreeComparison": "same",
+      "sha256": "5fc43863225b371c458615ef431fac73003546f437aa32026641de48817bd27a"
+    },
+    {
+      "path": "emmo/public/Dil-Ki-Kahaniyan-Jild-2.pdf",
+      "logicalPath": "public/Dil-Ki-Kahaniyan-Jild-2.pdf",
+      "compressedBytes": 9293,
+      "uncompressedBytes": 16139,
+      "crc32": "b8c23ac2",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/public/index.html",
+      "logicalPath": "public/index.html",
+      "compressedBytes": 25944,
+      "uncompressedBytes": 97932,
+      "crc32": "0e5cfa80",
+      "workingTreeComparison": "different",
+      "sha256": "d9c8f4072aa80cc282bb33efae29a389879d7fe3fabf03ba64bacef0f3844983"
+    },
+    {
+      "path": "emmo/public/Dil-Ki-Kahaniyan-Kitaab-Poori.pdf",
+      "logicalPath": "public/Dil-Ki-Kahaniyan-Kitaab-Poori.pdf",
+      "compressedBytes": 52075,
+      "uncompressedBytes": 96757,
+      "crc32": "4138abe0",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/public/manifest.webmanifest",
+      "logicalPath": "public/manifest.webmanifest",
+      "compressedBytes": 442,
+      "uncompressedBytes": 1017,
+      "crc32": "55ba61ab",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/SETUP-ROMAN-URDU.md",
+      "logicalPath": "SETUP-ROMAN-URDU.md",
+      "compressedBytes": 2935,
+      "uncompressedBytes": 6384,
+      "crc32": "48d8e1f1",
+      "workingTreeComparison": "same",
+      "sha256": "8728dce76e5c3ba3228113cc81b6cdb8f6f907165c10a675bbc128be9cc8c172"
+    },
+    {
+      "path": "emmo/render.yaml",
+      "logicalPath": "render.yaml",
+      "compressedBytes": 232,
+      "uncompressedBytes": 398,
+      "crc32": "8a8e41a7",
+      "workingTreeComparison": "same",
+      "sha256": "6cf1bc32f3f0858bcd24d8ee300534128bc069a847e0aec6739168183ba5fdda"
+    },
+    {
+      "path": "emmo/.github/workflows/ci.yml",
+      "logicalPath": ".github/workflows/ci.yml",
+      "compressedBytes": 257,
+      "uncompressedBytes": 490,
+      "crc32": "23c8a5f1",
+      "workingTreeComparison": "different",
+      "sha256": "04d132d070849021d52409a0c04ab659b38befb7b6d29b1901d24c22da7f025a"
+    },
+    {
+      "path": "emmo/.github/workflows/publish-project.yml",
+      "logicalPath": ".github/workflows/publish-project.yml",
+      "compressedBytes": 668,
+      "uncompressedBytes": 1599,
+      "crc32": "70242afe",
+      "workingTreeComparison": "same",
+      "sha256": "2a5554d85ea31fb8da6de97febcdbec8c412c439b2e8c6908f01290167ef327e"
+    },
+    {
+      "path": "emmo/.github/workflows/relax-check.yml",
+      "logicalPath": ".github/workflows/relax-check.yml",
+      "compressedBytes": 269,
+      "uncompressedBytes": 623,
+      "crc32": "13f3f729",
+      "workingTreeComparison": "same",
+      "sha256": "1d3450e964d4c80b5f2913e9f495440d4ed0147c11aacba821d63e4664ed2705"
+    },
+    {
+      "path": "emmo/.github/workflows/doll-site-check.yml",
+      "logicalPath": ".github/workflows/doll-site-check.yml",
+      "compressedBytes": 347,
+      "uncompressedBytes": 946,
+      "crc32": "a6bc81e1",
+      "workingTreeComparison": "different",
+      "sha256": "bdd5f5ad21041993c86a2b3d7fe5a9a609a7f3be448636db8fe1921e1e4fb7b6"
+    },
+    {
+      "path": "emmo/README.md",
+      "logicalPath": "README.md",
+      "compressedBytes": 9172,
+      "uncompressedBytes": 21681,
+      "crc32": "3b6eff24",
+      "workingTreeComparison": "different",
+      "sha256": "793c42a31757e886576b404791e5c3f5e64b471f9a8e7f366180842a69b6c6b2"
+    },
+    {
+      "path": "emmo/Dil-Ki-Kahaniyan-Jild-2.pdf",
+      "logicalPath": "Dil-Ki-Kahaniyan-Jild-2.pdf",
+      "compressedBytes": 9293,
+      "uncompressedBytes": 16139,
+      "crc32": "b8c23ac2",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/description",
+      "logicalPath": ".git/description",
+      "compressedBytes": 63,
+      "uncompressedBytes": 73,
+      "crc32": "1f078b37",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/config",
+      "logicalPath": ".git/config",
+      "compressedBytes": 211,
+      "uncompressedBytes": 366,
+      "crc32": "ed026d64",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/.git/hooks/pre-applypatch.sample",
+      "logicalPath": ".git/hooks/pre-applypatch.sample",
+      "compressedBytes": 265,
+      "uncompressedBytes": 424,
+      "crc32": "024cc0cf",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/pre-push.sample",
+      "logicalPath": ".git/hooks/pre-push.sample",
+      "compressedBytes": 701,
+      "uncompressedBytes": 1374,
+      "crc32": "f90a0f0f",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/sendemail-validate.sample",
+      "logicalPath": ".git/hooks/sendemail-validate.sample",
+      "compressedBytes": 975,
+      "uncompressedBytes": 2308,
+      "crc32": "4b9edd4e",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/fsmonitor-watchman.sample",
+      "logicalPath": ".git/hooks/fsmonitor-watchman.sample",
+      "compressedBytes": 1814,
+      "uncompressedBytes": 4726,
+      "crc32": "793c7cef",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/.git/hooks/commit-msg.sample",
+      "logicalPath": ".git/hooks/commit-msg.sample",
+      "compressedBytes": 503,
+      "uncompressedBytes": 896,
+      "crc32": "10caf8e9",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/.git/hooks/post-update.sample",
+      "logicalPath": ".git/hooks/post-update.sample",
+      "compressedBytes": 138,
+      "uncompressedBytes": 189,
+      "crc32": "c0f70c9a",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/update.sample",
+      "logicalPath": ".git/hooks/update.sample",
+      "compressedBytes": 1173,
+      "uncompressedBytes": 3650,
+      "crc32": "06fcf0d9",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/pre-commit.sample",
+      "logicalPath": ".git/hooks/pre-commit.sample",
+      "compressedBytes": 908,
+      "uncompressedBytes": 1643,
+      "crc32": "0c32b3ef",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/.git/hooks/pre-rebase.sample",
+      "logicalPath": ".git/hooks/pre-rebase.sample",
+      "compressedBytes": 2015,
+      "uncompressedBytes": 4898,
+      "crc32": "5158ec84",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/prepare-commit-msg.sample",
+      "logicalPath": ".git/hooks/prepare-commit-msg.sample",
+      "compressedBytes": 744,
+      "uncompressedBytes": 1492,
+      "crc32": "303613ed",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/push-to-checkout.sample",
+      "logicalPath": ".git/hooks/push-to-checkout.sample",
+      "compressedBytes": 1254,
+      "uncompressedBytes": 2783,
+      "crc32": "f00806d3",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/pre-merge-commit.sample",
+      "logicalPath": ".git/hooks/pre-merge-commit.sample",
+      "compressedBytes": 255,
+      "uncompressedBytes": 416,
+      "crc32": "5ef33f44",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/pre-receive.sample",
+      "logicalPath": ".git/hooks/pre-receive.sample",
+      "compressedBytes": 329,
+      "uncompressedBytes": 544,
+      "crc32": "96f8c492",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/hooks/applypatch-msg.sample",
+      "logicalPath": ".git/hooks/applypatch-msg.sample",
+      "compressedBytes": 279,
+      "uncompressedBytes": 478,
+      "crc32": "09f84f85",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.git/packed-refs",
+      "logicalPath": ".git/packed-refs",
+      "compressedBytes": 327,
+      "uncompressedBytes": 578,
+      "crc32": "1a4884ad",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/8c/c6fd2ff9c4e9e4538752d1805e2b0f1d5a697b",
+      "logicalPath": ".git/objects/8c/c6fd2ff9c4e9e4538752d1805e2b0f1d5a697b",
+      "compressedBytes": 187,
+      "uncompressedBytes": 187,
+      "crc32": "6ea3d0ef",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/8c/029f98140d015a811f285290cf0a7b73ad5b6e",
+      "logicalPath": ".git/objects/8c/029f98140d015a811f285290cf0a7b73ad5b6e",
+      "compressedBytes": 2158,
+      "uncompressedBytes": 2158,
+      "crc32": "0518f95e",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/fb/02d997ff9468447329dbafafb85e0ba8ede69a",
+      "logicalPath": ".git/objects/fb/02d997ff9468447329dbafafb85e0ba8ede69a",
+      "compressedBytes": 2441,
+      "uncompressedBytes": 2441,
+      "crc32": "53a22642",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/84/6253ed679e997d8f602fc7a993dc140638cc1a",
+      "logicalPath": ".git/objects/84/6253ed679e997d8f602fc7a993dc140638cc1a",
+      "compressedBytes": 597,
+      "uncompressedBytes": 597,
+      "crc32": "9640dfa2",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/84/78102a66a9f4c34993612002a636186713ab86",
+      "logicalPath": ".git/objects/84/78102a66a9f4c34993612002a636186713ab86",
+      "compressedBytes": 176,
+      "uncompressedBytes": 176,
+      "crc32": "0c17f66c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/84/605eef0b8d561d482af28b049da88a858ec239",
+      "logicalPath": ".git/objects/84/605eef0b8d561d482af28b049da88a858ec239",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "33607679",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ad/e287a89ec6bb6f630179ecb451e8469eade3ff",
+      "logicalPath": ".git/objects/ad/e287a89ec6bb6f630179ecb451e8469eade3ff",
+      "compressedBytes": 911,
+      "uncompressedBytes": 911,
+      "crc32": "37ecefed",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ad/e1cddd9954ee4739611fe0a7a9ed1479dcaa3c",
+      "logicalPath": ".git/objects/ad/e1cddd9954ee4739611fe0a7a9ed1479dcaa3c",
+      "compressedBytes": 1596,
+      "uncompressedBytes": 1596,
+      "crc32": "4a8eadee",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/7a/dfba9741f70af06fa9e74363168f15668fd0d3",
+      "logicalPath": ".git/objects/7a/dfba9741f70af06fa9e74363168f15668fd0d3",
+      "compressedBytes": 487,
+      "uncompressedBytes": 487,
+      "crc32": "df054ef5",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/87/9a5742f24fd3b7ec93724c1e118156f6b7252c",
+      "logicalPath": ".git/objects/87/9a5742f24fd3b7ec93724c1e118156f6b7252c",
+      "compressedBytes": 943,
+      "uncompressedBytes": 943,
+      "crc32": "e18e9500",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/d6/bc724bcaf489a5289e7a36896541d1b037d93b",
+      "logicalPath": ".git/objects/d6/bc724bcaf489a5289e7a36896541d1b037d93b",
+      "compressedBytes": 13365,
+      "uncompressedBytes": 13365,
+      "crc32": "a9bad2fc",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/d6/6ea035135908eadd60b25d75a3d9ea5ad5892d",
+      "logicalPath": ".git/objects/d6/6ea035135908eadd60b25d75a3d9ea5ad5892d",
+      "compressedBytes": 1382,
+      "uncompressedBytes": 1382,
+      "crc32": "c3f6292b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/64/6edd0097a53c549dc322e71a7845d34d5d539e",
+      "logicalPath": ".git/objects/64/6edd0097a53c549dc322e71a7845d34d5d539e",
+      "compressedBytes": 998,
+      "uncompressedBytes": 998,
+      "crc32": "5cf23567",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/e6/7a81166aaf5afa7a97ed79e976d0f5384bd10b",
+      "logicalPath": ".git/objects/e6/7a81166aaf5afa7a97ed79e976d0f5384bd10b",
+      "compressedBytes": 228,
+      "uncompressedBytes": 228,
+      "crc32": "3eb269f0",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/e6/bacfce6c9b9282513ff862ed7c66799ce42805",
+      "logicalPath": ".git/objects/e6/bacfce6c9b9282513ff862ed7c66799ce42805",
+      "compressedBytes": 16808,
+      "uncompressedBytes": 16808,
+      "crc32": "918d038c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/6f/6719aee4db90cc9e5e35f6513f09ab6618fd24",
+      "logicalPath": ".git/objects/6f/6719aee4db90cc9e5e35f6513f09ab6618fd24",
+      "compressedBytes": 700,
+      "uncompressedBytes": 700,
+      "crc32": "bdae0b22",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/6f/45f7ba7f71b043a0d28575feffe13fa6eda958",
+      "logicalPath": ".git/objects/6f/45f7ba7f71b043a0d28575feffe13fa6eda958",
+      "compressedBytes": 674,
+      "uncompressedBytes": 674,
+      "crc32": "acb22955",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c5/6416afa487bed8c8e7d424c654deb5fa0bd2cb",
+      "logicalPath": ".git/objects/c5/6416afa487bed8c8e7d424c654deb5fa0bd2cb",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "e98c467f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c5/ad827636fce0680fc5762a6fbab535ca785f4f",
+      "logicalPath": ".git/objects/c5/ad827636fce0680fc5762a6fbab535ca785f4f",
+      "compressedBytes": 178,
+      "uncompressedBytes": 178,
+      "crc32": "119247ea",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/d8/e1555ecd1ddef9903a7f207fe5925425457c82",
+      "logicalPath": ".git/objects/d8/e1555ecd1ddef9903a7f207fe5925425457c82",
+      "compressedBytes": 148,
+      "uncompressedBytes": 148,
+      "crc32": "03fd42cc",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/d8/c8f9268b6b3503610efaede5e5b1590c94b7e2",
+      "logicalPath": ".git/objects/d8/c8f9268b6b3503610efaede5e5b1590c94b7e2",
+      "compressedBytes": 187,
+      "uncompressedBytes": 187,
+      "crc32": "25ae5323",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/d7/a59752d351a26562cbcc407737ca4f1ea4b24a",
+      "logicalPath": ".git/objects/d7/a59752d351a26562cbcc407737ca4f1ea4b24a",
+      "compressedBytes": 211,
+      "uncompressedBytes": 211,
+      "crc32": "865dc956",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/7b/a95909415da42e8d02c6b539fb4c9138daaee6",
+      "logicalPath": ".git/objects/7b/a95909415da42e8d02c6b539fb4c9138daaee6",
+      "compressedBytes": 1085,
+      "uncompressedBytes": 1085,
+      "crc32": "2adad194",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/3b/40c9638abfed26bd85bdeb390d6c40070671d2",
+      "logicalPath": ".git/objects/3b/40c9638abfed26bd85bdeb390d6c40070671d2",
+      "compressedBytes": 962,
+      "uncompressedBytes": 962,
+      "crc32": "d65ea0c3",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/eb/ecbc5eb78ee5facf624edfa5f01eb470b3d9d4",
+      "logicalPath": ".git/objects/eb/ecbc5eb78ee5facf624edfa5f01eb470b3d9d4",
+      "compressedBytes": 2103,
+      "uncompressedBytes": 2103,
+      "crc32": "686e938f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/d9/64c031f3c77716429564864c5fb39dde995604",
+      "logicalPath": ".git/objects/d9/64c031f3c77716429564864c5fb39dde995604",
+      "compressedBytes": 84,
+      "uncompressedBytes": 84,
+      "crc32": "578b8f88",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/d9/10902c271a7dd637c7e6c8819189e68a46c803",
+      "logicalPath": ".git/objects/d9/10902c271a7dd637c7e6c8819189e68a46c803",
+      "compressedBytes": 755,
+      "uncompressedBytes": 755,
+      "crc32": "2ce37b3e",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/af/cef23e81ce1ed55ed16e7def51015b4aca867c",
+      "logicalPath": ".git/objects/af/cef23e81ce1ed55ed16e7def51015b4aca867c",
+      "compressedBytes": 786,
+      "uncompressedBytes": 786,
+      "crc32": "39b2f6f8",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/23/b7bebf0bfc0c7b1bb945b83fb5c32c39d16147",
+      "logicalPath": ".git/objects/23/b7bebf0bfc0c7b1bb945b83fb5c32c39d16147",
+      "compressedBytes": 1104,
+      "uncompressedBytes": 1104,
+      "crc32": "218214bc",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/23/efdaf09e7eb9ca3e72f73fd11d2fcb7e67466c",
+      "logicalPath": ".git/objects/23/efdaf09e7eb9ca3e72f73fd11d2fcb7e67466c",
+      "compressedBytes": 582,
+      "uncompressedBytes": 582,
+      "crc32": "a634c0a8",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ed/7f2ea3292e01ab8519b88b6ee6f65952a46e0e",
+      "logicalPath": ".git/objects/ed/7f2ea3292e01ab8519b88b6ee6f65952a46e0e",
+      "compressedBytes": 756,
+      "uncompressedBytes": 756,
+      "crc32": "d2942aee",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ed/10a0856992de1bc60846942fab99c882d241e9",
+      "logicalPath": ".git/objects/ed/10a0856992de1bc60846942fab99c882d241e9",
+      "compressedBytes": 56,
+      "uncompressedBytes": 56,
+      "crc32": "3ed844cb",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/e0/947d0f60edba5891df3ce0f731e8fca11f23cb",
+      "logicalPath": ".git/objects/e0/947d0f60edba5891df3ce0f731e8fca11f23cb",
+      "compressedBytes": 616,
+      "uncompressedBytes": 616,
+      "crc32": "2e307a92",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/be/5cc69dfd78d1953084461bb489ffeecf22c7c0",
+      "logicalPath": ".git/objects/be/5cc69dfd78d1953084461bb489ffeecf22c7c0",
+      "compressedBytes": 188,
+      "uncompressedBytes": 188,
+      "crc32": "eddbfe12",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/be/5af880b4d515fef3814b03f98fa1f58fb30e47",
+      "logicalPath": ".git/objects/be/5af880b4d515fef3814b03f98fa1f58fb30e47",
+      "compressedBytes": 965,
+      "uncompressedBytes": 965,
+      "crc32": "57fdca6a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/33/d8657aa824380538029218fc9b0501a696cb15",
+      "logicalPath": ".git/objects/33/d8657aa824380538029218fc9b0501a696cb15",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "23348b92",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/93/92562ac6b2fc7c83874a3ed4efc60354417d1d",
+      "logicalPath": ".git/objects/93/92562ac6b2fc7c83874a3ed4efc60354417d1d",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "62c77a1d",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/93/3817524fcfa88b512edcf17a6312a1dbc54213",
+      "logicalPath": ".git/objects/93/3817524fcfa88b512edcf17a6312a1dbc54213",
+      "compressedBytes": 996,
+      "uncompressedBytes": 996,
+      "crc32": "4b234859",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ce/c32d7854ced3b15a126ba4f483b6de5214515d",
+      "logicalPath": ".git/objects/ce/c32d7854ced3b15a126ba4f483b6de5214515d",
+      "compressedBytes": 178,
+      "uncompressedBytes": 178,
+      "crc32": "96f6ad05",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ce/5e3df0f6cc31ff02a24fdea7c634db6726e8d2",
+      "logicalPath": ".git/objects/ce/5e3df0f6cc31ff02a24fdea7c634db6726e8d2",
+      "compressedBytes": 6351,
+      "uncompressedBytes": 6351,
+      "crc32": "a74a75af",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ba/c1b28e50796d9b06a14a9e6cd91132125aee59",
+      "logicalPath": ".git/objects/ba/c1b28e50796d9b06a14a9e6cd91132125aee59",
+      "compressedBytes": 7438,
+      "uncompressedBytes": 7438,
+      "crc32": "c9eb7950",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ba/5ea5191062d93f93bd62580d00fe7b8d77cfd8",
+      "logicalPath": ".git/objects/ba/5ea5191062d93f93bd62580d00fe7b8d77cfd8",
+      "compressedBytes": 951,
+      "uncompressedBytes": 951,
+      "crc32": "c2006b30",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ba/5bffd3a307c7d5defc2a7d9d59f889a5e5b183",
+      "logicalPath": ".git/objects/ba/5bffd3a307c7d5defc2a7d9d59f889a5e5b183",
+      "compressedBytes": 965,
+      "uncompressedBytes": 965,
+      "crc32": "d5669bf8",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ba/92230dd8ffb88591f6ab907ca50b7dc3e7144e",
+      "logicalPath": ".git/objects/ba/92230dd8ffb88591f6ab907ca50b7dc3e7144e",
+      "compressedBytes": 495,
+      "uncompressedBytes": 495,
+      "crc32": "98f0a191",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/5a/d2dc57e192608220f0b16269a98fd0726e498d",
+      "logicalPath": ".git/objects/5a/d2dc57e192608220f0b16269a98fd0726e498d",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "abbcf1ba",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/5a/36c116a6dd2faac77c6fa50afc5f5fdc44728b",
+      "logicalPath": ".git/objects/5a/36c116a6dd2faac77c6fa50afc5f5fdc44728b",
+      "compressedBytes": 635,
+      "uncompressedBytes": 635,
+      "crc32": "bed9d1b1",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/5b/34901694c2a07c5b4715250121cb4fd61fd910",
+      "logicalPath": ".git/objects/5b/34901694c2a07c5b4715250121cb4fd61fd910",
+      "compressedBytes": 713,
+      "uncompressedBytes": 713,
+      "crc32": "956920d7",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/f9/440ba2fdd74958f313317e70df2684d0bfa7eb",
+      "logicalPath": ".git/objects/f9/440ba2fdd74958f313317e70df2684d0bfa7eb",
+      "compressedBytes": 3894,
+      "uncompressedBytes": 3894,
+      "crc32": "13806ed7",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/f7/09ca669bc1213717acfea438ea601d3311e1c4",
+      "logicalPath": ".git/objects/f7/09ca669bc1213717acfea438ea601d3311e1c4",
+      "compressedBytes": 1001,
+      "uncompressedBytes": 1001,
+      "crc32": "4ae6f75b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/9d/7cc57446e29e0afdb37ff4867db80656949af7",
+      "logicalPath": ".git/objects/9d/7cc57446e29e0afdb37ff4867db80656949af7",
+      "compressedBytes": 950,
+      "uncompressedBytes": 950,
+      "crc32": "11c06269",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/98/68f6dcb59a8a861b0f6a5417ced73a245d5ca3",
+      "logicalPath": ".git/objects/98/68f6dcb59a8a861b0f6a5417ced73a245d5ca3",
+      "compressedBytes": 1033,
+      "uncompressedBytes": 1033,
+      "crc32": "218fc806",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/4f/5731f7778f9017197736616092018c5f6e0bcf",
+      "logicalPath": ".git/objects/4f/5731f7778f9017197736616092018c5f6e0bcf",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "5a3792a0",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/5c/1f7b235d9cb25ce551e0d871060e310f61101a",
+      "logicalPath": ".git/objects/5c/1f7b235d9cb25ce551e0d871060e310f61101a",
+      "compressedBytes": 29855,
+      "uncompressedBytes": 29855,
+      "crc32": "1b016223",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/5c/d2054c2e179c811138fff3372443e6615c27b0",
+      "logicalPath": ".git/objects/5c/d2054c2e179c811138fff3372443e6615c27b0",
+      "compressedBytes": 16803,
+      "uncompressedBytes": 16803,
+      "crc32": "c3f6efd7",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/b3/12f3e4ba2576ad345152ee9e016bf2cc426d78",
+      "logicalPath": ".git/objects/b3/12f3e4ba2576ad345152ee9e016bf2cc426d78",
+      "compressedBytes": 2440,
+      "uncompressedBytes": 2440,
+      "crc32": "b2f95327",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ca/c0213fea05f66c194feffa883c93a8c4277f6f",
+      "logicalPath": ".git/objects/ca/c0213fea05f66c194feffa883c93a8c4277f6f",
+      "compressedBytes": 2483,
+      "uncompressedBytes": 2483,
+      "crc32": "7ee58920",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/79/708671afdd953217dd386bacba13e50f7bf39d",
+      "logicalPath": ".git/objects/79/708671afdd953217dd386bacba13e50f7bf39d",
+      "compressedBytes": 2483,
+      "uncompressedBytes": 2483,
+      "crc32": "164851ca",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c3/ea2eb5fccfadeaff4f5088ce0bcf2373e7d0f4",
+      "logicalPath": ".git/objects/c3/ea2eb5fccfadeaff4f5088ce0bcf2373e7d0f4",
+      "compressedBytes": 611,
+      "uncompressedBytes": 611,
+      "crc32": "64b90f66",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/4a/e0cc905343380f90237868da8706ae5ac045cd",
+      "logicalPath": ".git/objects/4a/e0cc905343380f90237868da8706ae5ac045cd",
+      "compressedBytes": 965,
+      "uncompressedBytes": 965,
+      "crc32": "b96bae04",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/76/0e1e5b96b20b53ec1eaa5c34877806df77a6d0",
+      "logicalPath": ".git/objects/76/0e1e5b96b20b53ec1eaa5c34877806df77a6d0",
+      "compressedBytes": 173,
+      "uncompressedBytes": 173,
+      "crc32": "8da22fed",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/e9/bf189d05a55608f90d2112b93ef4e142052fb5",
+      "logicalPath": ".git/objects/e9/bf189d05a55608f90d2112b93ef4e142052fb5",
+      "compressedBytes": 29877,
+      "uncompressedBytes": 29877,
+      "crc32": "138269be",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/74/2ce63754f2da7564de1a656e18b082825cbdf9",
+      "logicalPath": ".git/objects/74/2ce63754f2da7564de1a656e18b082825cbdf9",
+      "compressedBytes": 1642,
+      "uncompressedBytes": 1642,
+      "crc32": "3dd51d1f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/74/00a1c83aa3070d3a51e7f29e5cb599618321a1",
+      "logicalPath": ".git/objects/74/00a1c83aa3070d3a51e7f29e5cb599618321a1",
+      "compressedBytes": 186,
+      "uncompressedBytes": 186,
+      "crc32": "fca3e515",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/2e/c5e941d0cb5d891af361902e7752b8a219e209",
+      "logicalPath": ".git/objects/2e/c5e941d0cb5d891af361902e7752b8a219e209",
+      "compressedBytes": 582,
+      "uncompressedBytes": 582,
+      "crc32": "ee801d57",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/27/83fd7d6dd56bf56328e227fd7ac21084f9078e",
+      "logicalPath": ".git/objects/27/83fd7d6dd56bf56328e227fd7ac21084f9078e",
+      "compressedBytes": 944,
+      "uncompressedBytes": 944,
+      "crc32": "a9784c57",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/46/b79883899c198ffb437b4e4d0b9a108e0f33a5",
+      "logicalPath": ".git/objects/46/b79883899c198ffb437b4e4d0b9a108e0f33a5",
+      "compressedBytes": 148,
+      "uncompressedBytes": 148,
+      "crc32": "856f0598",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/6a/35a2982a7baa963c197eaa797f618baf43766f",
+      "logicalPath": ".git/objects/6a/35a2982a7baa963c197eaa797f618baf43766f",
+      "compressedBytes": 56,
+      "uncompressedBytes": 56,
+      "crc32": "fe5412fc",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/63/2988fca68130c12ef06adb9fcafa1625f8c7b4",
+      "logicalPath": ".git/objects/63/2988fca68130c12ef06adb9fcafa1625f8c7b4",
+      "compressedBytes": 1085,
+      "uncompressedBytes": 1085,
+      "crc32": "b39ba748",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/63/7f4c89fe2e547da500d343dd002cb45ed23267",
+      "logicalPath": ".git/objects/63/7f4c89fe2e547da500d343dd002cb45ed23267",
+      "compressedBytes": 899,
+      "uncompressedBytes": 899,
+      "crc32": "649ee4fb",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/1a/c41606ff3ca2f2cfc28142b16fbd2cd83b226a",
+      "logicalPath": ".git/objects/1a/c41606ff3ca2f2cfc28142b16fbd2cd83b226a",
+      "compressedBytes": 277,
+      "uncompressedBytes": 277,
+      "crc32": "720f9e95",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/21/1dec1bfbc43ab052dca1a18e8765c3d4ae2cac",
+      "logicalPath": ".git/objects/21/1dec1bfbc43ab052dca1a18e8765c3d4ae2cac",
+      "compressedBytes": 2103,
+      "uncompressedBytes": 2103,
+      "crc32": "aa6024fb",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/8a/5844417df0fc257808ad89228e55dfbff6e64f",
+      "logicalPath": ".git/objects/8a/5844417df0fc257808ad89228e55dfbff6e64f",
+      "compressedBytes": 674,
+      "uncompressedBytes": 674,
+      "crc32": "f08ceb7a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/8a/094ec70bc5b15a841b44c712b9ef9fc6691a13",
+      "logicalPath": ".git/objects/8a/094ec70bc5b15a841b44c712b9ef9fc6691a13",
+      "compressedBytes": 1649,
+      "uncompressedBytes": 1649,
+      "crc32": "51bf621e",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/71/845130955167baa363d0afd019bc4331682aaf",
+      "logicalPath": ".git/objects/71/845130955167baa363d0afd019bc4331682aaf",
+      "compressedBytes": 2440,
+      "uncompressedBytes": 2440,
+      "crc32": "005e741c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/71/d4ce415af40bb9501306d0877952bf05fb16a2",
+      "logicalPath": ".git/objects/71/d4ce415af40bb9501306d0877952bf05fb16a2",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "b8f32d18",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/00/e6c5f9988d045648cc4377d0fe1281aa6ca3ce",
+      "logicalPath": ".git/objects/00/e6c5f9988d045648cc4377d0fe1281aa6ca3ce",
+      "compressedBytes": 572,
+      "uncompressedBytes": 572,
+      "crc32": "914de503",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/00/f7b64d278b8431ce928af8ebeeb264f11e6728",
+      "logicalPath": ".git/objects/00/f7b64d278b8431ce928af8ebeeb264f11e6728",
+      "compressedBytes": 2101,
+      "uncompressedBytes": 2101,
+      "crc32": "bef26399",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/00/3c3eafd7af49fbe98eee33925793a585313a61",
+      "logicalPath": ".git/objects/00/3c3eafd7af49fbe98eee33925793a585313a61",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "4bb298dc",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/a6/141170c6b7f3c4efd871aeafd368a3ad2d5a23",
+      "logicalPath": ".git/objects/a6/141170c6b7f3c4efd871aeafd368a3ad2d5a23",
+      "compressedBytes": 30590,
+      "uncompressedBytes": 30590,
+      "crc32": "32329c4c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/48/3aaa803cabea59eb12a7632ff88463b0492413",
+      "logicalPath": ".git/objects/48/3aaa803cabea59eb12a7632ff88463b0492413",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "59c1cb64",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/68/ea5c9000ccc0cec586f3f7d22d4a7634a7064a",
+      "logicalPath": ".git/objects/68/ea5c9000ccc0cec586f3f7d22d4a7634a7064a",
+      "compressedBytes": 167,
+      "uncompressedBytes": 167,
+      "crc32": "d807a608",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/b7/d71a5a68d99522ca3b0c069e6e3b90256b11a0",
+      "logicalPath": ".git/objects/b7/d71a5a68d99522ca3b0c069e6e3b90256b11a0",
+      "compressedBytes": 577,
+      "uncompressedBytes": 577,
+      "crc32": "b848e573",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c6/4a8dfd2602e4a1f4d31faf5a0db9e2044acc59",
+      "logicalPath": ".git/objects/c6/4a8dfd2602e4a1f4d31faf5a0db9e2044acc59",
+      "compressedBytes": 277,
+      "uncompressedBytes": 277,
+      "crc32": "70271ad9",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/57/e345bddbdc3283181a610dee6a10c3da0089d9",
+      "logicalPath": ".git/objects/57/e345bddbdc3283181a610dee6a10c3da0089d9",
+      "compressedBytes": 705,
+      "uncompressedBytes": 705,
+      "crc32": "188c167d",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/57/4b88a780ecc736688e98d912ac0777839b73ee",
+      "logicalPath": ".git/objects/57/4b88a780ecc736688e98d912ac0777839b73ee",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "bec6ea30",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/aa/08db41baa68c0d14f312dc34c35f9eca8e399c",
+      "logicalPath": ".git/objects/aa/08db41baa68c0d14f312dc34c35f9eca8e399c",
+      "compressedBytes": 176,
+      "uncompressedBytes": 176,
+      "crc32": "ef6845b6",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/90/36e2f8384c20e04b7314d42aebbad39611c08f",
+      "logicalPath": ".git/objects/90/36e2f8384c20e04b7314d42aebbad39611c08f",
+      "compressedBytes": 983,
+      "uncompressedBytes": 983,
+      "crc32": "64a8fe90",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/11/4b2f2104a9d3b6dad8e73d9240cf7c506a9c6c",
+      "logicalPath": ".git/objects/11/4b2f2104a9d3b6dad8e73d9240cf7c506a9c6c",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "475c0241",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/11/9f37ab5210333a683d33a1269aec3a3a0c1e4f",
+      "logicalPath": ".git/objects/11/9f37ab5210333a683d33a1269aec3a3a0c1e4f",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "428d8feb",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/11/ec325084bed1525c9973aaab96ec0ac93cbf43",
+      "logicalPath": ".git/objects/11/ec325084bed1525c9973aaab96ec0ac93cbf43",
+      "compressedBytes": 51,
+      "uncompressedBytes": 51,
+      "crc32": "816c798b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/13/79002f36e0ca8ebadb064164993bd1391dd0c6",
+      "logicalPath": ".git/objects/13/79002f36e0ca8ebadb064164993bd1391dd0c6",
+      "compressedBytes": 975,
+      "uncompressedBytes": 975,
+      "crc32": "0c1b9b54",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/bf/c169fba18195310c990178af47225efd94c434",
+      "logicalPath": ".git/objects/bf/c169fba18195310c990178af47225efd94c434",
+      "compressedBytes": 576,
+      "uncompressedBytes": 576,
+      "crc32": "9b7c4d89",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/14/b5365c218f196f0e55804c04f4d5ca24116328",
+      "logicalPath": ".git/objects/14/b5365c218f196f0e55804c04f4d5ca24116328",
+      "compressedBytes": 148,
+      "uncompressedBytes": 148,
+      "crc32": "bb124aa7",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/e8/e66e6740e0ecc0d87468d05b6735eca47dce35",
+      "logicalPath": ".git/objects/e8/e66e6740e0ecc0d87468d05b6735eca47dce35",
+      "compressedBytes": 516,
+      "uncompressedBytes": 516,
+      "crc32": "b8cd951a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/2b/40eaa72099dcf7b21878604060b3e6ef7cb235",
+      "logicalPath": ".git/objects/2b/40eaa72099dcf7b21878604060b3e6ef7cb235",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "e5fc2870",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/85/f1fcc21a1049f16e4204a0599bd036fd0eef26",
+      "logicalPath": ".git/objects/85/f1fcc21a1049f16e4204a0599bd036fd0eef26",
+      "compressedBytes": 760,
+      "uncompressedBytes": 760,
+      "crc32": "01e85aac",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/85/6c692b2cd3f2ac73c9ab3db7ad97ff6f6e67cf",
+      "logicalPath": ".git/objects/85/6c692b2cd3f2ac73c9ab3db7ad97ff6f6e67cf",
+      "compressedBytes": 951,
+      "uncompressedBytes": 951,
+      "crc32": "c808c793",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/9b/47fe45415d151f8ceb80a6bb84acf9866eebc8",
+      "logicalPath": ".git/objects/9b/47fe45415d151f8ceb80a6bb84acf9866eebc8",
+      "compressedBytes": 983,
+      "uncompressedBytes": 983,
+      "crc32": "61708253",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/9b/11a068347edd5a3a1a6229956b8ff07ff3e389",
+      "logicalPath": ".git/objects/9b/11a068347edd5a3a1a6229956b8ff07ff3e389",
+      "compressedBytes": 657,
+      "uncompressedBytes": 657,
+      "crc32": "d61c63c3",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/0d/8d67dc1cc745162225c468e1847d9e3b90f2d3",
+      "logicalPath": ".git/objects/0d/8d67dc1cc745162225c468e1847d9e3b90f2d3",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "65382bf3",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/2c/41e80ba3899598e15c75e82f95191c6bd7ffe3",
+      "logicalPath": ".git/objects/2c/41e80ba3899598e15c75e82f95191c6bd7ffe3",
+      "compressedBytes": 149,
+      "uncompressedBytes": 149,
+      "crc32": "34e3acdf",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/3c/0428c181617b86daf4afe81ee4136c95b08835",
+      "logicalPath": ".git/objects/3c/0428c181617b86daf4afe81ee4136c95b08835",
+      "compressedBytes": 912,
+      "uncompressedBytes": 912,
+      "crc32": "949b654f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/3c/db4456e6b3b495a33c8e859b5d06eb3cabb802",
+      "logicalPath": ".git/objects/3c/db4456e6b3b495a33c8e859b5d06eb3cabb802",
+      "compressedBytes": 982,
+      "uncompressedBytes": 982,
+      "crc32": "f6ab1beb",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/3c/27303e0291192fd16a88fc3b3559e12afb23c3",
+      "logicalPath": ".git/objects/3c/27303e0291192fd16a88fc3b3559e12afb23c3",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "b53f31af",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/65/1720d30a45f26b1b7b2c22238e6fb84262a441",
+      "logicalPath": ".git/objects/65/1720d30a45f26b1b7b2c22238e6fb84262a441",
+      "compressedBytes": 177,
+      "uncompressedBytes": 177,
+      "crc32": "e4421034",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/29/8ea435a8bbefeb7d3981e47841f2e911bdeb87",
+      "logicalPath": ".git/objects/29/8ea435a8bbefeb7d3981e47841f2e911bdeb87",
+      "compressedBytes": 658,
+      "uncompressedBytes": 658,
+      "crc32": "204d6212",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/dc/14a821fcbb28e44d9115fd9f9c208aa1ef3713",
+      "logicalPath": ".git/objects/dc/14a821fcbb28e44d9115fd9f9c208aa1ef3713",
+      "compressedBytes": 951,
+      "uncompressedBytes": 951,
+      "crc32": "21a7e018",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ae/7a82d78cf2d5f50a7d2ea432087c4f04a9fa9e",
+      "logicalPath": ".git/objects/ae/7a82d78cf2d5f50a7d2ea432087c4f04a9fa9e",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "5b84cc54",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ae/a2393ebae2df2c1b13673b80d2bb48613f1dba",
+      "logicalPath": ".git/objects/ae/a2393ebae2df2c1b13673b80d2bb48613f1dba",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "6be4c5db",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/9a/46a0744d623faa6bea2fab26a60a286f925e00",
+      "logicalPath": ".git/objects/9a/46a0744d623faa6bea2fab26a60a286f925e00",
+      "compressedBytes": 713,
+      "uncompressedBytes": 713,
+      "crc32": "43680b6f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/9a/ae9c2af9fd33e8d2dc6a326b515daaa5e36891",
+      "logicalPath": ".git/objects/9a/ae9c2af9fd33e8d2dc6a326b515daaa5e36891",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "d0eb233b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/f1/0d5f43cbdcd47941c6059221301bdb7c79a442",
+      "logicalPath": ".git/objects/f1/0d5f43cbdcd47941c6059221301bdb7c79a442",
+      "compressedBytes": 30376,
+      "uncompressedBytes": 30376,
+      "crc32": "fb1dd512",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/07/409c5bff2e09b178612df3cbe4fc017aca301f",
+      "logicalPath": ".git/objects/07/409c5bff2e09b178612df3cbe4fc017aca301f",
+      "compressedBytes": 962,
+      "uncompressedBytes": 962,
+      "crc32": "98145356",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/60/dab7cd13cc061c1a577cd54ba5934db5233fe5",
+      "logicalPath": ".git/objects/60/dab7cd13cc061c1a577cd54ba5934db5233fe5",
+      "compressedBytes": 186,
+      "uncompressedBytes": 186,
+      "crc32": "50d6fa80",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/30/3d4f55e3ed4122ebb1786637afaf16e2a4fde2",
+      "logicalPath": ".git/objects/30/3d4f55e3ed4122ebb1786637afaf16e2a4fde2",
+      "compressedBytes": 472,
+      "uncompressedBytes": 472,
+      "crc32": "83f4e179",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/30/cdd2263e5e0f5c02dbf786a53d9c26a8ae4f19",
+      "logicalPath": ".git/objects/30/cdd2263e5e0f5c02dbf786a53d9c26a8ae4f19",
+      "compressedBytes": 175,
+      "uncompressedBytes": 175,
+      "crc32": "4962a5e9",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/09/67a3dc6879d61e97d3f7a3b62ecd6ecf1197ed",
+      "logicalPath": ".git/objects/09/67a3dc6879d61e97d3f7a3b62ecd6ecf1197ed",
+      "compressedBytes": 951,
+      "uncompressedBytes": 951,
+      "crc32": "2dd8517f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/72/e8a2c5bdf99df4a0289d8940fc500373c2e1d9",
+      "logicalPath": ".git/objects/72/e8a2c5bdf99df4a0289d8940fc500373c2e1d9",
+      "compressedBytes": 181,
+      "uncompressedBytes": 181,
+      "crc32": "af6a3319",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/72/b587c47e2c7cbabfc5498f05d9e78803020552",
+      "logicalPath": ".git/objects/72/b587c47e2c7cbabfc5498f05d9e78803020552",
+      "compressedBytes": 965,
+      "uncompressedBytes": 965,
+      "crc32": "2b882122",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/53/e29145dc479867724f4392d841aa5141f27df5",
+      "logicalPath": ".git/objects/53/e29145dc479867724f4392d841aa5141f27df5",
+      "compressedBytes": 2443,
+      "uncompressedBytes": 2443,
+      "crc32": "44f99a5f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/53/0133033882cd031c3febad63696bf7bebc1886",
+      "logicalPath": ".git/objects/53/0133033882cd031c3febad63696bf7bebc1886",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "5535731a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/d4/68361423e01f8dd01c8ed27877ab7c95ade42f",
+      "logicalPath": ".git/objects/d4/68361423e01f8dd01c8ed27877ab7c95ade42f",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "4dc403c5",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/49/4bbe4239378ab5aa950a2b48fe5c5395dda8d6",
+      "logicalPath": ".git/objects/49/4bbe4239378ab5aa950a2b48fe5c5395dda8d6",
+      "compressedBytes": 1261,
+      "uncompressedBytes": 1261,
+      "crc32": "e8131a7c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/f0/fe4c00797d97df5014db3410c2950e3eba2cb1",
+      "logicalPath": ".git/objects/f0/fe4c00797d97df5014db3410c2950e3eba2cb1",
+      "compressedBytes": 639,
+      "uncompressedBytes": 639,
+      "crc32": "30f4ed1b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/24/4eba59720fae8e83dd4f605d2c85a7290f1525",
+      "logicalPath": ".git/objects/24/4eba59720fae8e83dd4f605d2c85a7290f1525",
+      "compressedBytes": 558,
+      "uncompressedBytes": 558,
+      "crc32": "46a13f21",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/24/e681a08b3d5a94da882aebc38fe783699dd98a",
+      "logicalPath": ".git/objects/24/e681a08b3d5a94da882aebc38fe783699dd98a",
+      "compressedBytes": 192,
+      "uncompressedBytes": 192,
+      "crc32": "66191fec",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/55/be4606d6a91f81a3e6d62feea7fca0dcb1c7f9",
+      "logicalPath": ".git/objects/55/be4606d6a91f81a3e6d62feea7fca0dcb1c7f9",
+      "compressedBytes": 227,
+      "uncompressedBytes": 227,
+      "crc32": "9bbb3d65",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/5f/16ee1e1c0b3d0255ed5e72407fe22384e664e4",
+      "logicalPath": ".git/objects/5f/16ee1e1c0b3d0255ed5e72407fe22384e664e4",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "84743829",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/51/b4f24044c00e048474b9980cef20d78ee5fd6d",
+      "logicalPath": ".git/objects/51/b4f24044c00e048474b9980cef20d78ee5fd6d",
+      "compressedBytes": 29616,
+      "uncompressedBytes": 29616,
+      "crc32": "b32b232b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/51/c1ee44514d8d1d0324b125b00d13c0d1ea22b1",
+      "logicalPath": ".git/objects/51/c1ee44514d8d1d0324b125b00d13c0d1ea22b1",
+      "compressedBytes": 713,
+      "uncompressedBytes": 713,
+      "crc32": "c264a1b2",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/3d/3e4f55c0a71e771d25dbe625fc12dbc433c39a",
+      "logicalPath": ".git/objects/3d/3e4f55c0a71e771d25dbe625fc12dbc433c39a",
+      "compressedBytes": 202,
+      "uncompressedBytes": 202,
+      "crc32": "09ea7bd5",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/36/ffd2c92b543e84deb654031e6113b98bb8548e",
+      "logicalPath": ".git/objects/36/ffd2c92b543e84deb654031e6113b98bb8548e",
+      "compressedBytes": 1597,
+      "uncompressedBytes": 1597,
+      "crc32": "bf65688a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/6c/7dcec16b8f6e5b9d9a2a71655fbe980dc6a3a4",
+      "logicalPath": ".git/objects/6c/7dcec16b8f6e5b9d9a2a71655fbe980dc6a3a4",
+      "compressedBytes": 876,
+      "uncompressedBytes": 876,
+      "crc32": "6d9c582f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/6c/2f271f580f1cc2e856c479d5ddebff12b8122e",
+      "logicalPath": ".git/objects/6c/2f271f580f1cc2e856c479d5ddebff12b8122e",
+      "compressedBytes": 1032,
+      "uncompressedBytes": 1032,
+      "crc32": "779cd220",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/05/f75ee13fdf7552f0a1de09122121fa145ee3c0",
+      "logicalPath": ".git/objects/05/f75ee13fdf7552f0a1de09122121fa145ee3c0",
+      "compressedBytes": 495,
+      "uncompressedBytes": 495,
+      "crc32": "3cc2b5a3",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/e7/82787e7d4855e40affd486a48e0721e7fc0b61",
+      "logicalPath": ".git/objects/e7/82787e7d4855e40affd486a48e0721e7fc0b61",
+      "compressedBytes": 950,
+      "uncompressedBytes": 950,
+      "crc32": "6df3457c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/f3/ac350df6e6135d999c89db858d7ae6437f3796",
+      "logicalPath": ".git/objects/f3/ac350df6e6135d999c89db858d7ae6437f3796",
+      "compressedBytes": 944,
+      "uncompressedBytes": 944,
+      "crc32": "21774003",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/df/a076e8b9c5e46143b066561e926dbb92b9ff28",
+      "logicalPath": ".git/objects/df/a076e8b9c5e46143b066561e926dbb92b9ff28",
+      "compressedBytes": 175,
+      "uncompressedBytes": 175,
+      "crc32": "84b5daa8",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/59/b9a690faec90a58ac562b8d9b2ea9d64443074",
+      "logicalPath": ".git/objects/59/b9a690faec90a58ac562b8d9b2ea9d64443074",
+      "compressedBytes": 3510,
+      "uncompressedBytes": 3510,
+      "crc32": "e22a1939",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c9/80e06581f13bad21b4253ab8efd37b65df9e5f",
+      "logicalPath": ".git/objects/c9/80e06581f13bad21b4253ab8efd37b65df9e5f",
+      "compressedBytes": 166,
+      "uncompressedBytes": 166,
+      "crc32": "5c4f0cd4",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ac/d6005e8321c0b646dd6b46a84c99e1e309c5ef",
+      "logicalPath": ".git/objects/ac/d6005e8321c0b646dd6b46a84c99e1e309c5ef",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "31a50ae8",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ac/472ac43d0474952457c116686f09d5b466135d",
+      "logicalPath": ".git/objects/ac/472ac43d0474952457c116686f09d5b466135d",
+      "compressedBytes": 994,
+      "uncompressedBytes": 994,
+      "crc32": "22c420ed",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ac/a7cb4c50b5f4913f7c7f6e23b2b440ea1638d8",
+      "logicalPath": ".git/objects/ac/a7cb4c50b5f4913f7c7f6e23b2b440ea1638d8",
+      "compressedBytes": 30455,
+      "uncompressedBytes": 30455,
+      "crc32": "7fc2a528",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/2d/59aa06a7bb3fbf8d683d8136130829e8cdea19",
+      "logicalPath": ".git/objects/2d/59aa06a7bb3fbf8d683d8136130829e8cdea19",
+      "compressedBytes": 1000,
+      "uncompressedBytes": 1000,
+      "crc32": "6b98f06f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/0a/d6b0be37bd92ec5452613319df3df68b4af91e",
+      "logicalPath": ".git/objects/0a/d6b0be37bd92ec5452613319df3df68b4af91e",
+      "compressedBytes": 85,
+      "uncompressedBytes": 85,
+      "crc32": "fabf5eac",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/0a/d58fff3c7a694658600350a595ecd03d2f094e",
+      "logicalPath": ".git/objects/0a/d58fff3c7a694658600350a595ecd03d2f094e",
+      "compressedBytes": 1033,
+      "uncompressedBytes": 1033,
+      "crc32": "614dbe97",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ee/53da3e84045fcc197be7829ceea9be6c4b20ff",
+      "logicalPath": ".git/objects/ee/53da3e84045fcc197be7829ceea9be6c4b20ff",
+      "compressedBytes": 957,
+      "uncompressedBytes": 957,
+      "crc32": "1f94725f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ee/4c0f2dc2a23368bb0b3466e32993800f472dbc",
+      "logicalPath": ".git/objects/ee/4c0f2dc2a23368bb0b3466e32993800f472dbc",
+      "compressedBytes": 56,
+      "uncompressedBytes": 56,
+      "crc32": "2f0326b0",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/f2/7e7a23661fcb1512c595cb792980dbb6b88be8",
+      "logicalPath": ".git/objects/f2/7e7a23661fcb1512c595cb792980dbb6b88be8",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "6c71867a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/a0/d30a3e4480a585fe072fa4a841f5ec4d8e20f5",
+      "logicalPath": ".git/objects/a0/d30a3e4480a585fe072fa4a841f5ec4d8e20f5",
+      "compressedBytes": 56,
+      "uncompressedBytes": 56,
+      "crc32": "d28a256e",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/66/30e3c2e1296aa87c1419989393865ac58021a8",
+      "logicalPath": ".git/objects/66/30e3c2e1296aa87c1419989393865ac58021a8",
+      "compressedBytes": 14011,
+      "uncompressedBytes": 14011,
+      "crc32": "ba57a57a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/66/9740b4db6b236d2c42bf4f6c2a0b062cfc1494",
+      "logicalPath": ".git/objects/66/9740b4db6b236d2c42bf4f6c2a0b062cfc1494",
+      "compressedBytes": 276,
+      "uncompressedBytes": 276,
+      "crc32": "f17a53c0",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c2/dc22883c63e6cc05ca58dbff0cf469ee9098a8",
+      "logicalPath": ".git/objects/c2/dc22883c63e6cc05ca58dbff0cf469ee9098a8",
+      "compressedBytes": 673,
+      "uncompressedBytes": 673,
+      "crc32": "70fdef4d",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/7e/acf01f9273610bd3f7a7e710f1ee04ee4ff453",
+      "logicalPath": ".git/objects/7e/acf01f9273610bd3f7a7e710f1ee04ee4ff453",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "744ee9d6",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c7/72d2a65698eeeb5437304ee307e653ffc0f9bc",
+      "logicalPath": ".git/objects/c7/72d2a65698eeeb5437304ee307e653ffc0f9bc",
+      "compressedBytes": 175,
+      "uncompressedBytes": 175,
+      "crc32": "ee578595",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c7/f78ca740cc51be56e4b6dbaafb9b26928df2c5",
+      "logicalPath": ".git/objects/c7/f78ca740cc51be56e4b6dbaafb9b26928df2c5",
+      "compressedBytes": 582,
+      "uncompressedBytes": 582,
+      "crc32": "5f11a93b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/c7/0289948555a02566fbadd2cc063e34527dc243",
+      "logicalPath": ".git/objects/c7/0289948555a02566fbadd2cc063e34527dc243",
+      "compressedBytes": 2158,
+      "uncompressedBytes": 2158,
+      "crc32": "edbb0cf1",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/b5/dbd144c1bbacd8a1796cb117e377aeac420581",
+      "logicalPath": ".git/objects/b5/dbd144c1bbacd8a1796cb117e377aeac420581",
+      "compressedBytes": 1090,
+      "uncompressedBytes": 1090,
+      "crc32": "05e467ef",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/31/627c169a629f06395b383a911a20a0c2cd44b8",
+      "logicalPath": ".git/objects/31/627c169a629f06395b383a911a20a0c2cd44b8",
+      "compressedBytes": 495,
+      "uncompressedBytes": 495,
+      "crc32": "e19416c5",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/04/eb04a2083d6d60ce8185e26bac3d988b94f9b7",
+      "logicalPath": ".git/objects/04/eb04a2083d6d60ce8185e26bac3d988b94f9b7",
+      "compressedBytes": 576,
+      "uncompressedBytes": 576,
+      "crc32": "7dab534e",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/44/3397cd9335780b865cb585f69bd2f4e384a468",
+      "logicalPath": ".git/objects/44/3397cd9335780b865cb585f69bd2f4e384a468",
+      "compressedBytes": 712,
+      "uncompressedBytes": 712,
+      "crc32": "f63bbc9a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/44/9cae25967e7d741b8eae0301b8bf69b046c4bd",
+      "logicalPath": ".git/objects/44/9cae25967e7d741b8eae0301b8bf69b046c4bd",
+      "compressedBytes": 1376,
+      "uncompressedBytes": 1376,
+      "crc32": "23a59b0c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/1b/bf1b8e2953ad5964bd6d321a4bc6c698bd4e76",
+      "logicalPath": ".git/objects/1b/bf1b8e2953ad5964bd6d321a4bc6c698bd4e76",
+      "compressedBytes": 570,
+      "uncompressedBytes": 570,
+      "crc32": "77375982",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/1b/24cd597d891879a7cb7d2ed275256698c03945",
+      "logicalPath": ".git/objects/1b/24cd597d891879a7cb7d2ed275256698c03945",
+      "compressedBytes": 190,
+      "uncompressedBytes": 190,
+      "crc32": "d93f871d",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/1b/93ced1dd02d20e5e481512210013d0ae544260",
+      "logicalPath": ".git/objects/1b/93ced1dd02d20e5e481512210013d0ae544260",
+      "compressedBytes": 962,
+      "uncompressedBytes": 962,
+      "crc32": "2e4a79cf",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/1e/d01c164b9a612e6bad5e8097442bfa5cd482b0",
+      "logicalPath": ".git/objects/1e/d01c164b9a612e6bad5e8097442bfa5cd482b0",
+      "compressedBytes": 911,
+      "uncompressedBytes": 911,
+      "crc32": "30977432",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/96/a43aeee0ff6507365717d8185327811e74469c",
+      "logicalPath": ".git/objects/96/a43aeee0ff6507365717d8185327811e74469c",
+      "compressedBytes": 1596,
+      "uncompressedBytes": 1596,
+      "crc32": "ea1c7cce",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/96/66f16cf64181379628c680692559c1d991297f",
+      "logicalPath": ".git/objects/96/66f16cf64181379628c680692559c1d991297f",
+      "compressedBytes": 49,
+      "uncompressedBytes": 49,
+      "crc32": "afcd9a56",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/9f/015e9a21635029b2b2294c27400011eee08324",
+      "logicalPath": ".git/objects/9f/015e9a21635029b2b2294c27400011eee08324",
+      "compressedBytes": 218,
+      "uncompressedBytes": 218,
+      "crc32": "4f4f15c3",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/10/a374c47117c3f0b52c97e05e2d3f3921481a47",
+      "logicalPath": ".git/objects/10/a374c47117c3f0b52c97e05e2d3f3921481a47",
+      "compressedBytes": 665,
+      "uncompressedBytes": 665,
+      "crc32": "6ad6d3e9",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/0f/7d221404deff2a1af36a9726bafa1a3842e252",
+      "logicalPath": ".git/objects/0f/7d221404deff2a1af36a9726bafa1a3842e252",
+      "compressedBytes": 561,
+      "uncompressedBytes": 561,
+      "crc32": "9d1b3619",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/18/944a06d1f2b90e53d14392b7f7ff35a54a0fc0",
+      "logicalPath": ".git/objects/18/944a06d1f2b90e53d14392b7f7ff35a54a0fc0",
+      "compressedBytes": 148,
+      "uncompressedBytes": 148,
+      "crc32": "2f20d99a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/18/d2f6b317f6a8fef22a41f20e9160ebbed0f7c3",
+      "logicalPath": ".git/objects/18/d2f6b317f6a8fef22a41f20e9160ebbed0f7c3",
+      "compressedBytes": 576,
+      "uncompressedBytes": 576,
+      "crc32": "3b236eeb",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/fc/e30309ec53a4be5dce5752f26e5b47231df3f3",
+      "logicalPath": ".git/objects/fc/e30309ec53a4be5dce5752f26e5b47231df3f3",
+      "compressedBytes": 575,
+      "uncompressedBytes": 575,
+      "crc32": "38f5bdc3",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/fc/51bac0b6b32bba046b7725901aa524405333b7",
+      "logicalPath": ".git/objects/fc/51bac0b6b32bba046b7725901aa524405333b7",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "982e25e7",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/fc/06b31b3dad7cc0323c86cb62e192090e8fcdb7",
+      "logicalPath": ".git/objects/fc/06b31b3dad7cc0323c86cb62e192090e8fcdb7",
+      "compressedBytes": 628,
+      "uncompressedBytes": 628,
+      "crc32": "e6e99b75",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/5e/217cd9b1d34fbf1d6eda537887587b2eb19b79",
+      "logicalPath": ".git/objects/5e/217cd9b1d34fbf1d6eda537887587b2eb19b79",
+      "compressedBytes": 16696,
+      "uncompressedBytes": 16696,
+      "crc32": "80b21640",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/43/7b90a6dfe0c2bfeecd814dbfeaf52f45920806",
+      "logicalPath": ".git/objects/43/7b90a6dfe0c2bfeecd814dbfeaf52f45920806",
+      "compressedBytes": 172,
+      "uncompressedBytes": 172,
+      "crc32": "b0f46b20",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/43/b41b4bf99e5afb7a586f1d7cd2eb6f0eb5c7be",
+      "logicalPath": ".git/objects/43/b41b4bf99e5afb7a586f1d7cd2eb6f0eb5c7be",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "40bd316d",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/b6/fa2b833b8aab6e3207ff3b5c5e7ade7402cb6a",
+      "logicalPath": ".git/objects/b6/fa2b833b8aab6e3207ff3b5c5e7ade7402cb6a",
+      "compressedBytes": 13654,
+      "uncompressedBytes": 13654,
+      "crc32": "138924be",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ea/a9e427a1d435651b218c6b581416c49b6608a7",
+      "logicalPath": ".git/objects/ea/a9e427a1d435651b218c6b581416c49b6608a7",
+      "compressedBytes": 997,
+      "uncompressedBytes": 997,
+      "crc32": "4a87d220",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ea/dbe6582f08c5a6995bfb997a080f7724bb0743",
+      "logicalPath": ".git/objects/ea/dbe6582f08c5a6995bfb997a080f7724bb0743",
+      "compressedBytes": 575,
+      "uncompressedBytes": 575,
+      "crc32": "5d973581",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/91/6fbcbc7f1272b306951673650223dd8fffdbb0",
+      "logicalPath": ".git/objects/91/6fbcbc7f1272b306951673650223dd8fffdbb0",
+      "compressedBytes": 616,
+      "uncompressedBytes": 616,
+      "crc32": "df588720",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/32/26e622a165fbd3130675b9b868911b76db59e5",
+      "logicalPath": ".git/objects/32/26e622a165fbd3130675b9b868911b76db59e5",
+      "compressedBytes": 635,
+      "uncompressedBytes": 635,
+      "crc32": "87eee68f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/47/691545905a84f9e61a5af5d370aaf4cbc067d6",
+      "logicalPath": ".git/objects/47/691545905a84f9e61a5af5d370aaf4cbc067d6",
+      "compressedBytes": 723,
+      "uncompressedBytes": 723,
+      "crc32": "2705c8ed",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/47/46df1ee40f8ed183709034e617142092e4996b",
+      "logicalPath": ".git/objects/47/46df1ee40f8ed183709034e617142092e4996b",
+      "compressedBytes": 704,
+      "uncompressedBytes": 704,
+      "crc32": "a563fafb",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/bd/8e546cb3419c06471cf26af0d2cabcf5dccab7",
+      "logicalPath": ".git/objects/bd/8e546cb3419c06471cf26af0d2cabcf5dccab7",
+      "compressedBytes": 2159,
+      "uncompressedBytes": 2159,
+      "crc32": "f2a4920e",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/bd/c3ae31e2811ad243443852bda924717fbf1693",
+      "logicalPath": ".git/objects/bd/c3ae31e2811ad243443852bda924717fbf1693",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "04e1cda7",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/88/e0627c9e77b13afa5c801e98d1c15256782230",
+      "logicalPath": ".git/objects/88/e0627c9e77b13afa5c801e98d1c15256782230",
+      "compressedBytes": 604,
+      "uncompressedBytes": 604,
+      "crc32": "caae0d4c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/45/781fdfcf2a771b012390f4f26e1508fe19523a",
+      "logicalPath": ".git/objects/45/781fdfcf2a771b012390f4f26e1508fe19523a",
+      "compressedBytes": 808,
+      "uncompressedBytes": 808,
+      "crc32": "30d9624b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/45/a12a03eb27bdb1bc24c4df2d1cdce1ccb49fb1",
+      "logicalPath": ".git/objects/45/a12a03eb27bdb1bc24c4df2d1cdce1ccb49fb1",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "3c303dbf",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/37/9a5b33a121011307d768641af4f988641a031d",
+      "logicalPath": ".git/objects/37/9a5b33a121011307d768641af4f988641a031d",
+      "compressedBytes": 585,
+      "uncompressedBytes": 585,
+      "crc32": "a2663a16",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/16/725adb690b425acf0fdb3851561f5d67d2915d",
+      "logicalPath": ".git/objects/16/725adb690b425acf0fdb3851561f5d67d2915d",
+      "compressedBytes": 220,
+      "uncompressedBytes": 220,
+      "crc32": "daa593cd",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/50/f135343decd649d98a27a42ec15a8beec22f3c",
+      "logicalPath": ".git/objects/50/f135343decd649d98a27a42ec15a8beec22f3c",
+      "compressedBytes": 202,
+      "uncompressedBytes": 202,
+      "crc32": "4bd5c1cd",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/6b/798a01679156d05601994d65d8adb73c2f01b9",
+      "logicalPath": ".git/objects/6b/798a01679156d05601994d65d8adb73c2f01b9",
+      "compressedBytes": 516,
+      "uncompressedBytes": 516,
+      "crc32": "8addb7f9",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/78/b10b070f35c28784736ffa40cd664641ac3744",
+      "logicalPath": ".git/objects/78/b10b070f35c28784736ffa40cd664641ac3744",
+      "compressedBytes": 713,
+      "uncompressedBytes": 713,
+      "crc32": "7a73c8ac",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/78/614d10bba4faffd444dff76b695c0f6ef76b67",
+      "logicalPath": ".git/objects/78/614d10bba4faffd444dff76b695c0f6ef76b67",
+      "compressedBytes": 1642,
+      "uncompressedBytes": 1642,
+      "crc32": "128185ab",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/f5/fa52e94882913ec6b5b03c40ec684920cca953",
+      "logicalPath": ".git/objects/f5/fa52e94882913ec6b5b03c40ec684920cca953",
+      "compressedBytes": 647,
+      "uncompressedBytes": 647,
+      "crc32": "e1335a56",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/38/8519ef58fd51e7afe19922ab94af95b5a324f0",
+      "logicalPath": ".git/objects/38/8519ef58fd51e7afe19922ab94af95b5a324f0",
+      "compressedBytes": 11240,
+      "uncompressedBytes": 11240,
+      "crc32": "05afdeee",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ab/94cf823d6183bbb89f9000709e98240a1f6835",
+      "logicalPath": ".git/objects/ab/94cf823d6183bbb89f9000709e98240a1f6835",
+      "compressedBytes": 1449,
+      "uncompressedBytes": 1449,
+      "crc32": "86b0eac6",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ab/e2fdd301fae91deaf5f64f501dc90f06b50e1b",
+      "logicalPath": ".git/objects/ab/e2fdd301fae91deaf5f64f501dc90f06b50e1b",
+      "compressedBytes": 563,
+      "uncompressedBytes": 563,
+      "crc32": "82a24f0a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ab/d0171e6d721a8df38aad93564e23d7ce526120",
+      "logicalPath": ".git/objects/ab/d0171e6d721a8df38aad93564e23d7ce526120",
+      "compressedBytes": 674,
+      "uncompressedBytes": 674,
+      "crc32": "b582bd48",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/01/594b56abbbaf0fdfe74ed9b890be5e1bbbfd72",
+      "logicalPath": ".git/objects/01/594b56abbbaf0fdfe74ed9b890be5e1bbbfd72",
+      "compressedBytes": 517,
+      "uncompressedBytes": 517,
+      "crc32": "15dae04b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/01/47ca0c23150d37277ecb06229a00061e45d3c0",
+      "logicalPath": ".git/objects/01/47ca0c23150d37277ecb06229a00061e45d3c0",
+      "compressedBytes": 1374,
+      "uncompressedBytes": 1374,
+      "crc32": "c4ab99d4",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/92/a5c021488ecdcd4582dbd5856a29dc690943ec",
+      "logicalPath": ".git/objects/92/a5c021488ecdcd4582dbd5856a29dc690943ec",
+      "compressedBytes": 117,
+      "uncompressedBytes": 117,
+      "crc32": "e3ad4f9e",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/92/72b1d67b9d20915dbf1aa5dffc3415a1247661",
+      "logicalPath": ".git/objects/92/72b1d67b9d20915dbf1aa5dffc3415a1247661",
+      "compressedBytes": 711,
+      "uncompressedBytes": 711,
+      "crc32": "86f67200",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/cc/53551ce439d41265048b7a0b37330857912793",
+      "logicalPath": ".git/objects/cc/53551ce439d41265048b7a0b37330857912793",
+      "compressedBytes": 495,
+      "uncompressedBytes": 495,
+      "crc32": "d8ae16ac",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/61/06adba8312a4f0aafdd2e18354eb39bc057a9e",
+      "logicalPath": ".git/objects/61/06adba8312a4f0aafdd2e18354eb39bc057a9e",
+      "compressedBytes": 704,
+      "uncompressedBytes": 704,
+      "crc32": "9135e6ab",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/b0/02abd837e6ada807b441c9ff6812a684783d31",
+      "logicalPath": ".git/objects/b0/02abd837e6ada807b441c9ff6812a684783d31",
+      "compressedBytes": 179,
+      "uncompressedBytes": 179,
+      "crc32": "da002b38",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/b0/b626e5e093cc61fa972ab2d3c0975b6882308e",
+      "logicalPath": ".git/objects/b0/b626e5e093cc61fa972ab2d3c0975b6882308e",
+      "compressedBytes": 7298,
+      "uncompressedBytes": 7298,
+      "crc32": "c275d615",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.rev",
+      "logicalPath": ".git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.rev",
+      "compressedBytes": 4951,
+      "uncompressedBytes": 8872,
+      "crc32": "c248fd91",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.idx",
+      "logicalPath": ".git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.idx",
+      "compressedBytes": 61036,
+      "uncompressedBytes": 62812,
+      "crc32": "773c4719",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.pack",
+      "logicalPath": ".git/objects/pack/pack-e08cb73fee12a56ef4b29f35b0bc9f385a7d718a.pack",
+      "compressedBytes": 1565177,
+      "uncompressedBytes": 1588207,
+      "crc32": "695eec4c",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/4d/27ccbce091640650e7b58e6a28cb13d6e73b0c",
+      "logicalPath": ".git/objects/4d/27ccbce091640650e7b58e6a28cb13d6e73b0c",
+      "compressedBytes": 616,
+      "uncompressedBytes": 616,
+      "crc32": "28bc273b",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/28/21dfdc380e486ff5177334de31def525db927e",
+      "logicalPath": ".git/objects/28/21dfdc380e486ff5177334de31def525db927e",
+      "compressedBytes": 563,
+      "uncompressedBytes": 563,
+      "crc32": "300aa045",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/82/60221c747dbbbde28149c30e01431e126a3654",
+      "logicalPath": ".git/objects/82/60221c747dbbbde28149c30e01431e126a3654",
+      "compressedBytes": 30833,
+      "uncompressedBytes": 30833,
+      "crc32": "d452e3af",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/82/f340585ac93ca2568479b012ea02019b22c3fa",
+      "logicalPath": ".git/objects/82/f340585ac93ca2568479b012ea02019b22c3fa",
+      "compressedBytes": 561,
+      "uncompressedBytes": 561,
+      "crc32": "8fbf0d10",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/b4/af1f872462dbae716fd0ce6f2c602653c16665",
+      "logicalPath": ".git/objects/b4/af1f872462dbae716fd0ce6f2c602653c16665",
+      "compressedBytes": 2484,
+      "uncompressedBytes": 2484,
+      "crc32": "80a855cf",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/ef/56258d48c83a150407c6636a9c6230b65ded9a",
+      "logicalPath": ".git/objects/ef/56258d48c83a150407c6636a9c6230b65ded9a",
+      "compressedBytes": 616,
+      "uncompressedBytes": 616,
+      "crc32": "1a15265f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/objects/34/4090e262009451b335ab0cf8e617b8ff296ed3",
+      "logicalPath": ".git/objects/34/4090e262009451b335ab0cf8e617b8ff296ed3",
+      "compressedBytes": 575,
+      "uncompressedBytes": 575,
+      "crc32": "c24c9ea0",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/FETCH_HEAD",
+      "logicalPath": ".git/FETCH_HEAD",
+      "compressedBytes": 93,
+      "uncompressedBytes": 100,
+      "crc32": "38f17f84",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/.git/COMMIT_EDITMSG",
+      "logicalPath": ".git/COMMIT_EDITMSG",
+      "compressedBytes": 62,
+      "uncompressedBytes": 63,
+      "crc32": "030405a4",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/refs/heads/main",
+      "logicalPath": ".git/refs/heads/main",
+      "compressedBytes": 41,
+      "uncompressedBytes": 41,
+      "crc32": "54705d96",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/refs/heads/merged-all",
+      "logicalPath": ".git/refs/heads/merged-all",
+      "compressedBytes": 41,
+      "uncompressedBytes": 41,
+      "crc32": "e43c6b11",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/refs/remotes/origin/deploy/vercel-production",
+      "logicalPath": ".git/refs/remotes/origin/deploy/vercel-production",
+      "compressedBytes": 41,
+      "uncompressedBytes": 41,
+      "crc32": "c4bb8ad8",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/refs/remotes/origin/HEAD",
+      "logicalPath": ".git/refs/remotes/origin/HEAD",
+      "compressedBytes": 30,
+      "uncompressedBytes": 30,
+      "crc32": "6542ed44",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/refs/remotes/origin/main",
+      "logicalPath": ".git/refs/remotes/origin/main",
+      "compressedBytes": 41,
+      "uncompressedBytes": 41,
+      "crc32": "54705d96",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/logs/refs/heads/main",
+      "logicalPath": ".git/logs/refs/heads/main",
+      "compressedBytes": 201,
+      "uncompressedBytes": 326,
+      "crc32": "e153759a",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/logs/refs/heads/merged-all",
+      "logicalPath": ".git/logs/refs/heads/merged-all",
+      "compressedBytes": 979,
+      "uncompressedBytes": 2417,
+      "crc32": "dbc3161d",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/logs/refs/remotes/origin/deploy/vercel-production",
+      "logicalPath": ".git/logs/refs/remotes/origin/deploy/vercel-production",
+      "compressedBytes": 103,
+      "uncompressedBytes": 144,
+      "crc32": "28d7c63d",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/logs/refs/remotes/origin/HEAD",
+      "logicalPath": ".git/logs/refs/remotes/origin/HEAD",
+      "compressedBytes": 128,
+      "uncompressedBytes": 178,
+      "crc32": "5c6980fb",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/logs/refs/remotes/origin/main",
+      "logicalPath": ".git/logs/refs/remotes/origin/main",
+      "compressedBytes": 168,
+      "uncompressedBytes": 292,
+      "crc32": "95a2835f",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/logs/HEAD",
+      "logicalPath": ".git/logs/HEAD",
+      "compressedBytes": 1208,
+      "uncompressedBytes": 4479,
+      "crc32": "d42e9d46",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/.git/HEAD",
+      "logicalPath": ".git/HEAD",
+      "compressedBytes": 27,
+      "uncompressedBytes": 27,
+      "crc32": "fcd1e406",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/.git/index",
+      "logicalPath": ".git/index",
+      "compressedBytes": 4791,
+      "uncompressedBytes": 9980,
+      "crc32": "7534faab",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/.git/ORIG_HEAD",
+      "logicalPath": ".git/ORIG_HEAD",
+      "compressedBytes": 41,
+      "uncompressedBytes": 41,
+      "crc32": "d4fd67a1",
+      "workingTreeComparison": "not in working tree"
+    },
+    {
+      "path": "emmo/.git/info/exclude",
+      "logicalPath": ".git/info/exclude",
+      "compressedBytes": 173,
+      "uncompressedBytes": 240,
+      "crc32": "21cd3d77",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/api/chat.mjs",
+      "logicalPath": "api/chat.mjs",
+      "compressedBytes": 160,
+      "uncompressedBytes": 247,
+      "crc32": "7b59ac0e",
+      "workingTreeComparison": "same",
+      "sha256": "7f592773ea5bf01ae6a67f1c884ccfd743634121f57e4e682ba557e0e1ae211b"
+    },
+    {
+      "path": "emmo/api/image.mjs",
+      "logicalPath": "api/image.mjs",
+      "compressedBytes": 161,
+      "uncompressedBytes": 249,
+      "crc32": "4f68c223",
+      "workingTreeComparison": "same",
+      "sha256": "5b831b3b23eb546aee9658039795070f8a8f09bb2d3624e852a8eb93961f7eab"
+    },
+    {
+      "path": "emmo/api/health.mjs",
+      "logicalPath": "api/health.mjs",
+      "compressedBytes": 161,
+      "uncompressedBytes": 251,
+      "crc32": "18b64efc",
+      "workingTreeComparison": "same",
+      "sha256": "40ff3fc55f69ac55c6fba9c20e579f0c88d04ea05aa1c073bae6fea9eab24ce3"
+    },
+    {
+      "path": "emmo/api/_shared/adapter.mjs",
+      "logicalPath": "api/_shared/adapter.mjs",
+      "compressedBytes": 1182,
+      "uncompressedBytes": 2900,
+      "crc32": "5f6c1305",
+      "workingTreeComparison": "same",
+      "sha256": "8f0274bc9a5249bf9b2fc54c42a42ccef8ad910858d7ff7786e7a63fb2055201"
+    },
+    {
+      "path": "emmo/VERCEL-DEPLOY-ROMAN-URDU.md",
+      "logicalPath": "VERCEL-DEPLOY-ROMAN-URDU.md",
+      "compressedBytes": 2294,
+      "uncompressedBytes": 5099,
+      "crc32": "4d68e850",
+      "workingTreeComparison": "different",
+      "sha256": "e27b70c8a5b5fc30f2a31f2499993c8d559ee59398bc0a7d472828f413b1e1c7"
+    },
+    {
+      "path": "emmo/vercel.json",
+      "logicalPath": "vercel.json",
+      "compressedBytes": 513,
+      "uncompressedBytes": 1426,
+      "crc32": "2a452d63",
+      "workingTreeComparison": "different",
+      "sha256": "19b2f0cf6587c44b4669ec626cd14bcdb45bdccaa655634f2603c1591a2e65df"
+    },
+    {
+      "path": "emmo/.gitignore",
+      "logicalPath": ".gitignore",
+      "compressedBytes": 73,
+      "uncompressedBytes": 76,
+      "crc32": "d66af359",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/netlify.toml",
+      "logicalPath": "netlify.toml",
+      "compressedBytes": 269,
+      "uncompressedBytes": 467,
+      "crc32": "faa51295",
+      "workingTreeComparison": "different",
+      "sha256": "024f5aec4b704d98a0aaf2a067919dfd117aff089134aea80caafd343e673865"
+    },
+    {
+      "path": "emmo/tests/gameplay-mobile.test.mjs",
+      "logicalPath": "tests/gameplay-mobile.test.mjs",
+      "compressedBytes": 848,
+      "uncompressedBytes": 2470,
+      "crc32": "9e89c21f",
+      "workingTreeComparison": "different",
+      "sha256": "011eb87e2d1cfe6ce3ff9f33b39113f4be615e71bfa9a58a683e6031e678a568"
+    },
+    {
+      "path": "emmo/tests/guriya-wardrobe-expansion.test.mjs",
+      "logicalPath": "tests/guriya-wardrobe-expansion.test.mjs",
+      "compressedBytes": 755,
+      "uncompressedBytes": 1896,
+      "crc32": "0564e237",
+      "workingTreeComparison": "different",
+      "sha256": "a473c2b00d1da1ab43252030abfd8980ba852301fcfab7818b96cbf1e6e0a63e"
+    },
+    {
+      "path": "emmo/tests/studio-expansion.test.mjs",
+      "logicalPath": "tests/studio-expansion.test.mjs",
+      "compressedBytes": 893,
+      "uncompressedBytes": 2305,
+      "crc32": "644eceef",
+      "workingTreeComparison": "different",
+      "sha256": "d6d92cc47273196de14530b8b1357d656bb4bd201c85d3dc3a89c4a46179a435"
+    },
+    {
+      "path": "emmo/tests/arcade-fashion.test.mjs",
+      "logicalPath": "tests/arcade-fashion.test.mjs",
+      "compressedBytes": 2298,
+      "uncompressedBytes": 5793,
+      "crc32": "3e1b56ad",
+      "workingTreeComparison": "different",
+      "sha256": "7f117bea1fd5b88313467086417d5dd8563979e9afe31edff0f9204748d4a934"
+    },
+    {
+      "path": "emmo/tests/mobile-touch.test.mjs",
+      "logicalPath": "tests/mobile-touch.test.mjs",
+      "compressedBytes": 552,
+      "uncompressedBytes": 1515,
+      "crc32": "eaf76031",
+      "workingTreeComparison": "different",
+      "sha256": "e1aa7a6f912bb48ca41400cb5b58174be6bacae33bcf9df85319322b833b2c30"
+    },
+    {
+      "path": "emmo/tests/mobile-arcade.test.mjs",
+      "logicalPath": "tests/mobile-arcade.test.mjs",
+      "compressedBytes": 1877,
+      "uncompressedBytes": 6048,
+      "crc32": "ea3ad666",
+      "workingTreeComparison": "different",
+      "sha256": "7471c5d953f4d892f2a581fd4b6629d6365f6966e52fa342e56b34f2daf3a997"
+    },
+    {
+      "path": "emmo/tests/doll-3d-look-and-designs.test.mjs",
+      "logicalPath": "tests/doll-3d-look-and-designs.test.mjs",
+      "compressedBytes": 632,
+      "uncompressedBytes": 1367,
+      "crc32": "f8bcf96e",
+      "workingTreeComparison": "not in working tree",
+      "sha256": "9182bfb78fbed6269c9684925e78921d30d00e838450c9ad7ebab2cd70a9f419"
+    },
+    {
+      "path": "emmo/tests/functions.test.mjs",
+      "logicalPath": "tests/functions.test.mjs",
+      "compressedBytes": 1519,
+      "uncompressedBytes": 5461,
+      "crc32": "5a4a0fca",
+      "workingTreeComparison": "different",
+      "sha256": "be63ddbaef3463fa22a0574437e4de934e97cf5767903062092cec25c30c238b"
+    },
+    {
+      "path": "emmo/tests/challenge-arcade.test.mjs",
+      "logicalPath": "tests/challenge-arcade.test.mjs",
+      "compressedBytes": 670,
+      "uncompressedBytes": 1640,
+      "crc32": "b52e25a9",
+      "workingTreeComparison": "different",
+      "sha256": "1547a5c7744751ba88ae24699a982b4a55e51aa0a4e9efdb18ad0651a2887589"
+    },
+    {
+      "path": "emmo/tests/guriya-rigged-outfit-workflow.test.mjs",
+      "logicalPath": "tests/guriya-rigged-outfit-workflow.test.mjs",
+      "compressedBytes": 478,
+      "uncompressedBytes": 913,
+      "crc32": "b058b7b6",
+      "workingTreeComparison": "different",
+      "sha256": "91d59f503a65dcf95d4b564484f9425c4e380f4a665ab367d1691e4030a6b896"
+    },
+    {
+      "path": "emmo/tests/pwa-integrity.test.mjs",
+      "logicalPath": "tests/pwa-integrity.test.mjs",
+      "compressedBytes": 968,
+      "uncompressedBytes": 2416,
+      "crc32": "d05d2e8e",
+      "workingTreeComparison": "different",
+      "sha256": "ce5dcc976c14d08da9c2c493e1e0aa5a7316b8f1e8389132774bdcd54a93a645"
+    },
+    {
+      "path": "emmo/tests/guriya-motion.test.mjs",
+      "logicalPath": "tests/guriya-motion.test.mjs",
+      "compressedBytes": 491,
+      "uncompressedBytes": 1259,
+      "crc32": "6afa5e29",
+      "workingTreeComparison": "different",
+      "sha256": "d7e116d52bf06d3bc6bd65eaf45f69809654f965ea6be400f24a450016f4755d"
+    },
+    {
+      "path": "emmo/tests/response-library.test.mjs",
+      "logicalPath": "tests/response-library.test.mjs",
+      "compressedBytes": 640,
+      "uncompressedBytes": 1348,
+      "crc32": "2f114bf8",
+      "workingTreeComparison": "same",
+      "sha256": "ac54e9a5d3cf425e7b35f6147b5c589850bb65350b8af4570e74e7fbe3aa59a2"
+    },
+    {
+      "path": "emmo/tests/story-world.test.mjs",
+      "logicalPath": "tests/story-world.test.mjs",
+      "compressedBytes": 665,
+      "uncompressedBytes": 1507,
+      "crc32": "6fbc35a2",
+      "workingTreeComparison": "same",
+      "sha256": "93c5508ccdf552aea5b16c71444bfe2e0126469b3b377436fc76ba6bc7e705e7"
+    },
+    {
+      "path": "emmo/tests/guriya-3d-studio-features.test.mjs",
+      "logicalPath": "tests/guriya-3d-studio-features.test.mjs",
+      "compressedBytes": 740,
+      "uncompressedBytes": 1620,
+      "crc32": "ff840119",
+      "workingTreeComparison": "not in working tree",
+      "sha256": "8f73a206d93fb7f3d887b3bf384e3cd133e6c8bb4ad3ae8b879c8b88441fd657"
+    },
+    {
+      "path": "emmo/tests/family-features.test.mjs",
+      "logicalPath": "tests/family-features.test.mjs",
+      "compressedBytes": 1494,
+      "uncompressedBytes": 3828,
+      "crc32": "06412146",
+      "workingTreeComparison": "different",
+      "sha256": "80d458db4a32cafd6c44911054979cab272983714fd787a589c4fefc44165f8b"
+    },
+    {
+      "path": "emmo/tests/render-server.test.mjs",
+      "logicalPath": "tests/render-server.test.mjs",
+      "compressedBytes": 719,
+      "uncompressedBytes": 1872,
+      "crc32": "fb7f4a1c",
+      "workingTreeComparison": "same",
+      "sha256": "6dbc03aae4da8fd4f119c94e56fd0fefb617b3569bc3fda38ad7a90ee8a019ec"
+    },
+    {
+      "path": "emmo/package.json",
+      "logicalPath": "package.json",
+      "compressedBytes": 566,
+      "uncompressedBytes": 2134,
+      "crc32": "85fef877",
+      "workingTreeComparison": "different",
+      "sha256": "b22f82d078c274322a400608e26456eaaf07c2ef849eade843100a2e1f8311a2"
+    },
+    {
+      "path": "emmo/Dil-Ki-Kahaniyan-Kitaab-Poori.pdf",
+      "logicalPath": "Dil-Ki-Kahaniyan-Kitaab-Poori.pdf",
+      "compressedBytes": 52075,
+      "uncompressedBytes": 96757,
+      "crc32": "4138abe0",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo/.env.example",
+      "logicalPath": ".env.example",
+      "compressedBytes": 133,
+      "uncompressedBytes": 188,
+      "crc32": "7d0cdd01",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo/server.mjs",
+      "logicalPath": "server.mjs",
+      "compressedBytes": 2534,
+      "uncompressedBytes": 6959,
+      "crc32": "9610e668",
+      "workingTreeComparison": "same",
+      "sha256": "986dac3f938f6fa67869e3f24c08df0ef04de32d88feb1d95b4407e0976d4e73"
+    },
+    {
+      "path": "emmo/docs/ARCADE_AND_MODEL_SOURCES.md",
+      "logicalPath": "docs/ARCADE_AND_MODEL_SOURCES.md",
+      "compressedBytes": 3867,
+      "uncompressedBytes": 8709,
+      "crc32": "1442065c",
+      "workingTreeComparison": "same",
+      "sha256": "10ce8c99d3b8493515440d4f5f523067c07e6ec87884d9461ef9a1704fa9b3c2"
+    },
+    {
+      "path": "emmo/netlify/functions/chat.mjs",
+      "logicalPath": "netlify/functions/chat.mjs",
+      "compressedBytes": 321,
+      "uncompressedBytes": 580,
+      "crc32": "1f5b7d44",
+      "workingTreeComparison": "same",
+      "sha256": "1ca40088da08e2319001df35c0871442c5dc6f757f4ae0dbf201d4be7a72eddc"
+    },
+    {
+      "path": "emmo/netlify/functions/image.mjs",
+      "logicalPath": "netlify/functions/image.mjs",
+      "compressedBytes": 314,
+      "uncompressedBytes": 572,
+      "crc32": "9178f9f6",
+      "workingTreeComparison": "same",
+      "sha256": "64dccb3cf6f34f1d9cb8b4ab14fbee6a033b319a0373a5b4d9fcf2a531890db7"
+    },
+    {
+      "path": "emmo/netlify/functions/health.mjs",
+      "logicalPath": "netlify/functions/health.mjs",
+      "compressedBytes": 220,
+      "uncompressedBytes": 397,
+      "crc32": "be81af43",
+      "workingTreeComparison": "same",
+      "sha256": "7fe4e8b8029e457dc3ada1bd2665b61d051d600dacbc0e7acb83333f3e1285c6"
+    },
+    {
+      "path": "emmo/netlify/functions/_shared/http.mjs",
+      "logicalPath": "netlify/functions/_shared/http.mjs",
+      "compressedBytes": 747,
+      "uncompressedBytes": 1706,
+      "crc32": "3811c3d0",
+      "workingTreeComparison": "same",
+      "sha256": "f91ce6fa6ab6e1e4eb9a4f052923a07da336cd3a69386265c88587c528d9a97b"
+    },
+    {
+      "path": "emmo/netlify/functions/_shared/gemini.mjs",
+      "logicalPath": "netlify/functions/_shared/gemini.mjs",
+      "compressedBytes": 3495,
+      "uncompressedBytes": 10066,
+      "crc32": "db7193c6",
+      "workingTreeComparison": "different",
+      "sha256": "6967486e25180a573aa16650a32455a8264201017686206aeedbee7a96f9cd8a"
+    },
+    {
+      "path": "emmo/Emmo-AI-Studio-Netlify.zip",
+      "logicalPath": "Emmo-AI-Studio-Netlify.zip",
+      "compressedBytes": 539498,
+      "uncompressedBytes": 539498,
+      "crc32": "7ef666d5",
+      "workingTreeComparison": "same"
+    }
+  ]
+}
