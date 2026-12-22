@@ -4,13 +4,12 @@
    Reports: load result, every outfit style fitting, rig bone mapping (Scan rig), world bounding boxes, and how well
             garment vertices follow the body when bones are posed. It does NOT replace visual QA on a phone. */
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as T from "three";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const GLB = process.argv[2];
-const WARDROBE = process.argv[3] || path.resolve(here, "../../reference/guriya-3d-wardrobe.reference.js");
+const WARDROBE = process.argv[3] || path.resolve(here, "../reference/guriya-3d-wardrobe.reference.js");
 if (!GLB) { console.error("usage: node headless-wardrobe-qa.mjs model.glb [wardrobe.js]"); process.exit(1); }
 const els = {};
 const mk = id => els[id] || (els[id] = { id, value: "", checked: false, textContent: "", dataset: {}, hidden: true, replaceChildren() {}, appendChild() {}, append() {}, addEventListener() {}, clientWidth: 400, clientHeight: 500, style: {} });
@@ -26,8 +25,9 @@ class GLTFLoader { setCrossOrigin() {} async loadAsync() {
 class FakeRenderer { constructor() { this.outputColorSpace = ""; } setPixelRatio() {} setSize() {} render() {} dispose() {} }
 globalThis.__THREE = { ...T, WebGLRenderer: FakeRenderer }; globalThis.__GL = GLTFLoader;
 let src = fs.readFileSync(WARDROBE, "utf8").replace(/^import \* as THREE from .*$/m, "").replace(/^import \{ GLTFLoader \} from .*$/m, "");
-const tmp = path.join(os.tmpdir(), "wardrobe-under-test.mjs");
-fs.writeFileSync(tmp, "const THREE=globalThis.__THREE;const GLTFLoader=globalThis.__GL;\n" + src);
+const tmp = path.join(here, `.wardrobe-under-test-${process.pid}.mjs`);
+process.on("exit", () => { try { fs.rmSync(tmp, { force: true }); } catch {} });
+fs.writeFileSync(tmp, "const THREE=globalThis.__THREE;const GLTFLoader=globalThis.__GL;\\n" + src);
 await import(tmp);
 await window.loadGuriya3DWardrobe();
 const status = () => els.guriya3DWardrobeStatus;
