@@ -465,8 +465,8 @@
       if (!recentReplies.includes(reply)) { recentReplies.push(reply); if (recentReplies.length > 50) recentReplies.shift(); return reply; }
     }
 
-    recentCores.push(coreText);
-    if (recentCores.length > 50) recentCores.shift();
+    recentCores.push(coreText, exampleText, actionText, caveatText, humourText, closeText);
+    while (recentCores.length > 50) recentCores.shift();
 
     if (options.wantsImage) {
       coreText = "Offline mode mein main actual image render ya edit nahi kar sakti. Lekin tumhara idea text mein prepare kar sakti hoon: subject, style, background, colors aur composition likh kar rakh lo; image service reconnect ho to isi brief ko use karo.";
