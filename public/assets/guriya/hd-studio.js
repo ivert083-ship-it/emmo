@@ -264,7 +264,7 @@ function paintMakeupActions(body) {
   status.setAttribute("aria-live", "polite");
   const actions = [
     { kind: "lipstick", label: "💄 Apply Lipstick", colour: () => (byId[state.lipstick] || {}).hex || "#b3122e", message: "Selected lipstick shade apply gesture complete." },
-    { kind: "brush", label: "🖌 Blend Blush", colour: () => (byId[state.blush] || {}).hex || "#e89aa4", message: "Selected blush shade blend gesture complete." },
+    { kind: "blush", label: "🖌 Blend Blush", colour: () => (byId[state.blush] || {}).hex || "#e89aa4", message: "Selected blush shade blend gesture complete." },
     { kind: "brush", label: "✨ Brush Eye Shadow", colour: () => (byId[state.eyeLook] || {}).lid || "#d9a53c", message: "Selected eye-shadow look brush gesture complete." }
   ];
   for (const item of actions) {
