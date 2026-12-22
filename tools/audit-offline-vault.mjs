@@ -19,7 +19,7 @@ for (const [topic, target] of Object.entries(enumerationTargets)) {
   const hashes = new Set();
   let generated = 0;
   for (const output of engine.enumerate(topic, target)) {
-    hashes.add(createHash("sha256").update(output.toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, " ").replace(/\\s+/g, " ").trim()).digest("hex"));
+    hashes.add(createHash("sha256").update(output.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim()).digest("hex"));
     generated++;
   }
   enumeration[topic] = { generated, distinct: hashes.size, target, passed: generated >= target && hashes.size >= target };
