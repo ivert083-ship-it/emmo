@@ -172,3 +172,24 @@ The repository's `source-assets/guriya/woman-base-character/woman-base-character
 The same workflow downloaded a 233,344-byte response from the Innerscene candidate URL, but the GLB contained a single node named `BULK DOWNLOADS ARE NOT ALLOWED. INNERSCENE.COM/TOOLS/LIBRARY. REF EA062-075E0`, with zero skins and zero animations. It is a publisher anti-download response, not a usable character asset, and was rejected.
 
 The uploaded static Blend is still not the rigged source; the separate official Grab3D rigged download is now stored alongside it under the woman-base-character source folder.
+
+
+## Source-skin weight transfer — Grab3D deformation regression
+
+Validated on 22 Dec 2026 in GitHub Actions run [50980266845](https://github.com/ivert083-ship-it/emmo/actions/runs/50980266845), commit `9772984c33b31cee1c8e6753e388b176e84c8ad8`.
+
+Generated wardrobe vertices now transfer their four-component skin influences from nearby vertices on the original Grab3D skinned mesh. The sampler stores the source `JOINTS_0` / `WEIGHTS_0` values in a 5 cm spatial grid, then inverse-distance blends the closest source influences for each procedural clothing vertex. The source GLB itself is not modified. This replaces generic nearest-bone guesses for garment shells with measured source-skin weights.
+
+The real 24-bone Grab3D headless run again generated all 14 outfit prototypes and resolved all eight pose-control mappings. Its updated follow-the-body results were:
+
+| Pose check | Samples | Median error | Within 5 cm |
+|---|---:|---:|---:|
+| Left arm 90° | 187 | 1.6 cm | 100% |
+| Right leg 40° | 214 | 0.8 cm | 100% |
+| Left elbow 90° | 180 | 1.6 cm | 100% |
+| Waist twist 30° | 417 | 0.8 cm | 100% |
+| Head turn 40° | 0 | Inconclusive | Inconclusive |
+
+These are automated vertex-following regression signals; the measurement is still noisy near joints and does not prove cloth/body collision freedom. The browser screenshot run for this weight-transfer revision is separate and must be inspected before any garment is promoted.
+
+**Release gate remains closed:** `fittedWearables` stays 0; all 14 generated styles remain prototypes; visual body coverage, knee/hip poke-through, dupatta behaviour in motion, and real-phone GPU performance still require review.
