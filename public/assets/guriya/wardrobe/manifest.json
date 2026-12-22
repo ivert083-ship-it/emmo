@@ -107,10 +107,13 @@
       "sourcePath": "source-assets/guriya/woman-base-character/woman-base-character-rigged.glb",
       "skeletonId": "grab3d-woman-base-24-joint",
       "status": "candidate-under-visual-review",
-      "inspectionEvidence": "reports/grab3d/woman-base-character-rigged-inspection.json",
+      "inspectionEvidence": "reports/guriya-blend-inspection.json",
       "browserEvidence": "reports/grab3d/browser-qa.json",
-      "inspectionStatus": "grab3d-rigged-glb-inspected-24-joint-walk-run",
-      "note": "Publisher-declared CC0 rigged avatar; 24 measured joints, run/walk clips, procedural basewear/outfit prototypes and Chromium render QA passed. Final Guriya appearance and garment/body intersections still need human review."
+      "inspectionStatus": "blocked-uploaded-source-has-no-armature",
+      "note": "Publisher-declared CC0 rigged avatar; 24 measured joints, run/walk clips, procedural basewear/outfit prototypes and Chromium render QA passed. Final Guriya appearance and garment/body intersections still need human review.",
+      "riggedCandidateInspectionStatus": "grab3d-rigged-glb-inspected-24-joint-walk-run",
+      "riggedCandidateInspectionEvidence": "reports/grab3d/woman-base-character-rigged-inspection.json",
+      "browserVisualEvidence": "reports/grab3d/browser-qa.json"
     },
     "deliveryPolicy": {
       "cacheName": "emmo-guriya-wearables-v1",
