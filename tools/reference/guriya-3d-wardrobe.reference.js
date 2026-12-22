@@ -241,14 +241,14 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   function bodyProfileAtY(y,centerX,width,depth,height) {
     const samples=state.bodySurfaceSamples||[];
     if(samples.length<20)return null;
-    const band=Math.max(.018,height*.014),xLimit=width*.17;
+    const band=Math.max(.022,height*.018),xLimit=width*.42;
     let selected=samples.filter(p=>Math.abs(p.y-y)<=band&&Math.abs(p.x-centerX)<=xLimit);
-    if(selected.length<12)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.7&&Math.abs(p.x-centerX)<=width*.22);
+    if(selected.length<12)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.8&&Math.abs(p.x-centerX)<=width*.48);
     if(selected.length<8)return null;
     const xs=selected.map(p=>p.x),zs=selected.map(p=>p.z);
     const minX=samplePercentile(xs,.03),maxX=samplePercentile(xs,.97);
     const minZ=samplePercentile(zs,.03),maxZ=samplePercentile(zs,.97);
-    const easeX=Math.max(.012,width*.018),easeZ=Math.max(.012,depth*.06);
+    const easeX=Math.max(.018,width*.028),easeZ=Math.max(.016,depth*.10);
     return {
       cx:(minX+maxX)/2,cz:(minZ+maxZ)/2,
       rx:Math.max(width*.055,(maxX-minX)*.5+easeX),
@@ -338,9 +338,9 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   }
   function bodyFrontAt(x,y,width,height){
     const samples=state.bodySurfaceSamples||[];
-    const band=Math.max(.018,height*.014),xBand=width*.055;
+    const band=Math.max(.022,height*.018),xBand=width*.12;
     let selected=samples.filter(p=>Math.abs(p.y-y)<=band&&Math.abs(p.x-x)<=xBand);
-    if(selected.length<5)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.7&&Math.abs(p.x-x)<=width*.09);
+    if(selected.length<5)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.8&&Math.abs(p.x-x)<=width*.18);
     return selected.length?samplePercentile(selected.map(p=>p.z),.97):null;
   }
   function makeDupatta(bounds,bones,material) {
@@ -350,7 +350,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     for(let r=0;r<=rows;r++){
       const t=r/rows,y=top-(top-bottom)*t;
       const pathX=cx+leftSign*w*(.20-.12*t)+Math.sin(t*Math.PI*1.2)*w*.018;
-      const halfW=w*(.082-.018*t);
+      const halfW=w*(.045-.012*t);
       for(let c=0;c<=cols;c++){
         const u=c/cols,x=pathX+(u-.5)*halfW*2;
         const sampledFront=bodyFrontAt(x,y,w,h);
@@ -535,19 +535,19 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       if(style.skirt)makeTunic("Guriya.Outfit.Skirt",bounds,bones,clothMat,{top:style.skirt.top,bottom:style.skirt.bottom,flare:style.skirt.flare,topScale:1.0,layerOffset:.018,pattern:/hips|upleg|thigh|spine/});
       if(legsMode!=="none"){
         const wide=legsMode==="sharara"?style.wide:(legsMode==="tight"?(style.legWide||1):style.wide);
-        const trouserRadius=width*(legsMode==="tight"?.044:.046)*wide;
+        const trouserRadius=width*(legsMode==="tight"?.035:.038)*wide;
         const lowerScale=legsMode==="sharara"?1.0:.82;
         if(leftLeg.length&&leftKnee.length)addLimb("Guriya.Legwear.Left",leftLeg[0],leftKnee[0],trouserRadius,limbMat,bones,limbPattern,"left",.012);
-        if(leftKnee.length&&leftFoot.length)addLimb("Guriya.Legwear.LeftLower",leftKnee[0],leftFoot[0],trouserRadius*lowerScale,limbMat,bones,limbPattern,"left",.04);
+        if(leftKnee.length&&leftFoot.length)addLimb("Guriya.Legwear.LeftLower",leftKnee[0],leftFoot[0],trouserRadius*lowerScale,limbMat,bones,limbPattern,"left",.006);
         if(rightLeg.length&&rightKnee.length)addLimb("Guriya.Legwear.Right",rightLeg[0],rightKnee[0],trouserRadius,limbMat,bones,limbPattern,"right",.012);
-        if(rightKnee.length&&rightFoot.length)addLimb("Guriya.Legwear.RightLower",rightKnee[0],rightFoot[0],trouserRadius*lowerScale,limbMat,bones,limbPattern,"right",.04);
+        if(rightKnee.length&&rightFoot.length)addLimb("Guriya.Legwear.RightLower",rightKnee[0],rightFoot[0],trouserRadius*lowerScale,limbMat,bones,limbPattern,"right",.006);
       }
       if(sleeves!=="none"){
         for(const [side,upperArm,elbow,hand] of [["left",leftUpperArm,leftElbow,leftHand],["right",rightUpperArm,rightElbow,rightHand]]){
-          if(upperArm.length&&elbow.length)addLimb("Guriya.Outfit."+side+"Sleeve",upperArm[0],elbow[0],width*.045,limbMat,bones,armPattern,side,.012);
+          if(upperArm.length&&elbow.length)addLimb("Guriya.Outfit."+side+"Sleeve",upperArm[0],elbow[0],width*.032,limbMat,bones,armPattern,side,.006);
           if(sleeves==="full"&&elbow.length&&hand.length){
-            addLimb("Guriya.Outfit."+side+"ForeSleeve",elbow[0],hand[0],width*.039,limbMat,bones,armPattern,side,.012);
-            addRing("Guriya.Outfit."+side+"WristCuff",hand[0].p.clone(),width*.044,width*.005,Math.PI/2,trimMat,bones,/hand|wrist|forearm|lowerarm/,side);
+            addLimb("Guriya.Outfit."+side+"ForeSleeve",elbow[0],hand[0],width*.028,limbMat,bones,armPattern,side,.006);
+            addRing("Guriya.Outfit."+side+"WristCuff",hand[0].p.clone(),width*.032,width*.0035,Math.PI/2,trimMat,bones,/hand|wrist|forearm|lowerarm/,side);
           }
         }
       }
