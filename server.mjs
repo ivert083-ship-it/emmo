@@ -5,6 +5,7 @@ import { readFile, stat } from "node:fs/promises";
 import chatHandler from "./netlify/functions/chat.mjs";
 import imageHandler from "./netlify/functions/image.mjs";
 import healthHandler from "./netlify/functions/health.mjs";
+import testHandler from "./netlify/functions/test.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -57,7 +58,7 @@ function send(res, status, body, headers = {}) {
 
 async function handleApi(req, res, pathname) {
   const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown").split(",")[0].trim();
-  const max = pathname === "/api/image" ? 5 : pathname === "/api/chat" ? 20 : Infinity;
+  const max = pathname === "/api/image" || pathname === "/api/test" ? 5 : pathname === "/api/chat" ? 20 : Infinity;
   if (Number.isFinite(max) && isRateLimited(pathname + ":" + ip, max)) {
     return send(res, 429, JSON.stringify({ error:true, message:"Too many requests. Please wait a minute and try again." }), {"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","Retry-After":"60"});
   }
@@ -77,10 +78,14 @@ async function handleApi(req, res, pathname) {
       if (value !== undefined && !["host","content-length","connection"].includes(key)) headers.set(key, Array.isArray(value) ? value.join(", ") : value);
     }
     if (body.length && !headers.has("content-type")) headers.set("content-type","application/json");
-    const request = new Request("http://render.local" + pathname, {
+    const search = new URL(req.url || "/", "http://localhost").search;
+    const request = new Request("http://render.local" + pathname + search, {
       method:req.method, headers, ...(body.length ? {body} : {})
     });
-    const handler = pathname === "/api/chat" ? chatHandler : pathname === "/api/image" ? imageHandler : healthHandler;
+    const handler = pathname === "/api/chat" ? chatHandler
+      : pathname === "/api/image" ? imageHandler
+      : pathname === "/api/test" ? testHandler
+      : healthHandler;
     const response = await handler(request);
     const responseBody = Buffer.from(await response.arrayBuffer());
     const responseHeaders = Object.fromEntries(response.headers.entries());
@@ -121,7 +126,7 @@ export function createServer() {
     if (pathname === "/healthz" && (req.method === "GET" || req.method === "HEAD")) {
       return send(res,200,JSON.stringify({ok:true,service:"emmo",runtime:"render-node"}),{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"});
     }
-    if (["/api/chat","/api/image","/api/health"].includes(pathname)) {
+    if (["/api/chat","/api/image","/api/health","/api/test"].includes(pathname)) {
       if (pathname === "/api/health" && req.method !== "GET") return send(res,405,JSON.stringify({error:true,message:"GET method required."}),{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","Allow":"GET"});
       if (pathname !== "/api/health" && req.method !== "POST") return send(res,405,JSON.stringify({error:true,message:"POST method required."}),{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","Allow":"POST"});
       return handleApi(req,res,pathname);
