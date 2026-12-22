@@ -1,0 +1,49 @@
+name: Inspect legacy project archive safely
+
+on:
+  push:
+    branches:
+      - feat/guriya-rig-pack-tools
+    paths:
+      - "emmo-final (1).zip"
+      - "tools/inspect_legacy_project_zip.py"
+      - "tests/test_inspect_legacy_project_zip.py"
+      - ".github/workflows/inspect-legacy-project-zip.yml"
+  pull_request:
+    paths:
+      - "emmo-final (1).zip"
+      - "tools/inspect_legacy_project_zip.py"
+      - "tests/test_inspect_legacy_project_zip.py"
+      - ".github/workflows/inspect-legacy-project-zip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory-and-secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test archive inspection
+        run: |
+          python3 -m py_compile tools/inspect_legacy_project_zip.py
+          python3 tests/test_inspect_legacy_project_zip.py
+      - name: Inventory legacy ZIP without extracting it
+        run: |
+          mkdir -p reports/rig-pack-qa
+          python3 tools/inspect_legacy_project_zip.py "emmo-final (1).zip" --repo-root . --output reports/rig-pack-qa/emmo-final-zip-inventory.json
+      - name: Upload redacted inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emmo-final-zip-inventory
+          path: reports/rig-pack-qa/emmo-final-zip-inventory.json
+          if-no-files-found: warn
+          retention-days: 14
