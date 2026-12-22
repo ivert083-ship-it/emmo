@@ -79,6 +79,7 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
     entries = []
     secret_findings = []
     placeholder_assignments = []
+    variable_assignments = []
     unsafe_entries = []
     duplicate_names = []
     seen = set()
@@ -154,9 +155,16 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
                             secret_findings.append({"path": name, "match": label})
 
                     for match in ASSIGNMENT_PATTERN.finditer(content):
-                        value = match.group(1).lower()
+                        raw_value = match.group(1)
+                        value = raw_value.lower()
                         context = assignment_context(content, match, name)
-                        if any(marker in value for marker in PLACEHOLDER_MARKERS):
+                        if re.fullmatch(rb"[A-Za-z_$][A-Za-z0-9_$]*", raw_value):
+                            variable_assignments.append({
+                                **context,
+                                "valueLength": len(raw_value),
+                                "classification": "variable-reference; no inline secret value",
+                            })
+                        elif any(marker in value for marker in PLACEHOLDER_MARKERS):
                             placeholder_assignments.append({
                                 **context,
                                 "valueLength": len(value),
@@ -216,6 +224,7 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
         },
         "secretFindings": secret_findings,
         "placeholderAssignments": placeholder_assignments,
+        "variableAssignments": variable_assignments,
         "assetCandidates": [
             item["logicalPath"]
             for item in entries
