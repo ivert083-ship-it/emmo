@@ -14,12 +14,29 @@ function persist(){try{localStorage.setItem(KEY,canvas.toDataURL("image/webp",0.
 function finish(previous){remember(previous);persist()}
 function selectTool(next){if(!TOOLS[next])return;tool=next;document.querySelectorAll("[data-paint-tool]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.paintTool===next)));$("paintToolLabel").textContent=TOOLS[next];canvas.style.cursor=next==="pointer"?"grab":next==="eyedropper"?"copy":"crosshair"}
 function stamp(p,size,o,angle){
- const erase=tool==="eraser";ctx.save();ctx.globalCompositeOperation=erase?"destination-out":tool==="highlighter"?"multiply":"source-over";
- ctx.globalAlpha=erase?1:tool==="watercolor"?o.opacity*o.flow*0.14:tool==="marker"?o.opacity*o.flow*0.62:tool==="highlighter"?o.opacity*o.flow*0.28:o.opacity*o.flow;
- const r=Math.max(0.6,size/2);
- if(!erase&&(o.tip==="soft"||tool==="airbrush")){const grad=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);grad.addColorStop(0,o.color);grad.addColorStop(0.48,o.color);grad.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=grad;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}
- else if(!erase&&(o.tip==="calligraphy"||tool==="calligraphy")){ctx.translate(p.x,p.y);ctx.rotate(angle+Math.PI/4);ctx.fillStyle=o.color;ctx.beginPath();ctx.ellipse(0,0,r*1.2,Math.max(1,r*0.22),0,0,Math.PI*2);ctx.fill()}
- else{ctx.fillStyle=erase?"#000":o.color;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}
+ const erase=tool==="eraser",marker=tool==="marker",highlight=tool==="highlighter";
+ ctx.save();
+ ctx.globalCompositeOperation=erase?"destination-out":"source-over";
+ ctx.globalAlpha=erase?1:tool==="watercolor"?o.opacity*o.flow*0.16:marker?o.opacity*o.flow*0.58:highlight?o.opacity*o.flow*0.30:o.opacity*o.flow;
+ const r=Math.max(0.6,size/2),tip=o.tip||"round";
+ if(!erase&&(tip==="soft"||tool==="airbrush")){
+  const grad=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+  grad.addColorStop(0,o.color);grad.addColorStop(0.48,o.color);grad.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+ }else if(!erase&&(tip==="calligraphy"||tool==="calligraphy")){
+  ctx.translate(p.x,p.y);ctx.rotate(angle+Math.PI/4);ctx.fillStyle=o.color;
+  ctx.beginPath();ctx.ellipse(0,0,r*1.35,Math.max(1,r*0.2),0,0,Math.PI*2);ctx.fill();
+ }else if(!erase&&(tip==="chisel"||marker||highlight)){
+  // Marker/highlighter use a real flat nib, not a round stamp.
+  const heading=Number.isFinite(angle)?angle:0,wide=highlight?Math.max(2,r*0.78):Math.max(1.5,r*0.62);
+  const length=highlight?Math.max(3,r*5.2):Math.max(3,r*3.1);
+  ctx.translate(p.x,p.y);ctx.rotate(heading);ctx.fillStyle=o.color;
+  ctx.fillRect(-length/2,-wide/2,length,wide);
+ }else if(!erase&&tip==="square"){
+  ctx.translate(p.x,p.y);ctx.rotate(angle||0);ctx.fillStyle=o.color;ctx.fillRect(-r,-r,r*2,r*2);
+ }else{
+  ctx.fillStyle=erase?"#000":o.color;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+ }
  ctx.restore();
 }
 function spray(p,o,soft){const count=soft?Math.max(22,o.size):Math.max(16,o.size*1.6);ctx.save();ctx.fillStyle=o.color;ctx.globalAlpha=o.opacity*o.flow*(soft?0.18:0.75);for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*o.size*(soft?1.1:1.35),s=soft?1+Math.random()*2:1.4+Math.random()*1.3;ctx.fillRect(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,s,s)}ctx.restore()}
