@@ -29,7 +29,7 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(reference.includes("width*.043,material,bones,/foot|ankle|toe/,side,.012,false"));
   assert.ok(reference.includes('color:"#40343a"'));
   assert.ok(reference.includes("This rig is missing the bone mapping"));
-  assert.ok(reference.includes("final human review"));
+  assert.ok(reference.includes("final body/cloth visual fit still needs review"));
   assert.ok(reference.includes('"/assets/guriya/woman-base-character-rigged.glb"'));
   assert.equal(reference.includes("https://grab3d.com/dl/"), false);
   assert.ok(reference.includes("window.scanGuriya3DRig"));
