@@ -4,3 +4,6 @@
 - `reference/guriya-3d-wardrobe.reference.js` — reference implementation (procedural, rig-weighted garments, accessories, fabric textures, designer presets, pose sliders, rig scan) with the five bug fixes listed in `docs/GURIYA_CANONICAL_RIG.md`. It is written against an older base; port it, do not overwrite main's files. Its loader URL points to the Grab3D download — replace with the committed local GLB.
 - `docs/GURIYA_CANONICAL_RIG.md` — measured facts about the rigs in the repo and the open items.
 Rules: do not claim a garment is verified without visual QA; do not claim Grab3D bone data until inspected.
+
+
+The reference module no longer downloads from Grab3D. Its browser loader uses `window.GURIYA_RIG_URL` when the host explicitly supplies a reviewed local URL; otherwise it uses `/assets/guriya/woman-base-character-rigged.glb`. The headless QA reads the exact GLB path passed on the command line. A source file under `source-assets/` is not web-served: copy a validated, redistributable GLB into `public/assets/guriya/` only after QA and licensing review.
