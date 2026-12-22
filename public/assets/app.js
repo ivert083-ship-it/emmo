@@ -785,7 +785,7 @@
         key_rejected: "Key rejected",
         model_unavailable: "Model unavailable",
         quota_reached: "Quota reached",
-        network_offline: "Network connection failed",
+        network_offline: "Network offline",
         timed_out: "Timed out",
         provider_error: "AI service error"
       })[category] || "AI service error";
