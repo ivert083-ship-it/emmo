@@ -1,0 +1,95 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { generateChat } from "../netlify/functions/_shared/gemini.mjs";
+
+const MODEL_LIST = {
+  models: [
+    { name: "models/gemini-3.8-flash", baseModelId: "gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.5-flash-lite", baseModelId: "gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }
+  ]
+};
+
+function okText(text = "Mock Gemini answer") {
+  return new Response(JSON.stringify({
+    candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "STOP" }]
+  }), { status: 200, headers: { "content-type": "application/json" } });
+}
+
+function setKeys(primary = "unit-primary-key-0001", backup = "") {
+  process.env.GEMINI_API_KEY = primary;
+  if (backup) process.env.GEMINI_API_KEY_BACKUP = backup;
+  else delete process.env.GEMINI_API_KEY_BACKUP;
+  delete process.env.GEMINI_API_KEY_3;
+  delete process.env.GEMINI_API_KEY_4;
+  delete process.env.GEMINI_API_KEYS;
+}
+
+function requestBody() {
+  return { message: "Say hello", systemInstruction: "Be helpful." };
+}
+
+function installFetch(handler) {
+  globalThis.fetch = async (url, options = {}) => {
+    const parsed = new URL(String(url));
+    if (parsed.pathname.endsWith("/models")) return new Response(JSON.stringify(MODEL_LIST), { status: 200 });
+    return handler(parsed, options);
+  };
+}
+
+test("404 model falls through to the next listed generateContent model", async () => {
+  setKeys("404-primary-unique");
+  const calls = [];
+  installFetch((url) => {
+    calls.push(url.pathname);
+    if (url.pathname.includes("gemini-3.8-flash")) {
+      return new Response(JSON.stringify({ error: { code: 404, message: "Model not found" } }), { status: 404 });
+    }
+    return okText("Fallback model answered.");
+  });
+  const result = await generateChat(requestBody());
+  assert.equal(result.modelUsed, "gemini-3.5-flash-lite");
+  assert.equal(result.text, "Fallback model answered.");
+  assert.equal(calls.length, 2);
+});
+
+for (const [status, label] of [[403, "forbidden"], [429, "quota"], [503, "server error"]]) {
+  test(`${status} ${label} tries the backup project key`, async () => {
+    setKeys(`primary-${status}-unique`, `backup-${status}-unique`);
+    installFetch((url, options) => {
+      if (options.headers["x-goog-api-key"] === `primary-${status}-unique`) {
+        return new Response(JSON.stringify({ error: { code: status, message: `Synthetic HTTP ${status}` } }), { status });
+      }
+      return okText("Backup project answered.");
+    });
+    const result = await generateChat(requestBody());
+    assert.equal(result.keyUsed, "backup");
+    assert.equal(result.text, "Backup project answered.");
+  });
+}
+
+test("timeout is classified as timed_out", async () => {
+  setKeys("timeout-primary-unique");
+  installFetch((_url, options) => {
+    if (options.signal) {
+      const error = new Error("Synthetic abort");
+      error.name = "AbortError";
+      throw error;
+    }
+  });
+  await assert.rejects(generateChat(requestBody()), error => {
+    assert.equal(error.status, 408);
+    assert.equal(error.details.category, "timed_out");
+    return true;
+  });
+});
+
+test("malformed provider JSON is reported as a provider error", async () => {
+  setKeys("malformed-primary-unique");
+  installFetch(() => new Response("{not-json", { status: 200 }));
+  await assert.rejects(generateChat(requestBody()), error => {
+    assert.equal(error.status, 502);
+    assert.equal(error.details.category, "provider_error");
+    assert.match(error.message, /malformed JSON/i);
+    return true;
+  });
+});
