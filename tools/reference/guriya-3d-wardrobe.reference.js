@@ -433,8 +433,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
         if(rightKnee.length&&rightFoot.length)addLimb("Guriya.Legwear.RightLower",rightKnee[0],rightFoot[0],trouserRadius*lowerScale,limbMat,bones,limbPattern,"right",.04);
       }
       if(sleeves!=="none"){
-        for(const [side,shoulder,elbow,hand] of [["left",leftShoulder,leftElbow,leftHand],["right",rightShoulder,rightElbow,rightHand]]){
-          if(shoulder.length&&elbow.length)addLimb("Guriya.Outfit."+side+"Sleeve",shoulder[0],elbow[0],width*.045,limbMat,bones,armPattern,side,.012);
+        for(const [side,upperArm,elbow,hand] of [["left",leftUpperArm,leftElbow,leftHand],["right",rightUpperArm,rightElbow,rightHand]]){
+          if(upperArm.length&&elbow.length)addLimb("Guriya.Outfit."+side+"Sleeve",upperArm[0],elbow[0],width*.045,limbMat,bones,armPattern,side,.012);
           if(sleeves==="full"&&elbow.length&&hand.length){
             addLimb("Guriya.Outfit."+side+"ForeSleeve",elbow[0],hand[0],width*.039,limbMat,bones,armPattern,side,.012);
             addRing("Guriya.Outfit."+side+"WristCuff",hand[0].p.clone(),width*.044,width*.005,Math.PI/2,trimMat,bones,/hand|wrist|forearm|lowerarm/,side);
@@ -463,7 +463,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     if($("guriya3DBangles")?.checked){for(const [side,hand] of [["left",leftHand],["right",rightHand]]){if(hand.length){const h=hand[0].p.clone();for(let n=0;n<3;n++)addRing("Guriya.Accessory."+side+"Bangle"+n,h.clone().add(new THREE.Vector3(0,.012*n,0)),width*.026,width*.0035,Math.PI/2,accent,bones,/hand|wrist|forearm|lowerarm/,side);}}}
     if($("guriya3DEarrings")?.checked&&headBone){for(const dx of [-1,1])addRing("Guriya.Accessory.Earring"+(dx<0?"R":"L"),headBone.p.clone().add(new THREE.Vector3(dx*width*.043,-width*.02,0)),width*.009,width*.0025,0,accent,bones,/head|neck/);}
     const boneNames=bones.map(b=>b.name);
-    const limbCount=[leftLeg.length,leftKnee.length,leftFoot.length,rightLeg.length,rightKnee.length,rightFoot.length,leftShoulder.length,leftElbow.length,leftHand.length,rightShoulder.length,rightElbow.length,rightHand.length].filter(Boolean).length;
+    const limbCount=[leftLeg.length,leftKnee.length,leftFoot.length,rightLeg.length,rightKnee.length,rightFoot.length,leftUpperArm.length,leftElbow.length,leftHand.length,rightUpperArm.length,rightElbow.length,rightHand.length].filter(Boolean).length;
     if(limbCount<8)setStatus("3D outfit created, but some limb mappings are missing on this rig. Undetected bone names: "+boneNames.slice(0,18).join(", "),"warning");
     else setStatus(style.name+" prototype generated: "+state.garments.length+" weighted 3D parts · "+bones.length+" rig bones. Walk/Run mapping is available; final body/cloth visual fit still needs review.","success");
     clothMat.needsUpdate=true;
