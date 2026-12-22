@@ -19,7 +19,7 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(reference.includes('"/assets/guriya/woman-base-character-rigged.glb"'));
   assert.equal(reference.includes("https://grab3d.com/dl/"), false);
   assert.ok(reference.includes("window.scanGuriya3DRig"));
-  assert.ok(archiveReadme.includes("do not claim Grab3D bone data until inspected"));
+  assert.ok(archiveReadme.includes("do not call the Grab3D test candidate the final Guriya appearance"));
 });
 
 test("the uploaded rig-pack archive is preserved as source material", async () => {
@@ -38,9 +38,30 @@ test("the rig-pack reference is not connected to the live public app", async () 
   assert.doesNotMatch(sw, /guriya-3d-wardrobe\.reference\.js/);
 });
 
-test("canonical rig notes do not promote the absent Grab3D GLB", async () => {
-  const doc = await read("../docs/GURIYA_CANONICAL_RIG.md");
-  assert.match(doc, /Grab3D.*NOT INSPECTED/s);
-  assert.match(doc, /fittedWearables` must stay 0/);
-  assert.match(doc, /substitute for visual QA/);
+test("Grab3D candidate has a measured rig report but is not falsely release-approved", async () => {
+  const [doc, report, qa] = await Promise.all([
+    read("../docs/GURIYA_CANONICAL_RIG.md"),
+    read("../reports/grab3d/woman-base-character-rigged-inspection.json"),
+    read("../reports/grab3d/woman-base-character-rigged-wardrobe-qa.txt")
+  ]);
+  const rig = JSON.parse(report);
+  assert.equal(rig.skins[0].jointCount, 24);
+  assert.deepEqual(rig.animations.map(x => x.name), ["run", "walk"]);
+  assert.match(doc, /Grab3D Woman Base — acquired and inspected/);
+  assert.match(doc, /24**/);
+  assert.match(doc, /visual review/);
+  assert.match(doc, /fittedWearables stays 0/);
+  assert.match(qa, /INCONCLUSIVE - no comparable body vertices moved/);
+  assert.match(qa, /OK\s+Waist twist\s+→ Spine01/);
+});
+
+test("the real Grab3D rigged GLB stays in source-assets, not the production public runtime", async () => {
+  const [source, license, html] = await Promise.all([
+    stat(new URL("../source-assets/guriya/woman-base-character/woman-base-character-rigged.glb", import.meta.url)),
+    read("../source-assets/guriya/woman-base-character/GRAB3D-WOMAN-BASE-LICENSE.md"),
+    read("../public/index.html")
+  ]);
+  assert.equal(source.size, 12902608);
+  assert.match(license, /CC0 1.0/);
+  assert.doesNotMatch(html, /woman-base-character-rigged\.glb/);
 });
