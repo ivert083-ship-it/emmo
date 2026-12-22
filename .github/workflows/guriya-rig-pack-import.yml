@@ -1,0 +1,44 @@
+name: Import Guriya rig pack
+
+on:
+  push:
+    branches:
+      - feat/guriya-rig-pack-tools
+    paths:
+      - "emmo-rig-pack.zip"
+      - "tools/import_guriya_rig_pack.py"
+      - ".github/workflows/guriya-rig-pack-import.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract-reviewed-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test safe archive importer
+        run: |
+          python3 -m py_compile tools/import_guriya_rig_pack.py
+          python3 tests/test_guriya_rig_pack_import.py
+      - name: Extract the allow-listed rig pack
+        run: |
+          python3 tools/import_guriya_rig_pack.py \
+            --archive emmo-rig-pack.zip \
+            --repo-root . \
+            --archive-destination source-assets/guriya/rig-pack/emmo-rig-pack.zip
+      - name: Commit extracted source files and archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A emmo-rig-pack.zip source-assets/guriya/rig-pack docs/archive docs/GURIYA_CANONICAL_RIG.md tools/reference tools/inspect_glb.py tools/qa
+          git commit -m "Import Guriya rig-pack inspection tools and reference files"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
