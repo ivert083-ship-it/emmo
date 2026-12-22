@@ -1,5 +1,5 @@
 import { HttpError } from "./http.mjs";
-import { generateCloudflareChat, generateCloudflareImage, cloudflareHealth } from "./cloudflare.mjs";
+import { generateCloudflareChat, generateCloudflareImage, cloudflareHealth, storeImageInR2 } from "./cloudflare.mjs";
 
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
@@ -239,13 +239,12 @@ export async function generateImage(body) {
     : blocks.find(item => item?.type === "image" && typeof item.data === "string" && item.data.length > 100);
   if (!generated) throw new HttpError(502, "Gemini did not return an image. No placeholder or third-party image was substituted.");
   const text = blocks.filter(item => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n").trim();
-  return {
-    image: { mimeType: generated.mime_type || generated.mimeType || "image/png", data: generated.data },
-    text,
-    provider: "Google Gemini",
-    modelUsed: result.modelUsed,
-    keyUsed: keyLabel(result.keyIndex)
-  };
+  const image = { mimeType: generated.mime_type || generated.mimeType || "image/png", data: generated.data };
+  const storage = await storeImageInR2(image).catch(error => {
+    console.warn("R2 image storage failed:", error?.message || error);
+    return { saved: false, reason: String(error?.message || "R2 upload failed").slice(0, 180) };
+  });
+  return { image, text, provider: "Google Gemini", modelUsed: result.modelUsed, keyUsed: keyLabel(result.keyIndex), storage };
 }
 
 export async function testGeminiConnection() {
