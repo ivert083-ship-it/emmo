@@ -330,10 +330,10 @@
       try {
         const response = await fetch("/api/health", { headers: { "Accept": "application/json" }, cache: "no-store" });
         const data = await response.json();
-        state.apiConfigured = Boolean(response.ok && data.configured);
+        state.apiConfigured = Boolean(response.ok && (data.configured || data.cloudflare?.configured));
         const message = state.apiConfigured
-          ? `Server par ${data.availableKeys} Gemini key(s) configured hain. Google se live connection abhi verify nahi hui — Test Google Connection dabao.`
-          : "GEMINI_API_KEY server par missing hai. Vercel Environment Variables mein add karke redeploy karo.";
+          ? `AI backend configured hai: ${data.availableKeys || 0} Gemini key(s) aur Cloudflare Workers AI ${data.cloudflare?.configured ? "ready" : "not configured"}. Live connection ke liye Test AI Connection dabao.`
+          : "Gemini aur Cloudflare Workers AI dono ki server configuration missing hai. Vercel Environment Variables check karke redeploy karo.";
         statusEls.forEach(el => { el.textContent = message; el.className = `status-line ${state.apiConfigured ? "good" : "bad"}`; });
       } catch (error) {
         state.apiConfigured = false;
@@ -344,15 +344,18 @@
 
     async function testAIConnection() {
       const statusEls = [document.getElementById("apiStatus"), document.getElementById("aboutApiStatus")].filter(Boolean);
-      statusEls.forEach(el => { el.textContent = "Google Gemini ko real test request bheji ja rahi hai…"; el.className = "status-line"; });
+      statusEls.forEach(el => { el.textContent = "Gemini aur Cloudflare AI ka live connection test ho raha hai…"; el.className = "status-line"; });
       try {
         const response = await fetch("/api/test", { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: "{}", cache: "no-store" });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.ok) throw new Error(data.message || "Gemini connection failed (HTTP " + response.status + ").");
+        if (!response.ok || !data.ok) throw new Error(data.message || "All AI provider connection checks failed (HTTP " + response.status + ").");
         state.apiConfigured = true;
-        const message = "Connected ✓ " + data.provider + " · " + data.modelUsed + " · " + data.keyUsed + " key";
-        statusEls.forEach(el => { el.textContent = message + ". " + data.message; el.className = "status-line good"; });
-        window.showToast?.("Google Gemini connection successful ✅");
+        const active = data.providers?.gemini?.ok ? data.providers.gemini : data.providers?.cloudflare;
+        const providerName = active?.provider || (data.providers?.gemini?.ok ? "Google Gemini" : "Cloudflare Workers AI");
+        const modelName = active?.modelUsed || active?.model || "configured model";
+        const message = "Connected ✓ " + providerName + " · " + modelName;
+        statusEls.forEach(el => { el.textContent = message + ". " + (active?.message || data.message || "Live AI provider is responding."); el.className = "status-line good"; });
+        window.showToast?.(providerName + " connection successful ✅");
       } catch (error) {
         state.apiConfigured = false;
         const message = error && error.message ? error.message : "Gemini connection test failed.";
