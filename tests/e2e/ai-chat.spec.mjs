@@ -6,6 +6,7 @@ test.setTimeout(60000);
 
 async function openApp(page) {
   await page.goto(baseURL, { waitUntil: "commit", timeout: 15000 });
+  await page.waitForFunction(() => typeof window.toggleImageMode === "function", { timeout: 15000 });
   await page.locator("#chatTab").evaluate(el => {
     document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
     el.classList.add("active");
