@@ -76,9 +76,9 @@ function sanitize(value, keys = []) {
 
 function classify(status, message = "") {
   const lower = String(message).toLowerCase();
-  if (status === 401 || status === 403) return "key_rejected";
-  if (status === 404 || /model.+(not found|not available|does not exist|not supported)/i.test(lower)) return "model_unavailable";
   if (status === 429 || /quota|resource_exhausted|rate.?limit/i.test(lower)) return "quota_reached";
+  if (status === 404 || /model.+(not found|not available|does not exist|not supported)/i.test(lower)) return "model_unavailable";
+  if (status === 401 || status === 403 || /api.?key.+(not valid|invalid|expired)|invalid api.?key|key is invalid/i.test(lower)) return "key_rejected";
   if (status === 408 || /timeout|timed out|abort/i.test(lower)) return "timed_out";
   if (status === 503 && /not configured/i.test(lower)) return "not_configured";
   if (status === 0 || /fetch failed|network|offline|enotfound|econnreset/i.test(lower)) return "network_offline";
