@@ -1,19 +1,19 @@
 LOAD: success | 3D avatar ready · 24 bones · 2 animation clips detected.
 basewear     success Basewear only (full-coverage innerwear) prototype generated: 20 weighted 3D part
-shalwar      success Pakistani Shalwar Kameez prototype generated: 28 weighted 3D parts · 24 rig bone
-peshwas      success Anarkali / Peshwas prototype generated: 28 weighted 3D parts · 24 rig bones. Wal
-gharara      success Gharara Formal prototype generated: 28 weighted 3D parts · 24 rig bones. Walk/Ru
-sharara      success Short Kurti & Sharara prototype generated: 28 weighted 3D parts · 24 rig bones. 
+shalwar      success Pakistani Shalwar Kameez prototype generated: 30 weighted 3D parts · 24 rig bone
+peshwas      success Anarkali / Peshwas prototype generated: 30 weighted 3D parts · 24 rig bones. Wal
+gharara      success Gharara Formal prototype generated: 30 weighted 3D parts · 24 rig bones. Walk/Ru
+sharara      success Short Kurti & Sharara prototype generated: 30 weighted 3D parts · 24 rig bones. 
 lehenga      success Lehenga Choli prototype generated: 23 weighted 3D parts · 24 rig bones. Walk/Run
 maxi         success Maxi Dress prototype generated: 21 weighted 3D parts · 24 rig bones. Walk/Run ma
 skirtblouse  success Skirt & Blouse prototype generated: 22 weighted 3D parts · 24 rig bones. Walk/Ru
 jeans        success Jeans & Casual Top prototype generated: 25 weighted 3D parts · 24 rig bones. Wal
-hoodie       success Hoodie & Joggers prototype generated: 27 weighted 3D parts · 24 rig bones. Walk/
-nightwear    success Modest Nightwear Set prototype generated: 27 weighted 3D parts · 24 rig bones. W
-abaya        success Full-length Abaya prototype generated: 27 weighted 3D parts · 24 rig bones. Walk
-kurti        success Long Kurti & Trousers prototype generated: 27 weighted 3D parts · 24 rig bones. 
-winter       success Winter Pheran Set prototype generated: 28 weighted 3D parts · 24 rig bones. Walk
-Bones: 24 · Animation clips: 2 · Outfit meshes: 28
+hoodie       success Hoodie & Joggers prototype generated: 29 weighted 3D parts · 24 rig bones. Walk/
+nightwear    success Modest Nightwear Set prototype generated: 29 weighted 3D parts · 24 rig bones. W
+abaya        success Full-length Abaya prototype generated: 29 weighted 3D parts · 24 rig bones. Walk
+kurti        success Long Kurti & Trousers prototype generated: 29 weighted 3D parts · 24 rig bones. 
+winter       success Winter Pheran Set prototype generated: 30 weighted 3D parts · 24 rig bones. Walk
+Bones: 24 · Animation clips: 2 · Outfit meshes: 30
 OK      Left arm lift      → LeftArm
 OK      Right arm lift     → RightArm
 OK      Left elbow bend    → LeftForeArm
@@ -29,14 +29,14 @@ OK      Neck               (1 bone)
 
 REST BOUNDS (metres, scene space)
 body     x[-0.46,0.46] y[0.00,1.72] z[-0.15,0.15]
-Guriya.Outfit.Top              x[-0.23,0.24] y[0.59,1.34] z[-0.20,0.21]
-Guriya.Legwear.Left            x[-0.03,0.23] y[0.50,0.89] z[-0.12,0.13]
-Guriya.Legwear.LeftLower       x[0.01,0.23] y[0.11,0.52] z[-0.12,0.11]
-Guriya.Legwear.Right           x[-0.23,0.03] y[0.50,0.89] z[-0.12,0.13]
+Guriya.Outfit.Top              x[-0.20,0.20] y[0.59,1.34] z[-0.17,0.18]
+Guriya.Legwear.Left            x[0.01,0.18] y[0.50,0.88] z[-0.07,0.08]
+Guriya.Legwear.LeftLower       x[0.03,0.22] y[0.11,0.52] z[-0.12,0.10]
+Guriya.Legwear.Right           x[-0.19,-0.02] y[0.50,0.88] z[-0.07,0.08]
 
 FOLLOW-THE-BODY CHECK (noisy near joints; confirm visually)
-left arm 90      pts: 32 median err 0.059 m  within 5cm: 34%
-right leg 40     pts: 181 median err 0.022 m  within 5cm: 73%
-left elbow 90    pts: 21 median err 0.060 m  within 5cm: 24%
-waist twist 30   pts: 111 median err 0.026 m  within 5cm: 95%
+left arm 90      pts: 187 median err 0.022 m  within 5cm: 96%
+right leg 40     pts: 213 median err 0.018 m  within 5cm: 82%
+left elbow 90    pts: 180 median err 0.016 m  within 5cm: 100%
+waist twist 30   pts: 417 median err 0.008 m  within 5cm: 100%
 head turn 40     INCONCLUSIVE - no comparable body vertices moved.
