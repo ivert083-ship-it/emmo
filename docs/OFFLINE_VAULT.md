@@ -2,7 +2,7 @@
 
 ## Scope and measured assets
 
-Run `node tools/audit-offline-vault.mjs` from the repository root to measure the current branch. The script reports the exact UTF-8 source bytes, gzip level-9 bytes, module-evaluation heap delta, declared combinatorial count, and a 20,000-output sample. Values are intentionally generated at audit time rather than copied into this document, so they cannot silently become stale.
+Run `node tools/audit-offline-vault.mjs` from the repository root to measure the current branch. The script reports exact UTF-8 and gzip level-9 bytes for the vault module, app shell, and their per-file combined transfer estimate; module-evaluation heap delta; exhaustive normalized grammar collision counts; and a 20,000-output fixed-prompt sample. It exits non-zero if any requested grammar threshold fails. Values are intentionally generated at audit time rather than copied into this document, so they cannot silently become stale.
 
 Current source inventory at the time this audit was authored:
 
