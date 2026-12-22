@@ -7,12 +7,18 @@ on:
     paths:
       - "source-assets/guriya/woman-base-character/woman-base-character-rigged.glb"
       - "tools/reference/guriya-3d-wardrobe.reference.js"
+      - "public/assets/guriya-3d-wardrobe.js"
+      - "public/assets/guriya-3d-wardrobe.css"
+      - "public/index.html"
       - "tools/qa/browser-wardrobe-qa.mjs"
       - ".github/workflows/guriya-browser-visual-qa.yml"
   pull_request:
     paths:
       - "source-assets/guriya/woman-base-character/woman-base-character-rigged.glb"
       - "tools/reference/guriya-3d-wardrobe.reference.js"
+      - "public/assets/guriya-3d-wardrobe.js"
+      - "public/assets/guriya-3d-wardrobe.css"
+      - "public/index.html"
       - "tools/qa/browser-wardrobe-qa.mjs"
       - ".github/workflows/guriya-browser-visual-qa.yml"
   workflow_dispatch:
