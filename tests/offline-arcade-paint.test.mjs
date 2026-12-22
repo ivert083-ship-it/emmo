@@ -38,6 +38,10 @@ test("painting studio has pointer-first mobile tools and local export", async ()
   assert.match(js, /destination-out/);
   assert.match(js, /function flood/);
   assert.match(js, /function picker/);
+  assert.match(js, /panning=true/);
+  assert.match(js, /board.scrollLeft/);
+  assert.match(js, /tool==="marker"/);
+  assert.match(js, /const shortcuts=/);
   assert.match(js, /pressure/);
   for (const id of ["paintBrushType","paintFlow","paintSmoothing","paintZoom","paintTransparentExport"]) assert.match(html, new RegExp('id="'+id+'"'));
   assert.match(css, /touch-action:none/);
