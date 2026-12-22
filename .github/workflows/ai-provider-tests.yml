@@ -44,11 +44,10 @@ jobs:
         run: |
           PORT=10000 npm run dev > /tmp/emmo-test-server.log 2>&1 &
           for attempt in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:10000/healthz >/dev/null; then exit 0; fi
+            if curl -fsS http://127.0.0.1:10000/healthz >/dev/null; then break; fi
             sleep 1
           done
-          cat /tmp/emmo-test-server.log
-          exit 1
+          curl -fsS http://127.0.0.1:10000/healthz >/dev/null || { cat /tmp/emmo-test-server.log; exit 1; }
           curl -fsS http://127.0.0.1:10000/ -o /tmp/emmo-index.html
           grep -q 'id="chatInput"' /tmp/emmo-index.html
       - name: Playwright AI chat tests
