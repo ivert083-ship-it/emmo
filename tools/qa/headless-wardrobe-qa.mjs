@@ -45,20 +45,28 @@ for (const st of styles) {
   window.applyGuriya3DOutfit();
   if (status().dataset.state !== "success") failures++;
   if (st === "basewear") {
-    let permanentBasewearParts = 0;
+    let permanentBasewearParts = 0, permanentBasewearTriangles = 0, remainingOriginalTriangles = 0;
     gltf?.scene?.traverse(node => {
-      if (node.isSkinnedMesh && node.name === "Guriya.PermanentFullCoverageBasewear") permanentBasewearParts++;
+      if (!node.isSkinnedMesh) return;
+      if (node.name === "Guriya.PermanentFullCoverageBasewear") {
+        permanentBasewearParts++;
+        permanentBasewearTriangles += (node.geometry.index?.count || 0) / 3;
+      } else if (!node.name.startsWith("Guriya.")) {
+        remainingOriginalTriangles += (node.geometry.index?.count || 0) / 3;
+      }
     });
     const isGrab3D = /woman-base-character-rigged/i.test(path.basename(GLB));
-    if (isGrab3D && permanentBasewearParts < 1) {
+    if (isGrab3D && (permanentBasewearParts < 1 || permanentBasewearTriangles < 1000)) {
       failures++;
-      console.error("Grab3D basewear split did not create a permanent skin-weighted full-coverage mesh.");
+      console.error("Grab3D basewear split did not create a substantial permanent skin-weighted full-coverage mesh.");
     }
     if (!isGrab3D && permanentBasewearParts !== 0) {
       failures++;
       console.error("A non-Grab3D technical rig received an unsupported basewear split.");
     }
-    console.log("BASEWEAR:", isGrab3D ? permanentBasewearParts + " Grab3D body-face layer(s)" : "original baked technical outfit retained");
+    console.log("BASEWEAR:", isGrab3D
+      ? `${permanentBasewearParts} Grab3D body-face layer(s), ${permanentBasewearTriangles} underlayer triangles, ${remainingOriginalTriangles} uncovered source triangles`
+      : "original baked technical outfit retained");
   }
   console.log(st.padEnd(12), status().dataset.state, status().textContent.slice(0, 120));
 }
