@@ -6,6 +6,8 @@ test.setTimeout(30000);
 test.use({ actionTimeout: 8000, navigationTimeout: 10000 });
 
 async function openApp(page) {
+  page.on("pageerror", error => console.log("EMMO PAGEERROR", error.stack || error.message));
+  page.on("console", message => { if (message.type() === "error") console.log("EMMO CONSOLE ERROR", message.text()); });
   await page.goto(baseURL, { waitUntil: "commit", timeout: 10000 });
   await page.waitForFunction(() => window.__EMMO_APP_READY__ === true, { timeout: 15000 });
   await page.locator("#chatTab").evaluate(el => {
@@ -44,7 +46,10 @@ test("chat renders a successful mocked live AI answer", async ({ page }) => {
   }));
   await openApp(page);
   await page.locator("#chatInput").fill("Say hello.");
+  console.log("EMMO success test input", await page.locator("#chatInput").inputValue());
+  const chatRequest = page.waitForRequest(request => new URL(request.url()).pathname === "/api/chat", { timeout: 8000 });
   await page.locator("#sendBtn").evaluate(button => button.click());
+  await chatRequest;
   await expect(page.locator("#chatMessages")).toContainText("Mock live AI answer.");
   await expect(page.locator(".ai-error-chip")).toHaveCount(0);
 });
