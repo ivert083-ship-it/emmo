@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:10000";
+test.use({ serviceWorkers: "block" });
 
 test("chat displays the real quota error and explicit fallback actions", async ({ page }) => {
   await page.route("**/api/chat", route => route.fulfill({
