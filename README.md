@@ -5,11 +5,11 @@ A responsive personal family app for Emmo with duas, messages, memories, calenda
 ## What's included
 
 - **General-purpose AI chat** — handles everyday questions, learning, research, writing, translation, coding and more. The Ahmad–Imama (Emmo) family context is added to a request only when the visitor mentions that family context; it is not sent with unrelated questions.
-- **Gemini text models** — default `gemini-3.5-flash-lite`; selectable `gemini-3.1-flash-lite` and `gemini-3.8-flash`.
-- **Nano Banana image generation/editing** — default `gemini-3.1-flash-lite-image` (Nano Banana 2 Lite), with Nano Banana 2 and Nano Banana 3 choices.
-- **Multi-key server-side rotation** — `GEMINI_API_KEY`, optional `GEMINI_API_KEY_BACKUP`, `GEMINI_API_KEY_3`, `GEMINI_API_KEY_4` and a comma-separated `GEMINI_API_KEYS` list. Keys are tried in order (primary → backup → key3 → key4 → list) on auth, quota and temporary service errors. Credentials stay in Vercel/Netlify/Render serverless environment variables and are sent to Google in a request header, never in a public URL or browser bundle.
-- **Offline Reply Vault** — when AI or the network is unavailable, the chat composes varied Roman Urdu answers from local phrase banks (multiple layouts, echo variants and a no-repeat guard) instead of repeating one placeholder line. Offline image requests return a text brief instead of a fake picture.
-- **Model fallback policy** — a backup Google project is tried on authentication, model, quota/rate-limit and temporary service errors. Switching to a different model only happens after a provider `404` (model unavailable), not when the selected model has exhausted quota; this avoids silently switching to a potentially more expensive model.
+- **Gemini text models** — discovered at runtime from each key's Google models.list catalog; prefers current Flash/Flash-Lite models and falls back to other listed models advertising generateContent.
+- **Nano Banana image generation/editing** — discovers image/Nano Banana model IDs from each project's live model catalog and uses Google's documented Interactions request/response shape.
+- **Multi-key server-side failover** — `GEMINI_API_KEY`, `GEMINI_API_KEY_BACKUP`, optional extra key slots and `GEMINI_API_KEYS`. HTTP 401/403/429/5xx can try the next project key; a model-not-found response tries the next listed model first. Credentials stay in server-side environment variables.
+- **Offline Reply Vault** — used automatically only when the browser reports offline, or when the visitor explicitly chooses the offline action after an AI error. Local answers are clearly labelled and never presented as live AI.
+- **Model discovery and diagnostics** — per-key model catalogs are cached for 10 minutes; protected deep diagnostics verify key presence, model listing, real text generation and real image generation.
 - **Emmo ki Duniya** — a left-side menu with personal sections and mobile drawer.
 - **Pakistan dual calendar** — Gregorian and estimated Hijri dates from December 2026 to December 2027, based on PMD lunar forecast and local moon-sighting updates.
 - **Guriya ka Ghar, Choti Games, Tasbeeh, Mood diary** — local features that work without AI requests.
@@ -20,7 +20,7 @@ A responsive personal family app for Emmo with duas, messages, memories, calenda
 
 ## AI & API Keys — Bhtreen Guide (Gemini)
 
-The complete Roman Urdu reference for the AI connection lives in [docs/AI_SETUP.md](docs/AI_SETUP.md). It covers: how the keys stay server-side only, how to create fresh Google AI Studio keys (one key per Google project so each has its own quota), the supported environment variables and rotation order, exact Vercel/Netlify/Render setup steps, what every Gemini error message means (401 invalid key, 403 blocked/unrestricted key, 404 missing model, 429 quota, 5xx temporary outage), why a redeploy is required after changing any environment variable, and how the Offline Reply Vault behaves when the AI is unreachable. Read it before rotating or adding keys.
+The setup guide is [docs/AI_SETUP.md](docs/AI_SETUP.md); the current API contracts, protected deep diagnostics, model discovery, exact Vercel Production + Preview steps and test instructions are in [docs/AI_DIAGNOSTICS.md](docs/AI_DIAGNOSTICS.md).
 
 ## 5,000-response playbook vault (v2.1)
 
@@ -47,7 +47,7 @@ The previous one-file HTML contained a visible hard-coded API key. This rebuild 
 
 ### Local testing
 
-Requires Node.js 20+.
+Requires Node.js 22+.
 
 ```bash
 npm test
