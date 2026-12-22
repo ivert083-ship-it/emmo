@@ -446,7 +446,8 @@
       islamic: "Pehla jawab: narmi, sachai aur achhay akhlaq ko apnao. Qur'an/Hadith ka exact matn ya reference verify kiye baghair quote nahi karungi.",
       game: "Pehla qadam: objective aur controls samjho, phir ek short practice round khelo. Har attempt ke baad sirf ek cheez improve karo.",
       funny: "Pehla jawab: joke ko short, playful aur situation-based rakho; punchline ko personal insult na banao.",
-      yesno: "Pehla jawab: bina goal aur risk samjhe yes/no guess nahi karungi; pehle decision ka context clear karna hoga.",\n      general: "Pehla jawab: apna goal aur exact constraint clear karo; phir sab se chhota practical next step choose karo."
+      yesno: "Pehla jawab: bina goal aur risk samjhe yes/no guess nahi karungi; pehle decision ka context clear karna hoga.",
+      general: "Pehla jawab: apna goal aur exact constraint clear karo; phir sab se chhota practical next step choose karo."
     };
     if (intent === "recipe") answerFirst.general = "Pehla jawab: ingredients aur cooking time pehle ready karo; phir recipe ko preparation, cooking aur final seasoning mein divide karo.";
     if (intent === "travel") answerFirst.general = "Pehla jawab: destination, dates aur budget pehle fix karo. Current fares, visa rules aur opening hours offline verify nahi ho sakte.";
@@ -527,7 +528,8 @@
   window.EMMO_OFFLINE_RESPONSES = Object.freeze({
     build,
     variantCount: VARIANT_COUNT * LAYOUTS.length,
-    baseCombinationCount: VARIANT_COUNT,\n    topicNames: Object.keys(BANKS),\n    enumerate,
+    baseCombinationCount: VARIANT_COUNT,
+    topicNames: Object.keys(BANKS),\n    enumerate,
     categoryCount: Object.keys(BANKS).length,
     normalize,
     detectIntent,
