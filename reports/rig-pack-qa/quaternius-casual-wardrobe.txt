@@ -1,0 +1,42 @@
+LOAD: success | 3D avatar ready · 62 bones · 24 animation clips detected.
+basewear     success Basewear only (full-coverage innerwear) fitted: 22 weighted 3D garment parts · 6
+shalwar      success Pakistani Shalwar Kameez fitted: 32 weighted 3D garment parts · 62 rig bones · W
+peshwas      success Anarkali / Peshwas fitted: 32 weighted 3D garment parts · 62 rig bones · Walk/Ru
+gharara      success Gharara Formal fitted: 32 weighted 3D garment parts · 62 rig bones · Walk/Run cl
+sharara      success Short Kurti & Sharara fitted: 32 weighted 3D garment parts · 62 rig bones · Walk
+lehenga      success Lehenga Choli fitted: 27 weighted 3D garment parts · 62 rig bones · Walk/Run cli
+maxi         success Maxi Dress fitted: 25 weighted 3D garment parts · 62 rig bones · Walk/Run clips 
+skirtblouse  success Skirt & Blouse fitted: 26 weighted 3D garment parts · 62 rig bones · Walk/Run cl
+jeans        success Jeans & Casual Top fitted: 29 weighted 3D garment parts · 62 rig bones · Walk/Ru
+hoodie       success Hoodie & Joggers fitted: 31 weighted 3D garment parts · 62 rig bones · Walk/Run 
+nightwear    success Modest Nightwear Set fitted: 31 weighted 3D garment parts · 62 rig bones · Walk/
+abaya        success Full-length Abaya fitted: 31 weighted 3D garment parts · 62 rig bones · Walk/Run
+kurti        success Long Kurti & Trousers fitted: 31 weighted 3D garment parts · 62 rig bones · Walk
+winter       success Winter Pheran Set fitted: 32 weighted 3D garment parts · 62 rig bones · Walk/Run
+Bones: 62 · Animation clips: 24 · Outfit meshes: 32
+OK      Left arm lift      → UpperArmL
+OK      Right arm lift     → UpperArmR
+OK      Left elbow bend    → LowerArmL
+OK      Right elbow bend   → LowerArmR
+OK      Left leg swing     → UpperLegL
+OK      Right leg swing    → UpperLegR
+OK      Head turn          → Head
+OK      Waist twist        → Abdomen
+OK      Hips               (1 bone)
+OK      Feet               (2 bones)
+OK      Hands              (2 bones)
+OK      Neck               (1 bone)
+
+REST BOUNDS (metres, scene space)
+body     x[-0.25,0.25] y[0.00,1.72] z[-0.29,0.29]
+Guriya.Outfit.Top              x[-0.11,0.11] y[0.59,1.19] z[-0.13,0.13]
+Guriya.Legwear.Left            x[0.03,0.19] y[0.51,0.97] z[-0.16,-0.09]
+Guriya.Legwear.LeftLower       x[0.06,0.19] y[0.02,0.52] z[-0.27,-0.09]
+Guriya.Legwear.Right           x[-0.13,-0.04] y[0.53,0.97] z[-0.07,0.15]
+
+FOLLOW-THE-BODY CHECK (noisy near joints; confirm visually)
+left arm 90      pts: 72 median err 0.049 m  within 5cm: 57%
+right leg 40     pts: 79 median err 0.035 m  within 5cm: 62%
+left elbow 90    pts: 45 median err 0.028 m  within 5cm: 80%
+waist twist 30   pts: 169 median err 0.007 m  within 5cm: 96%
+head turn 40     INCONCLUSIVE - no comparable body vertices moved.
