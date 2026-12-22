@@ -52,6 +52,27 @@ test("404 model falls through to the next listed generateContent model", async (
   assert.equal(calls.length, 2);
 });
 
+test("backup key is tried only after the primary key's model fallback chain is exhausted", async () => {
+  setKeys("model-chain-primary-unique", "model-chain-backup-unique");
+  const calls = [];
+  installFetch((url, options) => {
+    const key = options.headers["x-goog-api-key"];
+    calls.push({ model: url.pathname.includes("gemini-3.8-flash") ? "gemini-3.8-flash" : "gemini-3.5-flash-lite", key });
+    if (key === "model-chain-primary-unique") {
+      return new Response(JSON.stringify({ error: { code: 404, message: "Model not found for this project." } }), { status: 404 });
+    }
+    return okText("Backup model answered.");
+  });
+  const result = await generateChat(requestBody());
+  assert.equal(result.keyUsed, "backup");
+  assert.equal(result.modelUsed, "gemini-3.8-flash");
+  assert.deepEqual(calls.map(call => [call.key, call.model]), [
+    ["model-chain-primary-unique", "gemini-3.8-flash"],
+    ["model-chain-primary-unique", "gemini-3.5-flash-lite"],
+    ["model-chain-backup-unique", "gemini-3.8-flash"]
+  ]);
+});
+
 for (const [status, label] of [[401, "unauthorized"], [403, "forbidden"], [429, "quota"], [503, "server error"]]) {
   test(`${status} ${label} tries the backup project key`, async () => {
     setKeys(`primary-${status}-unique`, `backup-${status}-unique`);
