@@ -25,7 +25,7 @@ function installProviderMock(handler) {
       return new Response(JSON.stringify(MODEL_LIST), { status: 200, headers: { "Content-Type": "application/json" } });
     }
     return handler(url, options);
-  });
+  };
 }
 
 const originalFetch = global.fetch;
