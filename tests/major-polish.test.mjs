@@ -42,10 +42,13 @@ test("Offline games use the shared mobile fullscreen and landscape session", asy
   assert.match(mobile, /emmo-game-fallback-fullscreen/);
 });
 
-test("Gemini multi-key fallback remains server-side and quota-aware", async () => {
+test("Gemini model discovery and multi-key fallback remain server-side", async () => {
   const gemini = await read("../netlify/functions/_shared/gemini.mjs");
   assert.match(gemini, /GEMINI_API_KEY_BACKUP/);
   assert.match(gemini, /GEMINI_API_KEYS/);
-  assert.match(gemini, /RETRYABLE_WITH_BACKUP_KEY/);
-  assert.match(gemini, /error\.status !== 404/);
+  assert.match(gemini, /CACHE_TTL = 10 \* 60 \* 1000/);
+  assert.match(gemini, /function canFailoverKey/);
+  assert.match(gemini, /function isModelMissing/);
+  assert.match(gemini, /models\.list/);
+  assert.match(gemini, /model=\$\{model\.id\}/);
 });
