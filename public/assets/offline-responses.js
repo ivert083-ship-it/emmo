@@ -447,7 +447,7 @@
     if (intent === "recipe") answerFirst.general = "Pehla jawab: ingredients aur cooking time pehle ready karo; phir recipe ko preparation, cooking aur final seasoning mein divide karo.";
     if (intent === "travel") answerFirst.general = "Pehla jawab: destination, dates aur budget pehle fix karo. Current fares, visa rules aur opening hours offline verify nahi ho sakte.";
     if (intent === "howto") answerFirst.general = "Pehla jawab: task ko 3-5 small steps mein todo, pehla step complete karo, phir result check karke agla step lo.";
-    if (answerFirst[intent] && !options.wantsImage) coreText = answerFirst[intent];
+    if (!options.wantsImage) coreText = answerFirst[intent] || answerFirst.general;
 
     const directReplies = {\n      greeting: ["Hello! Main yahin hoon. Kya help chahiye? 🌸", "Wa alaikum assalam! Batao, kis cheez mein madad karun? 🤍"],\n      thanks: ["You are very welcome! Khushi hui ke madad kar saki. 💗", "Koi baat nahi — jab chaho pooch lena. 🌷"],\n      joke: ["Teacher: Homework kahan hai? Student: Sir, cloud mein save tha… badal baras gaye. 😂", "Mera focus itna loyal hai ke kaam dekhte hi mujhe chhor kar chala jata hai. 🤣"],\n      yesno: ["Seedha yes/no dene ke liye thora context chahiye. Faislay ka goal aur risk bata do.", "Abhi itni information nahi ke responsible yes/no doon. Ek line mein situation clear kar do."]\n    };\n    if (directReplies[intent] && !options.wantsImage) {\n      const reply = pick(directReplies[intent], seed, 41);\n      if (!recentReplies.includes(reply)) { recentReplies.push(reply); if (recentReplies.length > 50) recentReplies.shift(); return reply; }\n    }
 
