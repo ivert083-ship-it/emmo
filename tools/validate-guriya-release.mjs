@@ -27,6 +27,25 @@ for (const item of manifest.models || []) {
   } catch(e) { errors.push(e.message); }
 }
 const pipeline=manifest.wardrobePipeline||{};
+const preview = pipeline.riggedPreviewCandidate;
+if (preview) {
+  try {
+    const relative=preview.file.startsWith("/")?preview.file.slice(1):preview.file;
+    const path=resolve(root,"public",relative);
+    const bytes=await readFile(path), gltf=parseGlb(bytes,preview.id);
+    const joints=(gltf.skins||[]).reduce((sum,skin)=>sum+(skin.joints||[]).length,0);
+    const clips=(gltf.animations||[]).map(clip=>(clip.name||"").toLowerCase());
+    if(bytes.length!==preview.sizeBytes) errors.push(preview.id+": byte count differs from manifest");
+    if(!gltf.skins?.length || joints!==preview.joints) errors.push(preview.id+": preview rig joint count differs from manifest");
+    if(!clips.some(name=>name.includes("walk")) || !clips.some(name=>name.includes("run"))) errors.push(preview.id+": preview is missing Walk/Run clips");
+    if(preview.license!=="CC0-1.0") warnings.push(preview.id+": publisher licence needs review");
+    if(preview.humanReview!=="required-before-verified-release") errors.push(preview.id+": human review release gate is missing");
+    report.previewCandidate={id:preview.id,bytes:bytes.length,joints,animations:clips,status:preview.status,license:preview.license};
+  } catch(e) { errors.push(e.message); }
+} else {
+  warnings.push("No rigged preview candidate is catalogued.");
+}
+
 for(const ref of pipeline.referenceAssets||[]) {
   if(!(ref.sourceUrl||"").startsWith("https://") || !(ref.previewGlbUrl||"").startsWith("https://")) errors.push(ref.id+": source URLs must use HTTPS");
   if(ref.license!=="CC0-1.0") warnings.push(ref.id+": license needs review");
