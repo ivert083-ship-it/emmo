@@ -16,8 +16,13 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(qa.includes('path.resolve(here, "../reference/guriya-3d-wardrobe.reference.js")'));
   assert.ok(qa.includes("wardrobe-under-test-"));
   assert.ok(qa.includes("INCONCLUSIVE - no comparable body vertices moved."));
-  assert.ok(reference.includes("Using the built-in Grab3D base outfit"));
-  assert.doesNotMatch(reference, /Guriya\.PermanentFullCoverageBasewear/);
+  assert.ok(qa.includes("Grab3D basewear split did not create a permanent skin-weighted full-coverage mesh."));
+  assert.ok(qa.includes("A non-Grab3D technical rig received an unsupported basewear split."));
+  assert.ok(reference.includes("function hasGrab3DRigHierarchy()"));
+  assert.ok(reference.includes("function ensurePermanentBasewear()"));
+  assert.ok(reference.includes('bodywear.name="Guriya.PermanentFullCoverageBasewear"'));
+  assert.ok(reference.includes("original.setIndex(new THREE.BufferAttribute(new Uint32Array(remaining),1))"));
+  assert.ok(reference.includes("hasGrab3DRigHierarchy()"));
   assert.ok(reference.includes("captureBodySurfaceSamples"));
   assert.ok(reference.includes("bodyProfileAtY"));
   assert.ok(reference.includes("measuredLimbRadius"));
@@ -26,7 +31,7 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(reference.includes("skinIndex.getX(i)"));
   assert.ok(reference.includes("skinWeight.getX(i)"));
   assert.ok(reference.includes("layerOffset:.012"));
-  assert.ok(reference.includes("No duplicate basewear shell was added"));
+  assert.ok(reference.includes("Permanent full-coverage basewear is fitted directly to the Grab3D body triangles"));
   assert.ok(reference.includes("leftUpperArm=boneBy(bones,\"left\",[/upperarm|arm$/]"));
   assert.ok(reference.includes("rightUpperArm=boneBy(bones,\"right\",[/upperarm|arm$/]"));
   assert.ok(reference.includes("makeDupatta(bounds,bones,clothMat)"));
