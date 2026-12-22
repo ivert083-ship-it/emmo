@@ -3,11 +3,19 @@ import assert from "node:assert/strict";
 import {generateChat,generateImage,testGeminiConnection,DEFAULT_TEXT_MODEL,DEFAULT_IMAGE_MODEL} from "../netlify/functions/_shared/gemini.mjs";
 const ok=data=>new Response(JSON.stringify(data),{status:200,headers:{"Content-Type":"application/json"}});
 const output=text=>({status:"completed",steps:[{type:"model_output",content:[{type:"text",text}]}]});
+const catalog={models:[
+ {name:"models/gemini-3.8-flash",baseModelId:"gemini-3.8-flash",supportedGenerationMethods:["generateContent"]},
+ {name:"models/gemini-3.5-flash-lite",baseModelId:"gemini-3.5-flash-lite",supportedGenerationMethods:["generateContent"]},
+ {name:"models/gemini-nano-banana-3",baseModelId:"gemini-nano-banana-3",supportedGenerationMethods:["generateContent"]}
+]};
 async function env(keys,fetcher,run){
  const p=process.env.GEMINI_API_KEY,b=process.env.GEMINI_API_KEY_BACKUP,old=globalThis.fetch;
  if(keys.primary===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=keys.primary;
  if(keys.backup===undefined)delete process.env.GEMINI_API_KEY_BACKUP;else process.env.GEMINI_API_KEY_BACKUP=keys.backup;
- globalThis.fetch=fetcher;
+ globalThis.fetch=async(url,opts={})=>{
+  if(new URL(String(url)).pathname.endsWith("/models"))return ok(catalog);
+  return fetcher(url,opts);
+ };
  try{return await run()}finally{if(p===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=p;if(b===undefined)delete process.env.GEMINI_API_KEY_BACKUP;else process.env.GEMINI_API_KEY_BACKUP=b;globalThis.fetch=old}
 }
 test("default models are current configured values",()=>{assert.equal(DEFAULT_TEXT_MODEL,"gemini-3.8-flash");assert.equal(DEFAULT_IMAGE_MODEL,"gemini-nano-banana-3")});
