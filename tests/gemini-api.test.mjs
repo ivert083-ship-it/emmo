@@ -36,6 +36,25 @@ function installFetch(handler) {
   };
 }
 
+test("text requests use the documented stateless Interactions contract", async () => {
+  setKeys("interaction-contract-primary");
+  let captured;
+  installFetch((url, options) => {
+    captured = { url, headers: options.headers, body: JSON.parse(options.body) };
+    return okText("Interactions contract works.");
+  });
+  const result = await generateChat(requestBody());
+  assert.equal(result.text, "Interactions contract works.");
+  assert.equal(captured.url.pathname, "/v1beta/interactions");
+  assert.equal(captured.headers["Api-Revision"], "2026-05-20");
+  assert.equal(captured.body.model, "gemini-3.8-flash");
+  assert.equal(captured.body.store, false);
+  assert.equal(captured.body.system_instruction, "Be helpful.");
+  assert.equal(captured.body.generation_config.max_output_tokens, 4096);
+  assert.ok(Array.isArray(captured.body.input));
+  assert.equal(captured.body.input[0].type, "text");
+});
+
 test("404 model falls through to the next listed generateContent model", async () => {
   setKeys("404-primary-unique");
   const calls = [];
