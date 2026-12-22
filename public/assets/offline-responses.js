@@ -525,7 +525,8 @@
 
   window.EMMO_OFFLINE_RESPONSES = Object.freeze({
     build,
-    variantCount: VARIANT_COUNT * LAYOUTS.length,\n    baseCombinationCount: VARIANT_COUNT,\n    topicNames: Object.keys(BANKS),\n    enumerate,
+    variantCount: VARIANT_COUNT * LAYOUTS.length,
+    baseCombinationCount: VARIANT_COUNT,\n    topicNames: Object.keys(BANKS),\n    enumerate,
     categoryCount: Object.keys(BANKS).length,
     normalize,
     detectIntent,
