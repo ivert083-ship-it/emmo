@@ -1,192 +1,308 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { HttpError } from "./http.mjs";
 
-const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
+const BASE = "https://generativelanguage.googleapis.com/v1beta";
+const INTERACTIONS_URL = BASE + "/interactions";
 const API_REVISION = "2026-05-20";
-
-export const DEFAULT_TEXT_MODEL = "gemini-3.8-flash";
-export const DEFAULT_IMAGE_MODEL = "gemini-nano-banana-3";
-
-const TEXT_MODELS = new Set([
-  "gemini-3.5-flash-lite",
-  "gemini-3.1-flash-lite",
-  "gemini-3.8-flash"
-]);
-const IMAGE_MODELS = new Set([
-  "gemini-3.1-flash-lite-image",
-  "gemini-3.1-flash-image",
-  "gemini-nano-banana-3"
-]);
+const CACHE_TTL = 10 * 60 * 1000;
+const REQUEST_TIMEOUT = 24_000;
+const DIAGNOSTIC_TIMEOUT = 12_000;
+const MODEL_CACHE = new Map();
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
-const RETRYABLE_WITH_BACKUP_KEY = new Set([400, 401, 403, 404, 408, 429, 500, 502, 503, 504]);
+const TEXT_PREFERENCE = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+const IMAGE_PREFERENCE = [
+  "gemini-nano-banana-3",
+  "gemini-nano-banana-2.1",
+  "gemini-3.1-flash-image",
+  "gemini-3.1-flash-lite-image",
+  "gemini-3-pro-image",
+  "gemini-2.5-flash-image"
+];
 
-function getApiKeys() {
+function apiKeys() {
   const singles = [
     process.env.GEMINI_API_KEY,
     process.env.GEMINI_API_KEY_BACKUP,
     process.env.GEMINI_API_KEY_3,
     process.env.GEMINI_API_KEY_4
-  ].map(value => (value || "").trim()).filter(Boolean);
-  const listed = String(process.env.GEMINI_API_KEYS || "")
-    .split(",")
-    .map(value => value.trim())
-    .filter(Boolean);
+  ].map(cleanEnvKey).filter(Boolean);
+  const listed = String(process.env.GEMINI_API_KEYS || "").split(",").map(cleanEnvKey).filter(Boolean);
   return [...new Set([...singles, ...listed])];
 }
 
-function keyLabel(index) {
-  if (index === 0) return "primary";
-  if (index === 1) return "backup";
-  return `key${index + 1}`;
+function cleanEnvKey(value) {
+  let key = String(value || "").trim();
+  if (key.length >= 2 && ((key.startsWith('"') && key.endsWith('"')) || (key.startsWith("'") && key.endsWith("'")))) {
+    key = key.slice(1, -1).trim();
+  }
+  return key;
 }
 
-function safeString(value, maxLength, label) {
-  if (typeof value !== "string") throw new HttpError(400, `${label} must be text.`);
-  const clean = value.trim();
-  if (!clean) throw new HttpError(400, `${label} is required.`);
-  if (clean.length > maxLength) throw new HttpError(413, `${label} is too long.`);
-  return clean;
+function keyLabel(index) {
+  return index === 0 ? "primary" : index === 1 ? "backup" : `key${index + 1}`;
+}
+
+function keyFingerprint(key) {
+  return createHash("sha256").update(key).digest("hex");
+}
+
+function keySummary(key, index) {
+  return {
+    label: keyLabel(index),
+    present: Boolean(key),
+    length: key.length,
+    last2: key.length >= 2 ? key.slice(-2) : key
+  };
+}
+
+function sanitize(value, keys = []) {
+  let text = String(value || "Unknown provider error");
+  for (const key of keys) if (key) text = text.split(key).join("[redacted]");
+  text = text.replace(/([?&](?:key|api_key)=)[^&\s]+/gi, "$1[redacted]");
+  text = text.replace(/AIza[\w-]{20,}/g, "[redacted]");
+  return text.replace(/[\r\n\t]+/g, " ").slice(0, 240);
+}
+
+function classify(status, message = "") {
+  const lower = String(message).toLowerCase();
+  if (status === 401 || status === 403) return "key_rejected";
+  if (status === 404 || /model.+(not found|not available|does not exist)/i.test(lower)) return "model_unavailable";
+  if (status === 429 || /quota|resource_exhausted|rate.?limit/i.test(lower)) return "quota_reached";
+  if (status === 408 || /timeout|timed out|abort/i.test(lower)) return "timed_out";
+  if (status === 503 && /not configured/i.test(lower)) return "not_configured";
+  if (status === 0 || /fetch failed|network|offline|enotfound|econnreset/i.test(lower)) return "network_offline";
+  return "provider_error";
+}
+
+function providerError(status, message, keys = []) {
+  const safe = sanitize(message, keys);
+  return new HttpError(status >= 400 && status <= 599 ? status : 502, safe, {
+    category: classify(status, safe),
+    providerStatus: status
+  });
+}
+
+function safeText(value, max, label) {
+  if (typeof value !== "string" || !value.trim()) throw new HttpError(400, `${label} is required.`);
+  if (value.length > max) throw new HttpError(413, `${label} is too long.`);
+  return value.trim();
 }
 
 function cleanImage(image) {
   if (!image) return null;
   const mimeType = String(image.mimeType || "").toLowerCase();
   const base64 = String(image.base64 || "").replace(/\s/g, "");
-  if (!ALLOWED_IMAGE_TYPES.has(mimeType)) {
-    throw new HttpError(400, "Image type must be JPG, PNG or WebP.");
-  }
+  if (!ALLOWED_IMAGE_TYPES.has(mimeType)) throw new HttpError(400, "Image type must be JPG, PNG or WebP.");
   if (!base64 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
-    throw new HttpError(400, "Attached image data is invalid. Please re-upload it.");
+    throw new HttpError(400, "Attached image data is invalid. Please upload it again.");
   }
-  // Keep provider requests within a conservative Netlify payload budget.
-  if (base64.length > 5_650_000) {
-    throw new HttpError(413, "Image is larger than the supported 4 MB upload limit.");
-  }
+  // 4.2 MB is the Vercel adapter body ceiling; leave room for JSON/base64 overhead.
+  if (base64.length > 3_850_000) throw new HttpError(413, "Image is too large. Compress it below 2.8 MB before uploading.");
   return { type: "image", mime_type: mimeType, data: base64 };
 }
 
-function statusMessage(status, detail) {
-  const text = String(detail || "").slice(0, 500);
-  if (status === 401) return "Google did not accept this Gemini API key. Create a fresh key in Google AI Studio and replace GEMINI_API_KEY in your hosting environment.";
-  if (status === 403) return "Google blocked this key or project permissions. Unrestricted Gemini API keys stopped working on 19 June 2026. Create a fresh Google AI Studio key (Gemini API restricted by default), or restrict a Cloud Console key to the Generative Language API, then redeploy.";
-  if (status === 404) return "The selected Gemini model is unavailable for this Google project. Try another model from the selector.";
-  if (status === 429) return "This Google project has reached its quota or rate limit. The backup key was also tried (when configured). Check AI Studio usage and limits.";
-  if (status >= 500) return "Google Gemini is temporarily unavailable. Please retry shortly.";
-  return text || `Gemini returned HTTP ${status}.`;
-}
-
-async function callProvider(apiKey, body) {
+async function fetchJson(url, key, options = {}) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 54_000);
+  const timeoutMs = options.timeoutMs || REQUEST_TIMEOUT;
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const started = Date.now();
   try {
-    const response = await fetch(API_URL, {
-      method: "POST",
+    const response = await fetch(url, {
+      method: options.method || "GET",
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-        "Api-Revision": API_REVISION
+        "x-goog-api-key": key,
+        ...(options.interactions ? { "Api-Revision": API_REVISION } : {})
       },
-      body: JSON.stringify(body),
+      ...(options.body ? { body: JSON.stringify(options.body) } : {}),
       signal: controller.signal
     });
     const raw = await response.text();
-    let data = {};
-    try { data = raw ? JSON.parse(raw) : {}; } catch { data = { rawText: raw.slice(0, 500) }; }
-    if (!response.ok) {
-      const providerMessage = data?.error?.message || data?.message || data?.rawText;
-      const err = new Error(statusMessage(response.status, providerMessage));
-      err.providerStatus = response.status;
-      err.providerMessage = String(providerMessage || "").slice(0, 500);
-      throw err;
+    let data;
+    try {
+      data = raw ? JSON.parse(raw) : {};
+    } catch {
+      throw providerError(502, "Google returned malformed JSON.", [key]);
     }
-    return data;
+    if (!response.ok) {
+      const detail = data?.error?.message || data?.message || `Google Gemini returned HTTP ${response.status}.`;
+      throw providerError(response.status, detail, [key]);
+    }
+    return { data, status: response.status, latencyMs: Date.now() - started };
   } catch (error) {
-    if (error.name === "AbortError") {
-      const timeoutError = new Error("Google Gemini request timed out. Try again with a shorter prompt or smaller image.");
-      timeoutError.providerStatus = 408;
-      throw timeoutError;
+    if (error?.name === "AbortError") {
+      throw new HttpError(408, "Google Gemini request timed out. Please retry.", { category: "timed_out", providerStatus: 408 });
     }
     if (error instanceof TypeError) {
-      const networkError = new Error("Could not connect to Google Gemini. Check the serverless function logs and network status.");
-      networkError.providerStatus = 503;
-      throw networkError;
+      throw new HttpError(503, "Could not reach Google Gemini. Check the server connection and retry.", { category: "network_offline", providerStatus: 0 });
     }
     throw error;
   } finally {
-    clearTimeout(timeout);
+    clearTimeout(timer);
   }
 }
 
-async function callWithKeyFallback(body) {
-  const keys = getApiKeys();
-  if (!keys.length) {
-    throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY in your hosting provider's environment variables; optionally add GEMINI_API_KEY_BACKUP, GEMINI_API_KEY_3 and GEMINI_API_KEY_4 (or a comma-separated GEMINI_API_KEYS list) for extra Google AI Studio projects.");
-  }
-  let lastError;
-  for (let index = 0; index < keys.length; index += 1) {
-    try {
-      return { data: await callProvider(keys[index], body), keyIndex: index };
-    } catch (error) {
-      lastError = error;
-      const canTryBackup = index < keys.length - 1 && RETRYABLE_WITH_BACKUP_KEY.has(error.providerStatus);
-      if (!canTryBackup) break;
-      console.warn(`Gemini key ${keyLabel(index)} attempt failed with HTTP ${error.providerStatus}; trying the next configured key.`);
+function normalizeModel(model) {
+  const id = String(model?.baseModelId || model?.name || "").replace(/^models\//, "");
+  return {
+    id,
+    name: String(model?.name || (id ? `models/${id}` : "")),
+    displayName: String(model?.displayName || id),
+    methods: Array.isArray(model?.supportedGenerationMethods) ? model.supportedGenerationMethods : [],
+    description: String(model?.description || "")
+  };
+}
+
+async function fetchModelCatalog(key, options = {}) {
+  const cacheKey = keyFingerprint(key);
+  const cached = MODEL_CACHE.get(cacheKey);
+  if (!options.force && cached && Date.now() - cached.at < CACHE_TTL) return cached.models;
+
+  const models = [];
+  let pageToken = "";
+  for (let page = 0; page < 4; page += 1) {
+    const url = new URL(BASE + "/models");
+    url.searchParams.set("pageSize", "100");
+    if (pageToken) url.searchParams.set("pageToken", pageToken);
+    const result = await fetchJson(url.toString(), key, { timeoutMs: options.timeoutMs });
+    for (const item of result.data?.models || []) {
+      const model = normalizeModel(item);
+      if (model.id) models.push(model);
     }
+    pageToken = result.data?.nextPageToken || "";
+    if (!pageToken) break;
   }
-  const status = lastError?.providerStatus || 502;
-  throw new HttpError(status >= 400 && status <= 599 ? status : 502, lastError?.message || "Gemini request failed.", {
-    providerStatus: status,
-    note: "No API key or raw credential is returned to the browser. Check serverless function logs for details."
-  });
+  MODEL_CACHE.set(cacheKey, { at: Date.now(), models });
+  return models;
 }
 
-function outputBlocks(data) {
+async function catalogsForKeys(keys, options = {}) {
   const result = [];
-  for (const step of data?.steps || []) {
-    if (step?.type !== "model_output") continue;
-    for (const item of step?.content || []) result.push(item);
+  for (let i = 0; i < keys.length; i += 1) {
+    try {
+      result.push({ keyIndex: i, models: await fetchModelCatalog(keys[i], options), error: null });
+    } catch (error) {
+      result.push({ keyIndex: i, models: [], error });
+    }
   }
   return result;
 }
 
-export function extractText(data) {
-  if (typeof data?.output_text === "string" && data.output_text.trim()) return data.output_text.trim();
-  return outputBlocks(data)
-    .filter(item => item?.type === "text" && typeof item.text === "string")
-    .map(item => item.text)
+function rankModels(models, type) {
+  const preferred = type === "image" ? IMAGE_PREFERENCE : TEXT_PREFERENCE;
+  const candidates = models.filter(model => type === "image"
+    ? /image|nano-banana/i.test(model.id)
+    : model.methods.includes("generateContent"));
+  const unique = [...new Map(candidates.map(model => [model.id, model])).values()];
+  return unique.sort((a, b) => {
+    const ai = preferred.indexOf(a.id), bi = preferred.indexOf(b.id);
+    if (ai >= 0 || bi >= 0) return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+    const score = model => {
+      const id = model.id.toLowerCase();
+      return (id.includes("flash") ? 0 : 20) + (id.includes("lite") ? 2 : 0) + (id.includes("preview") ? 10 : 0);
+    };
+    return score(a) - score(b) || a.id.localeCompare(b.id);
+  });
+}
+
+function modelOrder(catalogs, type) {
+  const all = catalogs.flatMap(item => item.models);
+  const deduped = [...new Map(all.map(model => [model.id, model])).values()];
+  return rankModels(deduped, type);
+}
+
+function canFailoverKey(error) {
+  const status = error?.details?.providerStatus || error?.status;
+  return status === 401 || status === 403 || status === 429 || status >= 500;
+}
+
+function contentText(data) {
+  return (data?.candidates || [])
+    .flatMap(candidate => candidate?.content?.parts || [])
+    .filter(part => typeof part?.text === "string")
+    .map(part => part.text)
     .join("\n")
     .trim();
 }
 
-function modelTextFallbacks(requested) {
-  // Automatic model substitution is reserved for 404/model-unavailable errors;
-  // quota errors try the second user-supplied Google project, not a pricier model.
-  return [...new Set([requested, DEFAULT_TEXT_MODEL, "gemini-3.1-flash-lite"].filter(name => TEXT_MODELS.has(name)))];
-}
-
-function modelImageFallbacks(requested) {
-  return [...new Set([requested, DEFAULT_IMAGE_MODEL, "gemini-3.1-flash-image", "gemini-3.1-flash-lite-image"].filter(name => IMAGE_MODELS.has(name)))];
-}
-
-async function runModelFallback(models, buildBody) {
-  let lastError;
-  for (let index = 0; index < models.length; index += 1) {
-    try {
-      const { data, keyIndex } = await callWithKeyFallback(buildBody(models[index]));
-      return { data, modelUsed: models[index], keyIndex };
-    } catch (error) {
-      lastError = error;
-      // Only a missing model should trigger model substitution. Quota / auth errors
-      // are not retried against alternate models which might have different prices.
-      if (error.status !== 404 || index === models.length - 1) break;
-      console.warn(`Gemini model ${models[index]} was unavailable; trying the next configured model.`);
+function imageFromInteraction(data) {
+  if (typeof data?.output_image?.data === "string" && data.output_image.data.length > 100) {
+    return { data: data.output_image.data, mimeType: data.output_image.mime_type || data.output_image.mimeType || "image/png" };
+  }
+  for (const step of data?.steps || []) {
+    if (step?.type !== "model_output") continue;
+    for (const part of step?.content || []) {
+      if (part?.type === "image" && typeof part.data === "string" && part.data.length > 100) {
+        return { data: part.data, mimeType: part.mime_type || part.mimeType || "image/png" };
+      }
     }
   }
-  throw lastError || new HttpError(502, "Gemini request failed.");
+  return null;
+}
+
+async function callText(key, model, body, timeoutMs = REQUEST_TIMEOUT) {
+  const modelPath = model.name || `models/${model.id}`;
+  const url = `${BASE}/${modelPath}:generateContent`;
+  return fetchJson(url, key, { method: "POST", body, timeoutMs });
+}
+
+async function callImage(key, model, input, timeoutMs = REQUEST_TIMEOUT) {
+  const body = { model: model.id, input, store: false };
+  return fetchJson(INTERACTIONS_URL, key, { method: "POST", body, interactions: true, timeoutMs });
+}
+
+async function executeWithFallback(type, bodyBuilder, options = {}) {
+  const keys = apiKeys();
+  if (!keys.length) throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY and redeploy.", { category: "not_configured" });
+  const catalogs = await catalogsForKeys(keys);
+  const models = modelOrder(catalogs, type);
+  if (!models.length) {
+    const firstError = catalogs.find(item => item.error)?.error;
+    if (firstError) throw firstError;
+    throw new HttpError(503, type === "image"
+      ? "No image-generation model is available to the configured Google projects."
+      : "No model supporting generateContent is available to the configured Google projects.",
+    { category: "model_unavailable" });
+  }
+
+  let lastError = null;
+  for (const model of models) {
+    let missingOnPrimary = false;
+    for (const catalog of catalogs) {
+      const keyIndex = catalog.keyIndex;
+      const key = keys[keyIndex];
+      if (!catalog.models.some(item => item.id === model.id)) continue;
+      try {
+        const response = type === "text"
+          ? await callText(key, model, bodyBuilder(model), options.timeoutMs)
+          : await callImage(key, model, bodyBuilder(model), options.timeoutMs);
+        console.info(`Gemini ${type} succeeded: key=${keyLabel(keyIndex)} model=${model.id} status=${response.status} latencyMs=${response.latencyMs}`);
+        return { data: response.data, modelUsed: model.id, keyUsed: keyLabel(keyIndex), latencyMs: response.latencyMs };
+      } catch (error) {
+        lastError = error;
+        const status = error?.details?.providerStatus || error?.status;
+        if (status === 404) {
+          // Model fallback comes before backup-key failover for a model-not-found response.
+          missingOnPrimary = true;
+          break;
+        }
+        if (canFailoverKey(error) && keyIndex < keys.length - 1) {
+          console.warn(`Gemini ${type} key=${keyLabel(keyIndex)} model=${model.id} status=${status}; trying next configured key.`);
+          continue;
+        }
+        throw error;
+      }
+    }
+    if (missingOnPrimary) {
+      console.warn(`Gemini ${type} model=${model.id} unavailable; trying next model from models.list.`);
+      continue;
+    }
+  }
+  throw lastError || new HttpError(502, "No available Gemini model completed the request.");
 }
 
 export async function generateChat(body) {
-  const requestedModel = TEXT_MODELS.has(body.model) ? body.model : DEFAULT_TEXT_MODEL;
-  const message = safeString(body.message, 7000, "Message");
+  const message = safeText(body.message, 7000, "Message");
   const systemInstruction = typeof body.systemInstruction === "string"
     ? body.systemInstruction.slice(0, 14_000)
     : "You are a helpful, accurate, general-purpose AI assistant.";
@@ -195,87 +311,179 @@ export async function generateChat(body) {
     const text = typeof entry?.text === "string" ? entry.text.slice(0, 2500) : "";
     return text ? `${role}: ${text}` : "";
   }).filter(Boolean) : [];
-  const imageBlock = cleanImage(body.image);
-  const input = [];
-  if (history.length) input.push({ type: "text", text: `Recent conversation context:\n${history.join("\n\n")}` });
-  if (imageBlock) input.push(imageBlock);
-  input.push({ type: "text", text: message });
+  const image = cleanImage(body.image);
+  const parts = [];
+  if (history.length) parts.push({ text: `Recent conversation context:\n${history.join("\n\n")}` });
+  if (image) parts.push({ inline_data: { mime_type: image.mime_type, data: image.data } });
+  parts.push({ text: message });
 
-  const models = modelTextFallbacks(requestedModel);
-  const result = await runModelFallback(models, model => ({
-    model,
-    system_instruction: systemInstruction,
-    input,
-    store: false,
-    generation_config: { max_output_tokens: 8192, thinking_level: "low" }
+  const result = await executeWithFallback("text", () => ({
+    systemInstruction: { parts: [{ text: systemInstruction }] },
+    contents: [{ role: "user", parts }],
+    generationConfig: { maxOutputTokens: 4096, temperature: 0.7 }
   }));
-  const text = extractText(result.data);
-  if (!text) throw new HttpError(502, "Gemini returned no text output. Please retry the message.");
-  return { text, modelUsed: result.modelUsed, keyUsed: keyLabel(result.keyIndex) };
+  const text = contentText(result.data);
+  if (!text) {
+    const reason = result.data?.promptFeedback?.blockReason || result.data?.candidates?.[0]?.finishReason || "empty response";
+    throw new HttpError(502, `Gemini returned no text (${reason}). Please retry or rephrase your message.`, { category: "provider_error" });
+  }
+  return { text, modelUsed: result.modelUsed, keyUsed: result.keyUsed };
 }
 
 export async function generateImage(body) {
-  const requestedModel = IMAGE_MODELS.has(body.model) ? body.model : DEFAULT_IMAGE_MODEL;
-  const prompt = safeString(body.prompt, 5000, "Image prompt");
-  const imageBlock = cleanImage(body.image);
+  const prompt = safeText(body.prompt, 5000, "Image prompt");
+  const image = cleanImage(body.image);
   const input = [];
-  if (imageBlock) input.push(imageBlock);
+  if (image) input.push({ type: "image", mime_type: image.mime_type, data: image.data });
   input.push({ type: "text", text: prompt });
-
-  const models = modelImageFallbacks(requestedModel);
-  const result = await runModelFallback(models, model => ({
-    model,
-    input,
-    store: false
-  }));
-  const blocks = outputBlocks(result.data);
-  const generated = (typeof result.data?.output_image?.data === "string" && result.data.output_image.data.length > 100)
-    ? result.data.output_image
-    : blocks.find(item => item?.type === "image" && typeof item.data === "string" && item.data.length > 100);
-  if (!generated) throw new HttpError(502, "Gemini did not return an image. No placeholder or third-party image was substituted.");
-  const text = blocks.filter(item => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n").trim();
+  const result = await executeWithFallback("image", () => input);
+  const generated = imageFromInteraction(result.data);
+  if (!generated) {
+    throw new HttpError(502, "Google accepted the image request but returned no image data. Try a different prompt or image model.", {
+      category: "provider_error",
+      finishReason: result.data?.candidates?.[0]?.finishReason || "NO_IMAGE"
+    });
+  }
   return {
-    image: { mimeType: generated.mime_type || generated.mimeType || "image/png", data: generated.data },
-    text,
+    image: generated,
+    text: (result.data?.steps || []).flatMap(step => step?.content || [])
+      .filter(part => part?.type === "text" && typeof part.text === "string").map(part => part.text).join("\n").trim(),
     modelUsed: result.modelUsed,
-    keyUsed: keyLabel(result.keyIndex)
+    keyUsed: result.keyUsed
   };
 }
 
 export async function testGeminiConnection() {
-  // Har text model ko order se try karo taake connection test sirf is liye fail na ho
-  // ke ek model Google par temporarily down ho. Not-configured error foran rethrow.
-  const testOrder = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", DEFAULT_TEXT_MODEL];
-  const problems = [];
-  for (const model of testOrder) {
-    try {
-      const result = await callWithKeyFallback({
-        model,
-        input: "Reply with exactly: EMMO AI connection OK",
-        store: false,
-        generation_config: { max_output_tokens: 24, thinking_level: "low" }
-      });
-      if (!extractText(result.data)) {
-        problems.push(`${model}: Google ne test request par text nahi diya.`);
-        continue;
-      }
-      return { ok: true, configured: true, provider: "Google Gemini", modelUsed: model,
-        keyUsed: keyLabel(result.keyIndex), message: `Google Gemini se real API response receive ho gaya (model: ${model}).` };
-    } catch (error) {
-      if (error.status === 503 && /not configured/i.test(error.message)) throw error;
-      problems.push(`${model}: ${error.message}`);
-    }
+  const result = await executeWithFallback("text", () => ({
+    contents: [{ role: "user", parts: [{ text: "Reply with exactly: EMMO AI connection OK" }] }],
+    generationConfig: { maxOutputTokens: 24, temperature: 0 }
+  }), { timeoutMs: DIAGNOSTIC_TIMEOUT });
+  if (!contentText(result.data)) throw new HttpError(502, "Gemini test request returned no text.", { category: "provider_error" });
+  return {
+    ok: true, configured: true, provider: "Google Gemini", modelUsed: result.modelUsed,
+    keyUsed: result.keyUsed, message: "A real Gemini text response was received."
+  };
+}
+
+async function diagnoseOneKey(key, index) {
+  const summary = keySummary(key, index);
+  if (!key) return { ...summary, modelsList: { status: null, error: "Key is not configured." }, textModels: [], imageModels: [], textTest: { ok: false, status: null }, imageTest: { ok: false, status: null } };
+
+  let models = [];
+  let listStatus = null;
+  let listError = null;
+  try {
+    models = await fetchModelCatalog(key, { force: true, timeoutMs: DIAGNOSTIC_TIMEOUT });
+    listStatus = 200;
+  } catch (error) {
+    listStatus = error?.details?.providerStatus || error?.status || 0;
+    listError = sanitize(error.message, [key]);
   }
-  throw new HttpError(502, `Connection test har text model par fail hua. ${problems.join(" | ")}`);
+  const textModels = rankModels(models, "text").map(model => model.id);
+  const imageModels = rankModels(models, "image").map(model => model.id);
+  const report = {
+    ...summary,
+    modelsList: { status: listStatus, error: listError },
+    textModels,
+    imageModels,
+    textTest: { ok: false, status: null, latencyMs: null, model: textModels[0] || null, error: null },
+    imageTest: { ok: false, status: null, latencyMs: null, model: imageModels[0] || null, error: null }
+  };
+  if (!listStatus || listStatus !== 200) return report;
+
+  if (textModels[0]) {
+    const model = models.find(item => item.id === textModels[0]);
+    const started = Date.now();
+    try {
+      const response = await callText(key, model, {
+        contents: [{ role: "user", parts: [{ text: "Reply with exactly OK." }] }],
+        generationConfig: { maxOutputTokens: 4, temperature: 0 }
+      }, DIAGNOSTIC_TIMEOUT);
+      report.textTest = {
+        ok: Boolean(contentText(response.data)), status: response.status,
+        latencyMs: Date.now() - started, model: model.id,
+        error: contentText(response.data) ? null : "HTTP 200 but response contained no text."
+      };
+    } catch (error) {
+      report.textTest = { ...report.textTest, status: error?.details?.providerStatus || error?.status || 0, latencyMs: Date.now() - started, error: sanitize(error.message, [key]) };
+    }
+  } else {
+    report.textTest.error = "No model advertising generateContent was listed.";
+  }
+
+  if (imageModels[0]) {
+    const model = models.find(item => item.id === imageModels[0]);
+    const started = Date.now();
+    try {
+      const response = await callImage(key, model, [{ type: "text", text: "Create a tiny simple blue circle on a plain white background." }], DIAGNOSTIC_TIMEOUT);
+      const generated = imageFromInteraction(response.data);
+      report.imageTest = {
+        ok: Boolean(generated), status: response.status, latencyMs: Date.now() - started,
+        model: model.id, error: generated ? null : "HTTP 200 but no image data was returned."
+      };
+    } catch (error) {
+      report.imageTest = { ...report.imageTest, status: error?.details?.providerStatus || error?.status || 0, latencyMs: Date.now() - started, error: sanitize(error.message, [key]) };
+    }
+  } else {
+    report.imageTest.error = "No image-generation model was returned by models.list.";
+  }
+  return report;
+}
+
+export async function runGeminiDiagnostics() {
+  const keys = apiKeys();
+  const slots = [
+    process.env.GEMINI_API_KEY,
+    process.env.GEMINI_API_KEY_BACKUP,
+    process.env.GEMINI_API_KEY_3,
+    process.env.GEMINI_API_KEY_4
+  ];
+  const reports = [];
+  for (let i = 0; i < slots.length; i += 1) {
+    const key = cleanEnvKey(slots[i]);
+    reports.push(await diagnoseOneKey(key, i));
+  }
+  // Include comma-separated extras without revealing values.
+  const extraKeys = keys.slice(4);
+  for (let i = 0; i < extraKeys.length; i += 1) reports.push(await diagnoseOneKey(extraKeys[i], i + 4));
+  const configured = reports.filter(item => item.present);
+  const textWorks = configured.some(item => item.textTest.ok);
+  const imageWorks = configured.some(item => item.imageTest.ok);
+  const lastError = [...configured].reverse().flatMap(item => [item.imageTest.error, item.textTest.error, item.modelsList.error]).find(Boolean) || null;
+  return {
+    checkedAt: new Date().toISOString(),
+    cacheTtlSeconds: CACHE_TTL / 1000,
+    keys: reports,
+    summary: {
+      keysPresent: configured.length,
+      keysValid: configured.some(item => item.modelsList.status === 200),
+      textModelsAvailable: configured.some(item => item.textModels.length > 0),
+      imageModelsAvailable: configured.some(item => item.imageModels.length > 0),
+      textWorks,
+      imageWorks,
+      lastError
+    }
+  };
+}
+
+export function authorizeDiagnostics(url) {
+  const configuredSecret = String(process.env.AI_DIAGNOSTICS_SECRET || process.env.EMMO_FAMILY_PIN || "").trim();
+  const supplied = String(url.searchParams.get("secret") || url.searchParams.get("pin") || "").trim();
+  if (!configuredSecret) return { ok: false, status: 503, message: "Deep diagnostics are disabled. Configure AI_DIAGNOSTICS_SECRET on the server." };
+  const a = Buffer.from(configuredSecret);
+  const b = Buffer.from(supplied);
+  const equal = a.length === b.length && a.length > 0 && timingSafeEqual(a, b);
+  return equal ? { ok: true } : { ok: false, status: 403, message: "Diagnostics access denied. Check the diagnostics secret or family PIN." };
 }
 
 export function geminiHealth() {
-  const keys = getApiKeys();
+  const keys = apiKeys();
   return {
     configured: keys.length > 0,
     availableKeys: keys.length,
-    textModel: DEFAULT_TEXT_MODEL,
-    imageModel: DEFAULT_IMAGE_MODEL,
-    apiRevision: API_REVISION
+    textModel: TEXT_PREFERENCE[0],
+    imageModel: IMAGE_PREFERENCE[0],
+    apiRevision: API_REVISION,
+    deepDiagnostics: Boolean(process.env.AI_DIAGNOSTICS_SECRET || process.env.EMMO_FAMILY_PIN)
   };
 }
