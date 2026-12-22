@@ -37,7 +37,7 @@ test("offline chat answers immediately, labels vault replies, then returns to AI
       ["help me with the Tetris game level", /objective|controls|game|practice/i],
       ["I need a very long explanation about how to plan my next study session with small steps and practical timing", /question|concept|qadam|study/i],
       ["", /type a question|choose a topic/i],
-      ["make me an image of a cat with pastel flowers", /images need an internet connection|offline mode|image/i]
+      ["generate image of a cat with pastel flowers", /images need an internet connection|offline mode|image/i]
     ];
     const answers = [];
     for (const [prompt, expected] of prompts) {
