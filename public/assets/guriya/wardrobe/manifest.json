@@ -102,13 +102,15 @@
   "wardrobePipeline": {
     "schemaVersion": 1,
     "canonicalAvatar": {
-      "id": "guriya-base-v1",
-      "path": null,
-      "skeletonId": "unverified-canonical-guriya-rig",
-      "status": "missing-from-repository-inventory",
-      "inspectionEvidence": "reports/guriya-blend-inspection.json",
-      "note": "The uploaded woman-base-character Blender scene was inspected with Blender 5.3.0: one static mesh, 166130 vertices, 305702 polygons, zero armatures, zero vertex groups, zero armature modifiers, zero actions. It is not a rigged canonical Guriya avatar.",
-      "inspectionStatus": "blocked-uploaded-source-has-no-armature"
+      "id": "grab3d-woman-base-rigged-candidate",
+      "path": "/assets/guriya/woman-base-character-rigged.glb",
+      "sourcePath": "source-assets/guriya/woman-base-character/woman-base-character-rigged.glb",
+      "skeletonId": "grab3d-woman-base-24-joint",
+      "status": "candidate-under-visual-review",
+      "inspectionEvidence": "reports/grab3d/woman-base-character-rigged-inspection.json",
+      "browserEvidence": "reports/grab3d/browser-qa.json",
+      "inspectionStatus": "grab3d-rigged-glb-inspected-24-joint-walk-run",
+      "note": "Publisher-declared CC0 rigged avatar; 24 measured joints, run/walk clips, procedural basewear/outfit prototypes and Chromium render QA passed. Final Guriya appearance and garment/body intersections still need human review."
     },
     "deliveryPolicy": {
       "cacheName": "emmo-guriya-wearables-v1",
@@ -1019,6 +1021,25 @@
         "role": "alternate rig/garment-pipeline test only; not canonical Guriya",
         "runtime": "not loaded by default; research-only lazy asset"
       }
-    ]
+    ],
+    "riggedPreviewCandidate": {
+      "id": "grab3d-woman-base-rigged-preview",
+      "file": "/assets/guriya/woman-base-character-rigged.glb",
+      "sourceFile": "source-assets/guriya/woman-base-character/woman-base-character-rigged.glb",
+      "sizeBytes": 12902608,
+      "license": "CC0-1.0",
+      "joints": 24,
+      "animations": [
+        "run",
+        "walk"
+      ],
+      "generatedStyleCount": 14,
+      "browserVisualQA": "automated-pass",
+      "screenshotEvidence": "reports/grab3d/browser-qa.json",
+      "humanReview": "required-before-verified-release",
+      "preloadAll": false,
+      "loadStrategy": "user-click-lazy-preview-only",
+      "note": "A preview base candidate, not an approved canonical identity or verified garment-release package."
+    }
   }
 }
