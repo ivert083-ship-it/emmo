@@ -35,8 +35,8 @@ test("Guriya page is a searchable couture house with a real 3D catalog and desig
   assert.ok(html.includes('id="guriyaDownloadDesign"'));
   assert.ok(html.includes("Garment study"));
   assert.ok(html.includes("skin weights"));
-  assert.doesNotMatch(html,/fashionDollSvg|dollOutfitGrid|guriya3DCanvas|Editable Outfit Preview|Rigged Fashion Doll/);
-  assert.doesNotMatch(html,/assets\/(fashion-doll|doll-models|guriya-motion|guriya-3d-wardrobe)\.js/);
+  assert.doesNotMatch(html,/fashionDollSvg|dollOutfitGrid|Editable Outfit Preview|Rigged Fashion Doll/);
+  assert.doesNotMatch(html,/assets\/(fashion-doll|doll-models|guriya-motion)\.js/);
   assert.ok(app.includes('tabId === "dollTab"'));
   assert.ok(app.includes("loadGuriyaLookGallery"));
 });
@@ -92,7 +92,7 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(sw.includes("/assets/guriya-studio.js"));
   assert.ok(sw.includes("emmo-guriya-models-v1"));
   assert.ok(sw.includes("emmo-guriya-models-v2"));
-  assert.match(sw,/emmo-family-world-v61/);
+  assert.match(sw,/emmo-family-world-v62-grab3d-wardrobe/);
   assert.match(pkg,/node --check public\/assets\/guriya-studio\.js/);
 });
 
