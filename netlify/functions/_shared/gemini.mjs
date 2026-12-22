@@ -133,6 +133,9 @@ async function fetchJson(url, key, options = {}) {
     try {
       data = raw ? JSON.parse(raw) : {};
     } catch {
+      if (!response.ok) {
+        throw providerError(response.status, raw || `Google Gemini returned HTTP ${response.status} with a non-JSON error body.`, [key]);
+      }
       throw providerError(502, "Google returned malformed JSON.", [key]);
     }
     if (!response.ok) {
