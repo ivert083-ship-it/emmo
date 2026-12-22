@@ -41,15 +41,38 @@ jobs:
           python-version: "3.12"
       - name: Install the pinned QA dependency without changing the lockfile
         run: npm install --no-save --package-lock=false three@0.170.0
-      - name: Inspect the existing Quaternius technical rig
+      - name: Inspect all ten existing Quaternius technical rigs
         run: |
-          mkdir -p reports/rig-pack-qa
-          python3 tools/inspect_glb.py public/assets/guriya/wardrobe/casual.glb --json > reports/rig-pack-qa/quaternius-casual-rig.json
-          cat reports/rig-pack-qa/quaternius-casual-rig.json
-      - name: Run procedural wardrobe headless QA against the technical rig
+          mkdir -p reports/rig-pack-qa/quaternius
+          python3 -m py_compile tools/inspect_glb.py tools/import_guriya_rig_pack.py tools/inspect_legacy_project_zip.py
+          for model in adventurer casual formal medieval punk scifi soldier suit witch worker; do
+            glb="public/assets/guriya/wardrobe/${model}.glb"
+            python3 tools/inspect_glb.py "$glb" --json > "reports/rig-pack-qa/quaternius/${model}-rig.json"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("reports/rig-pack-qa/quaternius")
+          reports = [json.loads(path.read_text()) for path in sorted(root.glob("*-rig.json"))]
+          baseline = reports[0]["skins"][0]["joints"]
+          names = [joint["name"] for joint in baseline]
+          for report in reports:
+              current = report["skins"][0]["joints"]
+              if [joint["name"] for joint in current] != names:
+                  raise SystemExit(f"Joint hierarchy/order differs: {report['file']}")
+              if len(report["animations"]) != 24:
+                  raise SystemExit(f"Expected 24 technical animation clips: {report['file']}")
+          print("Ten Quaternius test GLBs inspected; joint names/order match and each exposes 24 animation clips.")
+          print("Models:", ", ".join(Path(report["file"]).stem for report in reports))
+          PY
+      - name: Run procedural wardrobe headless QA on all ten rigs
         run: |
           set -o pipefail
-          node tools/qa/headless-wardrobe-qa.mjs public/assets/guriya/wardrobe/casual.glb | tee reports/rig-pack-qa/quaternius-casual-wardrobe.txt
+          for model in adventurer casual formal medieval punk scifi soldier suit witch worker; do
+            glb="public/assets/guriya/wardrobe/${model}.glb"
+            echo "===== ${model} ====="
+            node tools/qa/headless-wardrobe-qa.mjs "$glb" | tee "reports/rig-pack-qa/quaternius/${model}-wardrobe.txt"
+          done
       - name: Upload QA evidence
         if: always()
         uses: actions/upload-artifact@v4
