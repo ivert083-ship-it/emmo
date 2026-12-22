@@ -9,7 +9,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   // Load a reviewed local asset. Never fetch the Grab3D download endpoint from the client.
   const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
-  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyWeightGrid:null, panelVisible:true, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
+  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], panelVisible:true, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
   const palettes = {
     ruby:{main:"#a51f42",trim:"#f4d18a"}, emerald:{main:"#176b55",trim:"#d9c79a"},
     cobalt:{main:"#244f91",trim:"#f1d18a"}, blush:{main:"#d98da4",trim:"#fff0e4"},
@@ -167,6 +167,71 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const idx=[0,0,0,0],w=[0,0,0,0];
     strongest.forEach(([bone,weight],i)=>{idx[i]=bone;w[i]=weight/sum;});
     return {idx,w};
+  }
+  function basewearCoverageForBone(name) {
+    const n=String(name||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    if(/head|neck|hand|wrist|finger|thumb|index|middle|ring|pinky|toe|foot|ankle/.test(n))return 0;
+    return /hips|pelvis|spine|torso|chest|shoulder|upperarm|forearm|arm|upleg|upperleg|thigh|lowerleg|calf|leg/.test(n)?1:0;
+  }
+  function ensurePermanentBasewear() {
+    if(state.basewearPrepared)return state.permanentBasewearMeshes?.length||0;
+    state.basewearPrepared=true;
+    state.permanentBasewearMeshes=[];
+    if(!state.root||!state.skeleton)return 0;
+    const sources=[];
+    state.root.traverse(object=>{
+      if(object.isSkinnedMesh&&!object.name.startsWith("Guriya."))sources.push(object);
+    });
+    const bodywearMaterial=new THREE.MeshStandardMaterial({
+      color:"#ded4c9",roughness:.9,metalness:0,side:THREE.DoubleSide
+    });
+    for(const source of sources){
+      const original=source.geometry,position=original?.attributes?.position;
+      const skinIndex=original?.attributes?.skinIndex,skinWeight=original?.attributes?.skinWeight;
+      if(!position||!skinIndex||!skinWeight)continue;
+      const sourceIndex=original.index;
+      if(!sourceIndex)continue;
+      const bones=source.skeleton?.bones||state.skeleton.bones;
+      const wearable=bones.map(b=>basewearCoverageForBone(b.name));
+      const coverage=new Float32Array(position.count);
+      for(let i=0;i<position.count;i++){
+        let total=0;
+        for(let j=0;j<4;j++){
+          const bone=skinIndex.getComponent(i,j),weight=skinWeight.getComponent(i,j);
+          if(wearable[bone])total+=weight;
+        }
+        coverage[i]=total;
+      }
+      const covered=[],remaining=[];
+      const indices=sourceIndex.array;
+      for(let i=0;i+2<indices.length;i+=3){
+        const a=indices[i],b=indices[i+1],c=indices[i+2];
+        if(coverage[a]>=.58&&coverage[b]>=.58&&coverage[c]>=.58)covered.push(a,b,c);
+        else remaining.push(a,b,c);
+      }
+      if(!covered.length||!remaining.length)continue;
+      // Share the original vertex attributes and skin weights. Only triangle indices are split,
+      // so the basewear exactly follows the original body surface without an approximate shell.
+      const bodywearGeometry=new THREE.BufferGeometry();
+      for(const [name,attribute] of Object.entries(original.attributes))bodywearGeometry.setAttribute(name,attribute);
+      bodywearGeometry.setIndex(new THREE.BufferAttribute(new Uint32Array(covered),1));
+      bodywearGeometry.computeBoundingSphere();
+      const bodywear=new THREE.SkinnedMesh(bodywearGeometry,bodywearMaterial);
+      bodywear.name="Guriya.PermanentFullCoverageBasewear";
+      bodywear.frustumCulled=false;
+      bodywear.castShadow=true;bodywear.receiveShadow=true;
+      bodywear.position.copy(source.position);
+      bodywear.quaternion.copy(source.quaternion);
+      bodywear.scale.copy(source.scale);
+      bodywear.matrix.copy(source.matrix);
+      bodywear.matrixAutoUpdate=source.matrixAutoUpdate;
+      bodywear.bind(source.skeleton,source.bindMatrix.clone());
+      (source.parent||state.root).add(bodywear);
+      original.setIndex(new THREE.BufferAttribute(new Uint32Array(remaining),1));
+      original.computeBoundingSphere();
+      state.permanentBasewearMeshes.push(bodywear);
+    }
+    return state.permanentBasewearMeshes.length;
   }
   function samplePercentile(values,fraction) {
     if(!values.length)return 0;
@@ -436,6 +501,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     state.root.updateMatrixWorld(true);
     state.garmentSkeleton=new THREE.Skeleton(state.skeleton.bones);
     captureBodySurfaceSamples();
+    ensurePermanentBasewear();
     const bones=getBonePositions(state.root,state.skeleton),box=new THREE.Box3().setFromObject(state.root);
     const inv=state.root.matrixWorld.clone().invert(),corners=[];
     for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])corners.push(new THREE.Vector3(x,y,z).applyMatrix4(inv));
@@ -448,7 +514,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     // avatar as authored, with no generated overlay geometry.
     if(style.basewearOnly){
       state.garments=[];
-      setStatus("Using the built-in Grab3D base outfit. No duplicate basewear shell was added; outer Pakistani garments can be layered on this same avatar.","success");
+      setStatus("Permanent full-coverage basewear uses the original Grab3D body geometry and skin weights. Outer Pakistani garments can be layered on this same avatar.","success");
       return;
     }
     const patternKind=$("guriya3DPattern")?.value||"plain",withBorder=!!$("guriya3DBorder")?.checked;
