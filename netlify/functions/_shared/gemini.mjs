@@ -266,8 +266,8 @@ export export function imageFromInteraction(data) {
 }
 
 async function callText(key, model, body, timeoutMs = REQUEST_TIMEOUT) {
-  const modelPath = model.name || `models/${model.id}`;
-  const url = `${BASE}/${modelPath}:generateContent`;
+  // Google documents baseModelId as the identifier to pass to generation.
+  const url = `${BASE}/models/${model.id}:generateContent`;
   return fetchJson(url, key, { method: "POST", body, timeoutMs });
 }
 
