@@ -22,10 +22,9 @@ SECRET_PATTERNS = {
     "Google API key": re.compile(rb"AIza[0-9A-Za-z_-]{35}"),
     "Private key header": re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "OpenAI-style key": re.compile(rb"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b"),
-    "Gemini key assignment": re.compile(
-        rb"(?i)\bGEMINI_API_KEY\s*[:=]\s*['\x22]?[A-Za-z0-9_-]{20,}"
-    ),
 }
+ASSIGNMENT_PATTERN = re.compile(rb"(?i)\bGEMINI_API_KEY\s*[:=]\s*['\x22]?([A-Za-z0-9_-]{12,})")
+PLACEHOLDER_MARKERS = (b"example", b"your_", b"your-", b"test", b"dummy", b"placeholder", b"replace", b"changeme", b"fake", b"not-a-key", b"sample")
 SECRET_NAME_PARTS = {".env", ".npmrc", "credentials.json", "secrets.json", "id_rsa", "id_ed25519"}
 
 
@@ -46,6 +45,7 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
 
     entries = []
     secret_findings = []
+    placeholder_assignments = []
     unsafe_entries = []
     duplicate_names = []
     seen = set()
@@ -90,6 +90,21 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
                     for label, pattern in SECRET_PATTERNS.items():
                         if pattern.search(content):
                             secret_findings.append({"path": name, "match": label})
+                    for match in ASSIGNMENT_PATTERN.finditer(content):
+                        value = match.group(1).lower()
+                        if any(marker in value for marker in PLACEHOLDER_MARKERS):
+                            placeholder_assignments.append({
+                                "path": name,
+                                "valueLength": len(value),
+                                "classification": "placeholder-like; value withheld",
+                            })
+                        else:
+                            secret_findings.append({
+                                "path": name,
+                                "match": "Gemini key assignment (redacted)",
+                                "valueLength": len(value),
+                                "valueFormat": "Google-style" if value.startswith(b"AIza") else "unclassified",
+                            })
 
             current = repo_root / name
             comparison = "not in working tree"
@@ -119,6 +134,7 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
         "entryCount": len(entries),
         "totalUncompressedBytes": total_uncompressed,
         "secretFindings": secret_findings,
+        "placeholderAssignments": placeholder_assignments,
         "unsafeEntries": unsafe_entries,
         "duplicateNames": sorted(set(duplicate_names)),
         "workingTreeDifferences": source_differences,
