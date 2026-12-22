@@ -133,6 +133,7 @@
           handleSend();
         }
       });
+      window.__EMMO_APP_READY__ = true;
     });
 
     function renderSkillHub() {
