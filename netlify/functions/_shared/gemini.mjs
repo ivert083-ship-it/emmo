@@ -364,7 +364,7 @@ export async function generateChat(body) {
   }), { preferredModel: typeof body.model === "string" ? body.model : "" });
   const text = contentText(result.data);
   if (!text) {
-    const reason = result.data?.promptFeedback?.blockReason || result.data?.candidates?.[0]?.finishReason || "empty response";
+    const reason = result.data?.errors?.[0]?.message || result.data?.status || "empty response";
     throw new HttpError(502, `Gemini returned no text (${reason}). Please retry or rephrase your message.`, { category: "provider_error" });
   }
   return { text, modelUsed: result.modelUsed, keyUsed: result.keyUsed };
@@ -383,7 +383,7 @@ export async function generateImage(body) {
   if (!generated) {
     throw new HttpError(502, "Google accepted the image request but returned no image data. Try a different prompt or image model.", {
       category: "provider_error",
-      finishReason: result.data?.candidates?.[0]?.finishReason || "NO_IMAGE"
+      finishReason: result.data?.errors?.[0]?.message || result.data?.status || "NO_IMAGE"
     });
   }
   return {
