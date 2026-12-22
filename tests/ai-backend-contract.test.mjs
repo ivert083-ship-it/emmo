@@ -12,7 +12,7 @@ async function env(keys,fetcher,run){
 }
 test("default models are current configured values",()=>{assert.equal(DEFAULT_TEXT_MODEL,"gemini-3.8-flash");assert.equal(DEFAULT_IMAGE_MODEL,"gemini-nano-banana-3")});
 test("provider connection test calls Google but never returns the credential",async()=>{
- await env({primary:"private-test-key"},async(url,opts)=>{assert.match(String(url),/generativelanguage\.googleapis\.com\/v1beta\/interactions/);assert.equal(opts.headers["x-goog-api-key"],"private-test-key");assert.equal(JSON.parse(opts.body).model,DEFAULT_TEXT_MODEL);return ok(output("Connected"))},async()=>{const result=await testGeminiConnection();assert.equal(result.ok,true);assert.equal(result.keyUsed,"primary");assert.equal(JSON.stringify(result).includes("private-test-key"),false)});
+ await env({primary:"private-test-key"},async(url,opts)=>{assert.match(String(url),/generativelanguage\.googleapis\.com\/v1beta\/interactions/);assert.equal(opts.headers["x-goog-api-key"],"private-test-key");assert.equal(JSON.parse(opts.body).model,"gemini-3.1-flash-lite");return ok(output("Connected"))},async()=>{const result=await testGeminiConnection();assert.equal(result.ok,true);assert.equal(result.keyUsed,"primary");assert.equal(JSON.stringify(result).includes("private-test-key"),false)});
 });
 test("primary forbidden key falls back to secondary key",async()=>{
  const seen=[];await env({primary:"bad",backup:"backup-good"},async(_u,o)=>{seen.push(o.headers["x-goog-api-key"]);if(seen.length===1)return new Response(JSON.stringify({error:{message:"forbidden"}}),{status:403});return ok(output("backup"))},async()=>{const r=await testGeminiConnection();assert.equal(r.keyUsed,"backup");assert.deepEqual(seen,["bad","backup-good"])});

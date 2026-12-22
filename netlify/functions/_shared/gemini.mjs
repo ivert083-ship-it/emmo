@@ -20,10 +20,23 @@ const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const RETRYABLE_WITH_BACKUP_KEY = new Set([400, 401, 403, 404, 408, 429, 500, 502, 503, 504]);
 
 function getApiKeys() {
-  const keys = [process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_BACKUP]
-    .map(value => (value || "").trim())
+  const singles = [
+    process.env.GEMINI_API_KEY,
+    process.env.GEMINI_API_KEY_BACKUP,
+    process.env.GEMINI_API_KEY_3,
+    process.env.GEMINI_API_KEY_4
+  ].map(value => (value || "").trim()).filter(Boolean);
+  const listed = String(process.env.GEMINI_API_KEYS || "")
+    .split(",")
+    .map(value => value.trim())
     .filter(Boolean);
-  return [...new Set(keys)];
+  return [...new Set([...singles, ...listed])];
+}
+
+function keyLabel(index) {
+  if (index === 0) return "primary";
+  if (index === 1) return "backup";
+  return `key${index + 1}`;
 }
 
 function safeString(value, maxLength, label) {
@@ -106,7 +119,7 @@ async function callProvider(apiKey, body) {
 async function callWithKeyFallback(body) {
   const keys = getApiKeys();
   if (!keys.length) {
-    throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY in your hosting provider's environment variables; optionally add GEMINI_API_KEY_BACKUP for a second Google AI Studio project.");
+    throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY in your hosting provider's environment variables; optionally add GEMINI_API_KEY_BACKUP, GEMINI_API_KEY_3 and GEMINI_API_KEY_4 (or a comma-separated GEMINI_API_KEYS list) for extra Google AI Studio projects.");
   }
   let lastError;
   for (let index = 0; index < keys.length; index += 1) {
@@ -116,7 +129,7 @@ async function callWithKeyFallback(body) {
       lastError = error;
       const canTryBackup = index < keys.length - 1 && RETRYABLE_WITH_BACKUP_KEY.has(error.providerStatus);
       if (!canTryBackup) break;
-      console.warn(`Gemini primary key attempt failed with HTTP ${error.providerStatus}; trying configured backup key.`);
+      console.warn(`Gemini key ${keyLabel(index)} attempt failed with HTTP ${error.providerStatus}; trying the next configured key.`);
     }
   }
   const status = lastError?.providerStatus || 502;
@@ -198,7 +211,7 @@ export async function generateChat(body) {
   }));
   const text = extractText(result.data);
   if (!text) throw new HttpError(502, "Gemini returned no text output. Please retry the message.");
-  return { text, modelUsed: result.modelUsed, keyUsed: result.keyIndex === 1 ? "backup" : "primary" };
+  return { text, modelUsed: result.modelUsed, keyUsed: keyLabel(result.keyIndex) };
 }
 
 export async function generateImage(body) {
@@ -225,20 +238,35 @@ export async function generateImage(body) {
     image: { mimeType: generated.mime_type || generated.mimeType || "image/png", data: generated.data },
     text,
     modelUsed: result.modelUsed,
-    keyUsed: result.keyIndex === 1 ? "backup" : "primary"
+    keyUsed: keyLabel(result.keyIndex)
   };
 }
 
 export async function testGeminiConnection() {
-  const result = await runModelFallback([DEFAULT_TEXT_MODEL], model => ({
-    model,
-    input: "Reply with exactly: EMMO AI connection OK",
-    store: false,
-    generation_config: { max_output_tokens: 24, thinking_level: "low" }
-  }));
-  if (!extractText(result.data)) throw new HttpError(502, "Google received the test request but returned no text. Check project model access.");
-  return { ok: true, configured: true, provider: "Google Gemini", modelUsed: result.modelUsed,
-    keyUsed: result.keyIndex === 1 ? "backup" : "primary", message: "Google Gemini se real API response receive ho gaya." };
+  // Har text model ko order se try karo taake connection test sirf is liye fail na ho
+  // ke ek model Google par temporarily down ho. Not-configured error foran rethrow.
+  const testOrder = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", DEFAULT_TEXT_MODEL];
+  const problems = [];
+  for (const model of testOrder) {
+    try {
+      const result = await callWithKeyFallback({
+        model,
+        input: "Reply with exactly: EMMO AI connection OK",
+        store: false,
+        generation_config: { max_output_tokens: 24, thinking_level: "low" }
+      });
+      if (!extractText(result.data)) {
+        problems.push(`${model}: Google ne test request par text nahi diya.`);
+        continue;
+      }
+      return { ok: true, configured: true, provider: "Google Gemini", modelUsed: model,
+        keyUsed: keyLabel(result.keyIndex), message: `Google Gemini se real API response receive ho gaya (model: ${model}).` };
+    } catch (error) {
+      if (error.status === 503 && /not configured/i.test(error.message)) throw error;
+      problems.push(`${model}: ${error.message}`);
+    }
+  }
+  throw new HttpError(502, `Connection test har text model par fail hua. ${problems.join(" | ")}`);
 }
 
 export function geminiHealth() {

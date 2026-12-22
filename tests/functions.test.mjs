@@ -15,11 +15,17 @@ function request(url, method = "GET", body = undefined) {
 const originalFetch = global.fetch;
 const originalPrimary = process.env.GEMINI_API_KEY;
 const originalBackup = process.env.GEMINI_API_KEY_BACKUP;
+const originalKey3 = process.env.GEMINI_API_KEY_3;
+const originalKey4 = process.env.GEMINI_API_KEY_4;
+const originalKeysList = process.env.GEMINI_API_KEYS;
 
 test.after(() => {
   global.fetch = originalFetch;
   if (originalPrimary === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = originalPrimary;
   if (originalBackup === undefined) delete process.env.GEMINI_API_KEY_BACKUP; else process.env.GEMINI_API_KEY_BACKUP = originalBackup;
+  if (originalKey3 === undefined) delete process.env.GEMINI_API_KEY_3; else process.env.GEMINI_API_KEY_3 = originalKey3;
+  if (originalKey4 === undefined) delete process.env.GEMINI_API_KEY_4; else process.env.GEMINI_API_KEY_4 = originalKey4;
+  if (originalKeysList === undefined) delete process.env.GEMINI_API_KEYS; else process.env.GEMINI_API_KEYS = originalKeysList;
 });
 
 test("health endpoint does not reveal API keys", async () => {
@@ -88,6 +94,52 @@ test("chat tries the backup account after primary quota failure", async () => {
   assert.equal(response.status, 200);
   assert.equal(data.keyUsed, "backup");
   assert.deepEqual(attempts, ["unit-test-primary-secret", "unit-test-backup-secret"]);
+});
+
+test("chat rotates through a third key when primary and backup fail", async () => {
+  process.env.GEMINI_API_KEY = "unit-test-primary-secret";
+  process.env.GEMINI_API_KEY_BACKUP = "unit-test-backup-secret";
+  process.env.GEMINI_API_KEY_3 = "unit-test-third-secret";
+  delete process.env.GEMINI_API_KEY_4;
+  delete process.env.GEMINI_API_KEYS;
+  const attempts = [];
+  global.fetch = async (_url, options) => {
+    attempts.push(options.headers["x-goog-api-key"]);
+    if (attempts.length < 3) {
+      return new Response(JSON.stringify({ error: { message: "temporarily overloaded" } }), { status: 503 });
+    }
+    return new Response(JSON.stringify({
+      steps: [{ type: "model_output", content: [{ type: "text", text: "Third key worked." }] }]
+    }), { status: 200 });
+  };
+  const response = await chatHandler(request("/api/chat", "POST", { message: "Hello", model: "gemini-3.5-flash-lite" }));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.keyUsed, "key3");
+  assert.deepEqual(attempts, ["unit-test-primary-secret", "unit-test-backup-secret", "unit-test-third-secret"]);
+});
+
+test("GEMINI_API_KEYS comma list supplies extra rotation keys", async () => {
+  delete process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY_BACKUP;
+  delete process.env.GEMINI_API_KEY_3;
+  delete process.env.GEMINI_API_KEY_4;
+  process.env.GEMINI_API_KEYS = "list-key-one, list-key-two";
+  const attempts = [];
+  global.fetch = async (_url, options) => {
+    attempts.push(options.headers["x-goog-api-key"]);
+    if (attempts.length === 1) {
+      return new Response(JSON.stringify({ error: { message: "quota exceeded" } }), { status: 429 });
+    }
+    return new Response(JSON.stringify({
+      steps: [{ type: "model_output", content: [{ type: "text", text: "List key worked." }] }]
+    }), { status: 200 });
+  };
+  const response = await chatHandler(request("/api/chat", "POST", { message: "Hello", model: "gemini-3.5-flash-lite" }));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.keyUsed, "backup");
+  assert.deepEqual(attempts, ["list-key-one", "list-key-two"]);
 });
 
 test("image endpoint returns actual Gemini image bytes", async () => {
