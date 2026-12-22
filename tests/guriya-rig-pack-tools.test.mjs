@@ -66,24 +66,27 @@ test("Grab3D candidate has a measured rig report but is not falsely release-appr
 });
 
 test("Grab3D rigged source and lazy-loaded public preview are the same CC0 asset", async () => {
-  const [source, publicPreview, license, html, worker, runtime] = await Promise.all([
+  const [source, publicPreview, license, html, worker, runtime, loader] = await Promise.all([
     stat(new URL("../source-assets/guriya/woman-base-character/woman-base-character-rigged.glb", import.meta.url)),
     stat(new URL("../public/assets/guriya/woman-base-character-rigged.glb", import.meta.url)),
     read("../source-assets/guriya/woman-base-character/GRAB3D-WOMAN-BASE-LICENSE.md"),
     read("../public/index.html"),
     read("../public/sw.js"),
-    read("../public/assets/guriya-3d-wardrobe.js")
+    read("../public/assets/guriya-3d-wardrobe.js"),
+    read("../public/assets/guriya-rigged-wardrobe-loader.js")
   ]);
   assert.equal(source.size, 12902608);
   assert.equal(publicPreview.size, source.size);
   assert.match(license, /CC0 1.0/);
   assert.ok(html.includes('id="guriyaRiggedWardrobePanel"'));
   assert.ok(html.includes('onclick="openGuriyaRiggedWardrobe()"'));
-  assert.ok(html.includes('/assets/guriya-3d-wardrobe.js'));
+  assert.ok(html.includes('/assets/guriya-rigged-wardrobe-loader.js'));
+  assert.ok(loader.includes('import("/assets/guriya-3d-wardrobe.js")'));
   assert.ok(runtime.includes('/assets/guriya/woman-base-character-rigged.glb'));
   assert.ok(runtime.includes("window.closeGuriyaRiggedWardrobe"));
-  assert.ok(worker.includes('/assets/guriya-3d-wardrobe.js'));
+  assert.ok(worker.includes('/assets/guriya-rigged-wardrobe-loader.js'));
   assert.ok(worker.includes('/assets/guriya-3d-wardrobe.css'));
+  assert.doesNotMatch(worker, /guriya-3d-wardrobe\.js/);
   assert.doesNotMatch(worker, /woman-base-character-rigged\.glb/);
 });
 
