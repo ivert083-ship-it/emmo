@@ -74,7 +74,7 @@ An image-generation request may be billable depending on the selected model and 
 - `POST /api/chat` — general text chat, recent text history and optional image understanding.
 - `POST /api/image` — true Gemini image generation/editing. The response must contain actual image data or an error is shown.
 
-The backend uses Google's Gemini Interactions API. API keys are sent with the `x-goog-api-key` request header and never put in the URL. Requests use a server-side timeout under Netlify’s synchronous function limit, strict model allow-lists, file MIME checks, a 4 MB photo-upload limit and Netlify per-IP throttling (20 chat requests/minute, 5 image requests/minute). The Netlify environment variables are the only place to store the production secrets.
+The backend uses Google's recommended Gemini Interactions API for both text and image generation. API keys are sent with the `x-goog-api-key` request header and never put in the URL. Per-key models.list discovery replaces the old hard-coded allow-list and is cached for 10 minutes. The server validates image MIME types, compresses browser uploads toward 2.7 MB, uses bounded server-side timeouts and applies per-IP rate limits (20 chat requests/minute, 5 image requests/minute). Production secrets stay in server-side environment variables only.
 
 ## Privacy and limitations
 
