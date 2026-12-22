@@ -17,7 +17,7 @@
 - Freehand history now captures only 128 × 128 dirty tiles touched by the stroke, rather than reading the entire canvas on pointerdown. Undo and redo restore those tiles. Full snapshots remain for shape previews, fill, text, import and clear operations.
 - Add offline stamp shapes, mirror drawing, code-drawn colouring outlines and background choices.
 - Remove the unused, unintegrated vendor acrylic engine instead of shipping an extra 139 KB script that the page did not use.
-- Bump the service-worker cache to `emmo-family-world-v71-paint-studio-fix`.
+- Bump the service-worker cache to `emmo-family-world-v75-paint-lazy-init`.
 
 ## Browser verification
 
