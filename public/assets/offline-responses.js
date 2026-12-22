@@ -355,7 +355,7 @@
 
   function normalize(text) {
     return String(text || "").toLowerCase().normalize("NFKD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/(plz|pls)/g, "please")
       .replace(/(thnx|thx|shukriyaaa)/g, "thanks")
       .replace(/(plz|pleasee)/g, "please")
@@ -364,22 +364,22 @@
       .replace(/(udaas|udas|sadly)/g, "sad")
       .replace(/(parhai|padhai|study)/g, "study")
       .replace(/(masla|problem|issue|error)/g, "problem")
-      .replace(/[^\\p{L}\\p{N}\\s?!.😂😅🤣]/gu, " ").replace(/\\s+/g, " ").trim();
+      .replace(/[^\p{L}\p{N}\s?!.😂😅🤣]/gu, " ").replace(/\s+/g, " ").trim();
   }
 
   const INTENT_RULES = [
-    ["greeting", 8, /^(hi|hello|hey|salam|assalam|aoa|good morning|good evening|salam alaikum)\\b/],
-    ["thanks", 8, /\\b(thanks|thank you|shukriya|jazakallah)\\b/],
-    ["joke", 7, /\\b(joke|funny|laugh|comedy|meme|mazak|roast|banter)\\b|😂|🤣/],
-    ["emotion", 7, /\\b(sad|udaas|rona|pareshan|tension|gham|anxiety|lonely|akela|stress|hurt|ghabra)\\b/],
-    ["islamic", 7, /\\b(dua|allah|islam|namaz|quran|hadith|sunnah|roza|salah|wazu|zikr)\\b/],
-    ["study", 6, /\\b(study|parhai|exam|homework|math|english|science|chapter|lesson|assignment|formula)\\b/],
-    ["tech", 6, /\\b(code|website|app|html|css|javascript|sql|api|vercel|github|deploy|error|bug|database|oracle|apex|wifi|phone|computer)\\b/],
-    ["game", 6, /\\b(game|gaming|khelo|level|score|snake|arcade|tetris|chess)\\b/],
-    ["recipe", 5, /\\b(recipe|cook|cooking|biryani|chai|food|ingredients|khana)\\b/],
-    ["travel", 5, /\\b(travel|trip|hotel|flight|safar|tour|destination)\\b/],
-    ["howto", 4, /\\b(how to|kaise|kaisay|steps|guide|tareeqa|method)\\b/],
-    ["yesno", 3, /\\b(yes or no|should i|kya main|karun|karoon|theek hai)\\b/]
+    ["greeting", 8, /^(hi|hello|hey|salam|assalam|aoa|good morning|good evening|salam alaikum)\b/],
+    ["thanks", 8, /\b(thanks|thank you|shukriya|jazakallah)\b/],
+    ["joke", 7, /\b(joke|funny|laugh|comedy|meme|mazak|roast|banter)\b|😂|🤣/],
+    ["emotion", 7, /\b(sad|udaas|rona|pareshan|tension|gham|anxiety|lonely|akela|stress|hurt|ghabra)\b/],
+    ["islamic", 7, /\b(dua|allah|islam|namaz|quran|hadith|sunnah|roza|salah|wazu|zikr)\b/],
+    ["study", 6, /\b(study|parhai|exam|homework|math|english|science|chapter|lesson|assignment|formula)\b/],
+    ["tech", 6, /\b(code|website|app|html|css|javascript|sql|api|vercel|github|deploy|error|bug|database|oracle|apex|wifi|phone|computer)\b/],
+    ["game", 6, /\b(game|gaming|khelo|level|score|snake|arcade|tetris|chess)\b/],
+    ["recipe", 5, /\b(recipe|cook|cooking|biryani|chai|food|ingredients|khana)\b/],
+    ["travel", 5, /\b(travel|trip|hotel|flight|safar|tour|destination)\b/],
+    ["howto", 4, /\b(how to|kaise|kaisay|steps|guide|tareeqa|method)\b/],
+    ["yesno", 3, /\b(yes or no|should i|kya main|karun|karoon|theek hai)\b/]
   ];
 
   function detectIntent(text) {
