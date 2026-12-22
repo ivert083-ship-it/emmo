@@ -7,7 +7,7 @@ Measured on 22 Dec 2026 with `tools/inspect_glb.py` on the files that are in `ma
 |---|---|---|---|---|
 | Quaternius variants (adventurer, casual, formal, medieval, punk, scifi, soldier, suit, witch, worker) in `public/assets/guriya/wardrobe/` | CC0 | **62** (identical hierarchy in all 10) | **24** (Idle, Walk, Run, Wave, Kick, Roll …) | No. Technical test bodies only. |
 | female-adult-12 (`wardrobe/research/`) | MIT (publisher-declared) | **80** (`Bip01 …`, incl. face bones) | **0** | No. Research reference only. |
-| Grab3D Woman Base (rigged Walk/Run) | CC0 (per publisher page) | **NOT INSPECTED** — file is not in the repo | not inspected | **Pending**. Do not state any bone data until `inspect_glb.py` has been run on the real file. |
+| Grab3D Woman Base (rigged Walk/Run) in `source-assets/guriya/woman-base-character/woman-base-character-rigged.glb` | CC0 (publisher-declared) | **24** | **2** (`run`, `walk`) | Technical inspection and headless prototype QA passed; not final visual-release approved. |
 
 The static `woman-base-character.glb` in the repo (13 MB) has no skin and no animation, so it cannot carry garments by itself.
 
@@ -90,8 +90,58 @@ The exact console output is stored in `reports/rig-pack-qa/quaternius-casual-war
 
 These results test procedural mesh generation and skeleton-following calculations against a Quaternius character whose clothing is baked into its body meshes. They do not establish garment fit, skin coverage, non-removability of the permanent basewear, lack of poke-through, or mobile visual quality. No procedural style is promoted to a release wearable by this run. `fittedWearables` remains 0.
 
-The rigged Grab3D Woman Base GLB is still absent from this repository. Its bone names, hierarchy, rest pose, animation clips, skin weights, and scale remain **NOT INSPECTED**. Do not copy the Quaternius report into the Grab3D section or identify this test body as Guriya.
+The rigged Grab3D GLB is now committed under source-assets and its exact inspection and headless QA are recorded below. It is a real rigged candidate for the wardrobe pipeline, but the model itself is not automatically promoted as Guriya’s final appearance. Browser visual QA, body intersections, dupatta/hem motion and phone performance remain open.
 
+
+
+## Grab3D Woman Base — acquired and inspected
+
+Official publisher page: https://grab3d.com/models/characters/woman-base-character/  
+Rigged Walk/Run GLB: https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb  
+Publisher-declared licence: **CC0 1.0**. The publisher lists a distinct rigged Walk/Run model separately from the static model.
+
+Acquired on 22 Dec 2026 through GitHub Actions workflow [50974410456](https://github.com/ivert083-ship-it/emmo/actions/runs/50974410456) and committed at source-assets/guriya/woman-base-character/woman-base-character-rigged.glb.
+
+| Measurement | Observed result |
+|---|---:|
+| GLB file size | 12,902,608 bytes (12.90 MB) |
+| Generator | glTF-Transform v4.5.1 |
+| Skins | 1 |
+| Joints | **24** |
+| Animation clips | **2** (run, walk) |
+| Animation channels | 72 per clip |
+| Skinned mesh primitives | 1; JOINTS_0 and WEIGHTS_0 present |
+| Triangles | 300,000 |
+| Embedded textures | 3 |
+| Materials | 1 (Material_0) |
+| Local position bounds | x [-0.4518, 0.4518], y [0.0000, 1.6800], z [-0.1513, 0.1513] |
+| Armature node scale | 0.01 on x/y/z |
+
+### Measured joint hierarchy
+
+Hips > Spine02 > Spine01 > Spine > neck > Head; hips branch to LeftUpLeg > LeftLeg > LeftFoot > LeftToeBase and right equivalents. Spine branches into LeftShoulder > LeftArm > LeftForeArm > LeftHand and right equivalents. The skin also contains head_end and headfront child nodes under Head.
+
+The complete source-space translations, rotations, scales, parent names, mesh attributes and animation channel counts are recorded in reports/grab3d/woman-base-character-rigged-inspection.json. The armature has a 0.01 node scale; do not read its source-space translation numbers as metres without applying the node transform.
+
+### Real-rig headless wardrobe QA
+
+Run: node tools/qa/headless-wardrobe-qa.mjs source-assets/guriya/woman-base-character/woman-base-character-rigged.glb
+
+Workflow: [50974410456](https://github.com/ivert083-ship-it/emmo/actions/runs/50974410456).
+
+- GLB load passed: 24 bones and two animation clips detected.
+- All 14 prototype recipes generated successfully: basewear (20 skinned parts), shalwar (28), peshwas (28), gharara (28), sharara (28), lehenga (23), maxi (21), skirt/blouse (22), jeans (25), hoodie (27), nightwear (27), abaya (27), kurti (27), and winter (28).
+- All eight pose-control mappings resolved: Left/Right arm, Left/Right forearm, Left/Right upper leg, Head, and Waist (Spine01). Hips, Feet, Hands and Neck were also detected.
+- Follow-the-body samples: left arm 90° median error 2.9 cm (100% within 5 cm); right leg 40° 1.3 cm (96%); left elbow 90° 1.3 cm (100%); waist twist 30° 0.5 cm (100%).
+- Head turn mapped to Head, but the sampler found zero comparable moved body vertices. Its deformation check is **INCONCLUSIVE**, not a measured pass.
+
+The exact console output is in reports/grab3d/woman-base-character-rigged-wardrobe-qa.txt; the acquisition record is in reports/grab3d/acquisition-status.txt.
+
+### What these results do and do not establish
+
+The new GLB is an inspected, skinned and animated technical base candidate; it is no longer a missing-file blocker. Headless QA proves the procedural generators can create weighted meshes and that the key pose mappings resolve on this real skeleton. The numerical follow-the-body tests are useful regression signals, not proof of collision-free clothing.
+
+Still outstanding before release: browser-rendered visual review, face/body appearance approval, close-up checks for garment coverage and poke-through, duplicate body layer assessment, realistic dupatta/hem behaviour through Walk and Run, and real phone performance. Do not promote any of the generated styles to verified-release; fittedWearables stays 0 until those visual checks are recorded.
 
 ## Existing source-artifact verification
 
@@ -101,4 +151,4 @@ The repository's `source-assets/guriya/woman-base-character/woman-base-character
 
 The same workflow downloaded a 233,344-byte response from the Innerscene candidate URL, but the GLB contained a single node named `BULK DOWNLOADS ARE NOT ALLOWED. INNERSCENE.COM/TOOLS/LIBRARY. REF EA062-075E0`, with zero skins and zero animations. It is a publisher anti-download response, not a usable character asset, and was rejected.
 
-Neither result provides the missing Grab3D rigged GLB. The rig pack itself contains inspection and prototype code, not that model file.
+The uploaded static Blend is still not the rigged source; the separate official Grab3D rigged download is now stored alongside it under the woman-base-character source folder.
