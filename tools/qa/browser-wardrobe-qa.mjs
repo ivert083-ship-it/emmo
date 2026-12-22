@@ -77,7 +77,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   const requestPath = decodeURIComponent(url.pathname);
-  const relativePath = requestPath.replace(/^\\/+/, "");
+  const relativePath = requestPath.startsWith("/") ? requestPath.slice(1) : requestPath;
   const file = path.resolve(
     root,
     relativePath.startsWith("assets/") ? path.join("public", relativePath) : relativePath
