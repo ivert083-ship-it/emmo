@@ -371,9 +371,8 @@ export async function generateChat(body) {
 export async function generateImage(body) {
   const prompt = safeText(body.prompt, 5000, "Image prompt");
   const image = cleanImage(body.image);
-  const input = [];
+  const input = [{ type: "text", text: prompt }];
   if (image) input.push({ type: "image", mime_type: image.mime_type, data: image.data });
-  input.push({ type: "text", text: prompt });
   const result = await executeWithFallback("image", () => input, { preferredModel: typeof body.model === "string" ? body.model : "" });
   const generated = imageFromInteraction(result.data);
   if (!generated) {
