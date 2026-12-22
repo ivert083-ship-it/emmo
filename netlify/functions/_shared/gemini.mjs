@@ -279,7 +279,16 @@ export async function testGeminiConnection() {
       problems.push(`${model}: ${error.message}`);
     }
   }
-  throw new HttpError(502, `Connection test har text model par fail hua. ${problems.join(" | ")}`);
+  if (cloudflareAiConfigured()) {
+    try {
+      const backup = await generateCloudflareChat({ message: "Reply with exactly: EMMO AI connection OK" });
+      return { ok: true, configured: true, provider: "Cloudflare Workers AI", modelUsed: backup.modelUsed,
+        keyUsed: "Cloudflare backup", message: "Backup AI is connected and responding." };
+    } catch (_) {
+      problems.push("Cloudflare backup: connection failed.");
+    }
+  }
+  throw new HttpError(502, `Connection test har AI provider par fail hua. ${problems.join(" | ")}`);
 }
 
 export function geminiHealth() {
