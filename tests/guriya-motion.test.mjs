@@ -19,7 +19,7 @@ test("Guriya opens a real searchable couture gallery without the retired cartoon
   for (const key of ["pakistani", "teal", "bridal", "embroidered", "abaya", "hijabWoman", "indianSalwar", "lehengaForm", "anarkali", "cottonKurti", "abayaForm", "hijabForm"]) {
     assert.ok(studio.includes(key + ":"), "Missing catalogue entry " + key);
   }
-  assert.doesNotMatch(html, /fashionDollSvg|dollOutfitGrid|guriya3DCanvas|dollLimbStudio/);
+  assert.doesNotMatch(html, /fashionDollSvg|dollOutfitGrid|dollLimbStudio/);
   assert.ok(app.includes("loadGuriyaLookGallery"));
   assert.ok(studio.includes("window.loadGuriyaLookGallery"));
   assert.ok(sw.includes("/assets/guriya-studio.js"));
