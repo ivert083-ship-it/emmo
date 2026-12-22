@@ -495,3 +495,27 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   document.addEventListener("visibilitychange",()=>{if((document.hidden||!state.panelVisible)&&state.raf){cancelAnimationFrame(state.raf);state.raf=0;}else if(!document.hidden&&state.panelVisible&&state.renderer&&!state.raf)frame();});
   window.addEventListener("beforeunload",()=>{if(state.raf)cancelAnimationFrame(state.raf);state.renderer?.dispose();});
 })();
+
+window.openGuriyaRiggedWardrobe = () => {
+  const panel = document.getElementById("guriyaRiggedWardrobePanel");
+  const gallery = document.getElementById("guriyaReferenceGallery");
+  const library = document.getElementById("guriyaOptionalModelLibrary");
+  if (!panel) return;
+  panel.hidden = false;
+  if (gallery) gallery.hidden = true;
+  if (library) library.hidden = true;
+  requestAnimationFrame(() => {
+    window.setGuriya3DWardrobeVisible?.(true);
+    window.loadGuriya3DWardrobe?.();
+  });
+};
+
+window.closeGuriyaRiggedWardrobe = () => {
+  window.setGuriya3DWardrobeVisible?.(false);
+  const panel = document.getElementById("guriyaRiggedWardrobePanel");
+  const gallery = document.getElementById("guriyaReferenceGallery");
+  const library = document.getElementById("guriyaOptionalModelLibrary");
+  if (panel) panel.hidden = true;
+  if (gallery) gallery.hidden = false;
+  if (library) library.hidden = false;
+};
