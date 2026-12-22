@@ -20,7 +20,8 @@
       "jointCount": null,
       "animations": [],
       "productionAvatar": false,
-      "productionGarmentTarget": false
+      "productionGarmentTarget": false,
+      "productionGarment": false
     },
     {
       "id": "mint-womens-blouse",
@@ -31,7 +32,8 @@
       "status": "source-page-verified-binary-not-downloaded",
       "sha256": null,
       "skins": null,
-      "productionGarment": false
+      "productionGarment": false,
+      "productionAvatar": false
     },
     {
       "id": "mint-white-wedding-dress",
@@ -42,7 +44,8 @@
       "status": "collection-listing-only-binary-not-downloaded",
       "sha256": null,
       "skins": null,
-      "productionGarment": false
+      "productionGarment": false,
+      "productionAvatar": false
     },
     {
       "id": "mint-pakistani-shalwar-kameez",
@@ -53,7 +56,8 @@
       "status": "known-static-combined-character",
       "sha256": null,
       "skins": 0,
-      "productionGarment": false
+      "productionGarment": false,
+      "productionAvatar": false
     }
   ],
   "releaseCounts": {
