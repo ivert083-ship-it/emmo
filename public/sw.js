@@ -72,15 +72,13 @@ self.addEventListener("fetch", event => {
       }
     }
     const cached = await cache.match(request);
-    const refresh = fetch(request).then(async response => {
-      await storeResponse(cache, request, response);
-      return response;
-    });
-    if (cached) {
-      event.waitUntil(refresh.catch(() => undefined));
-      return cached;
+    if (cached) return cached;
+    try {
+      const fresh = await fetch(request);
+      await storeResponse(cache, request, fresh);
+      return fresh;
+    } catch (_) {
+      return await cache.match(request) || Response.error();
     }
-    try { return await refresh; }
-    catch (_) { return await cache.match(request) || Response.error(); }
   })());
 });
