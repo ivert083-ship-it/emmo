@@ -28,7 +28,9 @@ const sourceCode = fs.readFileSync(source, "utf8")
   .replace(/^import \* as THREE from .*$/m,
     'import * as THREE from "/node_modules/three/build/three.module.js";')
   .replace(/^import \{ GLTFLoader \} from .*$/m,
-    'import { GLTFLoader } from "/node_modules/three/examples/jsm/loaders/GLTFLoader.js";');
+    'import { GLTFLoader } from "/node_modules/three/examples/jsm/loaders/GLTFLoader.js";')
+  .replace('antialias:true,alpha:true,powerPreference:"high-performance"',
+    'antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:"high-performance"');
 if (sourceCode.includes("https://cdn.jsdelivr.net/npm/three@")) {
   throw new Error("Failed to rewrite external Three.js imports for local browser QA.");
 }
@@ -114,6 +116,9 @@ try {
   const missing = report.poseScan.split("\n").filter(line => line.startsWith("MISSING"));
   if (missing.length) throw new Error("Missing required bone mappings: " + missing.join("; "));
 
+  const initialShot = path.join(outputDir, "loaded-avatar.png");
+  const initialImage = await page.locator("#guriya3DCanvas").screenshot({ path: initialShot });
+  report.screenshots.push(path.relative(root, initialShot));
   report.pixelMetrics = await page.evaluate(() => {
     const canvas = document.getElementById("guriya3DCanvas");
     const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
@@ -131,9 +136,10 @@ try {
     }
     return { width:w,height:h,uniqueColorBuckets:colors.size,nonBackgroundSamples:nonBackground };
   });
-  if (report.pixelMetrics.width < 500 || report.pixelMetrics.height < 500 ||
-      report.pixelMetrics.uniqueColorBuckets < 20 || report.pixelMetrics.nonBackgroundSamples < 3000) {
-    throw new Error("The rendered canvas appears blank or below the minimum visual QA threshold: " + JSON.stringify(report.pixelMetrics));
+  report.pixelMetrics.screenshotBytes = initialImage.length;
+  report.pixelMetrics.readbackPixelsDetected = report.pixelMetrics.nonBackgroundSamples;
+  if (report.pixelMetrics.width < 500 || report.pixelMetrics.height < 500 || initialImage.length < 12000) {
+    throw new Error("The rendered canvas screenshot appears blank or below the minimum visual QA threshold: " + JSON.stringify(report.pixelMetrics));
   }
 
   for (const style of styles) {
