@@ -64,7 +64,7 @@ The response shows only each key's presence, length and last two characters. It 
 
 Google's current API reference recommends the Interactions API as the standard API for new Gemini applications. EMMO uses POST /v1beta/interactions for both text and image generation/editing.
 
-Text requests use model, system_instruction, input and generation_config. Responses are parsed from output_text or steps[].content text blocks. Image requests use input content blocks of type text and image; responses are parsed from output_image.data or steps[].content image blocks. Requests set store=false.
+Text requests use model, system_instruction, input and generation_config. Responses are parsed from output_text or steps[].content text blocks. Image requests use input content blocks (image first when editing, then text) and response_format: { type: "image" }; responses are parsed from output_image.data or steps[].content image blocks. Requests set store=false.
 
 The models.list endpoint is still used per key to discover project-available models. For text, supportedGenerationMethods containing generateContent is used as a capability hint; the actual generation call is Interactions. Model names are ranking hints only, and every candidate must appear in that key's own models.list response. See AI_DIAGNOSTICS.md for the exact preference order and official Google documentation links.
 
