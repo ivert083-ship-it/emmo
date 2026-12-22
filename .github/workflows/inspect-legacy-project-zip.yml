@@ -39,11 +39,29 @@ jobs:
         run: |
           mkdir -p reports/rig-pack-qa
           python3 tools/inspect_legacy_project_zip.py "emmo-final (1).zip" --repo-root . --output reports/rig-pack-qa/emmo-final-zip-inventory.json
+      - name: Inspect the nested Netlify project ZIP without deploying or replacing files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          outer = Path("emmo-final (1).zip")
+          with zipfile.ZipFile(outer) as archive:
+              candidates = [item for item in archive.infolist() if item.filename.endswith("Emmo-AI-Studio-Netlify.zip") and not item.is_dir()]
+              if len(candidates) != 1:
+                  raise SystemExit(f"Expected exactly one nested Netlify ZIP, found {len(candidates)}")
+              data = archive.read(candidates[0])
+          target = Path("reports/rig-pack-qa/Emmo-AI-Studio-Netlify.zip")
+          target.write_bytes(data)
+          print("Nested bundle extracted as an archive only:", target, "bytes:", len(data))
+          PY
+          python3 tools/inspect_legacy_project_zip.py reports/rig-pack-qa/Emmo-AI-Studio-Netlify.zip --repo-root . --output reports/rig-pack-qa/netlify-zip-inventory.json
       - name: Upload redacted inventory
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: emmo-final-zip-inventory
-          path: reports/rig-pack-qa/emmo-final-zip-inventory.json
+          path: |
+            reports/rig-pack-qa/emmo-final-zip-inventory.json
+            reports/rig-pack-qa/netlify-zip-inventory.json
           if-no-files-found: warn
           retention-days: 14
