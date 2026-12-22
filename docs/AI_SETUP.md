@@ -62,11 +62,11 @@ The response shows only each key's presence, length and last two characters. It 
 
 ## 6. Current API contracts and model discovery
 
-Text uses the documented GenerateContent REST API: GET /v1beta/models and POST /v1beta/models/{model}:generateContent. A model is eligible only when that key's own model list includes it and supportedGenerationMethods contains generateContent.
+Google's current API reference recommends the Interactions API as the standard API for new Gemini applications. EMMO uses POST /v1beta/interactions for both text and image generation/editing.
 
-Nano Banana image generation/editing uses Google's documented POST /v1beta/interactions contract, with Api-Revision: 2026-05-20. The parser reads output_image.data and interleaved model_output image blocks.
+Text requests use model, system_instruction, input and generation_config. Responses are parsed from output_text or steps[].content text blocks. Image requests use input content blocks of type text and image; responses are parsed from output_image.data or steps[].content image blocks. Requests set store=false.
 
-Model names in code are ranking preferences only, not an allow-list. Runtime model availability is discovered separately for each Google project and cached for 10 minutes. See AI_DIAGNOSTICS.md for the exact preference order and official Google documentation links.
+The models.list endpoint is still used per key to discover project-available models. For text, supportedGenerationMethods containing generateContent is used as a capability hint; the actual generation call is Interactions. Model names are ranking hints only, and every candidate must appear in that key's own models.list response. See AI_DIAGNOSTICS.md for the exact preference order and official Google documentation links.
 
 ## 7. Error and offline behavior
 
