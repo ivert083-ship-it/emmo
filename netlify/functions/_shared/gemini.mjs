@@ -19,15 +19,26 @@ const IMAGE_PREFERENCE = [
   "gemini-2.5-flash-image"
 ];
 
-function apiKeys() {
-  const singles = [
+function apiKeyEntries() {
+  const values = [
     process.env.GEMINI_API_KEY,
     process.env.GEMINI_API_KEY_BACKUP,
     process.env.GEMINI_API_KEY_3,
     process.env.GEMINI_API_KEY_4
-  ].map(cleanEnvKey).filter(Boolean);
+  ];
+  const entries = values.map((value, index) => ({ key: cleanEnvKey(value), index })).filter(item => item.key);
   const listed = String(process.env.GEMINI_API_KEYS || "").split(",").map(cleanEnvKey).filter(Boolean);
-  return [...new Set([...singles, ...listed])];
+  for (let i = 0; i < listed.length; i += 1) entries.push({ key: listed[i], index: i + 4 });
+  const seen = new Set();
+  return entries.filter(item => {
+    if (seen.has(item.key)) return false;
+    seen.add(item.key);
+    return true;
+  });
+}
+
+function apiKeys() {
+  return apiKeyEntries().map(item => item.key);
 }
 
 function cleanEnvKey(value) {
@@ -257,7 +268,8 @@ async function callImage(key, model, input, timeoutMs = REQUEST_TIMEOUT) {
 }
 
 async function executeWithFallback(type, bodyBuilder, options = {}) {
-  const keys = apiKeys();
+  const entries = apiKeyEntries();
+  const keys = entries.map(item => item.key);
   if (!keys.length) throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY and redeploy.", { category: "not_configured" });
   const catalogs = await catalogsForKeys(keys);
   const models = modelOrder(catalogs, type, options.preferredModel || "");
@@ -275,14 +287,15 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
     let missingOnPrimary = false;
     for (const catalog of catalogs) {
       const keyIndex = catalog.keyIndex;
-      const key = keys[keyIndex];
+      const keyEntry = entries[keyIndex];
+      const key = keyEntry.key;
       if (!catalog.models.some(item => item.id === model.id)) continue;
       try {
         const response = type === "text"
           ? await callText(key, model, bodyBuilder(model), options.timeoutMs)
           : await callImage(key, model, bodyBuilder(model), options.timeoutMs);
-        console.info(`Gemini ${type} succeeded: key=${keyLabel(keyIndex)} model=${model.id} status=${response.status} latencyMs=${response.latencyMs}`);
-        return { data: response.data, modelUsed: model.id, keyUsed: keyLabel(keyIndex), latencyMs: response.latencyMs };
+        console.info(`Gemini ${type} succeeded: key=${keyLabel(keyEntry.index)} model=${model.id} status=${response.status} latencyMs=${response.latencyMs}`);
+        return { data: response.data, modelUsed: model.id, keyUsed: keyLabel(keyEntry.index), latencyMs: response.latencyMs };
       } catch (error) {
         lastError = error;
         const status = error?.details?.providerStatus || error?.status;
@@ -292,7 +305,7 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
           break;
         }
         if (canFailoverKey(error) && keyIndex < keys.length - 1) {
-          console.warn(`Gemini ${type} key=${keyLabel(keyIndex)} model=${model.id} status=${status}; trying next configured key.`);
+          console.warn(`Gemini ${type} key=${keyLabel(keyEntry.index)} model=${model.id} status=${status}; trying next configured key.`);
           continue;
         }
         throw error;
@@ -436,18 +449,16 @@ async function diagnoseOneKey(key, index) {
 }
 
 export async function runGeminiDiagnostics() {
-  const keys = apiKeys();
+  const entries = apiKeyEntries();
   const slots = [
     process.env.GEMINI_API_KEY,
     process.env.GEMINI_API_KEY_BACKUP,
     process.env.GEMINI_API_KEY_3,
     process.env.GEMINI_API_KEY_4
   ].map(cleanEnvKey);
-  const used = new Set(slots.filter(Boolean));
-  const extraKeys = keys.filter(key => !used.has(key));
   const jobs = [
     ...slots.map((key, index) => ({ key, index })),
-    ...extraKeys.map((key, index) => ({ key, index: index + 4 }))
+    ...entries.filter(item => item.index >= 4).map(item => ({ key: item.key, index: item.index }))
   ];
   const reports = await Promise.all(jobs.map(job => diagnoseOneKey(job.key, job.index)));
   const configured = reports.filter(item => item.present);
