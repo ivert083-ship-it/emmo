@@ -36,7 +36,8 @@ for (let i = 0; i < outputs.length; i++) {
 }
 console.log(JSON.stringify({
   rawBytes, gzipBytes, bankCategoryCount: engine.categoryCount,
-  combinatorialVariantCount: engine.variantCount,\n  exhaustiveGrammarEnumeration: enumeration,\n  allRequestedThresholdsPassed: Object.values(enumeration).every(item => item.passed),
+  combinatorialVariantCount: engine.variantCount,
+  exhaustiveGrammarEnumeration: enumeration,\n  allRequestedThresholdsPassed: Object.values(enumeration).every(item => item.passed),
   sampled: sampleSize, uniqueSampleOutputs: unique.size,
   duplicateRate: Number(((sampleSize - unique.size) / sampleSize).toFixed(6)),
   repeatRateWithin30: Number((repeatedInWindow / sampleSize).toFixed(6)),
