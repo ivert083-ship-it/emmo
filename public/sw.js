@@ -1,94 +1,75 @@
-const CACHE_NAME = "emmo-family-world-v61-ai-paint-couture-r2";
+/* EMMO PWA worker — small critical shell, lazy optional assets, bounded runtime cache. */
+const CACHE_NAME = "emmo-family-world-v62-fast-shell";
+const MODEL_CACHES = new Set(["emmo-guriya-models-v1","emmo-guriya-models-v2"]);
 const SHELL = [
-  "/",
-  "/index.html",
-  "/assets/styles.css",
-  "/assets/gallery-data.js",
-  "/assets/skills.js",
-  "/assets/response-library.js",
-  "/assets/islamic-companion.js",
-  "/assets/painting-studio.js",
-  "/assets/open-games.js",
-  "/assets/love-world.js",
-  "/assets/story-world.js",
-  "/assets/dil-ki-kahaniyan.js",
-  "/Dil-Ki-Kahaniyan-Jild-2.pdf",
-  "/Dil-Ki-Kahaniyan-Kitaab-Poori.pdf",
-  "/assets/game-packs/snake-pack.js",
-  "/assets/game-packs/ttt-pack.js",
-  "/assets/game-packs/ball-pack.js",
-  "/assets/game-packs/memory-pack.js",
-  "/assets/memory-game.js",
-  "/assets/game-guides.js",
-  "/assets/hidden-object-game.js",
-  "/assets/mini-games.js",
-  "/assets/arcade-career.js",
-  "/assets/secret-arcade.js",
-  "/assets/hd-arcade.js",
-  "/assets/relax-arcade.js",
-  "/assets/challenge-arcade.js",
-  "/assets/mobile-touch.js",
-  "/assets/gameplay-mobile.js",
-  "/guriya-hd-studio.html",
-  "/assets/guriya/hd-data.js",
-  "/assets/guriya/hd-svg.js",
-  "/assets/guriya/hd-wardrobe.js",
-  "/assets/guriya/hd-motion.js",
-  "/assets/guriya/hd-house.js",
-  "/assets/guriya/hd-studio.js",
-  "/assets/guriya-studio.js",
-  "/assets/guriya-look-builder.js",
-  "/assets/offline-responses.js",
-  "/assets/app.js",
-  "/assets/app-tools.js",
-  "/manifest.webmanifest",
-  "/assets/favicon.svg",
-  "/free-games/extra/snake.html",
-  "/free-games/extra/tetris.html",
-  "/free-games/extra/bubble-shooter.html",
-  "/free-games/extra/doodle-jump.html",
-  "/free-games/extra/pac-man.html",
-  "/free-games/extra/frogger.html",
-  "/free-games/extra/asteroids.html",
-  "/free-games/extra/breakout.html",
-  "/free-games/extra/maze.html",
-  "/free-games/extra/flappy-bird.html",
-  "/free-games/extra/space-invaders.html",
-  "/free-games/extra/whack-a-mole.html",
-  "/free-games/extra/sfx.js",
-  "/free-games/2048/index.html",
-  "/free-games/2048/style/main.css",
-  "/free-games/2048/js/bind_polyfill.js",
-  "/free-games/2048/js/classlist_polyfill.js",
-  "/free-games/2048/js/animframe_polyfill.js",
-  "/free-games/2048/js/keyboard_input_manager.js",
-  "/free-games/2048/js/local_storage_manager.js",
-  "/free-games/2048/js/game_manager.js",
-  "/free-games/2048/js/application.js",
-  "/free-games/2048/js/html_actuator.js",
-  "/free-games/2048/js/grid.js",
-  "/free-games/2048/js/tile.js"
+  "/", "/index.html", "/assets/styles.css", "/manifest.webmanifest", "/assets/favicon.svg",
+  "/assets/gallery-data.js", "/assets/skills.js", "/assets/response-library.js",
+  "/assets/islamic-companion.js", "/assets/painting-studio.js", "/assets/open-games.js",
+  "/assets/love-world.js", "/assets/story-world.js", "/assets/dil-ki-kahaniyan.js",
+  "/assets/game-packs/snake-pack.js", "/assets/game-packs/ttt-pack.js",
+  "/assets/game-packs/ball-pack.js", "/assets/game-packs/memory-pack.js",
+  "/assets/memory-game.js", "/assets/game-guides.js", "/assets/hidden-object-game.js",
+  "/assets/mini-games.js", "/assets/arcade-career.js", "/assets/secret-arcade.js",
+  "/assets/hd-arcade.js", "/assets/relax-arcade.js", "/assets/challenge-arcade.js",
+  "/assets/mobile-touch.js", "/assets/gameplay-mobile.js", "/assets/guriya-studio.js",
+  "/assets/guriya-look-builder.js", "/assets/offline-responses.js", "/assets/app.js",
+  "/assets/app-tools.js"
 ];
+// Large PDFs, standalone games and 3D models are cached only when actually requested.
+const MAX_RUNTIME_ENTRIES = 90;
+const NEVER_CACHE = /(^|\\/)(?:api)(?:\\/|$)/;
 
+async function trimRuntimeCache(cache) {
+  const keys = await cache.keys();
+  const protectedUrls = new Set(SHELL.map(path => new URL(path, self.location.origin).href));
+  const removable = keys.filter(request => !protectedUrls.has(request.url));
+  const excess = keys.length - MAX_RUNTIME_ENTRIES;
+  if (excess <= 0) return;
+  for (const request of removable.slice(0, excess)) await cache.delete(request);
+}
+async function storeResponse(cache, request, response) {
+  if (!response || !response.ok || response.type === "opaque" || request.headers.has("range")) return;
+  const control = response.headers.get("cache-control") || "";
+  if (/no-store|private/i.test(control)) return;
+  try { await cache.put(request, response.clone()); await trimRuntimeCache(cache); } catch (_) { /* quota/private mode */ }
+}
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(SHELL);
+    self.skipWaiting();
+  })());
 });
-
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && key !== "emmo-guriya-models-v1" && key !== "emmo-guriya-models-v2").map(key => caches.delete(key)))));
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key !== CACHE_NAME && !MODEL_CACHES.has(key)).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
-
 self.addEventListener("fetch", event => {
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
-  if (event.request.method !== "GET") return;
-  event.respondWith(fetch(event.request).then(response => {
-    if (response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+  const request = event.request;
+  if (request.method !== "GET" || request.headers.has("range")) return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || NEVER_CACHE.test(url.pathname)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (request.mode === "navigate") {
+      try {
+        const fresh = await fetch(request);
+        if (fresh.ok) await storeResponse(cache, request, fresh);
+        return fresh;
+      } catch (_) {
+        return await cache.match(request) || await cache.match("/index.html") || Response.error();
+      }
     }
-    return response;
-  }).catch(() => caches.match(event.request).then(cached => cached || caches.match("/index.html"))));
+    const cached = await cache.match(request);
+    const refresh = fetch(request).then(async response => {
+      await storeResponse(cache, request, response);
+      return response;
+    });
+    if (cached) { event.waitUntil(refresh.catch(() => undefined)); return cached; }
+    try { return await refresh; }
+    catch (_) { return await cache.match(request) || Response.error(); }
+  })());
 });
