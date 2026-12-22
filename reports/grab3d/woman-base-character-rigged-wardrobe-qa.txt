@@ -29,14 +29,14 @@ OK      Neck               (1 bone)
 
 REST BOUNDS (metres, scene space)
 body     x[-0.46,0.46] y[0.00,1.72] z[-0.15,0.15]
-Guriya.Outfit.Top              x[-0.27,0.27] y[0.59,1.19] z[-0.14,0.15]
-Guriya.Legwear.Left            x[-0.07,0.27] y[0.50,0.89] z[-0.16,0.18]
-Guriya.Legwear.LeftLower       x[0.00,0.25] y[0.11,0.52] z[-0.13,0.12]
-Guriya.Legwear.Right           x[-0.27,0.07] y[0.50,0.89] z[-0.16,0.18]
+Guriya.Outfit.Top              x[-0.29,0.30] y[0.59,1.34] z[-0.17,0.19]
+Guriya.Legwear.Left            x[-0.08,0.28] y[0.50,0.89] z[-0.17,0.19]
+Guriya.Legwear.LeftLower       x[-0.01,0.26] y[0.11,0.52] z[-0.14,0.13]
+Guriya.Legwear.Right           x[-0.28,0.08] y[0.50,0.89] z[-0.17,0.19]
 
 FOLLOW-THE-BODY CHECK (noisy near joints; confirm visually)
-left arm 90      pts: 83 median err 0.034 m  within 5cm: 86%
-right leg 40     pts: 194 median err 0.038 m  within 5cm: 61%
-left elbow 90    pts: 75 median err 0.020 m  within 5cm: 99%
-waist twist 30   pts: 176 median err 0.010 m  within 5cm: 94%
+left arm 90      pts: 93 median err 0.043 m  within 5cm: 67%
+right leg 40     pts: 152 median err 0.042 m  within 5cm: 58%
+left elbow 90    pts: 79 median err 0.032 m  within 5cm: 90%
+waist twist 30   pts: 204 median err 0.016 m  within 5cm: 95%
 head turn 40     INCONCLUSIVE - no comparable body vertices moved.
