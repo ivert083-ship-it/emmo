@@ -27,3 +27,11 @@ Unrestricted Gemini API keys stopped being accepted from 19 June 2026. A fresh A
 - 5xx / timeout: inspect Vercel Function logs and AI Studio usage.
 
 GitHub CI cannot read or set Vercel secrets. A passing code test does not prove the deployed key works; the actual POST test needs to pass on the deployed site.
+
+## Cloudflare Workers AI fallback and R2 storage
+- Chat requests try the configured Gemini models and Google key rotation first. If Gemini fails, the server attempts Cloudflare Workers AI using `CLOUDFLARE_TEXT_MODEL` (default `@cf/meta/llama-3.2-3b-instruct`), then the smaller `@cf/meta/llama-3.2-1b-instruct` fallback.
+- Image requests try Gemini first, then Cloudflare FLUX.1 [schnell] (`@cf/black-forest-labs/flux-1-schnell`). Workers AI shares Cloudflare's daily free Neurons allocation; requests can stop working after the daily allocation is exhausted.
+- Workers AI needs `CLOUDFLARE_API_TOKEN` with Workers AI Read and Edit permissions, plus `CLOUDFLARE_ACCOUNT_ID`. Do not use an R2 S3 secret as the Workers AI token.
+- Generated Gemini and FLUX images are uploaded server-side to R2 when all four R2 settings exist: `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET_NAME`. Optional `R2_PUBLIC_URL` provides a public custom-domain URL for stored images.
+- The current Vercel environment inventory has the three R2 connection values but no `R2_BUCKET_NAME`. Add the exact existing bucket name in Vercel, then redeploy. The app deliberately does not guess a bucket name.
+- GET `/api/health` reports provider configuration and whether R2 settings are complete. POST `/api/test` checks Gemini and Cloudflare Workers AI independently. It does not perform an R2 write test.
