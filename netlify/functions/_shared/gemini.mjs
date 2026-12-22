@@ -241,7 +241,7 @@ function contentText(data) {
     .trim();
 }
 
-export function imageFromInteraction(data) {
+export export function imageFromInteraction(data) {
   if (typeof data?.output_image?.data === "string" && data.output_image.data.length > 100) {
     return { data: data.output_image.data, mimeType: data.output_image.mime_type || data.output_image.mimeType || "image/png" };
   }
