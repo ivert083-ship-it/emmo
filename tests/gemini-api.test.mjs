@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateChat, imageFromInteraction } from "../netlify/functions/_shared/gemini.mjs";
+import { generateChat, generateImage, imageFromInteraction } from "../netlify/functions/_shared/gemini.mjs";
 
 const MODEL_LIST = {
   models: [
     { name: "models/gemini-3.8-flash", baseModelId: "gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
-    { name: "models/gemini-3.5-flash-lite", baseModelId: "gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] }
+    { name: "models/gemini-3.5-flash-lite", baseModelId: "gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-nano-banana-3", baseModelId: "gemini-nano-banana-3", supportedGenerationMethods: ["generateContent"] }
   ]
 };
 
@@ -147,6 +148,27 @@ test("malformed provider JSON is reported as a provider error", async () => {
     assert.match(error.message, /malformed JSON/i);
     return true;
   });
+});
+
+test("image generation requests image output and parses the Interactions response", async () => {
+  setKeys("image-contract-primary");
+  let captured;
+  installFetch((_url, options) => {
+    captured = { headers: options.headers, body: JSON.parse(options.body) };
+    return new Response(JSON.stringify({
+      output_text: "Generated an image.",
+      output_image: { data: "C".repeat(180), mime_type: "image/png" },
+      status: "completed"
+    }), { status: 200 });
+  });
+  const result = await generateImage({ prompt: "A blue flower", model: "gemini-nano-banana-3" });
+  assert.equal(result.modelUsed, "gemini-nano-banana-3");
+  assert.equal(result.image.mimeType, "image/png");
+  assert.equal(result.image.data.length, 180);
+  assert.equal(captured.body.response_format.type, "image");
+  assert.equal(captured.body.store, false);
+  assert.equal(captured.body.input[0].type, "text");
+  assert.equal(captured.headers["Api-Revision"], "2026-05-20");
 });
 
 test("Nano Banana parser extracts the documented output_image block", () => {
