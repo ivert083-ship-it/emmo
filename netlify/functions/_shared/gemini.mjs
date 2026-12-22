@@ -243,9 +243,11 @@ function isModelMissing(error) {
 }
 
 function contentText(data) {
-  return (data?.candidates || [])
-    .flatMap(candidate => candidate?.content?.parts || [])
-    .filter(part => typeof part?.text === "string")
+  if (typeof data?.output_text === "string" && data.output_text.trim()) return data.output_text.trim();
+  return (data?.steps || [])
+    .filter(step => step?.type === "model_output")
+    .flatMap(step => step?.content || [])
+    .filter(part => part?.type === "text" && typeof part?.text === "string")
     .map(part => part.text)
     .join("\n")
     .trim();
@@ -266,15 +268,13 @@ export function imageFromInteraction(data) {
   return null;
 }
 
-async function callText(key, model, body, timeoutMs = REQUEST_TIMEOUT) {
-  // Google documents baseModelId as the identifier to pass to generation.
-  const url = `${BASE}/models/${model.id}:generateContent`;
-  return fetchJson(url, key, { method: "POST", body, timeoutMs });
-}
-
-async function callImage(key, model, input, timeoutMs = REQUEST_TIMEOUT) {
-  const body = { model: model.id, input, store: false };
-  return fetchJson(INTERACTIONS_URL, key, { method: "POST", body, interactions: true, timeoutMs });
+async function callInteraction(key, body, timeoutMs = REQUEST_TIMEOUT) {
+  return fetchJson(INTERACTIONS_URL, key, {
+    method: "POST",
+    body,
+    interactions: true,
+    timeoutMs
+  });
 }
 
 async function executeWithFallback(type, bodyBuilder, options = {}) {
@@ -308,9 +308,7 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
       if (type === "text" && !keyModel.methods.includes("generateContent")) continue;
       attemptedModel = true;
       try {
-        const response = type === "text"
-          ? await callText(key, model, bodyBuilder(model), options.timeoutMs)
-          : await callImage(key, model, bodyBuilder(model), options.timeoutMs);
+        const response = await callInteraction(key, bodyBuilder(model), options.timeoutMs);
         console.info(`Gemini ${type} succeeded: key=${keyLabel(keyEntry.index)} model=${model.id} status=${response.status} latencyMs=${response.latencyMs}`);
         return { data: response.data, modelUsed: model.id, keyUsed: keyLabel(keyEntry.index), latencyMs: response.latencyMs };
       } catch (error) {
@@ -351,15 +349,18 @@ export async function generateChat(body) {
     return text ? `${role}: ${text}` : "";
   }).filter(Boolean) : [];
   const image = cleanImage(body.image);
-  const parts = [];
-  if (history.length) parts.push({ text: `Recent conversation context:\n${history.join("\n\n")}` });
-  if (image) parts.push({ inlineData: { mimeType: image.mime_type, data: image.data } });
-  parts.push({ text: message });
+  const contextualText = [
+    ...(history.length ? [`Recent conversation context:\n${history.join("\n\n")}`] : []),
+    message
+  ].join("\n\n");
+  const input = [{ type: "text", text: contextualText }];
+  if (image) input.push({ type: "image", mime_type: image.mime_type, data: image.data });
 
-  const result = await executeWithFallback("text", () => ({
-    systemInstruction: { parts: [{ text: systemInstruction }] },
-    contents: [{ role: "user", parts }],
-    generationConfig: { maxOutputTokens: 4096, temperature: 0.7 }
+  const result = await executeWithFallback("text", model => ({
+    model: model.id,
+    system_instruction: systemInstruction,
+    input,
+    generation_config: { max_output_tokens: 4096, temperature: 0.7 }
   }), { preferredModel: typeof body.model === "string" ? body.model : "" });
   const text = contentText(result.data);
   if (!text) {
@@ -374,7 +375,10 @@ export async function generateImage(body) {
   const image = cleanImage(body.image);
   const input = [{ type: "text", text: prompt }];
   if (image) input.push({ type: "image", mime_type: image.mime_type, data: image.data });
-  const result = await executeWithFallback("image", () => input, { preferredModel: typeof body.model === "string" ? body.model : "" });
+  const result = await executeWithFallback("image", model => ({
+    model: model.id,
+    input
+  }), { preferredModel: typeof body.model === "string" ? body.model : "" });
   const generated = imageFromInteraction(result.data);
   if (!generated) {
     throw new HttpError(502, "Google accepted the image request but returned no image data. Try a different prompt or image model.", {
@@ -384,17 +388,17 @@ export async function generateImage(body) {
   }
   return {
     image: generated,
-    text: (result.data?.steps || []).flatMap(step => step?.content || [])
-      .filter(part => part?.type === "text" && typeof part.text === "string").map(part => part.text).join("\n").trim(),
+    text: contentText(result.data),
     modelUsed: result.modelUsed,
     keyUsed: result.keyUsed
   };
 }
 
 export async function testGeminiConnection() {
-  const result = await executeWithFallback("text", () => ({
-    contents: [{ role: "user", parts: [{ text: "Reply with exactly: EMMO AI connection OK" }] }],
-    generationConfig: { maxOutputTokens: 24, temperature: 0 }
+  const result = await executeWithFallback("text", model => ({
+    model: model.id,
+    input: "Reply with exactly: EMMO AI connection OK",
+    generation_config: { max_output_tokens: 24, temperature: 0 }
   }), { timeoutMs: DIAGNOSTIC_TIMEOUT });
   if (!contentText(result.data)) throw new HttpError(502, "Gemini test request returned no text.", { category: "provider_error" });
   return {
@@ -433,9 +437,10 @@ async function diagnoseOneKey(key, index) {
     const model = models.find(item => item.id === textModels[0]);
     const started = Date.now();
     try {
-      const response = await callText(key, model, {
-        contents: [{ role: "user", parts: [{ text: "Reply with exactly OK." }] }],
-        generationConfig: { maxOutputTokens: 4, temperature: 0 }
+      const response = await callInteraction(key, {
+        model: model.id,
+        input: "Reply with exactly OK.",
+        generation_config: { max_output_tokens: 4, temperature: 0 }
       }, DIAGNOSTIC_TIMEOUT);
       report.textTest = {
         ok: Boolean(contentText(response.data)), status: response.status,
@@ -453,7 +458,10 @@ async function diagnoseOneKey(key, index) {
     const model = models.find(item => item.id === imageModels[0]);
     const started = Date.now();
     try {
-      const response = await callImage(key, model, [{ type: "text", text: "Create a tiny simple blue circle on a plain white background." }], DIAGNOSTIC_TIMEOUT);
+      const response = await callInteraction(key, {
+        model: model.id,
+        input: [{ type: "text", text: "Create a tiny simple blue circle on a plain white background." }]
+      }, DIAGNOSTIC_TIMEOUT);
       const generated = imageFromInteraction(response.data);
       report.imageTest = {
         ok: Boolean(generated), status: response.status, latencyMs: Date.now() - started,
