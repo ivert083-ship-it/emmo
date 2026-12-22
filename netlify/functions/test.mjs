@@ -5,9 +5,9 @@ export default async function testHandler(request) {
   try {
     methodGuard(request, "POST");
     const url = new URL(request.url);
+    const access = authorizeDiagnostics(url);
+    if (!access.ok) throw new HttpError(access.status, access.message, { category: "diagnostics_locked" });
     if (url.searchParams.get("deep") === "1") {
-      const access = authorizeDiagnostics(url);
-      if (!access.ok) throw new HttpError(access.status, access.message, { category: "diagnostics_locked" });
       return jsonResponse(200, { ok: true, deep: await runGeminiDiagnostics() });
     }
     return jsonResponse(200, await testGeminiConnection());
