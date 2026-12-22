@@ -268,7 +268,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const inv=state.root.matrixWorld.clone().invert(),corners=[];
     for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])corners.push(new THREE.Vector3(x,y,z).applyMatrix4(inv));
     const bounds=new THREE.Box3().setFromPoints(corners),width=bounds.max.x-bounds.min.x,height=bounds.max.y-bounds.min.y;
-    if(width<=0||height<=0)throw new Error("Avatar bounds detect nahi huay.");
+    if(width<=0||height<=0)throw new Error("Avatar bounds could not be detected.");
     const palette=palettes[$("guriya3DPalette")?.value]||palettes.ruby,style=styles[$("guriya3DStyle")?.value]||styles.shalwar;
     const baseMat=new THREE.MeshStandardMaterial({color:"#e8dfd2",roughness:.88,side:THREE.DoubleSide});
     const patternKind=$("guriya3DPattern")?.value||"plain",withBorder=!!$("guriya3DBorder")?.checked;
@@ -334,7 +334,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     if($("guriya3DEarrings")?.checked&&headBone){for(const dx of [-1,1])addRing("Guriya.Accessory.Earring"+(dx<0?"R":"L"),headBone.p.clone().add(new THREE.Vector3(dx*width*.043,-width*.02,0)),width*.009,width*.0025,0,accent,bones,/head|neck/);}
     const boneNames=bones.map(b=>b.name);
     const limbCount=[leftLeg.length,leftKnee.length,leftFoot.length,rightLeg.length,rightKnee.length,rightFoot.length,leftShoulder.length,leftElbow.length,leftHand.length,rightShoulder.length,rightElbow.length,rightHand.length].filter(Boolean).length;
-    if(limbCount<8)setStatus("3D suit create hua, lekin is rig par some limb mappings missing hain; kuch limb bones detect nahi huay. Bone names: "+boneNames.slice(0,18).join(", "),"warning");
+    if(limbCount<8)setStatus("3D outfit created, but some limb mappings are missing on this rig. Undetected bone names: "+boneNames.slice(0,18).join(", "),"warning");
     else setStatus(style.name+" fitted: "+state.garments.length+" weighted 3D garment parts · "+bones.length+" rig bones · Walk/Run clips ready. Permanent opaque basewear enabled.","success");
     clothMat.needsUpdate=true;
   }
@@ -351,7 +351,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   }
   function initRenderer() {
     if(state.renderer)return;
-    const canvas=$("guriya3DCanvas");if(!canvas)throw new Error("3D canvas nahi mila.");
+    const canvas=$("guriya3DCanvas");if(!canvas)throw new Error("3D canvas was not found.");
     state.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
     state.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));state.renderer.outputColorSpace=THREE.SRGBColorSpace;
     state.scene=new THREE.Scene();state.scene.background=new THREE.Color("#f5e7f1");
@@ -389,14 +389,14 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   }
   async function loadRig() {
     if(state.loaded){createOutfit();return;}
-    const generation=++state.generation;setStatus("3D rig load ho raha hai…");
+    const generation=++state.generation;setStatus("Loading the 3D rig…");
     initRenderer();
     const loader=new GLTFLoader();loader.setCrossOrigin("anonymous");
     const gltf=await loader.loadAsync(MODEL_URL);
     if(generation!==state.generation)return;
     state.root=gltf.scene;state.root.updateMatrixWorld(true);
     let skinned=null;state.root.traverse(node=>{if(!skinned&&node.isSkinnedMesh)skinned=node;});
-    if(!skinned)throw new Error("Source GLB mein skinned humanoid mesh nahi mila.");
+    if(!skinned)throw new Error("The source GLB does not contain a skinned humanoid mesh.");
     state.skeleton=skinned.skeleton;state.root.scale.setScalar(1);
     const box=new THREE.Box3().setFromObject(state.root),size=box.getSize(new THREE.Vector3());
     const center=box.getCenter(new THREE.Vector3());
@@ -448,15 +448,15 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     }
   }
   window.setGuriya3DPose=(key,value)=>{
-    if(!state.loaded){setStatus("Pehle Load 3D Guriya dabao, phir pose sliders chalenge.","warning");return;}
+    if(!state.loaded){setStatus("Load the 3D avatar before using the pose sliders.","warning");return;}
     if(!pose.manual){pose.manual=true;state.mixer?.stopAllAction();}
     pose.values[key]=Number(value)||0;applyPose();
-    if(!pose.bones[key])setStatus("Is rig par "+poseDefs[key].label+" ke liye bone detect nahi hua (Scan Rig se mapping dekho).","warning");
+    if(!pose.bones[key])setStatus("This rig is missing the bone mapping for "+poseDefs[key].label+" (use Scan Rig to review the mapping).","warning");
   };
   window.resetGuriya3DPose=()=>{
     pose.values={};pose.manual=true;state.mixer?.stopAllAction();applyPose();
     document.querySelectorAll("[data-guriya-pose]").forEach(input=>{input.value=0;});
-    setStatus("Pose reset ho gaya. Animation dobara chalane ke liye Play dabao.","success");
+    setStatus("Pose reset. Select Play to resume an animation.","success");
   };
   window.scanGuriya3DRig=async()=>{
     if(!state.loaded){await window.loadGuriya3DWardrobe();if(!state.loaded)return;}
@@ -468,14 +468,14 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const out=$("guriya3DScanReport");if(out){out.textContent=report.join("\n");out.hidden=false;}
     setStatus("Rig scan complete: "+report.filter(l=>l.startsWith("OK")).length+" mappings OK, "+report.filter(l=>l.startsWith("MISSING")).length+" missing.",report.some(l=>l.startsWith("MISSING"))?"warning":"success");
   };
-  window.loadGuriya3DWardrobe=()=>loadRig().catch(e=>{console.error(e);setStatus("3D load error: "+e.message+". Internet/CORS check karo; SVG wardrobe abhi bhi available hai.","error");});
-  window.applyGuriya3DOutfit=()=>{try{if(!state.loaded){window.loadGuriya3DWardrobe();return;}createOutfit();}catch(e){console.error(e);setStatus("Outfit create nahi hua: "+e.message,"error");}};
+  window.loadGuriya3DWardrobe=()=>loadRig().catch(e=>{console.error(e);setStatus("3D load error: "+e.message+". Check the network connection and CORS settings. The 2D wardrobe remains available.","error");});
+  window.applyGuriya3DOutfit=()=>{try{if(!state.loaded){window.loadGuriya3DWardrobe();return;}createOutfit();}catch(e){console.error(e);setStatus("Could not create outfit: "+e.message,"error");}};
   window.playGuriya3DAnimation=()=>{
     if(!state.mixer||!state.clips.length)return;
     const clip=state.clips[Number($("guriya3DAnimation")?.value)||0];if(!clip)return;
     pose.manual=false;pose.values={};document.querySelectorAll("[data-guriya-pose]").forEach(input=>{input.value=0;});
     state.mixer.stopAllAction();state.mixer.clipAction(clip).reset().play();
-    setStatus("Playing "+clip.name+" · weighted 3D garments same skeleton follow kar rahe hain.","success");
+    setStatus("Playing "+clip.name+" · weighted 3D garments are following the same skeleton.","success");
   };
   window.setGuriya3DZoom=value=>{state.distance=Math.max(1.8,Math.min(5,Number(value)||3.2));};
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&state.raf){cancelAnimationFrame(state.raf);state.raf=0;}else if(!document.hidden&&state.renderer&&!state.raf)frame();});
