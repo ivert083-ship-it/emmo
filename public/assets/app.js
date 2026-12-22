@@ -366,6 +366,10 @@
       const panel = document.getElementById(tabId);
       if (!panel) return;
       panel.classList.add("active");
+      if (tabId === "paintingStudioTab") {
+        if (typeof window.emmoPaintInit === "function") window.emmoPaintInit();
+        requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+      }
       document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       if (tabId === "responsesTab") loadResponseLibrary();
