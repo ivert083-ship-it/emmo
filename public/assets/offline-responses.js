@@ -320,10 +320,38 @@
     }
   };
 
+  const LAYOUTS = ["guide", "checklist", "conversational", "direct"];
+
   const VARIANT_COUNT = Object.values(BANKS).reduce((total, bank) => {
     return total + OPEN.length * CLOSE.length * bank.core.length * bank.examples.length *
       bank.actions.length * bank.caveats.length * bank.humour.length;
   }, 0);
+
+  // No-repeat guard: yaad rakhta hai ke pichle kuch replies ka core text kya tha,
+  // taake ek hi core line baar baar na aaye.
+  const recentCores = [];
+
+  function uniquePick(list, seed, salt) {
+    let attempt = 0;
+    let chosen = pick(list, seed, salt);
+    while (recentCores.includes(chosen) && attempt < list.length) {
+      attempt += 1;
+      chosen = pick(list, seed + attempt * 104729, salt);
+    }
+    return chosen;
+  }
+
+  function echoFor(raw, cleanPrompt, seed) {
+    if (!cleanPrompt) return "Tumhari baat samajh aa gayi, chalo aage barhte hain.";
+    const tail = raw.length > 180 ? "…" : "”";
+    const variants = [
+      "Tumhara message: “" + cleanPrompt + tail,
+      "Sawal note kar liya: “" + cleanPrompt + tail,
+      "Acha, yeh topic tum ne uthaya hai: “" + cleanPrompt + tail + " — chalo isay tolte hain.",
+      "“" + cleanPrompt + tail + " — is par mera offline guide neeche hai."
+    ];
+    return pick(variants, seed, 7);
+  }
 
   function topicFor(text) {
     const q = String(text || "").toLowerCase();
@@ -369,39 +397,60 @@
       game: "Gaming coach mode 🎮",
       islamic: "Islamic reminder • source-aware 🤲"
     };
-    const sections = [
-      topicHeadings[topic] + " — " + pick(OPEN, seed, 0),
-      cleanPrompt ? "Tumhara message: “" + cleanPrompt + (raw.length > 180 ? "…" : "") + "”" : "Tumhari baat samajh aa gayi.",
-      pick(bank.core, seed, 1),
-      pick(bank.examples, seed, 2),
-      pick(bank.actions, seed, 3),
-      pick(bank.caveats, seed, 4),
-      pick(bank.humour, seed, 5),
-      pick(CLOSE, seed, 6)
-    ];
+    const heading = topicHeadings[topic] + " — " + pick(OPEN, seed, 0);
+    const echo = echoFor(raw, cleanPrompt, seed);
+    let coreText = uniquePick(bank.core, seed, 1);
+    let exampleText = uniquePick(bank.examples, seed, 2);
+    const actionText = uniquePick(bank.actions, seed, 3);
+    const caveatText = pick(bank.caveats, seed, 4);
+    const humourText = pick(bank.humour, seed, 5);
+    const closeText = pick(CLOSE, seed, 6);
+
+    recentCores.push(coreText);
+    if (recentCores.length > 4) recentCores.shift();
 
     if (options.wantsImage) {
-      sections[2] = "Offline mode mein main actual image render ya edit nahi kar sakti. Lekin tumhara idea text mein prepare kar sakti hoon: subject, style, background, colors aur composition likh kar rakh lo; image service reconnect ho to isi brief ko use karo.";
-      sections[3] = "Example brief: “High-quality, detailed illustration; clean composition; natural lighting; balanced colors; subject clearly visible; no unwanted text or watermark.” Isay apni required style ke mutabiq edit karna.";
+      coreText = "Offline mode mein main actual image render ya edit nahi kar sakti. Lekin tumhara idea text mein prepare kar sakti hoon: subject, style, background, colors aur composition likh kar rakh lo; image service reconnect ho to isi brief ko use karo.";
+      exampleText = "Example brief: “High-quality, detailed illustration; clean composition; natural lighting; balanced colors; subject clearly visible; no unwanted text or watermark.” Isay apni required style ke mutabiq edit karna.";
+    } else if (/429|quota|rate.?limit|resource.?exhausted/i.test(String(options.error?.message || options.error || ""))) {
+      coreText = "AI service ki request limit ya quota abhi hit ho sakti hai. Yeh local response hai; main server ki live quota ya reset time nahi dekh sakti.";
     }
 
-    const errorText = String(options.error?.message || options.error || "");
-    if (/429|quota|rate.?limit|resource.?exhausted/i.test(errorText)) {
-      sections[2] = "AI service ki request limit ya quota abhi hit ho sakti hai. Yeh local response hai; main server ki live quota ya reset time nahi dekh sakti.";
+    const layout = LAYOUTS[(seed >>> 4) % LAYOUTS.length];
+    let blocks;
+    if (depth === "short") {
+      blocks = [heading, coreText, closeText];
+    } else if (!detailed) {
+      blocks = [heading, echo, coreText, exampleText, actionText, humourText, closeText];
+    } else if (layout === "checklist") {
+      blocks = [
+        heading,
+        echo,
+        coreText,
+        exampleText,
+        "Action checklist:\n• " + actionText + "\n• " + caveatText,
+        humourText,
+        closeText
+      ];
+    } else if (layout === "direct") {
+      blocks = [heading, echo, coreText, exampleText, actionText, caveatText, closeText];
+    } else if (layout === "conversational") {
+      blocks = [heading, echo, coreText, exampleText, actionText, humourText, closeText];
+    } else {
+      blocks = [heading, echo, coreText, exampleText, actionText, caveatText, humourText, closeText];
     }
-    if (depth === "short") return [sections[0], sections[2], sections[7]].join("\n\n");
-    if (!detailed) return sections.filter((_, i) => i !== 5).join("\n\n");
-    return sections.join("\n\n");
+    return blocks.join("\n\n");
   }
 
   window.EMMO_OFFLINE_RESPONSES = Object.freeze({
     build,
     variantCount: VARIANT_COUNT,
     categoryCount: Object.keys(BANKS).length,
-    description: "3M+ locally composed Roman Urdu response combinations. Prepared phrase banks, not a live AI model."
+    layoutCount: LAYOUTS.length,
+    description: "Locally composed Roman Urdu replies: multiple layouts, rotating sections and a no-repeat guard. Prepared phrase banks, not a live AI model."
   });
   document.addEventListener("DOMContentLoaded", () => {
     const status = document.getElementById("offlineVaultStatus");
-    if (status) status.textContent = "Offline Reply Vault ready • " + VARIANT_COUNT.toLocaleString() + " local combinations";
+    if (status) status.textContent = "Offline Reply Vault ready • " + LAYOUTS.length + " reply layouts • no-repeat guard active";
   });
 })();
