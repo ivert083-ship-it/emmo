@@ -44,9 +44,21 @@ for (const st of styles) {
   for (const c of ["guriya3DDupatta", "guriya3DShoes", "guriya3DScarf", "guriya3DNecklace", "guriya3DBelt", "guriya3DBangles", "guriya3DEarrings"]) mk(c).checked = true;
   window.applyGuriya3DOutfit();
   if (status().dataset.state !== "success") failures++;
-  if (st === "basewear" && !status().textContent.includes("built-in Grab3D base outfit")) {
-    failures++;
-    console.error("basewear did not use the baked source outfit layer; duplicate overlay may have returned.");
+  if (st === "basewear") {
+    let permanentBasewearParts = 0;
+    gltf?.scene?.traverse(node => {
+      if (node.isSkinnedMesh && node.name === "Guriya.PermanentFullCoverageBasewear") permanentBasewearParts++;
+    });
+    const isGrab3D = /woman-base-character-rigged/i.test(path.basename(GLB));
+    if (isGrab3D && permanentBasewearParts < 1) {
+      failures++;
+      console.error("Grab3D basewear split did not create a permanent skin-weighted full-coverage mesh.");
+    }
+    if (!isGrab3D && permanentBasewearParts !== 0) {
+      failures++;
+      console.error("A non-Grab3D technical rig received an unsupported basewear split.");
+    }
+    console.log("BASEWEAR:", isGrab3D ? permanentBasewearParts + " Grab3D body-face layer(s)" : "original baked technical outfit retained");
   }
   console.log(st.padEnd(12), status().dataset.state, status().textContent.slice(0, 120));
 }
