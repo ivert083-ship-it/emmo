@@ -136,15 +136,14 @@ export async function testCloudflareConnection() {
   const configured = Boolean(c.token && c.accountId);
   const r2Configured = Boolean(c.endpoint && c.accessKey && c.secretKey && c.bucket);
   if (!configured) return { configured: false, ok: false, message: "Workers AI credentials missing." };
-  const result = await cloudflareRun(process.env.CLOUDFLARE_TEXT_MODEL || DEFAULT_TEXT_MODEL, {
-    messages: [{ role: "user", content: "Reply with exactly: EMMO CLOUDFLARE OK" }],
-    max_tokens: 24,
-    temperature: 0
-  }, 25_000);
+  const result = await generateCloudflareChat({
+    message: "Reply with exactly: EMMO CLOUDFLARE OK",
+    systemInstruction: "Reply with exactly the requested text and nothing else."
+  });
   return {
-    configured: true, ok: Boolean(result?.response),
+    configured: true, ok: Boolean(result?.text),
     provider: "Cloudflare Workers AI",
-    model: process.env.CLOUDFLARE_TEXT_MODEL || DEFAULT_TEXT_MODEL,
+    model: result.modelUsed,
     r2: { configured: r2Configured, publicUrlConfigured: Boolean(c.publicUrl), bucketNameConfigured: Boolean(c.bucket) },
     message: "Cloudflare Workers AI ne live test response diya."
   };
