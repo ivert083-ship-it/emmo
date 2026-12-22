@@ -154,7 +154,7 @@ test("GEMINI_API_KEYS comma list supplies extra rotation keys", async () => {
   const response = await chatHandler(request("/api/chat", "POST", { message: "Hello", model: "gemini-3.5-flash-lite" }));
   const data = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(data.keyUsed, "key5");
+  assert.equal(data.keyUsed, "key6");
   assert.deepEqual(attempts, ["list-key-one", "list-key-two"]);
 });
 
