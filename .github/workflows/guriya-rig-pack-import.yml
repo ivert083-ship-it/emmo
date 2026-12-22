@@ -7,6 +7,7 @@ on:
     paths:
       - "emmo-rig-pack.zip"
       - "tools/import_guriya_rig_pack.py"
+      - "tests/test_guriya_rig_pack_import.py"
       - ".github/workflows/guriya-rig-pack-import.yml"
 
 permissions:
