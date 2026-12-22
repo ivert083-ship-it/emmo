@@ -80,6 +80,15 @@ test("Painting Studio draws pixels with every paint tool, supports undo/export a
     const pointerBefore = await countPixels();
     await draw();
     assert.deepEqual(await countPixels(),pointerBefore,"pointer tool is navigation-only and must not paint");
+    await page.locator("#paintStamp").selectOption("heart");
+    await page.locator("#paintStampAdd").click();
+    assert.ok((await countPixels()).nonTransparent>0,"heart stamp should draw");
+    await page.locator("#paintTemplate").selectOption("butterfly");
+    await page.locator("#paintTemplateAdd").click();
+    assert.ok((await countPixels()).nonTransparent>0,"colouring template should draw outlines");
+    await page.locator("#paintBackground").selectOption("#fff1f7");
+    await page.locator("#paintBackgroundApply").click();
+    assert.ok((await countPixels()).nonTransparent>0,"background should fill canvas");
     await page.screenshot({ path: `${screenshots}/desktop-final.png`, fullPage: true });
     assert.deepEqual(consoleErrors,[],"no browser console or page errors");
 
