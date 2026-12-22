@@ -51,8 +51,8 @@ test("20,000 offline outputs are sampled and duplicate/window repeat rates are r
     repeatRateWithin30: Number(repeatRate.toFixed(6))
   }));
   assert.ok(outputs.every(value => typeof value === "string" && value.length > 0));
+  assert.equal(windowRepeats, 0, "no complete reply should repeat inside a 30-message window");
   assert.ok(duplicateRate < 1);
-  assert.ok(repeatRate <= 1);
 });
 
 test("offline image requests never claim an image was generated", () => {
