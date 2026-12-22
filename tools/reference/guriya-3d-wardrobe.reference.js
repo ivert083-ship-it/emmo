@@ -9,7 +9,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   // Load a reviewed local asset. Never fetch the Grab3D download endpoint from the client.
   const MODEL_URL = window.GURIYA_RIG_URL || "/assets/guriya/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
-  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
+  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
   const palettes = {
     ruby:{main:"#a51f42",trim:"#f4d18a"}, emerald:{main:"#176b55",trim:"#d9c79a"},
     cobalt:{main:"#244f91",trim:"#f1d18a"}, blush:{main:"#d98da4",trim:"#fff0e4"},
@@ -101,18 +101,90 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     mesh.bind(state.garmentSkeleton||state.skeleton,state.root.matrixWorld);
     state.root.add(mesh);state.garments.push(mesh);return mesh;
   }
+
+  function captureBodySurfaceSamples() {
+    state.bodySurfaceSamples=[];
+    if(!state.root)return;
+    state.root.updateMatrixWorld(true);
+    state.skeleton?.update();
+    const inverseRoot=state.root.matrixWorld.clone().invert();
+    const point=new THREE.Vector3();
+    state.root.traverse(object=>{
+      if(!object.isSkinnedMesh||object.name.startsWith("Guriya."))return;
+      const positions=object.geometry?.attributes?.position;
+      if(!positions)return;
+      const stride=Math.max(1,Math.floor(positions.count/24000));
+      for(let i=0;i<positions.count;i+=stride){
+        object.getVertexPosition(i,point);
+        point.applyMatrix4(object.matrixWorld).applyMatrix4(inverseRoot);
+        if(Number.isFinite(point.x)&&Number.isFinite(point.y)&&Number.isFinite(point.z))state.bodySurfaceSamples.push(point.clone());
+      }
+    });
+  }
+  function samplePercentile(values,fraction) {
+    if(!values.length)return 0;
+    values.sort((a,b)=>a-b);
+    return values[Math.max(0,Math.min(values.length-1,Math.round((values.length-1)*fraction)))];
+  }
+  function bodyProfileAtY(y,centerX,width,depth,height) {
+    const samples=state.bodySurfaceSamples||[];
+    if(samples.length<20)return null;
+    const band=Math.max(.028,height*.026),xLimit=width*.29;
+    let selected=samples.filter(p=>Math.abs(p.y-y)<=band&&Math.abs(p.x-centerX)<=xLimit);
+    if(selected.length<12)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.7&&Math.abs(p.x-centerX)<=width*.34);
+    if(selected.length<8)return null;
+    const xs=selected.map(p=>p.x),zs=selected.map(p=>p.z);
+    const minX=samplePercentile(xs,.03),maxX=samplePercentile(xs,.97);
+    const minZ=samplePercentile(zs,.03),maxZ=samplePercentile(zs,.97);
+    const easeX=Math.max(.012,width*.014),easeZ=Math.max(.01,depth*.035);
+    return {
+      cx:(minX+maxX)/2,cz:(minZ+maxZ)/2,
+      rx:Math.max(width*.055,(maxX-minX)*.5+easeX),
+      rz:Math.max(depth*.12,(maxZ-minZ)*.5+easeZ)
+    };
+  }
+  function measuredLimbRadius(center,axis,length,fallback) {
+    const samples=state.bodySurfaceSamples||[];
+    if(samples.length<20)return fallback*1.12;
+    const band=Math.max(.03,length*.12),values=[];
+    const delta=new THREE.Vector3();
+    for(const p of samples){
+      delta.subVectors(p,center);
+      const along=delta.dot(axis);
+      if(Math.abs(along)>band)continue;
+      const radial=Math.sqrt(Math.max(0,delta.lengthSq()-along*along));
+      if(radial>=fallback*.45&&radial<=fallback*2.8)values.push(radial);
+    }
+    if(values.length<8)return fallback*1.12;
+    return Math.max(fallback*1.04,samplePercentile(values,.92)*1.10);
+  }
+
   function makeTunic(name,bounds,bones,material,options={}) {
     const height=bounds.max.y-bounds.min.y,width=bounds.max.x-bounds.min.x,depth=bounds.max.z-bounds.min.z;
     const centerX=(bounds.min.x+bounds.max.x)/2,centerZ=(bounds.min.z+bounds.max.z)/2;
     const top=bounds.min.y+height*(options.top??.68),bottom=bounds.min.y+height*(options.bottom??.34);
-    const flare=options.flare??1,shoulder=width*.135*(options.topScale??1),waist=width*.105,hem=width*.19*flare;
-    const rings=[[top,shoulder,depth*.095],[top-(top-bottom)*.28,waist*1.12,depth*.12],[top-(top-bottom)*.62,waist*1.18,depth*.14],[bottom,hem,depth*.19*flare]];
-    const vertices=[],indices=[],uvs=[],segments=24;
-    rings.forEach(([y,rx,rz],ri)=>{
-      for(let j=0;j<=segments;j++){const a=j/segments*Math.PI*2;vertices.push(centerX+Math.cos(a)*rx,y,centerZ+Math.sin(a)*rz);uvs.push(j/segments,1-ri/(rings.length-1));}
-      if(ri>0)for(let j=0;j<segments;j++){const a=(ri-1)*(segments+1)+j,b=a+segments+1;indices.push(a,b,a+1,b,b+1,a+1);}
-    });
-    return skinnedMesh(name,vertices,indices,material,bones,options.pattern||/hips|spine|chest|neck|torso/,undefined,uvs);
+    const flare=options.flare??1,topScale=options.topScale??1;
+    const vertices=[],indices=[],uvs=[],segments=40,ringCount=14;
+    for(let ri=0;ri<ringCount;ri++){
+      const t=ri/(ringCount-1),y=top-(top-bottom)*t;
+      const profile=bodyProfileAtY(y,centerX,width,depth,height);
+      const fallbackX=width*(t<.16?.135:t<.68?.105:.19);
+      const fallbackZ=depth*(t<.16?.15:t<.68?.17:.20);
+      const flareFactor=1+(flare-1)*Math.pow(t,1.65);
+      const cx=profile?.cx??centerX,cz=profile?.cz??centerZ;
+      const rx=(profile?.rx??fallbackX)*topScale*flareFactor;
+      const rz=(profile?.rz??fallbackZ)*topScale*(1+(flare-1)*Math.pow(t,1.65)*.48);
+      for(let j=0;j<=segments;j++){
+        const angle=j/segments*Math.PI*2;
+        vertices.push(cx+Math.cos(angle)*rx,y,cz+Math.sin(angle)*rz);
+        uvs.push(j/segments,1-t);
+        if(ri>0&&j<segments){
+          const a=(ri-1)*(segments+1)+j,b=a+segments+1;
+          indices.push(a,b,a+1,b,b+1,a+1);
+        }
+      }
+    }
+    return skinnedMesh(name,vertices,indices,material,bones,options.pattern||/hips|spine|chest|neck|torso|shoulder/,undefined,uvs);
   }
   function boneBy(bones,side,patterns) {
     const sideNames=side==="left"?["left","l_","_l","mixamorigleft"]:["right","r_","_r","mixamorigr"];
@@ -122,15 +194,35 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   }
   function addLimb(name,a,b,radius,material,bones,pattern,side) {
     if(!a||!b)return false;
-    const start=a.p,end=b.p,axis=end.clone().sub(start),length=axis.length();if(length<.025)return false;
+    const start=a.p,end=b.p,axis=end.clone().sub(start),length=axis.length();
+    if(length<.025)return false;
     const dir=axis.clone().normalize(),u=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,0,1));
-    if(u.length()<.05)u.crossVectors(dir,new THREE.Vector3(0,1,0));u.normalize();
-    const v=new THREE.Vector3().crossVectors(dir,u).normalize(),vertices=[],indices=[],uvs=[],rings=8,segments=12;
-    for(let i=0;i<=rings;i++){const t=i/rings,center=start.clone().lerp(end,t),r=radius*(.88+.12*Math.sin(Math.PI*t));
-      for(let j=0;j<=segments;j++){const angle=j/segments*Math.PI*2,p=center.clone().addScaledVector(u,Math.cos(angle)*r).addScaledVector(v,Math.sin(angle)*r);vertices.push(p.x,p.y,p.z);uvs.push(j/segments,1-t);}
-      if(i>0)for(let j=0;j<segments;j++){const q=(i-1)*(segments+1)+j,z=q+segments+1;indices.push(q,z,q+1,z,z+1,q+1);}
+    if(u.length()<.05)u.crossVectors(dir,new THREE.Vector3(0,1,0));
+    u.normalize();
+    const v=new THREE.Vector3().crossVectors(dir,u).normalize(),vertices=[],indices=[],uvs=[],rings=12,segments=16;
+    const centres=[],radii=[];
+    for(let i=0;i<=rings;i++){
+      const t=i/rings,center=start.clone().lerp(end,t);
+      centres.push(center);
+      let r=measuredLimbRadius(center,dir,length,radius);
+      if(i===0||i===rings)r*=.94;
+      radii.push(r);
     }
-    skinnedMesh(name,vertices,indices,material,bones,pattern,side,uvs);return true;
+    for(let i=0;i<=rings;i++){
+      const center=centres[i],neighbors=radii.slice(Math.max(0,i-1),Math.min(radii.length,i+2));
+      const r=neighbors.reduce((sum,value)=>sum+value,0)/neighbors.length;
+      for(let j=0;j<=segments;j++){
+        const angle=j/segments*Math.PI*2;
+        const point=center.clone().addScaledVector(u,Math.cos(angle)*r).addScaledVector(v,Math.sin(angle)*r);
+        vertices.push(point.x,point.y,point.z);uvs.push(j/segments,1-i/rings);
+        if(i>0&&j<segments){
+          const q=(i-1)*(segments+1)+j,z=q+segments+1;
+          indices.push(q,z,q+1,z,z+1,q+1);
+        }
+      }
+    }
+    skinnedMesh(name,vertices,indices,material,bones,pattern,side,uvs);
+    return true;
   }
   function makeDupatta(bounds,bones,material) {
     const h=bounds.max.y-bounds.min.y,w=bounds.max.x-bounds.min.x,cx=(bounds.min.x+bounds.max.x)/2,cz=bounds.max.z;
@@ -148,9 +240,9 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   function addFoot(name,foot,bounds,material,bones,side) {
     if(!foot)return;
     const w=bounds.max.x-bounds.min.x,d=bounds.max.z-bounds.min.z;
-    const geometry=new THREE.SphereGeometry(w*.055,14,10);
+    const geometry=new THREE.SphereGeometry(w*.068,18,12);
     const pos=geometry.attributes.position;
-    for(let i=0;i<pos.count;i++){pos.setXYZ(i,pos.getX(i)*1.35+foot.p.x,pos.getY(i)*.55+foot.p.y,pos.getZ(i)*1.9+foot.p.z);}
+    for(let i=0;i<pos.count;i++){pos.setXYZ(i,pos.getX(i)*1.18+foot.p.x,pos.getY(i)*.58+foot.p.y-w*.018,pos.getZ(i)*2.05+foot.p.z+w*.075);}
     geometry.computeVertexNormals();
     const skin=new THREE.SkinnedMesh(geometry,material);skin.name=name;
     const arr=[],weights=[];const candidates=candidatesFor(bones,/foot|ankle|toe/,side);
@@ -185,7 +277,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     if(!head)return;
     const w=bounds.max.x-bounds.min.x,r=w*.082;
     const geometry=new THREE.SphereGeometry(r,20,14,0,Math.PI*2,0,Math.PI*.78);
-    geometry.scale(1,1.22,1.08);geometry.translate(head.p.x,head.p.y+r*.55,head.p.z-r*.05);
+    geometry.scale(1,1.22,1.08);geometry.translate(head.p.x,head.p.y+r*1.65,head.p.z-r*.03);
     const pos=geometry.attributes.position,candidates=candidatesFor(bones,/head|neck/),skinIndex=[],skinWeight=[];
     for(let i=0;i<pos.count;i++){const sw=nearestWeights(new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i)),candidates);skinIndex.push(...sw.idx);skinWeight.push(...sw.w);}
     geometry.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(skinIndex,4));
@@ -265,6 +357,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     }
     state.root.updateMatrixWorld(true);
     state.garmentSkeleton=new THREE.Skeleton(state.skeleton.bones);
+    captureBodySurfaceSamples();
     const bones=getBonePositions(state.root,state.skeleton),box=new THREE.Box3().setFromObject(state.root);
     const inv=state.root.matrixWorld.clone().invert(),corners=[];
     for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])corners.push(new THREE.Vector3(x,y,z).applyMatrix4(inv));
@@ -285,14 +378,14 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const leftElbow=boneBy(bones,"left",[/forearm|lowerarm/]),rightElbow=boneBy(bones,"right",[/forearm|lowerarm/]);
     const leftHand=boneBy(bones,"left",[/hand|wrist/]),rightHand=boneBy(bones,"right",[/hand|wrist/]);
     const limbPattern=/hips|upleg|thigh|leg|knee|calf|foot|ankle/;
-    if(leftLeg.length&&leftKnee.length)addLimb("Guriya.Basewear.LeftLeggings",leftLeg[0],leftKnee[0],width*.065,baseMat,bones,limbPattern,"left");
-    if(leftKnee.length&&leftFoot.length)addLimb("Guriya.Basewear.LeftLowerLeg",leftKnee[0],leftFoot[0],width*.052,baseMat,bones,limbPattern,"left");
-    if(rightLeg.length&&rightKnee.length)addLimb("Guriya.Basewear.RightLeggings",rightLeg[0],rightKnee[0],width*.065,baseMat,bones,limbPattern,"right");
-    if(rightKnee.length&&rightFoot.length)addLimb("Guriya.Basewear.RightLowerLeg",rightKnee[0],rightFoot[0],width*.052,baseMat,bones,limbPattern,"right");
+    if(leftLeg.length&&leftKnee.length)addLimb("Guriya.Basewear.LeftLeggings",leftLeg[0],leftKnee[0],width*.075,baseMat,bones,limbPattern,"left");
+    if(leftKnee.length&&leftFoot.length)addLimb("Guriya.Basewear.LeftLowerLeg",leftKnee[0],leftFoot[0],width*.062,baseMat,bones,limbPattern,"left");
+    if(rightLeg.length&&rightKnee.length)addLimb("Guriya.Basewear.RightLeggings",rightLeg[0],rightKnee[0],width*.075,baseMat,bones,limbPattern,"right");
+    if(rightKnee.length&&rightFoot.length)addLimb("Guriya.Basewear.RightLowerLeg",rightKnee[0],rightFoot[0],width*.062,baseMat,bones,limbPattern,"right");
     const armPattern=/shoulder|upperarm|arm|forearm|lowerarm|hand|wrist/;
     for(const [side,shoulder,elbow,hand] of [["left",leftShoulder,leftElbow,leftHand],["right",rightShoulder,rightElbow,rightHand]]){
-      if(shoulder.length&&elbow.length)addLimb("Guriya.Basewear."+side+"Sleeve",shoulder[0],elbow[0],width*.047,baseMat,bones,armPattern,side);
-      if(elbow.length&&hand.length)addLimb("Guriya.Basewear."+side+"ForeSleeve",elbow[0],hand[0],width*.04,baseMat,bones,armPattern,side);
+      if(shoulder.length&&elbow.length)addLimb("Guriya.Basewear."+side+"Sleeve",shoulder[0],elbow[0],width*.058,baseMat,bones,armPattern,side);
+      if(elbow.length&&hand.length)addLimb("Guriya.Basewear."+side+"ForeSleeve",elbow[0],hand[0],width*.05,baseMat,bones,armPattern,side);
     }
     if(!style.basewearOnly){
       const tunic=style.tunic||[.69,.69-style.length*.72],legsMode=style.legs||"shalwar",sleeves=style.sleeves||"full";
@@ -309,8 +402,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       }
       if(sleeves!=="none"){
         for(const [side,shoulder,elbow,hand] of [["left",leftShoulder,leftElbow,leftHand],["right",rightShoulder,rightElbow,rightHand]]){
-          if(shoulder.length&&elbow.length)addLimb("Guriya.Outfit."+side+"Sleeve",shoulder[0],elbow[0],width*.055,limbMat,bones,armPattern,side);
-          if(sleeves==="full"&&elbow.length&&hand.length)addLimb("Guriya.Outfit."+side+"Cuff",elbow[0],hand[0],width*.048,trimMat,bones,armPattern,side);
+          if(shoulder.length&&elbow.length)addLimb("Guriya.Outfit."+side+"Sleeve",shoulder[0],elbow[0],width*.064,limbMat,bones,armPattern,side);
+          if(sleeves==="full"&&elbow.length&&hand.length)addLimb("Guriya.Outfit."+side+"Cuff",elbow[0],hand[0],width*.055,trimMat,bones,armPattern,side);
         }
       }
       if($("guriya3DDupatta")?.checked&&style.dupatta)makeDupatta(bounds,bones,trimMat);
@@ -336,7 +429,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const boneNames=bones.map(b=>b.name);
     const limbCount=[leftLeg.length,leftKnee.length,leftFoot.length,rightLeg.length,rightKnee.length,rightFoot.length,leftShoulder.length,leftElbow.length,leftHand.length,rightShoulder.length,rightElbow.length,rightHand.length].filter(Boolean).length;
     if(limbCount<8)setStatus("3D outfit created, but some limb mappings are missing on this rig. Undetected bone names: "+boneNames.slice(0,18).join(", "),"warning");
-    else setStatus(style.name+" fitted: "+state.garments.length+" weighted 3D garment parts · "+bones.length+" rig bones · Walk/Run clips ready. Permanent opaque basewear enabled.","success");
+    else setStatus(style.name+" prototype generated: "+state.garments.length+" weighted 3D parts · "+bones.length+" rig bones. Walk/Run mapping is available; final body/cloth visual fit still needs review.","success");
     clothMat.needsUpdate=true;
   }
   function resize() {
