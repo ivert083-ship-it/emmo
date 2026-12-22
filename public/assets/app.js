@@ -705,7 +705,8 @@
       }, 1800);
 
       try {
-        if (navigator.onLine === false) throw new Error("Internet connection offline hai; local Reply Vault use ho raha hai.");
+        // navigator.onLine is only a browser hint and can be false while internet works.
+      // Always try the same-origin API; use Reply Vault only after a real request failure.
         if (wantsImage) {
           await generateOrEditWithNanoBanana(text || "Make this super cute 3D pastel sticker with sparkles", currentAttachment);
         } else {
