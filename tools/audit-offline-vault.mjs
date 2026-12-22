@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import vm from "node:vm";
+import { createHash } from "node:crypto";
 import { performance } from "node:perf_hooks";
 
 const path = new URL("../public/assets/offline-responses.js", import.meta.url);
@@ -12,10 +13,21 @@ const after = process.memoryUsage().heapUsed;
 const engine = sandbox.window.EMMO_OFFLINE_RESPONSES;
 const rawBytes = Buffer.byteLength(source);
 const gzipBytes = gzipSync(source, { level: 9 }).byteLength;
+const enumerationTargets = Object.fromEntries(engine.topicNames.map(topic => [topic, topic === "funny" ? 500001 : 100001]));
+const enumeration = {};
+for (const [topic, target] of Object.entries(enumerationTargets)) {
+  const hashes = new Set();
+  let generated = 0;
+  for (const output of engine.enumerate(topic, target)) {
+    hashes.add(createHash("sha256").update(output).digest("hex"));
+    generated++;
+  }
+  enumeration[topic] = { generated, distinct: hashes.size, target, passed: generated >= target && hashes.size >= target };
+}
 const sampleSize = 20000;
 const outputs = [];
 const started = performance.now();
-for (let i = 0; i < sampleSize; i++) outputs.push(engine.build("tell me a funny joke please #" + i, { sequence: i, depth: "short" }));
+for (let i = 0; i < sampleSize; i++) outputs.push(engine.build("tell me a funny joke please", { sequence: i, depth: "short" }));
 const unique = new Set(outputs);
 let repeatedInWindow = 0;
 for (let i = 0; i < outputs.length; i++) {
@@ -24,7 +36,7 @@ for (let i = 0; i < outputs.length; i++) {
 }
 console.log(JSON.stringify({
   rawBytes, gzipBytes, bankCategoryCount: engine.categoryCount,
-  combinatorialVariantCount: engine.variantCount,
+  combinatorialVariantCount: engine.variantCount,\n  exhaustiveGrammarEnumeration: enumeration,\n  allRequestedThresholdsPassed: Object.values(enumeration).every(item => item.passed),
   sampled: sampleSize, uniqueSampleOutputs: unique.size,
   duplicateRate: Number(((sampleSize - unique.size) / sampleSize).toFixed(6)),
   repeatRateWithin30: Number((repeatedInWindow / sampleSize).toFixed(6)),
