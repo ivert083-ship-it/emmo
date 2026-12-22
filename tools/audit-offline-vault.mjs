@@ -15,7 +15,7 @@ const appSource = readFileSync(new URL("../public/assets/app.js", import.meta.ur
 const rawBytes = Buffer.byteLength(source);
 const gzipBytes = gzipSync(source, { level: 9 }).byteLength;
 const combinedRawBytes = rawBytes + Buffer.byteLength(appSource);
-const combinedGzipBytes = gzipSync(Buffer.concat([Buffer.from(source), Buffer.from(appSource)]), { level: 9 }).byteLength;
+const combinedGzipBytes = gzipBytes + gzipSync(appSource, { level: 9 }).byteLength;
 const enumerationTargets = Object.fromEntries(engine.topicNames.map(topic => [topic, topic === "funny" ? 500001 : 100001]));
 const enumeration = {};
 for (const [topic, target] of Object.entries(enumerationTargets)) {
