@@ -93,6 +93,51 @@
       }
     };
 
+    /* Chat connectivity state: browser hint + bounded same-origin health probe. */
+    const chatConnectivity = { mode: navigator.onLine === false ? "offline" : "degraded", reason: "Checking connection", checkedAt: 0 };
+    let healthProbeTimer = null;
+    function renderChatConnectivity() {
+      let badge = document.getElementById("chatConnectivityBadge");
+      if (!badge) {
+        const host = document.querySelector(".chat-header, .chat-topbar, #chatTab .love-hero, #chatTab");
+        if (!host) return;
+        badge = document.createElement("div");
+        badge.id = "chatConnectivityBadge";
+        badge.setAttribute("role", "status");
+        badge.style.cssText = "display:inline-flex;align-items:center;gap:7px;margin:6px 0;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#182b36;color:#fff;";
+        host.prepend(badge);
+      }
+      badge.textContent = chatConnectivity.mode === "online" ? "AI online" :
+        chatConnectivity.mode === "offline" ? "Offline vault active" : "AI unavailable: " + chatConnectivity.reason;
+      badge.dataset.mode = chatConnectivity.mode;
+    }
+    function setChatConnectivity(mode, reason = "") {
+      chatConnectivity.mode = mode;
+      chatConnectivity.reason = reason || (mode === "offline" ? "No network connection" : "Checking connection");
+      chatConnectivity.checkedAt = Date.now();
+      renderChatConnectivity();
+    }
+    async function probeChatHealth() {
+      if (navigator.onLine === false) { setChatConnectivity("offline", "Browser reports no network"); return false; }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 1800);
+      try {
+        const response = await fetch("/api/health", { method: "GET", cache: "no-store", headers: { "Accept": "application/json" }, signal: controller.signal });
+        if (!response.ok) throw new Error("Health check HTTP " + response.status);
+        setChatConnectivity("online");
+        return true;
+      } catch (error) {
+        setChatConnectivity("degraded", error.name === "AbortError" ? "Health check timed out" : (error.message || "Health check failed"));
+        return false;
+      } finally { clearTimeout(timer); }
+    }
+    window.addEventListener("offline", () => setChatConnectivity("offline", "Network disconnected"));
+    window.addEventListener("online", () => { setChatConnectivity("degraded", "Checking restored connection"); probeChatHealth(); });
+    function scheduleHealthProbe() {
+      if (healthProbeTimer) clearInterval(healthProbeTimer);
+      healthProbeTimer = setInterval(() => { if (navigator.onLine !== false) probeChatHealth(); }, 30000);
+    }
+
     /* =========================================================
        3. INITIALIZATION
        ========================================================= */
@@ -106,6 +151,9 @@
       document.getElementById("ameenCount").textContent = state.ameenCount;
       updateModelLabel();
       refreshApiStatus();
+      renderChatConnectivity();
+      probeChatHealth();
+      scheduleHealthProbe();
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       }
@@ -708,21 +756,50 @@
       }, 1800);
 
       try {
-        // navigator.onLine is only a browser hint and can be false while internet works.
-      // Always try the same-origin API; use Reply Vault only after a real request failure.
-        if (wantsImage) {
-          await generateOrEditWithNanoBanana(text || "Make this super cute 3D pastel sticker with sparkles", currentAttachment);
-        } else {
-          await generateChatReply(text, currentAttachment);
+        if (navigator.onLine === false || chatConnectivity.mode === "offline") {
+          removeTyping();
+          const message = wantsImage
+            ? "Images need an internet connection. I cannot generate or edit an image while offline. I can write a detailed image prompt or offer an emoji/sticker idea instead."
+            : makeOfflineReply(text, "offline", false);
+          appendMessage("ai", formatMarkdown(message), null, "",
+            wantsImage ? "Offline vault • image generation requires internet" : "Offline vault active • local reply • no live facts");
+          addAskAiAgainAction(text, currentAttachment, wantsImage);
+          return;
         }
+        if (wantsImage) await generateOrEditWithNanoBanana(text || "Make this super cute 3D pastel sticker with sparkles", currentAttachment);
+        else await generateChatReply(text, currentAttachment);
+        setChatConnectivity("online");
       } catch (err) {
         removeTyping();
-        const message = makeOfflineReply(text, err, wantsImage);
+        setChatConnectivity("degraded", err.message || "AI request failed");
+        const message = wantsImage
+          ? "Images need an internet connection and the image service is currently unavailable. I have not generated an image. I can prepare a text description or an emoji/sticker alternative."
+          : makeOfflineReply(text, err, false);
         appendMessage("ai", formatMarkdown(message), null, "",
-          "Offline Reply Vault • local Roman Urdu response • internet/live facts unavailable");
-      } finally {
-        clearTimeout(delayHint);
-      }
+          wantsImage ? "AI unavailable • no image generated" : "Offline vault fallback • AI unavailable");
+        addAskAiAgainAction(text, currentAttachment, wantsImage);
+      } finally { clearTimeout(delayHint); }
+    }
+
+    function addAskAiAgainAction(userText, attachment, wantsImage) {
+      const bubble = document.querySelector("#chatMessages .msg-row.ai:last-child .msg-bubble");
+      if (!bubble || wantsImage) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "chip-btn";
+      button.textContent = "Ask AI again";
+      button.style.cssText = "margin-top:8px;";
+      button.addEventListener("click", async () => {
+        if (navigator.onLine === false) { setChatConnectivity("offline", "Network disconnected"); return; }
+        button.disabled = true;
+        button.textContent = "Checking AI…";
+        const ready = await probeChatHealth();
+        if (!ready) { button.disabled = false; button.textContent = "Ask AI again"; return; }
+        showTyping();
+        try { await generateChatReply(userText, attachment); setChatConnectivity("online"); button.remove(); }
+        catch (error) { setChatConnectivity("degraded", error.message || "AI request failed"); button.disabled = false; button.textContent = "Ask AI again"; }
+      });
+      bubble.appendChild(button);
     }
 
     async function postStudioApi(path, payload) {
