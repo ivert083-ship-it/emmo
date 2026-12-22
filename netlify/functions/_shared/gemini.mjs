@@ -226,7 +226,7 @@ function contentText(data) {
     .trim();
 }
 
-function imageFromInteraction(data) {
+export function imageFromInteraction(data) {
   if (typeof data?.output_image?.data === "string" && data.output_image.data.length > 100) {
     return { data: data.output_image.data, mimeType: data.output_image.mime_type || data.output_image.mimeType || "image/png" };
   }
@@ -438,15 +438,14 @@ export async function runGeminiDiagnostics() {
     process.env.GEMINI_API_KEY_BACKUP,
     process.env.GEMINI_API_KEY_3,
     process.env.GEMINI_API_KEY_4
+  ].map(cleanEnvKey);
+  const used = new Set(slots.filter(Boolean));
+  const extraKeys = keys.filter(key => !used.has(key));
+  const jobs = [
+    ...slots.map((key, index) => ({ key, index })),
+    ...extraKeys.map((key, index) => ({ key, index: index + 4 }))
   ];
-  const reports = [];
-  for (let i = 0; i < slots.length; i += 1) {
-    const key = cleanEnvKey(slots[i]);
-    reports.push(await diagnoseOneKey(key, i));
-  }
-  // Include comma-separated extras without revealing values.
-  const extraKeys = keys.slice(4);
-  for (let i = 0; i < extraKeys.length; i += 1) reports.push(await diagnoseOneKey(extraKeys[i], i + 4));
+  const reports = await Promise.all(jobs.map(job => diagnoseOneKey(job.key, job.index)));
   const configured = reports.filter(item => item.present);
   const textWorks = configured.some(item => item.textTest.ok);
   const imageWorks = configured.some(item => item.imageTest.ok);
