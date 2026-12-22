@@ -29,3 +29,14 @@ test("chat renders a successful mocked live AI answer", async ({ page }) => {
   await expect(page.locator("#chatMessages")).toContainText("Mock live AI answer.");
   await expect(page.locator(".ai-error-chip")).toHaveCount(0);
 });
+
+test("Image Mode toggle updates its badge and send action", async ({ page }) => {
+  await page.goto(baseURL);
+  await page.locator("#nanoModePill").click();
+  await expect(page.locator("#nanoModePill")).toContainText("ON");
+  await expect(page.locator("#headerImgBtn")).toContainText("ON");
+  await expect(page.locator("#sendBtn")).toHaveText(/Generate image/i);
+  await page.locator("#nanoModePill").click();
+  await expect(page.locator("#nanoModePill")).toContainText("OFF");
+  await expect(page.locator("#sendBtn")).toHaveText(/Send/i);
+});
