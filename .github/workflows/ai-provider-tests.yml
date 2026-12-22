@@ -1,0 +1,56 @@
+name: Gemini AI repair tests
+
+on:
+  pull_request:
+    branches:
+      - feat/emmo-major-polish-dec22
+      - main
+  push:
+    branches:
+      - fix/ai-model-discovery-diagnostics-dec22
+
+permissions:
+  contents: read
+
+jobs:
+  unit-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Syntax and repository checks
+        run: npm run check
+      - name: Mocked Gemini tests
+        run: npm test
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies and Playwright
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save @playwright/test --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Start local app
+        run: |
+          PORT=10000 npm run dev > /tmp/emmo-test-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:10000/healthz >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/emmo-test-server.log
+          exit 1
+      - name: Playwright AI chat tests
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:10000
+        run: npx playwright test tests/e2e/ai-chat.spec.mjs
