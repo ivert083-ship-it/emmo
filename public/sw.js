@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v61-ai-paint-couture";
+const CACHE_NAME = "emmo-family-world-v61-ai-paint-couture-r2";
 const SHELL = [
   "/",
   "/index.html",
@@ -62,9 +62,6 @@ const SHELL = [
   "/free-games/2048/js/classlist_polyfill.js",
   "/free-games/2048/js/animframe_polyfill.js",
   "/free-games/2048/js/keyboard_input_manager.js",
-  "/free-games/2048/js/html_actuator.js",
-  "/free-games/2048/js/grid.js",
-  "/free-games/2048/js/tile.js",
   "/free-games/2048/js/local_storage_manager.js",
   "/free-games/2048/js/game_manager.js",
   "/free-games/2048/js/application.js"
