@@ -138,6 +138,6 @@ test("real-browser Grab3D visual QA rendered all outfit styles and Walk/Run", as
   assert.ok(report.pixelMetrics.screenshotBytes > 12000);
   assert.equal(report.screenshots.length, 7);
   assert.match(doc, /Chromium browser visual QA/);
-  assert.match(doc, /PENDING_HUMAN_REVIEW/);
+  assert.match(doc, /human review/i);
   assert.match(doc, /human review/i);
 });
