@@ -502,7 +502,9 @@
   window.EMMO_OFFLINE_RESPONSES = Object.freeze({
     build,
     variantCount: VARIANT_COUNT,
-    categoryCount: Object.keys(BANKS).length,\n    normalize,\n    detectIntent,
+    categoryCount: Object.keys(BANKS).length,
+    normalize,
+    detectIntent,
     layoutCount: LAYOUTS.length,
     description: "Locally composed Roman Urdu replies: multiple layouts, rotating sections and a no-repeat guard. Prepared phrase banks, not a live AI model."
   });
