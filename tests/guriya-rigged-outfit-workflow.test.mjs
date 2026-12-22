@@ -209,7 +209,10 @@ test("Guriya release audit validates GLBs and keeps unverified garments blocked"
   assert.ok(["PASS", "PASS_WITH_BLOCKERS"].includes(report.status));
   assert.equal(report.localRiggedModels.length, 10);
   assert.equal(report.referenceModels.length, 3);
-  assert.equal(report.canonicalGuriyaRig, "missing-from-repository-inventory");
+  assert.equal(report.canonicalGuriyaRig, "candidate-under-visual-review");
+  assert.equal(report.previewCandidate.joints, 24);
+  assert.deepEqual(report.previewCandidate.animations, ["run", "walk"]);
+  assert.equal(report.previewCandidate.license, "CC0-1.0");
   assert.equal(report.visualDeformationQA, "NOT_PERFORMED");
   assert.ok(report.wearableSlots > 0);
   assert.equal(report.fittedWearables, 0);
@@ -310,7 +313,7 @@ test("Guriya HD makeup studio supports close-up, full-view return, illustrated o
   for (const key of ["lipstick","eyeLook","eyeliner","blush","highlighter","mascara","nails","bindi"]) assert.ok(studio.includes(key));
   assert.ok(worker.includes("function renderOutfit(root, suit)"));
   assert.ok(html.includes("@media (max-width:860px)"));
-  assert.ok(sw.includes("emmo-family-world-v61"));
+  assert.ok(sw.includes("emmo-family-world-v62-grab3d-wardrobe"));
 });
 
 test("Guriya makeup vanity offers lazy 3D CC0 brush and lipstick props with source notices", async () => {
