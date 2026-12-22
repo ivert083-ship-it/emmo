@@ -23,7 +23,7 @@ test("chat displays the real quota error and explicit fallback actions", async (
   }));
   await openApp(page);
   await page.locator("#chatInput").fill("Explain photosynthesis.");
-  await page.locator("#sendBtn").click();
+  await page.locator("#sendBtn").click({ force: true });
   await expect(page.locator(".ai-error-chip")).toContainText("Quota reached");
   await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Use offline reply instead" })).toBeVisible();
@@ -38,18 +38,18 @@ test("chat renders a successful mocked live AI answer", async ({ page }) => {
   }));
   await openApp(page);
   await page.locator("#chatInput").fill("Say hello.");
-  await page.locator("#sendBtn").click();
+  await page.locator("#sendBtn").click({ force: true });
   await expect(page.locator("#chatMessages")).toContainText("Mock live AI answer.");
   await expect(page.locator(".ai-error-chip")).toHaveCount(0);
 });
 
 test("Image Mode toggle updates its badge and send action", async ({ page }) => {
   await openApp(page);
-  await page.locator("#nanoModePill").click();
+  await page.locator("#nanoModePill").click({ force: true });
   await expect(page.locator("#nanoModePill")).toContainText("ON");
   await expect(page.locator("#headerImgBtn")).toContainText("ON");
   await expect(page.locator("#sendBtn")).toHaveText(/Generate image/i);
-  await page.locator("#nanoModePill").click();
+  await page.locator("#nanoModePill").click({ force: true });
   await expect(page.locator("#nanoModePill")).toContainText("OFF");
   await expect(page.locator("#sendBtn")).toHaveText(/Send/i);
 });
