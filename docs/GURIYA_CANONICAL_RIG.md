@@ -141,7 +141,7 @@ The exact console output is in reports/grab3d/woman-base-character-rigged-wardro
 
 ### Chromium browser visual QA — automated PASS
 
-Workflow: [50975406330](https://github.com/ivert083-ship-it/emmo/actions/runs/50975406330), using Playwright Chromium with SwiftShader software WebGL.
+Workflow: [50975406330](https://github.com/ivert083-ship-it/emmo/actions/runs/50975406330), using Playwright Chromium with SwiftShader software WebGL. The harness is now wired to test the same `public/assets/guriya-3d-wardrobe.js` runtime that the Guriya tab loads, including panel open/close and single-viewer switching.
 
 - The actual source GLB rendered to a non-blank 758 × 918 canvas.
 - Canvas evidence: 931 colour buckets, 28,375 non-background pixel samples, 159,986-byte initial canvas screenshot.
