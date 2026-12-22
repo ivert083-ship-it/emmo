@@ -239,7 +239,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     for(let r=0;r<=rows;r++){
       const t=r/rows,y=top-(top-bottom)*t;
       const pathX=cx+leftSign*w*(.20-.12*t)+Math.sin(t*Math.PI*1.2)*w*.018;
-      const halfW=w*(.12-.025*t);
+      const halfW=w*(.082-.018*t);
       for(let c=0;c<=cols;c++){
         const u=c/cols,x=pathX+(u-.5)*halfW*2;
         const sampledFront=bodyFrontAt(x,y,w,h);
@@ -401,12 +401,12 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const clothMat=fabricMaterial(patternKind,palette,withBorder,4,1);       // garment body: pattern + hem border
     const limbMat=fabricMaterial(patternKind,palette,false,3,3);            // sleeves/legs: pattern only
     const trimMat=new THREE.MeshStandardMaterial({color:palette.trim,roughness:.62,metalness:.08,side:THREE.DoubleSide});
-    const baseTop=makeTunic("Guriya.PermanentFullCoverageBasewear",bounds,bones,baseMat,{top:.83,bottom:.44,flare:.88,layerOffset:.004});
+    const baseTop=makeTunic("Guriya.PermanentFullCoverageBasewear",bounds,bones,baseMat,{top:.83,bottom:.42,flare:.84,layerOffset:.004});
     const baseBottom=bounds.min.y+height*.48,baseTopY=bounds.min.y+height*.70;
     const leftLeg=boneBy(bones,"left",[/upleg|thigh|upperleg/]),rightLeg=boneBy(bones,"right",[/upleg|thigh|upperleg/]);
     const leftKnee=boneBy(bones,"left",[/leg$|lowerleg|calf/]),rightKnee=boneBy(bones,"right",[/leg$|lowerleg|calf/]);
     const leftFoot=boneBy(bones,"left",[/foot|ankle/]),rightFoot=boneBy(bones,"right",[/foot|ankle/]);
-    const leftShoulder=boneBy(bones,"left",[/shoulder|upperarm|arm$/]),rightShoulder=boneBy(bones,"right",[/shoulder|upperarm|arm$/]);
+    const leftUpperArm=boneBy(bones,"left",[/upperarm|arm$/]),rightUpperArm=boneBy(bones,"right",[/upperarm|arm$/]);
     const leftElbow=boneBy(bones,"left",[/forearm|lowerarm/]),rightElbow=boneBy(bones,"right",[/forearm|lowerarm/]);
     const leftHand=boneBy(bones,"left",[/hand|wrist/]),rightHand=boneBy(bones,"right",[/hand|wrist/]);
     const limbPattern=/hips|upleg|thigh|leg|knee|calf|foot|ankle/;
@@ -415,14 +415,14 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     if(rightLeg.length&&rightKnee.length)addLimb("Guriya.Basewear.RightLeggings",rightLeg[0],rightKnee[0],width*.045,baseMat,bones,limbPattern,"right",.006);
     if(rightKnee.length&&rightFoot.length)addLimb("Guriya.Basewear.RightLowerLeg",rightKnee[0],rightFoot[0],width*.036,baseMat,bones,limbPattern,"right",.006);
     const armPattern=/shoulder|upperarm|arm|forearm|lowerarm|hand|wrist/;
-    for(const [side,shoulder,elbow,hand] of [["left",leftShoulder,leftElbow,leftHand],["right",rightShoulder,rightElbow,rightHand]]){
-      if(shoulder.length&&elbow.length)addLimb("Guriya.Basewear."+side+"Sleeve",shoulder[0],elbow[0],width*.039,baseMat,bones,armPattern,side,.006);
-      if(elbow.length&&hand.length)addLimb("Guriya.Basewear."+side+"ForeSleeve",elbow[0],hand[0],width*.034,baseMat,bones,armPattern,side,.006);
+    for(const [side,upperArm,elbow,hand] of [["left",leftUpperArm,leftElbow,leftHand],["right",rightUpperArm,rightElbow,rightHand]]){
+      if(upperArm.length&&elbow.length)addLimb("Guriya.Basewear."+side+"Sleeve",upperArm[0],elbow[0],width*.037,baseMat,bones,armPattern,side,.006);
+      if(elbow.length&&hand.length)addLimb("Guriya.Basewear."+side+"ForeSleeve",elbow[0],hand[0],width*.032,baseMat,bones,armPattern,side,.006);
     }
     if(!style.basewearOnly){
       const tunic=style.tunic?[Math.max(.78,style.tunic[0]),style.tunic[1]]:[.78,.69-style.length*.72],legsMode=style.legs||"shalwar",sleeves=style.sleeves||"full";
       makeTunic("Guriya.Outfit.Top",bounds,bones,clothMat,{top:tunic[0],bottom:tunic[1],flare:style.flare,layerOffset:.012});
-      if(style.skirt)makeTunic("Guriya.Outfit.Skirt",bounds,bones,clothMat,{top:style.skirt.top,bottom:style.skirt.bottom,flare:style.skirt.flare,topScale:.88,layerOffset:.012,pattern:/hips|upleg|thigh|spine/});
+      if(style.skirt)makeTunic("Guriya.Outfit.Skirt",bounds,bones,clothMat,{top:style.skirt.top,bottom:style.skirt.bottom,flare:style.skirt.flare,topScale:1.0,layerOffset:.018,pattern:/hips|upleg|thigh|spine/});
       if(legsMode!=="none"){
         const wide=legsMode==="sharara"?style.wide:(legsMode==="tight"?(style.legWide||1):style.wide);
         const trouserRadius=width*(legsMode==="tight"?.044:.046)*wide;
@@ -441,15 +441,16 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
           }
         }
       }
-      if($("guriya3DDupatta")?.checked&&style.dupatta)makeDupatta(bounds,bones,trimMat);
+      if($("guriya3DDupatta")?.checked&&style.dupatta)makeDupatta(bounds,bones,clothMat);
     }
     if($("guriya3DShoes")?.checked){
+      const shoeMat=new THREE.MeshStandardMaterial({color:"#40343a",roughness:.86,metalness:.03,side:THREE.DoubleSide});
       const shoeType=$("guriya3DShoeType")?.value||"flats";
-      if(leftFoot.length)addFoot("Guriya.Shoes.Left",leftFoot[0],bounds,trimMat,bones,"left");
-      if(rightFoot.length)addFoot("Guriya.Shoes.Right",rightFoot[0],bounds,trimMat,bones,"right");
+      if(leftFoot.length)addFoot("Guriya.Shoes.Left",leftFoot[0],bounds,shoeMat,bones,"left");
+      if(rightFoot.length)addFoot("Guriya.Shoes.Right",rightFoot[0],bounds,shoeMat,bones,"right");
       if(shoeType==="boots"){
-        addBoot("Guriya.Shoes.LeftBoot",leftKnee[0],leftFoot[0],width,trimMat,bones,"left");
-        addBoot("Guriya.Shoes.RightBoot",rightKnee[0],rightFoot[0],width,trimMat,bones,"right");
+        addBoot("Guriya.Shoes.LeftBoot",leftKnee[0],leftFoot[0],width,shoeMat,bones,"left");
+        addBoot("Guriya.Shoes.RightBoot",rightKnee[0],rightFoot[0],width,shoeMat,bones,"right");
       }
     }
     /* Accessories: each one is skinned to the nearest bones, so it follows pose sliders and animation clips. */
