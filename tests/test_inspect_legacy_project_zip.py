@@ -69,7 +69,7 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
     def test_flags_unclassified_gemini_assignment_without_returning_value(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            value = b"GEMINI_API_KEY=unclassifiedvalue123456789"
+            value = b"GEMINI_API_KEY=unclassified-value-123456789"
             archive = self.write_zip(root, {"config.js": value})
             result = inspect_archive(archive, root)
             self.assertEqual(len(result["secretFindings"]), 1)
