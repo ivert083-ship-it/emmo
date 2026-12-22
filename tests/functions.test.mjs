@@ -20,7 +20,7 @@ const MODEL_LIST = { models: [
 ] };
 
 function installProviderMock(handler) {
-  installProviderMock(async (url, options = {}) => {
+  global.fetch = async (url, options = {}) => {
     if (new URL(String(url)).pathname.endsWith("/models")) {
       return new Response(JSON.stringify(MODEL_LIST), { status: 200, headers: { "Content-Type": "application/json" } });
     }
