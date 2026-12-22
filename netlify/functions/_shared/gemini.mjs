@@ -353,8 +353,9 @@ export async function generateChat(body) {
     ...(history.length ? [`Recent conversation context:\n${history.join("\n\n")}`] : []),
     message
   ].join("\n\n");
-  const input = [{ type: "text", text: contextualText }];
+  const input = [];
   if (image) input.push({ type: "image", mime_type: image.mime_type, data: image.data });
+  input.push({ type: "text", text: contextualText });
 
   const result = await executeWithFallback("text", model => ({
     model: model.id,
@@ -373,11 +374,13 @@ export async function generateChat(body) {
 export async function generateImage(body) {
   const prompt = safeText(body.prompt, 5000, "Image prompt");
   const image = cleanImage(body.image);
-  const input = [{ type: "text", text: prompt }];
+  const input = [];
   if (image) input.push({ type: "image", mime_type: image.mime_type, data: image.data });
+  input.push({ type: "text", text: prompt });
   const result = await executeWithFallback("image", model => ({
     model: model.id,
-    input
+    input,
+    response_format: { type: "image" }
   }), { preferredModel: typeof body.model === "string" ? body.model : "" });
   const generated = imageFromInteraction(result.data);
   if (!generated) {
@@ -460,7 +463,8 @@ async function diagnoseOneKey(key, index) {
     try {
       const response = await callInteraction(key, {
         model: model.id,
-        input: [{ type: "text", text: "Create a tiny simple blue circle on a plain white background." }]
+        input: [{ type: "text", text: "Create a tiny simple blue circle on a plain white background." }],
+        response_format: { type: "image" }
       }, DIAGNOSTIC_TIMEOUT);
       const generated = imageFromInteraction(response.data);
       report.imageTest = {
