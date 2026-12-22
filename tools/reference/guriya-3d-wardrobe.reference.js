@@ -168,6 +168,10 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     strongest.forEach(([bone,weight],i)=>{idx[i]=bone;w[i]=weight/sum;});
     return {idx,w};
   }
+  function hasGrab3DRigHierarchy() {
+    const names=new Set((state.skeleton?.bones||[]).map(b=>String(b.name||"").toLowerCase().replace(/[^a-z0-9]/g,"")));
+    return ["leftupleg","rightupleg","leftarm","rightarm","leftforearm","rightforearm","spine01","lefttoebase","righttoebase"].every(name=>names.has(name));
+  }
   function basewearCoverageForBone(name) {
     const n=String(name||"").toLowerCase().replace(/[^a-z0-9]/g,"");
     if(/head|neck|hand|wrist|finger|thumb|index|middle|ring|pinky|toe|foot|ankle/.test(n))return 0;
@@ -177,7 +181,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     if(state.basewearPrepared)return state.permanentBasewearMeshes?.length||0;
     state.basewearPrepared=true;
     state.permanentBasewearMeshes=[];
-    if(!state.root||!state.skeleton)return 0;
+    if(!state.root||!state.skeleton||!hasGrab3DRigHierarchy())return 0;
     const sources=[];
     state.root.traverse(object=>{
       if(object.isSkinnedMesh&&!object.name.startsWith("Guriya."))sources.push(object);
@@ -196,10 +200,9 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       const coverage=new Float32Array(position.count);
       for(let i=0;i<position.count;i++){
         let total=0;
-        for(let j=0;j<4;j++){
-          const bone=skinIndex.getComponent(i,j),weight=skinWeight.getComponent(i,j);
-          if(wearable[bone])total+=weight;
-        }
+        const indices=[skinIndex.getX(i),skinIndex.getY(i),skinIndex.getZ(i),skinIndex.getW(i)];
+        const weights=[skinWeight.getX(i),skinWeight.getY(i),skinWeight.getZ(i),skinWeight.getW(i)];
+        for(let j=0;j<4;j++)if(wearable[indices[j]])total+=weights[j];
         coverage[i]=total;
       }
       const covered=[],remaining=[];
