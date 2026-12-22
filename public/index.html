@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/guriya-3d-wardrobe.css">
 </head>
 <body>
   <div class="app-shell">
@@ -469,6 +470,7 @@
     <h2>Guriya ka 3D Fashion Studio</h2>
     <p class="section-intro">Explore real 3D looks with pro camera, studio-light presets, stage moods and mobile-friendly controls. Asset type aur licence har model ke saath clear hai.</p>
     <div class="guriya-hd-launch"><a class="btn-luxury" href="/guriya-hd-studio.html">💄 Open HD Makeup &amp; Dress Studio</a><span>22 Pakistani looks · full makeup kit · jewellery · hijab · PNG export</span></div>
+    <div class="guriya-rigged-launch"><button type="button" onclick="openGuriyaRiggedWardrobe()">🧵 Open Rigged Wearable Wardrobe</button><span>One 24-bone avatar · basewear · 14 styles · Walk / Run</span></div>
     <div class="guriya-couture-stats">
       <div><strong>15</strong><span>3D assets</span></div>
       <div><strong>25</strong><span>Couture briefs</span></div>
@@ -477,7 +479,75 @@
     </div>
   </div>
 
-  <section class="guriya-studio-shell" aria-label="3D outfit viewer">
+  <section id="guriyaRiggedWardrobePanel" hidden aria-label="Grab3D rigged wearable wardrobe">
+    <div class="guriya-rigged-head">
+      <div><span class="guriya-rigged-tag">LIVE RIGGED AVATAR · 24 BONES</span><h3>Guriya — Rigged Pakistani Wardrobe</h3>
+        <p>Ek hi loaded avatar par full-coverage basewear, kameez, shalwar, gharara, sharara, lehenga, dupatta aur accessories ke wearable prototypes. Drag karke 360° dekho; Walk aur Run par movement check karo.</p></div>
+      <button type="button" class="guriya-rigged-close" onclick="closeGuriyaRiggedWardrobe()">← Back to 3D reference gallery</button>
+    </div>
+    <div class="guriya-rigged-layout">
+      <div class="guriya-rigged-stage-card">
+        <div class="guriya-rigged-stage-top"><strong>One avatar · live weighted garments</strong><small>Drag · pinch / wheel zoom</small></div>
+        <div id="guriya3DStage"><canvas id="guriya3DCanvas" aria-label="Rigged 3D avatar"></canvas></div>
+      </div>
+      <div class="guriya-rigged-controls">
+        <h4>OUTFIT DESIGNER</h4>
+        <div class="guriya-rigged-selects">
+          <label class="guriya-rigged-field">Outfit style
+            <select id="guriya3DStyle" onchange="applyGuriya3DOutfit()">
+              <option value="basewear">Basewear only</option><option value="shalwar" selected>Pakistani Shalwar Kameez</option><option value="peshwas">Anarkali / Peshwas</option><option value="gharara">Gharara Formal</option><option value="sharara">Short Kurti &amp; Sharara</option><option value="lehenga">Lehenga Choli</option><option value="maxi">Maxi Dress</option><option value="skirtblouse">Skirt &amp; Blouse</option><option value="jeans">Jeans &amp; Casual Top</option><option value="hoodie">Hoodie &amp; Joggers</option><option value="nightwear">Modest Nightwear</option><option value="abaya">Full-length Abaya</option><option value="kurti">Long Kurti &amp; Trousers</option><option value="winter">Winter Pheran</option>
+            </select>
+          </label>
+          <label class="guriya-rigged-field">Fabric colour
+            <select id="guriya3DPalette" onchange="applyGuriya3DOutfit()">
+              <option value="ruby">Ruby</option><option value="emerald">Emerald</option><option value="cobalt">Cobalt</option><option value="blush">Blush pink</option><option value="aubergine">Aubergine</option><option value="pearl">Pearl</option><option value="teal">Teal</option><option value="blackgold">Black &amp; gold</option><option value="lavender">Lavender</option><option value="mustard">Mustard</option><option value="maroon">Maroon</option><option value="sky">Sky blue</option><option value="mint">Mint</option><option value="peach">Peach</option><option value="denim">Denim</option><option value="olive">Olive</option><option value="white">White</option>
+            </select>
+          </label>
+          <label class="guriya-rigged-field">Fabric pattern
+            <select id="guriya3DPattern" onchange="applyGuriya3DOutfit()">
+              <option value="floral">Floral</option><option value="plain">Plain</option><option value="paisley">Paisley</option><option value="geometric">Geometric</option><option value="stripes">Stripes</option><option value="polka">Polka dots</option><option value="sparkle">Sparkle</option><option value="royal">Royal embroidery</option>
+            </select>
+          </label>
+          <label class="guriya-rigged-field">Shoes<select id="guriya3DShoeType" onchange="applyGuriya3DOutfit()"><option value="flats">Traditional flats</option><option value="boots">Boots</option></select></label>
+        </div>
+        <div class="guriya-rigged-options">
+          <label><input id="guriya3DBorder" type="checkbox" checked onchange="applyGuriya3DOutfit()"> Embroidered border</label>
+          <label><input id="guriya3DDupatta" type="checkbox" checked onchange="applyGuriya3DOutfit()"> Dupatta</label>
+          <label><input id="guriya3DShoes" type="checkbox" checked onchange="applyGuriya3DOutfit()"> Shoes</label>
+          <label><input id="guriya3DScarf" type="checkbox" onchange="applyGuriya3DOutfit()"> Head scarf</label>
+          <label><input id="guriya3DNecklace" type="checkbox" onchange="applyGuriya3DOutfit()"> Necklace</label>
+          <label><input id="guriya3DBelt" type="checkbox" onchange="applyGuriya3DOutfit()"> Waist belt</label>
+          <label><input id="guriya3DBangles" type="checkbox" onchange="applyGuriya3DOutfit()"> Bangles</label>
+          <label><input id="guriya3DEarrings" type="checkbox" onchange="applyGuriya3DOutfit()"> Earrings</label>
+        </div>
+        <h4>DESIGNER PRESETS</h4>
+        <div class="guriya-rigged-presets">
+          <button type="button" onclick="applyGuriya3DPreset('bridal')">Bridal</button><button type="button" onclick="applyGuriya3DPreset('eidpastel')">Eid Pastel</button><button type="button" onclick="applyGuriya3DPreset('mehndi')">Mehndi</button><button type="button" onclick="applyGuriya3DPreset('lawn')">Lawn</button><button type="button" onclick="applyGuriya3DPreset('anarkali')">Anarkali</button><button type="button" onclick="applyGuriya3DPreset('modest')">Modest</button><button type="button" onclick="applyGuriya3DPreset('office')">Office</button><button type="button" onclick="applyGuriya3DPreset('evening')">Evening</button>
+        </div>
+        <h4>MOTION &amp; CAMERA</h4>
+        <div class="guriya-rigged-selects">
+          <label class="guriya-rigged-field">Animation clip<select id="guriya3DAnimation"><option value="0">Loading Walk / Run…</option></select></label>
+          <label class="guriya-rigged-field">Zoom<input type="range" min="1.8" max="5" step="0.05" value="3.2" oninput="setGuriya3DZoom(this.value)"></label>
+        </div>
+        <div class="guriya-rigged-actions"><button type="button" class="primary" onclick="playGuriya3DAnimation()">▶ Play animation</button><button type="button" onclick="resetGuriya3DPose()">Reset pose</button><button type="button" onclick="scanGuriya3DRig()">Scan rig</button></div>
+        <h4>POSE CHECKS</h4>
+        <div class="guriya-rigged-pose-list">
+          <label>Left arm<input data-guriya-pose type="range" min="-90" max="90" value="0" oninput="setGuriya3DPose('leftArm',this.value)"></label>
+          <label>Right arm<input data-guriya-pose type="range" min="-90" max="90" value="0" oninput="setGuriya3DPose('rightArm',this.value)"></label>
+          <label>Left elbow<input data-guriya-pose type="range" min="0" max="120" value="0" oninput="setGuriya3DPose('leftElbow',this.value)"></label>
+          <label>Right elbow<input data-guriya-pose type="range" min="0" max="120" value="0" oninput="setGuriya3DPose('rightElbow',this.value)"></label>
+          <label>Left leg<input data-guriya-pose type="range" min="-40" max="40" value="0" oninput="setGuriya3DPose('leftLeg',this.value)"></label>
+          <label>Right leg<input data-guriya-pose type="range" min="-40" max="40" value="0" oninput="setGuriya3DPose('rightLeg',this.value)"></label>
+          <label>Head turn<input data-guriya-pose type="range" min="-60" max="60" value="0" oninput="setGuriya3DPose('head',this.value)"></label>
+          <label>Waist twist<input data-guriya-pose type="range" min="-45" max="45" value="0" oninput="setGuriya3DPose('waist',this.value)"></label>
+        </div>
+        <div id="guriya3DWardrobeStatus" data-state="info" role="status" aria-live="polite">3D avatar abhi load nahi hua. Panel kholne par rigged model on-demand load hoga.</div><pre id="guriya3DScanReport" hidden></pre>
+      </div>
+    </div>
+    <p class="guriya-rigged-footnote">Yeh Grab3D ka measured 24-bone CC0 base avatar hai. Chromium rendering aur Walk/Run controls pass hain. Body poke-through, dupatta/hem intersections aur mobile GPU performance ka final human/device review abhi baqi hai.</p>
+  </section>
+
+  <section id="guriyaReferenceGallery" class="guriya-studio-shell" aria-label="3D outfit reference viewer">
     <div class="guriya-gallery-viewer">
       <div class="guriya-gallery-viewer-head">
         <div>
@@ -677,7 +747,7 @@
     </aside>
   </section>
 
-  <section class="guriya-catalog-section guriya-optional-model-library"><details><summary>Optional 3D asset library (sirf ek Guriya character active rahega)</summary>
+  <section id="guriyaOptionalModelLibrary" class="guriya-catalog-section guriya-optional-model-library"><details><summary>Optional 3D asset library (sirf ek Guriya character active rahega)</summary>
     <div class="guriya-section-heading">
       <div><span class="guriya-section-kicker">THE 3D COLLECTION</span><h3>Outfit &amp; Garment Library</h3><p>Thumbnails original GLB renders hain — illustration ya fake dress previews nahi.</p></div>
       <strong id="guriyaModelCount">15 real 3D assets</strong>
@@ -1067,6 +1137,7 @@
   <script src="/assets/challenge-arcade.js" defer></script>
   <script src="/assets/arcade-career.js" defer></script>
   <script src="/assets/secret-arcade.js" defer></script>
+  <script type="module" src="/assets/guriya-3d-wardrobe.js"></script>
   <script src="/assets/guriya-studio.js" defer></script>
   <script src="/assets/guriya-look-builder.js" defer></script>
   <script src="/assets/islamic-companion.js" defer></script>
