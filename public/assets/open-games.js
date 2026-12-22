@@ -37,11 +37,40 @@
           <div><strong>${game[2]}</strong><small>Offline game · Touch controls enabled</small></div>
           <div class="offline-game-player-actions"><button type="button" id="fullscreenOfflineGame" class="btn-glass" aria-label="Toggle game full screen">⛶ Full screen</button><button type="button" id="closeOfflineGame" class="btn-glass">✕ Close</button></div>
         </div>
-        <iframe class="offline-game-frame" title="${game[2]}" src="/free-games/extra/${id}.html" allow="fullscreen" allowfullscreen loading="eager"></iframe>`;
+        <iframe class="offline-game-frame" title="${game[2]}" src="/free-games/extra/${id}.html" allow="fullscreen" allowfullscreen loading="eager"></iframe>
+        <div class="offline-game-load-error" role="alert" hidden>
+          <p>This game could not load</p>
+          <button type="button" class="btn-glass" id="retryOfflineGame">Retry</button>
+        </div>`;
       frameHost.hidden = false;
       grid.hidden = true;
       $("closeOfflineGame").addEventListener("click", closeGame);
       $("fullscreenOfflineGame").addEventListener("click", toggleGameFullscreen);
+      const frame = frameHost.querySelector("iframe");
+      const errorState = frameHost.querySelector(".offline-game-load-error");
+      let loadTimer;
+      const showLoadError = () => {
+        clearTimeout(loadTimer);
+        errorState.hidden = false;
+      };
+      const startFrameLoad = () => {
+        errorState.hidden = true;
+        clearTimeout(loadTimer);
+        loadTimer = setTimeout(showLoadError, 15000);
+        frame.src = "about:blank";
+        requestAnimationFrame(() => { frame.src = "/free-games/extra/" + encodeURIComponent(id) + ".html"; });
+      };
+      frame.addEventListener("load", () => {
+        if (frame.src === "about:blank") return;
+        clearTimeout(loadTimer);
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.documentElement || !doc.body || !doc.body.children.length) showLoadError();
+        } catch (_) { showLoadError(); }
+      });
+      frame.addEventListener("error", showLoadError);
+      $("retryOfflineGame").addEventListener("click", startFrameLoad);
+      loadTimer = setTimeout(showLoadError, 15000);
       frameHost.scrollIntoView({behavior:"smooth",block:"start"});
     });
     async function toggleGameFullscreen() {
