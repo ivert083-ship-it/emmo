@@ -218,9 +218,18 @@ function rankModels(models, type, requested = "") {
 }
 
 function modelOrder(catalogs, type, requested = "") {
-  const all = catalogs.flatMap(item => item.models);
-  const deduped = [...new Map(all.map(model => [model.id, model])).values()];
-  return rankModels(deduped, type, requested);
+  const merged = new Map();
+  for (const catalog of catalogs) {
+    for (const model of catalog.models) {
+      const previous = merged.get(model.id);
+      merged.set(model.id, previous ? {
+        ...previous,
+        methods: [...new Set([...previous.methods, ...model.methods])],
+        name: previous.name || model.name
+      } : model);
+    }
+  }
+  return rankModels([...merged.values()], type, requested);
 }
 
 function canFailoverKey(error) {
@@ -293,7 +302,9 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
     let moveToNextKey = false;
 
     for (const model of models) {
-      if (!catalog.models.some(item => item.id === model.id)) continue;
+      const keyModel = catalog.models.find(item => item.id === model.id);
+      if (!keyModel) continue;
+      if (type === "text" && !keyModel.methods.includes("generateContent")) continue;
       attemptedModel = true;
       try {
         const response = type === "text"
