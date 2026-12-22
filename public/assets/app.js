@@ -332,7 +332,7 @@
         const data = await response.json();
         state.apiConfigured = Boolean(response.ok && (data.configured || data.cloudflare?.configured));
         const message = state.apiConfigured
-          ? `AI backend configured hai: ${data.availableKeys || 0} Gemini key(s) aur Cloudflare Workers AI ${data.cloudflare?.configured ? "ready" : "not configured"}. Live connection ke liye Test AI Connection dabao.`
+          ? `AI backend configured hai: ${data.availableKeys || 0} Gemini key(s), Cloudflare Workers AI ${data.cloudflare?.configured ? "ready" : "not configured"}, R2 storage ${data.cloudflare?.r2?.configured ? "ready" : "bucket configuration incomplete"}. Live connection ke liye Test AI Connection dabao.`
           : "Gemini aur Cloudflare Workers AI dono ki server configuration missing hai. Vercel Environment Variables check karke redeploy karo.";
         statusEls.forEach(el => { el.textContent = message; el.className = `status-line ${state.apiConfigured ? "good" : "bad"}`; });
       } catch (error) {
