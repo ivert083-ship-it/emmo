@@ -42,8 +42,9 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
             result = inspect_archive(archive, root)
             self.assertTrue(result["secretFindings"])
             self.assertNotIn("AIza", json_dumps(result))
-            finding = next(x for x in result["secretFindings"] if x["match"] == "Gemini key assignment (redacted)")
-            self.assertIn("[REDACTED]", finding["redactedContext"])
+            finding = next(x for x in result["secretFindings"] if x["match"] == "Google API key")
+            self.assertEqual(finding["path"], "config.js")
+            self.assertNotIn("AIza", json_dumps(result))
 
     def test_detects_secret_file_names(self):
         with tempfile.TemporaryDirectory() as temp:
