@@ -5,4 +5,4 @@ export default function health(req, res) {
   return runNetlifyHandler(req, res, handler);
 }
 
-export const config = { maxDuration: 10 };
+export const config = { maxDuration: 60 };
