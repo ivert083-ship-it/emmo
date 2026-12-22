@@ -38,7 +38,9 @@ jobs:
       - name: Syntax-check the browser QA runner
         run: node --check tools/qa/browser-wardrobe-qa.mjs
       - name: Render the real rig and all 14 outfit prototypes
-        run: node tools/qa/browser-wardrobe-qa.mjs | tee reports/grab3d/browser-qa-console.txt
+        run: |
+          set -o pipefail
+          node tools/qa/browser-wardrobe-qa.mjs | tee reports/grab3d/browser-qa-console.txt
       - name: Upload Chromium screenshots and visual QA report
         if: always()
         uses: actions/upload-artifact@v4
