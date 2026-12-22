@@ -11,8 +11,11 @@ const sandbox = { window: {}, document: { addEventListener() {} }, console };
 vm.runInNewContext(source, sandbox, { filename: "offline-responses.js" });
 const after = process.memoryUsage().heapUsed;
 const engine = sandbox.window.EMMO_OFFLINE_RESPONSES;
+const appSource = readFileSync(new URL("../public/assets/app.js", import.meta.url), "utf8");
 const rawBytes = Buffer.byteLength(source);
 const gzipBytes = gzipSync(source, { level: 9 }).byteLength;
+const combinedRawBytes = rawBytes + Buffer.byteLength(appSource);
+const combinedGzipBytes = gzipSync(Buffer.concat([Buffer.from(source), Buffer.from(appSource)]), { level: 9 }).byteLength;
 const enumerationTargets = Object.fromEntries(engine.topicNames.map(topic => [topic, topic === "funny" ? 500001 : 100001]));
 const enumeration = {};
 for (const [topic, target] of Object.entries(enumerationTargets)) {
@@ -35,7 +38,7 @@ for (let i = 0; i < outputs.length; i++) {
   if (prior.includes(outputs[i])) repeatedInWindow++;
 }
 console.log(JSON.stringify({
-  rawBytes, gzipBytes, bankCategoryCount: engine.categoryCount,
+  rawBytes, gzipBytes, appShellRawBytes: Buffer.byteLength(appSource), appShellGzipBytes: gzipSync(appSource, { level: 9 }).byteLength, combinedRawBytes, combinedGzipBytes, bankCategoryCount: engine.categoryCount,
   combinatorialVariantCount: engine.variantCount,
   exhaustiveGrammarEnumeration: enumeration,
   allRequestedThresholdsPassed: Object.values(enumeration).every(item => item.passed),
@@ -46,3 +49,4 @@ console.log(JSON.stringify({
   sampleDurationMs: Number((performance.now() - started).toFixed(1)),
   note: "Variant count is a combinatorial upper bound, not stored replies or proof of grammatical distinctness."
 }, null, 2));
+if (!Object.values(enumeration).every(item => item.passed)) process.exitCode = 1;
