@@ -96,7 +96,7 @@ function ensureStyle() {
     "@keyframes hd-tool-glint{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}",
     ".hd-tool-apply{transform-box:fill-box;transform-origin:center;animation:hd-tool-apply .9s ease-out both}",
     "@keyframes hd-tool-apply{0%{opacity:0;transform:scale(.55)}28%{opacity:.85;transform:scale(1.12)}62%{opacity:.58;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}",
-    "@media (prefers-reduced-motion:reduce){.hd-sway,.hd-breath,.hd-dupatta,.hd-jewel,.hd-jhumka,.hd-tikka,.hd-glint,.hd-lid,.hd-spark,.hd-wave,.hd-giggle,.hd-blush-pop,.hd-twirl,.hd-tool-reach,.hd-tool-glint{animation:none!important}}"
+    "@media (prefers-reduced-motion:reduce){.hd-sway,.hd-breath,.hd-dupatta,.hd-jewel,.hd-jhumka,.hd-tikka,.hd-glint,.hd-lid,.hd-spark,.hd-wave,.hd-giggle,.hd-blush-pop,.hd-twirl,.hd-tool-reach,.hd-tool-glint,.hd-tool-apply{animation:none!important}}"
   ].join("\n");
   document.head.appendChild(style);
 }
