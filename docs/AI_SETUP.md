@@ -76,7 +76,7 @@ The backend tries the backup key for 401, 403, 429 and 5xx. For model-not-found 
 
 ## 8. Tests
 
-Run npm test and npm run check for mocked-fetch unit tests and syntax checks. Playwright UI tests cover a mocked chat failure and mocked successful answer; see AI_DIAGNOSTICS.md for the install/run commands.
+Run npm run test:ai and npm run check for mocked-fetch unit tests and syntax checks. Playwright UI tests cover a mocked chat failure and mocked successful answer; see AI_DIAGNOSTICS.md for the install/run commands.
 
 ## 9. Security checklist
 
