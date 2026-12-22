@@ -64,7 +64,10 @@ const SHELL = [
   "/free-games/2048/js/keyboard_input_manager.js",
   "/free-games/2048/js/local_storage_manager.js",
   "/free-games/2048/js/game_manager.js",
-  "/free-games/2048/js/application.js"
+  "/free-games/2048/js/application.js",
+  "/free-games/2048/js/html_actuator.js",
+  "/free-games/2048/js/grid.js",
+  "/free-games/2048/js/tile.js"
 ];
 
 self.addEventListener("install", event => {
