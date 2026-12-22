@@ -89,6 +89,22 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
             self.assertEqual(result["entries"][0]["logicalPath"], "README.md")
             self.assertEqual(result["entries"][0]["workingTreeComparison"], "same")
 
+
+    def test_classifies_variable_reference_as_non_secret(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            archive = self.write_zip(root, {
+                "tests/functions.test.mjs": b"process.env.GEMINI_API_KEY = originalPrimary;"
+            })
+            result = inspect_archive(archive, root)
+            self.assertEqual(result["secretFindings"], [])
+            self.assertEqual(len(result["variableAssignments"]), 1)
+            self.assertEqual(
+                result["variableAssignments"][0]["classification"],
+                "variable-reference; no inline secret value",
+            )
+            self.assertIn("[REDACTED]", result["variableAssignments"][0]["redactedContext"])
+
     def test_rejects_path_traversal(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
