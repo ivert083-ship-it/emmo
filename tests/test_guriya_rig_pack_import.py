@@ -2,8 +2,10 @@ import json
 import tempfile
 import unittest
 import zipfile
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.import_guriya_rig_pack import EXPECTED_FILES, extract_archive
 
 
