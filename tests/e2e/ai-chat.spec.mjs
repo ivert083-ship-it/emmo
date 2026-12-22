@@ -2,16 +2,17 @@ import { test, expect } from "@playwright/test";
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:10000";
 test.use({ serviceWorkers: "block" });
-test.setTimeout(60000);
+test.setTimeout(30000);
+test.use({ actionTimeout: 8000, navigationTimeout: 10000 });
 
 async function openApp(page) {
-  await page.goto(baseURL, { waitUntil: "commit", timeout: 15000 });
-  await page.waitForFunction(() => typeof window.toggleImageMode === "function", { timeout: 15000 });
+  await page.goto(baseURL, { waitUntil: "commit", timeout: 10000 });
+  await page.waitForFunction(() => typeof window.toggleImageMode === "function", { timeout: 10000 });
   await page.locator("#chatTab").evaluate(el => {
     document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
     el.classList.add("active");
   });
-  await page.locator("#chatInput").waitFor({ state: "visible", timeout: 15000 });
+  await page.locator("#chatInput").waitFor({ state: "visible", timeout: 8000 });
 }
 
 test("chat displays the real quota error and explicit fallback actions", async ({ page }) => {
