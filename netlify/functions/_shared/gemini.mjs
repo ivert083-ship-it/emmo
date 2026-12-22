@@ -66,7 +66,7 @@ function sanitize(value, keys = []) {
 function classify(status, message = "") {
   const lower = String(message).toLowerCase();
   if (status === 401 || status === 403) return "key_rejected";
-  if (status === 404 || /model.+(not found|not available|does not exist)/i.test(lower)) return "model_unavailable";
+  if (status === 404 || /model.+(not found|not available|does not exist|not supported)/i.test(lower)) return "model_unavailable";
   if (status === 429 || /quota|resource_exhausted|rate.?limit/i.test(lower)) return "quota_reached";
   if (status === 408 || /timeout|timed out|abort/i.test(lower)) return "timed_out";
   if (status === 503 && /not configured/i.test(lower)) return "not_configured";
@@ -217,6 +217,10 @@ function canFailoverKey(error) {
   return status === 401 || status === 403 || status === 429 || status >= 500;
 }
 
+function isModelMissing(error) {
+  return error?.details?.category === "model_unavailable" || error?.status === 404;
+}
+
 function contentText(data) {
   return (data?.candidates || [])
     .flatMap(candidate => candidate?.content?.parts || [])
@@ -282,7 +286,7 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
       } catch (error) {
         lastError = error;
         const status = error?.details?.providerStatus || error?.status;
-        if (status === 404) {
+        if (isModelMissing(error)) {
           // Model fallback comes before backup-key failover for a model-not-found response.
           missingOnPrimary = true;
           break;
