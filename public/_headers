@@ -18,3 +18,7 @@
 
 /guriya-hd-studio.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/free-games/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
