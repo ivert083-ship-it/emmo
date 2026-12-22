@@ -59,15 +59,36 @@ test("Grab3D candidate has a measured rig report but is not falsely release-appr
   assert.match(qa, /OK\s+Waist twist\s+→ Spine01/);
 });
 
-test("the real Grab3D rigged GLB stays in source-assets, not the production public runtime", async () => {
-  const [source, license, html] = await Promise.all([
+test("Grab3D rigged source and lazy-loaded public preview are the same CC0 asset", async () => {
+  const [source, publicPreview, license, html, worker, runtime] = await Promise.all([
     stat(new URL("../source-assets/guriya/woman-base-character/woman-base-character-rigged.glb", import.meta.url)),
+    stat(new URL("../public/assets/guriya/woman-base-character-rigged.glb", import.meta.url)),
     read("../source-assets/guriya/woman-base-character/GRAB3D-WOMAN-BASE-LICENSE.md"),
-    read("../public/index.html")
+    read("../public/index.html"),
+    read("../public/sw.js"),
+    read("../public/assets/guriya-3d-wardrobe.js")
   ]);
   assert.equal(source.size, 12902608);
+  assert.equal(publicPreview.size, source.size);
   assert.match(license, /CC0 1.0/);
-  assert.doesNotMatch(html, /woman-base-character-rigged\.glb/);
+  assert.ok(html.includes('id="guriyaRiggedWardrobePanel"'));
+  assert.ok(html.includes('onclick="openGuriyaRiggedWardrobe()"'));
+  assert.ok(html.includes('/assets/guriya-3d-wardrobe.js'));
+  assert.ok(runtime.includes('/assets/guriya/woman-base-character-rigged.glb'));
+  assert.ok(runtime.includes("window.closeGuriyaRiggedWardrobe"));
+  assert.ok(worker.includes('/assets/guriya-3d-wardrobe.js'));
+  assert.ok(worker.includes('/assets/guriya-3d-wardrobe.css'));
+  assert.doesNotMatch(worker, /woman-base-character-rigged\.glb/);
+});
+
+test("the main Guriya studio shows only one 3D avatar panel at a time", async () => {
+  const html = await read("../public/index.html");
+  const runtime = await read("../public/assets/guriya-3d-wardrobe.js");
+  assert.ok(html.includes('id="guriyaReferenceGallery"'));
+  assert.ok(html.includes('id="guriyaOptionalModelLibrary"'));
+  assert.ok(runtime.includes('if (gallery) gallery.hidden = true;'));
+  assert.ok(runtime.includes('if (panel) panel.hidden = true;'));
+  assert.ok(runtime.includes('window.setGuriya3DWardrobeVisible?.(false)'));
 });
 
 test("legacy ZIP snapshots have redacted inventories and are kept out of the live app", async () => {
