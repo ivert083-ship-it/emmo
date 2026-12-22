@@ -271,7 +271,7 @@ export function imageFromInteraction(data) {
 async function callInteraction(key, body, timeoutMs = REQUEST_TIMEOUT) {
   return fetchJson(INTERACTIONS_URL, key, {
     method: "POST",
-    body,
+    body: { ...body, store: false },
     interactions: true,
     timeoutMs
   });
