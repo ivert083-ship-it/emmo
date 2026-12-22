@@ -499,9 +499,33 @@
     return blocks.join("\n\n");
   }
 
+  function* enumerate(topic, limit = Infinity) {
+    const bank = BANKS[topic];
+    if (!bank) return;
+    const orders = {
+      guide: [0, 1, 2, 3, 4, 5, 6],
+      checklist: [0, 1, 3, 2, 4, 5, 6],
+      conversational: [0, 1, 2, 3, 5, 4, 6],
+      direct: [0, 1, 2, 3, 6, 4, 5]
+    };
+    let emitted = 0;
+    for (const open of OPEN)
+      for (const core of bank.core)
+        for (const example of bank.examples)
+          for (const action of bank.actions)
+            for (const caveat of bank.caveats)
+              for (const humour of bank.humour)
+                for (const close of CLOSE)
+                  for (const layout of LAYOUTS) {
+                    const parts = [open, core, example, action, caveat, humour, close];
+                    yield orders[layout].map(index => parts[index]).join("\n\n");
+                    if (++emitted >= limit) return;
+                  }
+  }
+
   window.EMMO_OFFLINE_RESPONSES = Object.freeze({
     build,
-    variantCount: VARIANT_COUNT,
+    variantCount: VARIANT_COUNT * LAYOUTS.length,\n    baseCombinationCount: VARIANT_COUNT,\n    topicNames: Object.keys(BANKS),\n    enumerate,
     categoryCount: Object.keys(BANKS).length,
     normalize,
     detectIntent,
