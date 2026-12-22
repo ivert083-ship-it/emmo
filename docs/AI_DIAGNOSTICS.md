@@ -119,7 +119,7 @@ The Playwright UI tests cover a mocked /api/chat quota failure (visible error ch
 
 In a second terminal:
 
-    PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 npx playwright test tests/e2e/ai-chat.spec.mjs
+    PLAYWRIGHT_BASE_URL=http://127.0.0.1:10000 npx playwright test tests/e2e/ai-chat.spec.mjs
 
 ## 8. Troubleshooting
 
