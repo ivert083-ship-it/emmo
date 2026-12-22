@@ -50,8 +50,9 @@ The previous one-file HTML contained a visible hard-coded API key. This rebuild 
 Requires Node.js 22+.
 
 ```bash
-npm test
+npm run test:ai
 npm run check
+# Full repository legacy suite: npm test
 ```
 
 To run a local Netlify-compatible server, install/use Netlify CLI and run:
@@ -142,7 +143,7 @@ The repository includes `render.yaml` and `server.mjs`. Render runs the same `pu
 
 1. Sign in to Render and choose **New → Blueprint**.
 2. Connect GitHub account if prompted, then select `ivert083-ship-it/emmo` and branch `main`.
-3. Render reads `render.yaml`. Confirm the service name is `emmo-family-world`, runtime is Node, build command is `npm install --omit=dev && npm run check && npm test`, and start command is `npm start`.
+3. Render reads `render.yaml`. Confirm the service name is `emmo-family-world`, runtime is Node, build command is `npm install --omit=dev && npm run check && npm run test:ai`, and start command is `npm start`.
 4. Before or after the first deploy, open the Render service **Environment** page and add:
    - `GEMINI_API_KEY` — a newly rotated Google AI Studio key.
    - `GEMINI_API_KEY_BACKUP` — optional second project key.
