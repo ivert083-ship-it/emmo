@@ -25,6 +25,14 @@ test("Painting Studio supports stylus pressure and functional viewport panning",
   assert.match(paint, /pointercancel/);
 });
 
+test("Guriya makeup actions animate the selected face area and clean up", async () => {
+  const motion = await read("../public/assets/guriya/hd-motion.js");
+  const studio = await read("../public/assets/guriya/hd-studio.js");
+  assert.match(motion, /hd-tool-apply/);
+  assert.match(motion, /if \(applyMark\.parentNode\)/);
+  assert.match(studio, /kind: "blush", label: "🖌 Blend Blush"/);
+});
+
 test("Gemini multi-key fallback remains server-side and quota-aware", async () => {
   const gemini = await read("../netlify/functions/_shared/gemini.mjs");
   assert.match(gemini, /GEMINI_API_KEY_BACKUP/);
