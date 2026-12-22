@@ -49,6 +49,8 @@ jobs:
           done
           cat /tmp/emmo-test-server.log
           exit 1
+          curl -fsS http://127.0.0.1:10000/ -o /tmp/emmo-index.html
+          grep -q 'id="chatInput"' /tmp/emmo-index.html
       - name: Playwright AI chat tests
         env:
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:10000
