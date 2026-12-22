@@ -1,7 +1,7 @@
 import { HttpError } from "./http.mjs";
 
 const API_ROOT = "https://api.cloudflare.com/client/v4/accounts";
-export const CLOUDFLARE_TEXT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+export const CLOUDFLARE_TEXT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 export const CLOUDFLARE_IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell";
 
 export function cloudflareAiConfigured() {
