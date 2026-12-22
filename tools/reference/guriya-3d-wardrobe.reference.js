@@ -225,20 +225,28 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     skinnedMesh(name,vertices,indices,material,bones,pattern,side,uvs);
     return true;
   }
+  function bodyFrontAt(x,y,width,height){
+    const samples=state.bodySurfaceSamples||[];
+    const band=Math.max(.018,height*.014),xBand=width*.055;
+    let selected=samples.filter(p=>Math.abs(p.y-y)<=band&&Math.abs(p.x-x)<=xBand);
+    if(selected.length<5)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.7&&Math.abs(p.x-x)<=width*.09);
+    return selected.length?samplePercentile(selected.map(p=>p.z),.97):null;
+  }
   function makeDupatta(bounds,bones,material) {
     const h=bounds.max.y-bounds.min.y,w=bounds.max.x-bounds.min.x,cx=(bounds.min.x+bounds.max.x)/2,depth=bounds.max.z-bounds.min.z;
-    const top=bounds.min.y+h*.80,bottom=bounds.min.y+h*.34;
-    const verts=[],idx=[],uvs=[],rows=20,cols=12;
+    const top=bounds.min.y+h*.81,bottom=bounds.min.y+h*.30;
+    const verts=[],idx=[],uvs=[],rows=26,cols=16;
     for(let r=0;r<=rows;r++){
       const t=r/rows,y=top-(top-bottom)*t;
-      const profile=bodyProfileAtY(y,cx,w,depth,h);
-      const frontZ=(profile?.cz??0)+(profile?.rz??depth*.22)+Math.max(.025,depth*.12);
-      const centerX=cx+w*(.18-.36*t)+Math.sin(t*Math.PI*1.35)*w*.035;
-      const halfW=w*(.18-.035*t);
+      const pathX=cx+leftSign*w*(.20-.12*t)+Math.sin(t*Math.PI*1.2)*w*.018;
+      const halfW=w*(.12-.025*t);
       for(let c=0;c<=cols;c++){
-        const u=c/cols;
-        const x=centerX+(u-.5)*halfW*2;
-        const z=frontZ+Math.sin(u*Math.PI)*depth*.035+Math.sin(t*7+u*4)*depth*.025;
+        const u=c/cols,x=pathX+(u-.5)*halfW*2;
+        const sampledFront=bodyFrontAt(x,y,w,h);
+        const profile=bodyProfileAtY(y,cx,w,depth,h);
+        const fallbackFront=(profile?.cz??0)+(profile?.rz??depth*.18);
+        const frontZ=(sampledFront??fallbackFront)+Math.max(.018,depth*.055);
+        const z=frontZ+Math.sin(u*Math.PI)*depth*.018+Math.sin(t*9+u*4)*depth*.009;
         verts.push(x,y,z);
         uvs.push(u,1-t);
         if(r<rows&&c<cols){
