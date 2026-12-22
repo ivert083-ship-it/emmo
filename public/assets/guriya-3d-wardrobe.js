@@ -137,7 +137,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const xs=selected.map(p=>p.x),zs=selected.map(p=>p.z);
     const minX=samplePercentile(xs,.03),maxX=samplePercentile(xs,.97);
     const minZ=samplePercentile(zs,.03),maxZ=samplePercentile(zs,.97);
-    const easeX=Math.max(.012,width*.014),easeZ=Math.max(.01,depth*.035);
+    const easeX=Math.max(.026,width*.04),easeZ=Math.max(.028,depth*.13);
     return {
       cx:(minX+maxX)/2,cz:(minZ+maxZ)/2,
       rx:Math.max(width*.055,(maxX-minX)*.5+easeX),
@@ -146,7 +146,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   }
   function measuredLimbRadius(center,axis,length,fallback) {
     const samples=state.bodySurfaceSamples||[];
-    if(samples.length<20)return fallback*1.12;
+    if(samples.length<20)return fallback*1.28;
     const band=Math.max(.03,length*.12),values=[];
     const delta=new THREE.Vector3();
     for(const p of samples){
@@ -156,8 +156,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       const radial=Math.sqrt(Math.max(0,delta.lengthSq()-along*along));
       if(radial>=fallback*.45&&radial<=fallback*2.8)values.push(radial);
     }
-    if(values.length<8)return fallback*1.12;
-    return Math.max(fallback*1.04,samplePercentile(values,.92)*1.10);
+    if(values.length<8)return fallback*1.28;
+    return Math.max(fallback*1.28,samplePercentile(values,.90)*1.12+.012);
   }
 
   function makeTunic(name,bounds,bones,material,options={}) {
@@ -226,30 +226,51 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     return true;
   }
   function makeDupatta(bounds,bones,material) {
-    const h=bounds.max.y-bounds.min.y,w=bounds.max.x-bounds.min.x,cx=(bounds.min.x+bounds.max.x)/2,cz=bounds.max.z;
-    const top=bounds.min.y+h*.69,bottom=bounds.min.y+h*.42,verts=[],idx=[],uvs=[],rows=12,cols=8;
-    for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++){
-      const t=r/rows,u=c/cols;
-      const x=cx-w*.23+u*w*.46+(u-.5)*w*.035*Math.sin(t*5);
-      const y=top-(top-bottom)*t;
-      const z=cz-(w*.025)+Math.sin(u*Math.PI)*w*.025+Math.sin(t*8+u*4)*w*.009;
-      verts.push(x,y,z);uvs.push(u,1-t);
-      if(r<rows&&c<cols){const a=r*(cols+1)+c,b=a+cols+1;idx.push(a,b,a+1,b,b+1,a+1);}
+    const h=bounds.max.y-bounds.min.y,w=bounds.max.x-bounds.min.x,cx=(bounds.min.x+bounds.max.x)/2,depth=bounds.max.z-bounds.min.z;
+    const top=bounds.min.y+h*.80,bottom=bounds.min.y+h*.34;
+    const verts=[],idx=[],uvs=[],rows=20,cols=12;
+    for(let r=0;r<=rows;r++){
+      const t=r/rows,y=top-(top-bottom)*t;
+      const profile=bodyProfileAtY(y,cx,w,depth,h);
+      const frontZ=(profile?.cz??0)+(profile?.rz??depth*.22)+Math.max(.025,depth*.12);
+      const centerX=cx+w*(.18-.36*t)+Math.sin(t*Math.PI*1.35)*w*.035;
+      const halfW=w*(.18-.035*t);
+      for(let c=0;c<=cols;c++){
+        const u=c/cols;
+        const x=centerX+(u-.5)*halfW*2;
+        const z=frontZ+Math.sin(u*Math.PI)*depth*.035+Math.sin(t*7+u*4)*depth*.025;
+        verts.push(x,y,z);
+        uvs.push(u,1-t);
+        if(r<rows&&c<cols){
+          const a=r*(cols+1)+c,b=a+cols+1;
+          idx.push(a,b,a+1,b,b+1,a+1);
+        }
+      }
     }
     skinnedMesh("Guriya.Dupatta",verts,idx,material,bones,/shoulder|spine|chest|upperarm|arm/,undefined,uvs);
   }
-  function addFoot(name,foot,bounds,material,bones,side) {
+  function addFoot(name,foot,bounds,material,bones,side){
     if(!foot)return;
-    const w=bounds.max.x-bounds.min.x,d=bounds.max.z-bounds.min.z;
-    const geometry=new THREE.SphereGeometry(w*.068,18,12);
-    const pos=geometry.attributes.position;
-    for(let i=0;i<pos.count;i++){pos.setXYZ(i,pos.getX(i)*1.18+foot.p.x,pos.getY(i)*.58+foot.p.y-w*.018,pos.getZ(i)*2.05+foot.p.z+w*.075);}
+    const width=bounds.max.x-bounds.min.x;
+    const toe=boneBy(bones,side,[/toebase|toe/])[0];
+    if(toe){
+      addLimb(name,foot,toe,width*.038,material,bones,/foot|ankle|toe/,side);
+      return;
+    }
+    const geometry=new THREE.SphereGeometry(width*.055,16,10);
+    geometry.scale(1.2,.58,1.9);
+    geometry.translate(foot.p.x,foot.p.y-width*.04,foot.p.z+width*.10);
+    const mesh=new THREE.SkinnedMesh(geometry,material);mesh.name=name;mesh.frustumCulled=false;
+    const skinIndex=[],skinWeight=[],pos=geometry.attributes.position,candidates=candidatesFor(bones,/foot|ankle/,side);
+    for(let i=0;i<pos.count;i++){
+      const p=new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i)),weights=nearestWeights(p,candidates);
+      skinIndex.push(...weights.idx);skinWeight.push(...weights.w);
+    }
+    geometry.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(skinIndex,4));
+    geometry.setAttribute("skinWeight",new THREE.Float32BufferAttribute(skinWeight,4));
     geometry.computeVertexNormals();
-    const skin=new THREE.SkinnedMesh(geometry,material);skin.name=name;
-    const arr=[],weights=[];const candidates=candidatesFor(bones,/foot|ankle|toe/,side);
-    for(let i=0;i<pos.count;i++){const p=new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i)),sw=nearestWeights(p,candidates);arr.push(...sw.idx);weights.push(...sw.w);}
-    geometry.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(arr,4));geometry.setAttribute("skinWeight",new THREE.Float32BufferAttribute(weights,4));
-    skin.bind(state.garmentSkeleton||state.skeleton,state.root.matrixWorld);state.root.add(skin);state.garments.push(skin);
+    mesh.bind(state.garmentSkeleton||state.skeleton,state.root.matrixWorld);
+    state.root.add(mesh);state.garments.push(mesh);
   }
   function pickBone(bones,side,prefer,exclude){
     const sideOk=b=>!side||b.name.includes(side)||(side==="left"?isLeftSide(b):!isLeftSide(b));
@@ -370,7 +391,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const clothMat=fabricMaterial(patternKind,palette,withBorder,4,1);       // garment body: pattern + hem border
     const limbMat=fabricMaterial(patternKind,palette,false,3,3);            // sleeves/legs: pattern only
     const trimMat=new THREE.MeshStandardMaterial({color:palette.trim,roughness:.62,metalness:.08,side:THREE.DoubleSide});
-    const baseTop=makeTunic("Guriya.PermanentFullCoverageBasewear",bounds,bones,baseMat,{top:.70,bottom:.31,flare:.84});
+    const baseTop=makeTunic("Guriya.PermanentFullCoverageBasewear",bounds,bones,baseMat,{top:.82,bottom:.18,flare:.92});
     const baseBottom=bounds.min.y+height*.48,baseTopY=bounds.min.y+height*.70;
     const leftLeg=boneBy(bones,"left",[/upleg|thigh|upperleg/]),rightLeg=boneBy(bones,"right",[/upleg|thigh|upperleg/]);
     const leftKnee=boneBy(bones,"left",[/leg$|lowerleg|calf/]),rightKnee=boneBy(bones,"right",[/leg$|lowerleg|calf/]);
@@ -389,7 +410,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       if(elbow.length&&hand.length)addLimb("Guriya.Basewear."+side+"ForeSleeve",elbow[0],hand[0],width*.05,baseMat,bones,armPattern,side);
     }
     if(!style.basewearOnly){
-      const tunic=style.tunic||[.69,.69-style.length*.72],legsMode=style.legs||"shalwar",sleeves=style.sleeves||"full";
+      const tunic=style.tunic?[Math.max(.78,style.tunic[0]),style.tunic[1]]:[.78,.69-style.length*.72],legsMode=style.legs||"shalwar",sleeves=style.sleeves||"full";
       makeTunic("Guriya.Outfit.Top",bounds,bones,clothMat,{top:tunic[0],bottom:tunic[1],flare:style.flare});
       if(style.skirt)makeTunic("Guriya.Outfit.Skirt",bounds,bones,clothMat,{top:style.skirt.top,bottom:style.skirt.bottom,flare:style.skirt.flare,topScale:.82,pattern:/hips|upleg|thigh|spine/});
       if(legsMode!=="none"){
