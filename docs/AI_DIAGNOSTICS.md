@@ -104,12 +104,12 @@ Image mode displays ON/OFF state. When ON, the send button says Generate image. 
 
 ## 7. Tests
 
-Run unit tests and syntax checks:
+Run the focused AI unit tests and syntax checks (this is also the Vercel deployment gate):
 
     npm run test:ai
     npm run check
 
-The mocked-fetch unit suite covers model 404 fallback, 401/403/429/5xx backup-key failover, timeout, malformed JSON and Nano Banana response parsing.
+The focused mocked-fetch unit suite covers model 404 fallback, 401/403/429/5xx backup-key failover, timeout, malformed JSON, the Interactions request contract and Nano Banana response parsing. The broader repository suite remains available with npm test; it currently contains unrelated legacy assertions and is not the Vercel deployment gate.
 
 The Playwright UI tests cover a mocked /api/chat quota failure (visible error chip, Retry and offline-choice buttons, no automatic offline answer) and a mocked successful live answer. To run them locally:
 
