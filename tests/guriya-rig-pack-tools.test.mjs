@@ -26,6 +26,8 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(reference.includes("window.scanGuriya3DRig"));
   assert.ok(archiveReadme.includes("do not call the Grab3D test candidate the final Guriya appearance"));
   assert.ok(browserQa.includes("Playwright Chromium with SwiftShader software WebGL"));
+  assert.ok(browserQa.includes('public/assets/guriya-3d-wardrobe.js'));
+  assert.ok(browserQa.includes("singleViewerSwitch"));
   assert.ok(browserQa.includes("screenshotStyles"));
   assert.ok(browserQa.includes("window.GURIYA_RIG_URL"));
 });
