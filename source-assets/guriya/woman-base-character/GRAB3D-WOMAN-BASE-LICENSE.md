@@ -6,7 +6,8 @@ Publisher-declared license: CC0 1.0.
 Publisher-described animation set: Walk and Run.
 Downloaded and validated by the guriya-grab3d-acquisition GitHub Actions workflow.
 
-This file is a candidate for the Guriya wardrobe pipeline, not an automatic production
-release. Preserve the inspection report and headless QA output with any later promotion.
-Do not copy it into public/ until visual fit, garment coverage, clipping, mobile
-performance and final-avatar approval have been completed.
+This file is the source candidate for the Guriya wardrobe pipeline. The same validated
+bytes are mirrored to public/assets/guriya/woman-base-character-rigged.glb solely for the
+user-opened preview panel. The preview is not an automatic production garment release.
+Preserve the inspection, headless and browser QA evidence with any later promotion.
+Final garment/body intersection, mobile performance and final-avatar approval remain open.
