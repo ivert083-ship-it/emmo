@@ -48,6 +48,7 @@ jobs:
           cat reports/rig-pack-qa/quaternius-casual-rig.json
       - name: Run procedural wardrobe headless QA against the technical rig
         run: |
+          set -o pipefail
           node tools/qa/headless-wardrobe-qa.mjs public/assets/guriya/wardrobe/casual.glb | tee reports/rig-pack-qa/quaternius-casual-wardrobe.txt
       - name: Upload QA evidence
         if: always()
