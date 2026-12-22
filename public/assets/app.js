@@ -517,8 +517,8 @@
           const quality = Math.max(0.48, 0.84 - attempt * 0.06);
           blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
           if (blob && blob.size <= 2_700_000) break;
-          width = Math.max(640, Math.round(width * 0.82));
-          height = Math.max(640, Math.round(height * 0.82));
+          width = Math.max(1, Math.round(width * 0.82));
+          height = Math.max(1, Math.round(height * 0.82));
         }
         bitmap.close?.();
         if (!blob || blob.size > 2_700_000) throw new Error("Image could not be compressed below the upload limit.");
