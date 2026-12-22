@@ -15,7 +15,7 @@ test("Painting Studio markup, tool registry and canvas CSS stay in sync", () => 
   assert.match(js,/function captureTiles/);
   assert.match(js,/ResizeObserver/);
   assert.match(read("public/assets/app.js"),/emmoPaintInit/);
-  assert.match(read("public/sw.js"),/v72-paint-docs/);
+  assert.match(read("public/sw.js"),/v73-paint-tests/);
   assert.equal(existsSync(new URL("../public/assets/vendor/paint-engine.js",import.meta.url)),false,"unused vendor engine must not ship");
 });
 
