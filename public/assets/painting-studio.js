@@ -33,8 +33,8 @@ function stamp(p,size,o,angle){
 }
 function spray(p,o,soft){const count=soft?Math.max(22,o.size):Math.max(16,o.size*1.6);ctx.save();ctx.fillStyle=o.color;ctx.globalAlpha=o.opacity*o.flow*(soft?0.18:0.75);for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*o.size*(soft?1.1:1.35),s=soft?1+Math.random()*2:1.4+Math.random()*1.3;ctx.fillRect(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,s,s)}ctx.restore()}
 function segment(a,b,o){
- const radius=Math.max(8,o.size*2.2);if(activeHistory)captureTiles(activeHistory,a,b,radius);
- const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),steps=Math.max(1,Math.ceil(d/Math.max(1.4,Math.min(o.size*0.17,7)))),angle=Math.atan2(dy,dx),mirror=$("paintMirror")?.checked;
+ const radius=Math.max(8,o.size*2.2),mirror=$("paintMirror")?.checked;if(activeHistory){captureTiles(activeHistory,a,b,radius);if(mirror)captureTiles(activeHistory,{x:W-a.x,y:a.y},{x:W-b.x,y:b.y},radius)}
+ const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),steps=Math.max(1,Math.ceil(d/Math.max(1.4,Math.min(o.size*0.17,7)))),angle=Math.atan2(dy,dx);
  for(let i=0;i<=steps;i++){const t=i/steps,p={x:a.x+dx*t,y:a.y+dy*t,pressure:a.pressure+((b.pressure||a.pressure)-a.pressure)*t},width=o.size*(0.32+p.pressure*0.68);
   const draw=q=>{if(tool==="spray")spray(q,o,false);else if(tool==="airbrush")spray(q,o,true);else if(tool==="watercolor"){stamp({x:q.x-1.4,y:q.y+1.2},width*1.35,o,angle);stamp(q,width*1.65,o,angle)}else stamp(q,tool==="pencil"?Math.max(1,width*0.34):tool==="highlighter"?width*2.8:tool==="marker"?width*1.55:tool==="calligraphy"?width*1.4:width,o,angle)};
   draw(p);if(mirror)draw({x:W-p.x,y:p.y,pressure:p.pressure});
