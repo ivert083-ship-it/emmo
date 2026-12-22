@@ -91,3 +91,14 @@ The exact console output is stored in `reports/rig-pack-qa/quaternius-casual-war
 These results test procedural mesh generation and skeleton-following calculations against a Quaternius character whose clothing is baked into its body meshes. They do not establish garment fit, skin coverage, non-removability of the permanent basewear, lack of poke-through, or mobile visual quality. No procedural style is promoted to a release wearable by this run. `fittedWearables` remains 0.
 
 The rigged Grab3D Woman Base GLB is still absent from this repository. Its bone names, hierarchy, rest pose, animation clips, skin weights, and scale remain **NOT INSPECTED**. Do not copy the Quaternius report into the Grab3D section or identify this test body as Guriya.
+
+
+## Existing source-artifact verification
+
+The Blender inspection workflow completed on 22 Dec 2026 in run [50970851584](https://github.com/ivert083-ship-it/emmo/actions/runs/50970851584).
+
+The repository's `source-assets/guriya/woman-base-character/woman-base-character.blend` was Zstandard-validated and decompressed to 32,619,282 bytes, then opened in Blender 5.3.0. The measured scene contains one object, `woman-base-character`, of type MESH (166,130 vertices and 305,702 polygons). It has no vertex groups, no armature modifiers, zero weighted vertices, zero armature objects, and zero actions. This Blender source therefore cannot provide the canonical skinned body or animation clips.
+
+The same workflow downloaded a 233,344-byte response from the Innerscene candidate URL, but the GLB contained a single node named `BULK DOWNLOADS ARE NOT ALLOWED. INNERSCENE.COM/TOOLS/LIBRARY. REF EA062-075E0`, with zero skins and zero animations. It is a publisher anti-download response, not a usable character asset, and was rejected.
+
+Neither result provides the missing Grab3D rigged GLB. The rig pack itself contains inspection and prototype code, not that model file.
