@@ -484,7 +484,9 @@ export async function runGeminiDiagnostics() {
   const configured = reports.filter(item => item.present);
   const textWorks = configured.some(item => item.textTest.ok);
   const imageWorks = configured.some(item => item.imageTest.ok);
-  const lastError = [...configured].reverse().flatMap(item => [item.imageTest.error, item.textTest.error, item.modelsList.error]).find(Boolean) || null;
+  const lastError = configured.length
+    ? ([...configured].reverse().flatMap(item => [item.imageTest.error, item.textTest.error, item.modelsList.error]).find(Boolean) || null)
+    : "No Gemini API keys configured.";
   return {
     checkedAt: new Date().toISOString(),
     cacheTtlSeconds: CACHE_TTL / 1000,
