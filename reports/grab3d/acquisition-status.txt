@@ -1,0 +1,7 @@
+Official Grab3D Woman Base rigged GLB successfully downloaded and validated on 22 Dec 2026.
+Source path: source-assets/guriya/woman-base-character/woman-base-character-rigged.glb
+Bytes: 12,902,608
+Skin/joint gate: pass (24 joints)
+Animation gate: pass (run, walk)
+Headless wardrobe: 14/14 prototype style recipes generated; no missing pose mappings.
+Visual browser/mobile QA is still outstanding; do not treat this as final verified-release clothing.
