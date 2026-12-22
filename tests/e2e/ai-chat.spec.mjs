@@ -9,7 +9,7 @@ test("chat displays the real quota error and explicit fallback actions", async (
     contentType: "application/json",
     body: JSON.stringify({ error: true, message: "Google project quota reached.", details: { category: "quota_reached", providerStatus: 429 } })
   }));
-  await page.goto(baseURL);
+  await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 15000 });
   await page.locator("#chatInput").fill("Explain photosynthesis.");
   await page.locator("#sendBtn").click();
   await expect(page.locator(".ai-error-chip")).toContainText("Quota reached");
@@ -24,7 +24,7 @@ test("chat renders a successful mocked live AI answer", async ({ page }) => {
     contentType: "application/json",
     body: JSON.stringify({ text: "Mock live AI answer.", modelUsed: "gemini-test-model", keyUsed: "primary" })
   }));
-  await page.goto(baseURL);
+  await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 15000 });
   await page.locator("#chatInput").fill("Say hello.");
   await page.locator("#sendBtn").click();
   await expect(page.locator("#chatMessages")).toContainText("Mock live AI answer.");
@@ -32,7 +32,7 @@ test("chat renders a successful mocked live AI answer", async ({ page }) => {
 });
 
 test("Image Mode toggle updates its badge and send action", async ({ page }) => {
-  await page.goto(baseURL);
+  await page.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 15000 });
   await page.locator("#nanoModePill").click();
   await expect(page.locator("#nanoModePill")).toContainText("ON");
   await expect(page.locator("#headerImgBtn")).toContainText("ON");
