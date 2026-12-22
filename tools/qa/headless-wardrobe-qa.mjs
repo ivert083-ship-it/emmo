@@ -64,8 +64,13 @@ function follow(label, key, value) {
       for (let j = 0; j < ref.length; j += 4) { const d = r[i].distanceToSquared(ref[j]); if (d < bd) { bd = d; bi = j; } }
       if (Math.sqrt(bd) > 0.06) continue; const db = refP[bi].clone().sub(ref[bi]); if (db.length() < 0.01) continue;
       errs.push(p[i].clone().sub(r[i]).sub(db).length()); } }
-  errs.sort((a, b) => a - b); const ok = errs.filter(e => e < 0.05).length;
-  console.log(label.padEnd(16), "pts:", errs.length, "median err", (errs[errs.length >> 1] || 0).toFixed(3), "m  within 5cm:", errs.length ? (100 * ok / errs.length).toFixed(0) + "%" : "n/a");
+  if (!errs.length) {
+    console.log(label.padEnd(16), "INCONCLUSIVE - no comparable body vertices moved.");
+    return;
+  }
+  errs.sort((a, b) => a - b);
+  const ok = errs.filter(e => e < 0.05).length;
+  console.log(label.padEnd(16), "pts:", errs.length, "median err", errs[errs.length >> 1].toFixed(3), "m  within 5cm:", (100 * ok / errs.length).toFixed(0) + "%");
 }
 console.log("\nFOLLOW-THE-BODY CHECK (noisy near joints; confirm visually)");
 follow("left arm 90", "leftArm", 90); follow("right leg 40", "rightLeg", 40); follow("left elbow 90", "leftElbow", 90); follow("waist twist 30", "waist", 30); follow("head turn 40", "head", 40);
