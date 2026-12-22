@@ -1,0 +1,286 @@
+{
+  "archive": "Emmo-AI-Studio-Netlify.zip",
+  "archiveBytes": 539498,
+  "entryCount": 21,
+  "totalUncompressedBytes": 811415,
+  "archiveRoot": "emmo-ai-studio",
+  "comparisonSummary": {
+    "same": 9,
+    "different": 12,
+    "notInWorkingTree": 0,
+    "skipped": 0
+  },
+  "secretFindings": [],
+  "placeholderAssignments": [
+    {
+      "path": "emmo-ai-studio/tests/functions.test.mjs",
+      "lineNumber": 47,
+      "redactedContext": "test(\"chat uses the secret header and returns provider text\", async () => {\n  process.env.GEMINI_API_KEY = \"[REDACTED]\";\n  delete process.env.GEMINI_API_KEY_BACKUP;",
+      "valueLength": 24,
+      "classification": "placeholder-like; value withheld"
+    },
+    {
+      "path": "emmo-ai-studio/tests/functions.test.mjs",
+      "lineNumber": 74,
+      "redactedContext": "test(\"chat tries the backup account after primary quota failure\", async () => {\n  process.env.GEMINI_API_KEY = \"[REDACTED]\";\n  process.env.GEMINI_API_KEY_BACKUP = \"unit-test-backup-secret\";",
+      "valueLength": 24,
+      "classification": "placeholder-like; value withheld"
+    },
+    {
+      "path": "emmo-ai-studio/tests/functions.test.mjs",
+      "lineNumber": 94,
+      "redactedContext": "test(\"image endpoint returns actual Gemini image bytes\", async () => {\n  process.env.GEMINI_API_KEY = \"[REDACTED]\";\n  delete process.env.GEMINI_API_KEY_BACKUP;",
+      "valueLength": 24,
+      "classification": "placeholder-like; value withheld"
+    }
+  ],
+  "variableAssignments": [
+    {
+      "path": "emmo-ai-studio/tests/functions.test.mjs",
+      "lineNumber": 21,
+      "redactedContext": "  global.fetch = originalFetch;\n  if (originalPrimary === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = [REDACTED];\n  if (originalBackup === undefined) delete process.env.GEMINI_API_KEY_BACKUP; else process.env.GEMINI_API_KEY_BACKUP = originalBackup;",
+      "valueLength": 15,
+      "classification": "variable-reference; no inline secret value"
+    }
+  ],
+  "assetCandidates": [],
+  "unsafeEntries": [],
+  "duplicateNames": [],
+  "workingTreeDifferences": [
+    {
+      "path": ".env.example",
+      "status": "different"
+    },
+    {
+      "path": "tests/functions.test.mjs",
+      "status": "different"
+    },
+    {
+      "path": "package.json",
+      "status": "different"
+    },
+    {
+      "path": "README.md",
+      "status": "different"
+    },
+    {
+      "path": "netlify/functions/_shared/gemini.mjs",
+      "status": "different"
+    },
+    {
+      "path": "netlify.toml",
+      "status": "different"
+    },
+    {
+      "path": "public/index.html",
+      "status": "different"
+    },
+    {
+      "path": "public/sw.js",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/app.js",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/styles.css",
+      "status": "different"
+    },
+    {
+      "path": "public/assets/skills.js",
+      "status": "different"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "status": "different"
+    }
+  ],
+  "entries": [
+    {
+      "path": "emmo-ai-studio/.env.example",
+      "logicalPath": ".env.example",
+      "compressedBytes": 133,
+      "uncompressedBytes": 188,
+      "crc32": "7d0cdd01",
+      "workingTreeComparison": "different"
+    },
+    {
+      "path": "emmo-ai-studio/tests/functions.test.mjs",
+      "logicalPath": "tests/functions.test.mjs",
+      "compressedBytes": 1519,
+      "uncompressedBytes": 5461,
+      "crc32": "5a4a0fca",
+      "workingTreeComparison": "different",
+      "sha256": "be63ddbaef3463fa22a0574437e4de934e97cf5767903062092cec25c30c238b"
+    },
+    {
+      "path": "emmo-ai-studio/.gitignore",
+      "logicalPath": ".gitignore",
+      "compressedBytes": 73,
+      "uncompressedBytes": 76,
+      "crc32": "d66af359",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo-ai-studio/package.json",
+      "logicalPath": "package.json",
+      "compressedBytes": 289,
+      "uncompressedBytes": 649,
+      "crc32": "981abf81",
+      "workingTreeComparison": "different",
+      "sha256": "35ef28a74670343899dd6ef20f15a6d164d0c0c272ab0e2e1b9ef0b62e8e23c1"
+    },
+    {
+      "path": "emmo-ai-studio/README.md",
+      "logicalPath": "README.md",
+      "compressedBytes": 3124,
+      "uncompressedBytes": 6786,
+      "crc32": "25599be0",
+      "workingTreeComparison": "different",
+      "sha256": "017ab91609e3e21549afae3e28ba33799a81bd1fe57a1b49d7e66157fc76a615"
+    },
+    {
+      "path": "emmo-ai-studio/SECURITY.md",
+      "logicalPath": "SECURITY.md",
+      "compressedBytes": 599,
+      "uncompressedBytes": 1050,
+      "crc32": "a83e2505",
+      "workingTreeComparison": "same",
+      "sha256": "b5d229f30b528fa89ddf0710e6ff259d5779074a30e8e02d5f1f1a1ea884ce38"
+    },
+    {
+      "path": "emmo-ai-studio/netlify/functions/_shared/http.mjs",
+      "logicalPath": "netlify/functions/_shared/http.mjs",
+      "compressedBytes": 747,
+      "uncompressedBytes": 1706,
+      "crc32": "3811c3d0",
+      "workingTreeComparison": "same",
+      "sha256": "f91ce6fa6ab6e1e4eb9a4f052923a07da336cd3a69386265c88587c528d9a97b"
+    },
+    {
+      "path": "emmo-ai-studio/netlify/functions/_shared/gemini.mjs",
+      "logicalPath": "netlify/functions/_shared/gemini.mjs",
+      "compressedBytes": 3474,
+      "uncompressedBytes": 10033,
+      "crc32": "5b7fce17",
+      "workingTreeComparison": "different",
+      "sha256": "96010183c50dde62b8b8bf8861c158f66a858b738cd780de6098b797b34dde0f"
+    },
+    {
+      "path": "emmo-ai-studio/netlify/functions/health.mjs",
+      "logicalPath": "netlify/functions/health.mjs",
+      "compressedBytes": 220,
+      "uncompressedBytes": 397,
+      "crc32": "be81af43",
+      "workingTreeComparison": "same",
+      "sha256": "7fe4e8b8029e457dc3ada1bd2665b61d051d600dacbc0e7acb83333f3e1285c6"
+    },
+    {
+      "path": "emmo-ai-studio/netlify/functions/image.mjs",
+      "logicalPath": "netlify/functions/image.mjs",
+      "compressedBytes": 314,
+      "uncompressedBytes": 572,
+      "crc32": "9178f9f6",
+      "workingTreeComparison": "same",
+      "sha256": "64dccb3cf6f34f1d9cb8b4ab14fbee6a033b319a0373a5b4d9fcf2a531890db7"
+    },
+    {
+      "path": "emmo-ai-studio/netlify/functions/chat.mjs",
+      "logicalPath": "netlify/functions/chat.mjs",
+      "compressedBytes": 321,
+      "uncompressedBytes": 580,
+      "crc32": "1f5b7d44",
+      "workingTreeComparison": "same",
+      "sha256": "1ca40088da08e2319001df35c0871442c5dc6f757f4ae0dbf201d4be7a72eddc"
+    },
+    {
+      "path": "emmo-ai-studio/SETUP-ROMAN-URDU.md",
+      "logicalPath": "SETUP-ROMAN-URDU.md",
+      "compressedBytes": 2935,
+      "uncompressedBytes": 6384,
+      "crc32": "48d8e1f1",
+      "workingTreeComparison": "same",
+      "sha256": "8728dce76e5c3ba3228113cc81b6cdb8f6f907165c10a675bbc128be9cc8c172"
+    },
+    {
+      "path": "emmo-ai-studio/netlify.toml",
+      "logicalPath": "netlify.toml",
+      "compressedBytes": 269,
+      "uncompressedBytes": 467,
+      "crc32": "faa51295",
+      "workingTreeComparison": "different",
+      "sha256": "024f5aec4b704d98a0aaf2a067919dfd117aff089134aea80caafd343e673865"
+    },
+    {
+      "path": "emmo-ai-studio/public/index.html",
+      "logicalPath": "public/index.html",
+      "compressedBytes": 7536,
+      "uncompressedBytes": 26303,
+      "crc32": "87268bc4",
+      "workingTreeComparison": "different",
+      "sha256": "5b791248ed2a1f6f94e362d6d1beda6a66269a06c783397fe0c9d8b9a51fc0ca"
+    },
+    {
+      "path": "emmo-ai-studio/public/sw.js",
+      "logicalPath": "public/sw.js",
+      "compressedBytes": 500,
+      "uncompressedBytes": 1136,
+      "crc32": "8951c88b",
+      "workingTreeComparison": "different",
+      "sha256": "a454e9210b5d4cdec0173f57ece64a875dd5e766b125cf5374aa55754b4bf14e"
+    },
+    {
+      "path": "emmo-ai-studio/public/assets/gallery-data.js",
+      "logicalPath": "public/assets/gallery-data.js",
+      "compressedBytes": 489053,
+      "uncompressedBytes": 669059,
+      "crc32": "d697df1c",
+      "workingTreeComparison": "same",
+      "sha256": "e2227fffa3ba14b8257cf1c206847b83c616af1f869f473dee9da6ed537612e1"
+    },
+    {
+      "path": "emmo-ai-studio/public/assets/app.js",
+      "logicalPath": "public/assets/app.js",
+      "compressedBytes": 14030,
+      "uncompressedBytes": 45260,
+      "crc32": "0da5d50d",
+      "workingTreeComparison": "different",
+      "sha256": "9ef29be505cf2fde98592ae43d613da1afdfe3d6c212aafecedb6ee15fd64227"
+    },
+    {
+      "path": "emmo-ai-studio/public/assets/styles.css",
+      "logicalPath": "public/assets/styles.css",
+      "compressedBytes": 5600,
+      "uncompressedBytes": 27982,
+      "crc32": "49ee67c3",
+      "workingTreeComparison": "different",
+      "sha256": "b3c923c44b85f80fc199c8ab5f66c0a04eb33be533873c62874b93ad2163674f"
+    },
+    {
+      "path": "emmo-ai-studio/public/assets/favicon.svg",
+      "logicalPath": "public/assets/favicon.svg",
+      "compressedBytes": 322,
+      "uncompressedBytes": 535,
+      "crc32": "6dcb1ab2",
+      "workingTreeComparison": "same"
+    },
+    {
+      "path": "emmo-ai-studio/public/assets/skills.js",
+      "logicalPath": "public/assets/skills.js",
+      "compressedBytes": 2725,
+      "uncompressedBytes": 6401,
+      "crc32": "04158866",
+      "workingTreeComparison": "different",
+      "sha256": "e898b5ddb27208944ea0289e562209103a0f032e0c8f83bd53189bc41b29f3f3"
+    },
+    {
+      "path": "emmo-ai-studio/public/manifest.webmanifest",
+      "logicalPath": "public/manifest.webmanifest",
+      "compressedBytes": 237,
+      "uncompressedBytes": 390,
+      "crc32": "5e0907da",
+      "workingTreeComparison": "different"
+    }
+  ]
+}
