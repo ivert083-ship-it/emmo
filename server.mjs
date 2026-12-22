@@ -42,7 +42,8 @@ export function isRateLimited(key, max, now = Date.now()) {
 function securityHeaders(extra = {}) {
   return {
     "X-Content-Type-Options":"nosniff",
-    "X-Frame-Options":"DENY",
+    "X-Frame-Options": extra["X-Frame-Options"] || "DENY",
+    ...(extra["Content-Security-Policy"] ? {"Content-Security-Policy":extra["Content-Security-Policy"]} : {}),
     "Referrer-Policy":"strict-origin-when-cross-origin",
     "Permissions-Policy":"camera=(), microphone=(self), geolocation=()",
     "Cross-Origin-Opener-Policy":"same-origin",
@@ -107,7 +108,10 @@ async function serveStatic(req,res,pathname) {
     const cache = [".html",".webmanifest"].includes(ext) || path.basename(target) === "sw.js"
       ? "no-cache"
       : "public, max-age=3600";
-    send(res,200,req.method === "HEAD" ? "" : data,{"Content-Type":MIME[ext] || "application/octet-stream","Content-Length":String(data.length),"Cache-Control":cache});
+    const frameHeaders = pathname === "/free-games" || pathname.startsWith("/free-games/")
+      ? {"X-Frame-Options":"SAMEORIGIN","Content-Security-Policy":"frame-ancestors 'self'"}
+      : {};
+    send(res,200,req.method === "HEAD" ? "" : data,{"Content-Type":MIME[ext] || "application/octet-stream","Content-Length":String(data.length),"Cache-Control":cache,...frameHeaders});
   } catch (error) {
     if (error.code === "ENOENT" || error.code === "ENOTDIR") return send(res,404,"Not found");
     console.error("Static file error:",error?.message || error);
