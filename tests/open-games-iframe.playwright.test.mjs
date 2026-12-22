@@ -20,6 +20,15 @@ test("all open-source games render inside the app iframe and remain available of
     browser = await playwright.chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const page = await context.newPage();
+    const gameErrors = [];
+    const externalGameRequests = [];
+    page.on("console", message => {
+      if (message.type() === "error" && message.location().url.includes("/free-games/")) gameErrors.push(message.text());
+    });
+    page.on("pageerror", error => gameErrors.push(error.message));
+    page.on("request", request => {
+      if (request.frame() && request.frame().url().includes("/free-games/") && new URL(request.url()).origin !== origin) externalGameRequests.push(request.url());
+    });
     await page.goto(origin + "/index.html");
     await page.evaluate(() => {
       document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
@@ -35,19 +44,29 @@ test("all open-source games render inside the app iframe and remain available of
     });
     const gameIds = ["snake","tetris","bubble-shooter","doodle-jump","pac-man","frogger","asteroids","breakout","maze","flappy-bird","space-invaders","whack-a-mole"];
     for (const id of gameIds) {
-      const errors = [];
       await page.locator(`#offlineGameGrid [data-game="${id}"]`).click();
       const frame = page.frameLocator("#offlineGamePlayer iframe");
       await frame.locator("body").waitFor({ state: "visible", timeout: 10000 });
       const hasRoot = await frame.locator("canvas, body > *, #game, .game, .game-container").count();
       assert.ok(hasRoot > 0, `${id} has no canvas or game root`);
+      await frame.locator("body").tap({ position: { x: 30, y: 30 } }).catch(() => {});
+      await page.locator("#fullscreenOfflineGame").click();
+      await page.keyboard.press("Escape").catch(() => {});
       await page.locator("#closeOfflineGame").click();
+      assert.deepEqual(gameErrors, [], `${id} emitted browser errors`);
+      assert.deepEqual(externalGameRequests, [], `${id} requested an external dependency`);
       assert.equal(await page.locator("#offlineGamePlayer").isVisible(), false);
     }
     const classic = page.frameLocator("#openGamesTab iframe.open-source-game-frame");
     await classic.locator("body").waitFor({ state: "visible" });
     assert.ok(await classic.locator("canvas, #game-container, .game-container, body > *").count() > 0, "2048 has no game root");
     await context.setOffline(true);
+    await page.reload();
+    await page.evaluate(() => {
+      document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.remove("active"));
+      document.querySelector("#openGamesTab").classList.add("active");
+      document.querySelector("#openGamesTab").style.display = "block";
+    });
     for (const id of gameIds) {
       await page.locator(`#offlineGameGrid [data-game="${id}"]`).click();
       const frame = page.frameLocator("#offlineGamePlayer iframe");
@@ -55,6 +74,8 @@ test("all open-source games render inside the app iframe and remain available of
       assert.ok(await frame.locator("canvas, body > *, #game, .game, .game-container").count() > 0, `${id} failed offline`);
       await page.locator("#closeOfflineGame").click();
     }
+    assert.deepEqual(gameErrors, [], "offline games emitted browser errors");
+    assert.deepEqual(externalGameRequests, [], "offline games requested external dependencies");
     await context.close();
   } finally {
     if (browser) await browser.close();
