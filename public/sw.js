@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v67-offline-lazy-vault";
+const CACHE_NAME = "emmo-family-world-v68-offline-sentence-history";
 const SHELL = [
   "/",
   "/index.html",
