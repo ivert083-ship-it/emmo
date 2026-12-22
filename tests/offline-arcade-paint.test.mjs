@@ -42,7 +42,7 @@ test("painting studio has pointer-first mobile tools and local export", async ()
   assert.match(js, /board.scrollLeft/);
   assert.match(js, /tool==="marker"/);
   assert.match(js, /const shortcuts=/);
-  for (const tool of ["gradient","blur","smudge","select"]) assert.match(js, new RegExp('\\\\b'+tool+'\\\\b'));
+  for (const tool of ["gradient","blur","smudge","select"]) { assert.match(html, new RegExp(`data-paint-tool="${tool}"`)); assert.ok(js.includes(`"${tool}"`), `${tool} engine must be registered`); }
   assert.match(js, /function paintLayer/);
   assert.match(js, /function setActiveLayer/);
   assert.match(js, /function composite/);
