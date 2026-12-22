@@ -1,0 +1,107 @@
+{
+  "source": "source-assets/guriya/woman-base-character/woman-base-character-rigged.glb",
+  "rendering": "Playwright Chromium with SwiftShader software WebGL",
+  "styles": [
+    {
+      "style": "basewear",
+      "state": "success",
+      "message": "Basewear only (full-coverage innerwear) fitted: 20 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "shalwar",
+      "state": "success",
+      "message": "Pakistani Shalwar Kameez fitted: 28 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "peshwas",
+      "state": "success",
+      "message": "Anarkali / Peshwas fitted: 28 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "gharara",
+      "state": "success",
+      "message": "Gharara Formal fitted: 28 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "sharara",
+      "state": "success",
+      "message": "Short Kurti & Sharara fitted: 28 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "lehenga",
+      "state": "success",
+      "message": "Lehenga Choli fitted: 23 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "maxi",
+      "state": "success",
+      "message": "Maxi Dress fitted: 21 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "skirtblouse",
+      "state": "success",
+      "message": "Skirt & Blouse fitted: 22 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "jeans",
+      "state": "success",
+      "message": "Jeans & Casual Top fitted: 25 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "hoodie",
+      "state": "success",
+      "message": "Hoodie & Joggers fitted: 27 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "nightwear",
+      "state": "success",
+      "message": "Modest Nightwear Set fitted: 27 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "abaya",
+      "state": "success",
+      "message": "Full-length Abaya fitted: 27 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "kurti",
+      "state": "success",
+      "message": "Long Kurti & Trousers fitted: 27 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    },
+    {
+      "style": "winter",
+      "state": "success",
+      "message": "Winter Pheran Set fitted: 28 weighted 3D garment parts · 24 rig bones · Walk/Run clips ready. Permanent opaque basewear enabled."
+    }
+  ],
+  "animations": [
+    {
+      "name": "walk",
+      "screenshot": "reports/grab3d/browser-visual/animation-walk.png"
+    },
+    {
+      "name": "run",
+      "screenshot": "reports/grab3d/browser-visual/animation-run.png"
+    }
+  ],
+  "screenshots": [
+    "reports/grab3d/browser-visual/loaded-avatar.png",
+    "reports/grab3d/browser-visual/basewear.png",
+    "reports/grab3d/browser-visual/shalwar.png",
+    "reports/grab3d/browser-visual/lehenga.png",
+    "reports/grab3d/browser-visual/abaya.png",
+    "reports/grab3d/browser-visual/animation-walk.png",
+    "reports/grab3d/browser-visual/animation-run.png"
+  ],
+  "consoleErrors": [],
+  "poseScan": "Bones: 24 · Animation clips: 2 · Outfit meshes: 20\nOK      Left arm lift      → LeftArm\nOK      Right arm lift     → RightArm\nOK      Left elbow bend    → LeftForeArm\nOK      Right elbow bend   → RightForeArm\nOK      Left leg swing     → LeftUpLeg\nOK      Right leg swing    → RightUpLeg\nOK      Head turn          → Head\nOK      Waist twist        → Spine01\nOK      Hips               (1 bone)\nOK      Feet               (2 bones)\nOK      Hands              (2 bones)\nOK      Neck               (1 bone)\nBone names: hips, leftupleg, leftleg, leftfoot, lefttoebase, rightupleg, rightleg, rightfoot, righttoebase, spine02, spine01, spine, leftshoulder, leftarm, leftforearm, lefthand, neck, head, head_end, headfront, rightshoulder, rightarm, rightforearm, righthand",
+  "pixelMetrics": {
+    "width": 758,
+    "height": 918,
+    "uniqueColorBuckets": 931,
+    "nonBackgroundSamples": 28375,
+    "screenshotBytes": 159986,
+    "readbackPixelsDetected": 28375
+  },
+  "status": "PASS",
+  "summary": "Real Grab3D GLB rendered in Chromium; 14 style recipes, 8 pose mappings, Walk/Run selectors and screenshot evidence passed. Human review is still required for cloth/body intersections."
+}
