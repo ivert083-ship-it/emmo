@@ -89,3 +89,20 @@ test("legacy ZIP snapshots have redacted inventories and are kept out of the liv
   assert.deepEqual(nested.assetCandidates, []);
   assert.match(placementDoc, /Do not copy these older files over/);
 });
+
+test("real-browser Grab3D visual QA rendered all outfit styles and Walk/Run", async () => {
+  const [textReport, doc] = await Promise.all([
+    read("../reports/grab3d/browser-qa.json"),
+    read("../docs/GURIYA_CANONICAL_RIG.md")
+  ]);
+  const report = JSON.parse(textReport);
+  assert.equal(report.status, "PASS");
+  assert.equal(report.styles.length, 14);
+  assert.deepEqual(report.animations.map(item => item.name), ["walk", "run"]);
+  assert.equal(report.consoleErrors.length, 0);
+  assert.ok(report.pixelMetrics.uniqueColorBuckets > 20);
+  assert.ok(report.pixelMetrics.screenshotBytes > 12000);
+  assert.equal(report.screenshots.length, 7);
+  assert.match(doc, /Chromium browser visual QA — automated PASS/);
+  assert.match(doc, /Human review/);
+});
