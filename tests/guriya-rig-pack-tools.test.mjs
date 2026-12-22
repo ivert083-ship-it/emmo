@@ -25,6 +25,10 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(reference.includes("hasGrab3DRigHierarchy()"));
   assert.ok(reference.includes("captureBodySurfaceSamples"));
   assert.ok(reference.includes("bodyProfileAtY"));
+  assert.ok(reference.includes("bodyTorsoSurfaceSamples"));
+  assert.ok(reference.includes("torsoInfluence>=.32"));
+  assert.ok(reference.includes("state.bodyTorsoSurfaceSamples?.length?state.bodyTorsoSurfaceSamples"));
+  assert.ok(reference.includes("leftSign*w*(.22-.48*t)"));
   assert.ok(reference.includes("measuredLimbRadius"));
   assert.ok(reference.includes("state.bodyWeightGrid={cellSize,bins}"));
   assert.ok(reference.includes("nearestBodyWeights(p)||nearestWeights(p,candidates)"));
