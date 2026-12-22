@@ -216,6 +216,11 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
         },
         "secretFindings": secret_findings,
         "placeholderAssignments": placeholder_assignments,
+        "assetCandidates": [
+            item["logicalPath"]
+            for item in entries
+            if Path(item["logicalPath"]).suffix.lower() in {".glb", ".gltf", ".blend", ".fbx", ".obj", ".zip", ".bin"}
+        ],
         "unsafeEntries": unsafe_entries,
         "duplicateNames": sorted(set(duplicate_names)),
         "workingTreeDifferences": source_differences,
