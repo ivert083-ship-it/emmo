@@ -329,7 +329,8 @@
 
   // No-repeat guard: yaad rakhta hai ke pichle kuch replies ka core text kya tha,
   // taake ek hi core line baar baar na aaye.
-  const recentCores = [];\n  const recentReplies = [];
+  const recentCores = [];
+  const recentReplies = [];
 
   function uniquePick(list, seed, salt) {
     let attempt = 0;
