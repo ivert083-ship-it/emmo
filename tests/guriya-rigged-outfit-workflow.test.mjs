@@ -237,7 +237,7 @@ test("Guriya Blender source inspection decompresses the source wrapper and inven
   assert.equal(evidence.retrievedFile.animationCount, 0);
   assert.equal(evidence.decision, "BLOCKED_NOT_A_RIGGED_MODEL");
   assert.match(evidence.retrievedFile.meshNodes[0].name, /BULK DOWNLOADS ARE NOT ALLOWED/);
-  assert.equal(manifest.wardrobePipeline.canonicalAvatar.status, "missing-from-repository-inventory");
+  assert.equal(manifest.wardrobePipeline.canonicalAvatar.status, "candidate-under-visual-review");
   const workflow = await readFile(resolve(".github/workflows/guriya-blender-inspection.yml"), "utf8");
   assert.match(workflow, /zstd --decompress/);
   assert.match(workflow, /inspect_guriya_blend_scene.py/);
@@ -257,7 +257,7 @@ test("Blender-inspected uploaded woman base is explicitly blocked as a non-rigge
   ]);
   const manifest = JSON.parse(manifestText);
   const canonical = manifest.wardrobePipeline.canonicalAvatar;
-  assert.equal(canonical.status, "missing-from-repository-inventory");
+  assert.equal(canonical.status, "candidate-under-visual-review");
   assert.equal(canonical.inspectionStatus, "blocked-uploaded-source-has-no-armature");
   assert.equal(canonical.inspectionEvidence, "reports/guriya-blend-inspection.json");
   const report = JSON.parse(evidence);
