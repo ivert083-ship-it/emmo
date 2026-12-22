@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v74-paint-mirror-undo";
+const CACHE_NAME = "emmo-family-world-v75-paint-lazy-init";
 const SHELL = [
   "/",
   "/index.html",
