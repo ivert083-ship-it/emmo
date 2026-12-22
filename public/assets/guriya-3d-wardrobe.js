@@ -442,13 +442,19 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const bounds=new THREE.Box3().setFromPoints(corners),width=bounds.max.x-bounds.min.x,height=bounds.max.y-bounds.min.y;
     if(width<=0||height<=0)throw new Error("Avatar bounds could not be detected.");
     const palette=palettes[$("guriya3DPalette")?.value]||palettes.ruby,style=styles[$("guriya3DStyle")?.value]||styles.shalwar;
-    const baseMat=new THREE.MeshStandardMaterial({color:"#e8dfd2",roughness:.88,side:THREE.DoubleSide});
+    // This Grab3D source mesh already contains its base outfit. Do not add a second
+    // white bodysuit/leggings shell over it: that creates visible duplicate layers
+    // and exposes black source shorts at the hips. Basewear-only means the source
+    // avatar as authored, with no generated overlay geometry.
+    if(style.basewearOnly){
+      state.garments=[];
+      setStatus("Using the built-in Grab3D base outfit. No duplicate basewear shell was added; outer Pakistani garments can be layered on this same avatar.","success");
+      return;
+    }
     const patternKind=$("guriya3DPattern")?.value||"plain",withBorder=!!$("guriya3DBorder")?.checked;
-    const clothMat=fabricMaterial(patternKind,palette,withBorder,4,1);       // garment body: pattern + hem border
-    const limbMat=fabricMaterial(patternKind,palette,false,3,3);            // sleeves/legs: pattern only
+    const clothMat=fabricMaterial(patternKind,palette,withBorder,4,1);
+    const limbMat=fabricMaterial(patternKind,palette,false,3,3);
     const trimMat=new THREE.MeshStandardMaterial({color:palette.trim,roughness:.62,metalness:.08,side:THREE.DoubleSide});
-    const baseTop=makeTunic("Guriya.PermanentFullCoverageBasewear",bounds,bones,baseMat,{top:.83,bottom:.42,flare:.84,layerOffset:.004});
-    const baseBottom=bounds.min.y+height*.48,baseTopY=bounds.min.y+height*.70;
     const leftLeg=boneBy(bones,"left",[/upleg|thigh|upperleg/]),rightLeg=boneBy(bones,"right",[/upleg|thigh|upperleg/]);
     const leftKnee=boneBy(bones,"left",[/leg$|lowerleg|calf/]),rightKnee=boneBy(bones,"right",[/leg$|lowerleg|calf/]);
     const leftFoot=boneBy(bones,"left",[/foot|ankle/]),rightFoot=boneBy(bones,"right",[/foot|ankle/]);
@@ -456,16 +462,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const leftElbow=boneBy(bones,"left",[/forearm|lowerarm/]),rightElbow=boneBy(bones,"right",[/forearm|lowerarm/]);
     const leftHand=boneBy(bones,"left",[/hand|wrist/]),rightHand=boneBy(bones,"right",[/hand|wrist/]);
     const limbPattern=/hips|upleg|thigh|leg|knee|calf|foot|ankle/;
-    if(leftLeg.length&&leftKnee.length)addLimb("Guriya.Basewear.LeftLeggings",leftLeg[0],leftKnee[0],width*.045,baseMat,bones,limbPattern,"left",.006);
-    if(leftKnee.length&&leftFoot.length)addLimb("Guriya.Basewear.LeftLowerLeg",leftKnee[0],leftFoot[0],width*.036,baseMat,bones,limbPattern,"left",.006);
-    if(rightLeg.length&&rightKnee.length)addLimb("Guriya.Basewear.RightLeggings",rightLeg[0],rightKnee[0],width*.045,baseMat,bones,limbPattern,"right",.006);
-    if(rightKnee.length&&rightFoot.length)addLimb("Guriya.Basewear.RightLowerLeg",rightKnee[0],rightFoot[0],width*.036,baseMat,bones,limbPattern,"right",.006);
     const armPattern=/shoulder|upperarm|arm|forearm|lowerarm|hand|wrist/;
-    for(const [side,upperArm,elbow,hand] of [["left",leftUpperArm,leftElbow,leftHand],["right",rightUpperArm,rightElbow,rightHand]]){
-      if(upperArm.length&&elbow.length)addLimb("Guriya.Basewear."+side+"Sleeve",upperArm[0],elbow[0],width*.037,baseMat,bones,armPattern,side,.006);
-      if(elbow.length&&hand.length)addLimb("Guriya.Basewear."+side+"ForeSleeve",elbow[0],hand[0],width*.032,baseMat,bones,armPattern,side,.006);
-    }
-    if(!style.basewearOnly){
+    {
       const tunic=style.tunic?[Math.max(.78,style.tunic[0]),style.tunic[1]]:[.78,.69-style.length*.72],legsMode=style.legs||"shalwar",sleeves=style.sleeves||"full";
       makeTunic("Guriya.Outfit.Top",bounds,bones,clothMat,{top:tunic[0],bottom:tunic[1],flare:style.flare,layerOffset:.012});
       if(style.skirt)makeTunic("Guriya.Outfit.Skirt",bounds,bones,clothMat,{top:style.skirt.top,bottom:style.skirt.bottom,flare:style.skirt.flare,topScale:1.0,layerOffset:.018,pattern:/hips|upleg|thigh|spine/});
