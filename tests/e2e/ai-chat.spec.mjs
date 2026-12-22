@@ -1,0 +1,31 @@
+import { test, expect } from "@playwright/test";
+
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000";
+
+test("chat displays the real quota error and explicit fallback actions", async ({ page }) => {
+  await page.route("**/api/chat", route => route.fulfill({
+    status: 429,
+    contentType: "application/json",
+    body: JSON.stringify({ error: true, message: "Google project quota reached.", details: { category: "quota_reached", providerStatus: 429 } })
+  }));
+  await page.goto(baseURL);
+  await page.locator("#chatInput").fill("Explain photosynthesis.");
+  await page.locator("#sendBtn").click();
+  await expect(page.locator(".ai-error-chip")).toContainText("Quota reached");
+  await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Use offline reply instead" })).toBeVisible();
+  await expect(page.getByText(/OFFLINE REPLY VAULT/)).toHaveCount(0);
+});
+
+test("chat renders a successful mocked live AI answer", async ({ page }) => {
+  await page.route("**/api/chat", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ text: "Mock live AI answer.", modelUsed: "gemini-test-model", keyUsed: "primary" })
+  }));
+  await page.goto(baseURL);
+  await page.locator("#chatInput").fill("Say hello.");
+  await page.locator("#sendBtn").click();
+  await expect(page.locator("#chatMessages")).toContainText("Mock live AI answer.");
+  await expect(page.locator(".ai-error-chip")).toHaveCount(0);
+});
