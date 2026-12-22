@@ -130,14 +130,14 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   function bodyProfileAtY(y,centerX,width,depth,height) {
     const samples=state.bodySurfaceSamples||[];
     if(samples.length<20)return null;
-    const band=Math.max(.028,height*.026),xLimit=width*.29;
+    const band=Math.max(.018,height*.014),xLimit=width*.17;
     let selected=samples.filter(p=>Math.abs(p.y-y)<=band&&Math.abs(p.x-centerX)<=xLimit);
-    if(selected.length<12)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.7&&Math.abs(p.x-centerX)<=width*.34);
+    if(selected.length<12)selected=samples.filter(p=>Math.abs(p.y-y)<=band*1.7&&Math.abs(p.x-centerX)<=width*.22);
     if(selected.length<8)return null;
     const xs=selected.map(p=>p.x),zs=selected.map(p=>p.z);
     const minX=samplePercentile(xs,.03),maxX=samplePercentile(xs,.97);
     const minZ=samplePercentile(zs,.03),maxZ=samplePercentile(zs,.97);
-    const easeX=Math.max(.026,width*.04),easeZ=Math.max(.028,depth*.13);
+    const easeX=Math.max(.012,width*.018),easeZ=Math.max(.012,depth*.06);
     return {
       cx:(minX+maxX)/2,cz:(minZ+maxZ)/2,
       rx:Math.max(width*.055,(maxX-minX)*.5+easeX),
@@ -156,8 +156,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       const radial=Math.sqrt(Math.max(0,delta.lengthSq()-along*along));
       if(radial>=fallback*.45&&radial<=fallback*2.8)values.push(radial);
     }
-    if(values.length<8)return fallback*1.28;
-    return Math.max(fallback*1.28,samplePercentile(values,.90)*1.12+.012);
+    if(values.length<8)return fallback*1.12;
+    return Math.min(fallback*1.32,Math.max(fallback*1.08,samplePercentile(values,.75)*1.04+.003));
   }
 
   function makeTunic(name,bounds,bones,material,options={}) {
@@ -256,10 +256,10 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     if(toe){
       const start={p:foot.p.clone().add(new THREE.Vector3(0,-width*.016,width*.025))};
       const end={p:toe.p.clone().add(new THREE.Vector3(0,-width*.016,width*.025))};
-      addLimb(name,start,end,width*.028,material,bones,/foot|ankle|toe/,side,.006,false);
+      addLimb(name,start,end,width*.043,material,bones,/foot|ankle|toe/,side,.012,false);
       return;
     }
-    const geometry=new THREE.SphereGeometry(width*.055,16,10);
+    const geometry=new THREE.SphereGeometry(width*.042,16,10);
     geometry.scale(1.2,.58,1.9);
     geometry.translate(foot.p.x,foot.p.y-width*.04,foot.p.z+width*.10);
     const mesh=new THREE.SkinnedMesh(geometry,material);mesh.name=name;mesh.frustumCulled=false;
