@@ -30,7 +30,7 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(reference.includes("leftUpperArm=boneBy(bones,\"left\",[/upperarm|arm$/]"));
   assert.ok(reference.includes("rightUpperArm=boneBy(bones,\"right\",[/upperarm|arm$/]"));
   assert.ok(reference.includes("makeDupatta(bounds,bones,clothMat)"));
-  assert.ok(reference.includes("halfW=w*(.082-.018*t)"));
+  assert.ok(reference.includes("halfW=w*(.045-.012*t)"));
   assert.ok(reference.includes("width*.043,material,bones,/foot|ankle|toe/,side,.012,false"));
   assert.ok(reference.includes('color:"#40343a"'));
   assert.ok(reference.includes("This rig is missing the bone mapping"));
