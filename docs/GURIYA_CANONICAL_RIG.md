@@ -39,16 +39,18 @@ Run: `node tools/qa/headless-wardrobe-qa.mjs <glb>`
 | waist twist 30° | median 0.7 cm, 96 % within 5 cm |
 Before fix 2: arm median 12 cm (7 % within 5 cm). The numbers are noisy near joints and are **not** a substitute for visual QA.
 
-## What is still NOT verified
-- Any Grab3D rig data (file missing).
-- Visual fit, body/garment intersections, dupatta and hem behaviour during Walk/Run, phone performance.
-- Any claim that a garment is `verified-release`. `fittedWearables` must stay 0 until a garment has visual QA evidence.
+## Current verification boundary
+
+- Grab3D's rigged Walk/Run GLB is now present, inspected and headless-tested under `source-assets/guriya/woman-base-character/`.
+- Chromium/SwiftShader rendered the real GLB and all 14 prototype outfits successfully; the automated browser report and screenshots are recorded below and in `reports/grab3d/browser-qa.json`.
+- Still not finally approved: body/garment intersections, skin poke-through at joints, dupatta and hem motion during Walk/Run, face/body appearance approval, and real-phone performance.
+- No outfit is marked `verified-release`; `fittedWearables` remains 0 until human visual review and device checks are recorded.
 
 ## Next steps
-1. Put the real rigged Grab3D GLB at `source-assets/guriya/woman-base-character/woman-base-character-rigged.glb`.
-2. `python3 tools/inspect_glb.py <that file>` and paste the output below this section.
-3. `node tools/qa/headless-wardrobe-qa.mjs <that file>`; fix bone mappings if "MISSING" appears.
-4. Decide the canonical body (appearance + compatibility with the studio) and then do basewear, garments and visual QA.
+
+1. Review the saved browser screenshots against the character for cloth/body intersections, basewear coverage and skirt/hem shape.
+2. Correct any visible problem in the reference geometry/weights, then rerun both the headless and Chromium workflows.
+3. After human approval, port the tested implementation into the live Guriya studio without replacing existing app files, then run the full app suite and mobile-device checks.
 
 
 ## Reproduced rig-pack inspection — Quaternius casual test body only
@@ -136,6 +138,22 @@ Workflow: [50974410456](https://github.com/ivert083-ship-it/emmo/actions/runs/50
 - Head turn mapped to Head, but the sampler found zero comparable moved body vertices. Its deformation check is **INCONCLUSIVE**, not a measured pass.
 
 The exact console output is in reports/grab3d/woman-base-character-rigged-wardrobe-qa.txt; the acquisition record is in reports/grab3d/acquisition-status.txt.
+
+### Chromium browser visual QA — automated PASS
+
+Workflow: [50975406330](https://github.com/ivert083-ship-it/emmo/actions/runs/50975406330), using Playwright Chromium with SwiftShader software WebGL.
+
+- The actual source GLB rendered to a non-blank 758 × 918 canvas.
+- Canvas evidence: 931 colour buckets, 28,375 non-background pixel samples, 159,986-byte initial canvas screenshot.
+- **14/14** styles returned a successful generated-mesh status in the browser.
+- All eight pose-control mappings resolved; Hips, Feet, Hands and Neck were also detected.
+- Walk and Run clips were selected and played; screenshots were captured for both.
+- Browser console errors: **0**.
+- Saved screenshots: `loaded-avatar.png`, `basewear.png`, `shalwar.png`, `lehenga.png`, `abaya.png`, `animation-walk.png`, and `animation-run.png`.
+
+Machine-readable report: `reports/grab3d/browser-qa.json`. Human-readable summary: `reports/grab3d/browser-qa-console.txt`. Screenshot bundle: [guriya-grab3d-browser-visual-qa artifact](https://github.com/ivert083-ship-it/emmo/actions/runs/50975406330/artifacts/17512920921).
+
+This proves the prototype renders and responds to the tested outfit/animation controls in Chromium. It does **not** prove that every cloth surface is free from body intersections or poke-through; screenshots still need human review, and phone/GPU performance must be checked on real devices.
 
 ### What these results do and do not establish
 
