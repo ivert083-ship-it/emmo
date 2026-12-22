@@ -109,7 +109,7 @@
     }
 
     /* Chat connectivity state: browser hint + bounded same-origin health probe. */
-    const chatConnectivity = { mode: navigator.onLine === false ? "offline" : "degraded", reason: "Checking connection", checkedAt: 0 };
+    const chatConnectivity = { mode: navigator.onLine === false ? "offline" : "online", reason: "", checkedAt: 0 };
     let healthProbeTimer = null;
     function renderChatConnectivity() {
       let badge = document.getElementById("chatConnectivityBadge");
@@ -762,7 +762,7 @@
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text && !state.attachedImage) {
-        if (navigator.onLine === false || chatConnectivity.mode === "offline" || (chatConnectivity.mode === "degraded" && chatConnectivity.checkedAt && Date.now() - chatConnectivity.checkedAt < 5000)) {
+        if (navigator.onLine === false || chatConnectivity.mode === "offline" || chatConnectivity.mode === "degraded") {
           appendMessage("ai", "Please type a question or choose a topic, and I will help you from the offline vault.", null, "", "Offline vault active • waiting for your question");
         }
         return;
