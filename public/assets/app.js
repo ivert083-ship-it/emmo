@@ -705,7 +705,9 @@
       }, 1800);
 
       try {
-        if (navigator.onLine === false) throw new Error("Internet connection offline hai; local Reply Vault use ho raha hai.");
+        // Do not trust navigator.onLine as an AI availability check. It can be false
+        // even when the app server is reachable; always attempt the API request and
+        // let the real fetch/API response decide whether local fallback is needed.
         if (wantsImage) {
           await generateOrEditWithNanoBanana(text || "Make this super cute 3D pastel sticker with sparkles", currentAttachment);
         } else {
