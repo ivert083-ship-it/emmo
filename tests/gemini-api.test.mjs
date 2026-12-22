@@ -88,6 +88,19 @@ for (const [status, label] of [[401, "unauthorized"], [403, "forbidden"], [429, 
   });
 }
 
+test("non-JSON 403 responses still trigger backup-key failover", async () => {
+  setKeys("html-403-primary-unique", "html-403-backup-unique");
+  installFetch((_url, options) => {
+    if (options.headers["x-goog-api-key"] === "html-403-primary-unique") {
+      return new Response("<html>Forbidden</html>", { status: 403, headers: { "content-type": "text/html" } });
+    }
+    return okText("Backup handled non-JSON 403.");
+  });
+  const result = await generateChat(requestBody());
+  assert.equal(result.keyUsed, "backup");
+  assert.equal(result.text, "Backup handled non-JSON 403.");
+});
+
 test("timeout is classified as timed_out", async () => {
   setKeys("timeout-primary-unique");
   installFetch((_url, options) => {
