@@ -116,7 +116,7 @@ export async function storeImageInR2(image) {
     "x-amz-date": amzDate
   };
   const signedHeaders = "content-type;host;x-amz-content-sha256;x-amz-date";
-  const canonicalHeaders = `content-type:image/jpeg\nhost:${url.host}\nx-amz-content-sha256:${payloadHash}\nx-amz-date:${amzDate}\n`;
+  const canonicalHeaders = `content-type:${mimeType}\nhost:${url.host}\nx-amz-content-sha256:${payloadHash}\nx-amz-date:${amzDate}\n`;
   const canonicalRequest = ["PUT", url.pathname, "", canonicalHeaders, signedHeaders, payloadHash].join("\n");
   const scope = `${date}/auto/s3/aws4_request`;
   const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, sha256(canonicalRequest)].join("\n");
