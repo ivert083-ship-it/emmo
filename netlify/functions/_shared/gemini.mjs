@@ -332,7 +332,7 @@ export async function generateChat(body) {
   const image = cleanImage(body.image);
   const parts = [];
   if (history.length) parts.push({ text: `Recent conversation context:\n${history.join("\n\n")}` });
-  if (image) parts.push({ inline_data: { mime_type: image.mime_type, data: image.data } });
+  if (image) parts.push({ inlineData: { mimeType: image.mime_type, data: image.data } });
   parts.push({ text: message });
 
   const result = await executeWithFallback("text", () => ({
