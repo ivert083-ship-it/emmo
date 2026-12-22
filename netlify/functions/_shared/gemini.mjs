@@ -1,9 +1,10 @@
 import { HttpError } from "./http.mjs";
+import { cloudflareAiConfigured, generateCloudflareChat, generateCloudflareImage, CLOUDFLARE_TEXT_MODEL, CLOUDFLARE_IMAGE_MODEL } from "./cloudflare-ai.mjs";
 
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
 
-export const DEFAULT_TEXT_MODEL = "gemini-3.8-flash";
+export const DEFAULT_TEXT_MODEL = "gemini-3.1-flash-lite";
 export const DEFAULT_IMAGE_MODEL = "gemini-nano-banana-3";
 
 const TEXT_MODELS = new Set([
@@ -202,16 +203,25 @@ export async function generateChat(body) {
   input.push({ type: "text", text: message });
 
   const models = modelTextFallbacks(requestedModel);
-  const result = await runModelFallback(models, model => ({
-    model,
-    system_instruction: systemInstruction,
-    input,
-    store: false,
-    generation_config: { max_output_tokens: 8192, thinking_level: "low" }
-  }));
-  const text = extractText(result.data);
-  if (!text) throw new HttpError(502, "Gemini returned no text output. Please retry the message.");
-  return { text, modelUsed: result.modelUsed, keyUsed: keyLabel(result.keyIndex) };
+  try {
+    const result = await runModelFallback(models, model => ({
+      model,
+      system_instruction: systemInstruction,
+      input,
+      store: false,
+      generation_config: { max_output_tokens: 4096, thinking_level: "low" }
+    }));
+    const text = extractText(result.data);
+    if (!text) throw new HttpError(502, "Gemini returned no text output. Please retry the message.");
+    return { text, modelUsed: result.modelUsed, keyUsed: keyLabel(result.keyIndex), provider: "gemini" };
+  } catch (geminiError) {
+    // The Cloudflare text model cannot inspect uploaded pictures; do not silently discard image context.
+    if (!imageBlock && cloudflareAiConfigured()) {
+      try { return await generateCloudflareChat({ message, history, systemInstruction }); }
+      catch (backupError) { console.warn("Cloudflare text backup also failed."); }
+    }
+    throw geminiError;
+  }
 }
 
 export async function generateImage(body) {
@@ -223,23 +233,26 @@ export async function generateImage(body) {
   input.push({ type: "text", text: prompt });
 
   const models = modelImageFallbacks(requestedModel);
-  const result = await runModelFallback(models, model => ({
-    model,
-    input,
-    store: false
-  }));
-  const blocks = outputBlocks(result.data);
-  const generated = (typeof result.data?.output_image?.data === "string" && result.data.output_image.data.length > 100)
-    ? result.data.output_image
-    : blocks.find(item => item?.type === "image" && typeof item.data === "string" && item.data.length > 100);
-  if (!generated) throw new HttpError(502, "Gemini did not return an image. No placeholder or third-party image was substituted.");
-  const text = blocks.filter(item => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n").trim();
-  return {
-    image: { mimeType: generated.mime_type || generated.mimeType || "image/png", data: generated.data },
-    text,
-    modelUsed: result.modelUsed,
-    keyUsed: keyLabel(result.keyIndex)
-  };
+  try {
+    const result = await runModelFallback(models, model => ({ model, input, store: false }));
+    const blocks = outputBlocks(result.data);
+    const generated = (typeof result.data?.output_image?.data === "string" && result.data.output_image.data.length > 100)
+      ? result.data.output_image
+      : blocks.find(item => item?.type === "image" && typeof item.data === "string" && item.data.length > 100);
+    if (!generated) throw new HttpError(502, "Gemini did not return an image.");
+    const text = blocks.filter(item => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n").trim();
+    return {
+      image: { mimeType: generated.mime_type || generated.mimeType || "image/png", data: generated.data },
+      text, modelUsed: result.modelUsed, keyUsed: keyLabel(result.keyIndex), provider: "gemini"
+    };
+  } catch (geminiError) {
+    // FLUX Schnell is a text-to-image fallback, not an image-editing model.
+    if (!imageBlock && cloudflareAiConfigured()) {
+      try { return await generateCloudflareImage({ prompt }); }
+      catch (backupError) { console.warn("Cloudflare image backup also failed."); }
+    }
+    throw geminiError;
+  }
 }
 
 export async function testGeminiConnection() {
