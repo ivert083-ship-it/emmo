@@ -49,6 +49,8 @@ The previous one-file HTML contained a visible hard-coded API key. This rebuild 
 
 Requires Node.js 22+.
 
+Vercel's build gate runs `npm run check` and `npm run test:ai` (the focused Gemini suite). The broader legacy suite remains available through `npm test` and is not used as the deployment gate while its unrelated stale assertions are being repaired.
+
 ```bash
 npm run test:ai
 npm run check
