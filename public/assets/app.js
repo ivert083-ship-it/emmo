@@ -504,32 +504,23 @@
         showToast("Compressing image for secure upload…");
         const bitmap = await createImageBitmap(file);
         const maxSide = 1800;
-        const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-        const ctx = canvas.getContext("2d", { alpha: false });
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        bitmap.close?.();
-        let quality = 0.84;
-        let blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
-        while (blob && blob.size > 2_700_000 && quality > 0.48) {
-          quality -= 0.1;
+        let width = Math.max(1, Math.round(bitmap.width * Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))));
+        let height = Math.max(1, Math.round(bitmap.height * Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))));
+        let blob = null;
+        for (let attempt = 0; attempt < 7; attempt += 1) {
+          const canvas = document.createElement("canvas");
+          canvas.width = width; canvas.height = height;
+          const ctx = canvas.getContext("2d", { alpha: false });
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(bitmap, 0, 0, width, height);
+          const quality = Math.max(0.48, 0.84 - attempt * 0.06);
           blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+          if (blob && blob.size <= 2_700_000) break;
+          width = Math.max(640, Math.round(width * 0.82));
+          height = Math.max(640, Math.round(height * 0.82));
         }
-        while (blob && blob.size > 2_700_000 && canvas.width > 640) {
-          canvas.width = Math.round(canvas.width * 0.82);
-          canvas.height = Math.round(canvas.height * 0.82);
-          const resized = document.createElement("canvas");
-          resized.width = canvas.width; resized.height = canvas.height;
-          const resizedCtx = resized.getContext("2d", { alpha: false });
-          resizedCtx.drawImage(canvas, 0, 0, resized.width, resized.height);
-          canvas.width = resized.width; canvas.height = resized.height;
-          canvas.getContext("2d", { alpha: false }).drawImage(resized, 0, 0);
-          blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.72));
-        }
+        bitmap.close?.();
         if (!blob || blob.size > 2_700_000) throw new Error("Image could not be compressed below the upload limit.");
         const reader = new FileReader();
         reader.onload = () => attachDataUrl(reader.result, file.name + " (compressed)");
@@ -541,7 +532,6 @@
         e.target.value = "";
       }
     }
-
     function renderSidebarStickers() {
       const wrap = document.getElementById("sidebarStickers");
       const picks = [0, 1, 4, 5, 8, 9, 11, 13];
