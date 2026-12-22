@@ -17,7 +17,7 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(qa.includes("INCONCLUSIVE - no comparable body vertices moved."));
   assert.ok(reference.includes("Guriya.PermanentFullCoverageBasewear"));
   assert.ok(reference.includes('"/assets/guriya/woman-base-character-rigged.glb"'));
-  assert.doesNotMatch(reference, /grab3d\\.com\\/dl\\//i);
+  assert.equal(reference.includes("https://grab3d.com/dl/"), false);
   assert.ok(reference.includes("window.scanGuriya3DRig"));
   assert.ok(archiveReadme.includes("do not claim Grab3D bone data until inspected"));
 });
