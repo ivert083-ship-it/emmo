@@ -71,6 +71,15 @@ test("Painting Studio draws pixels with every paint tool, supports undo/export a
     assert.match(download.suggestedFilename(), /\.png$/i);
     const path = await download.path(); const stat = await fs.stat(path);
     assert.ok(stat.size > 1000,"exported PNG must be non-empty");
+    await page.locator('[data-paint-tool="eyedropper"]').click();
+    const pickerBefore = await countPixels();
+    await draw();
+    assert.deepEqual(await countPixels(),pickerBefore,"colour picker must not paint pixels");
+    assert.match(await page.locator("#paintColor").inputValue(), /^#[0-9a-f]{6}$/i);
+    await page.locator('[data-paint-tool="pointer"]').click();
+    const pointerBefore = await countPixels();
+    await draw();
+    assert.deepEqual(await countPixels(),pointerBefore,"pointer tool is navigation-only and must not paint");
     await page.screenshot({ path: `${screenshots}/desktop-final.png`, fullPage: true });
     assert.deepEqual(consoleErrors,[],"no browser console or page errors");
 
