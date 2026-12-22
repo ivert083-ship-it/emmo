@@ -20,6 +20,10 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(reference.includes("captureBodySurfaceSamples"));
   assert.ok(reference.includes("bodyProfileAtY"));
   assert.ok(reference.includes("measuredLimbRadius"));
+  assert.ok(reference.includes("state.bodyWeightGrid={cellSize,bins}"));
+  assert.ok(reference.includes("nearestBodyWeights(p)||nearestWeights(p,candidates)"));
+  assert.ok(reference.includes("skinIndex.getX(i)"));
+  assert.ok(reference.includes("skinWeight.getX(i)"));
   assert.ok(reference.includes("layerOffset:.012"));
   assert.ok(reference.includes("layerOffset:.004"));
   assert.ok(reference.includes("leftUpperArm=boneBy(bones,\"left\",[/upperarm|arm$/]"));
