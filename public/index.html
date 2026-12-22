@@ -529,6 +529,7 @@
           <label class="guriya-rigged-field">Animation clip<select id="guriya3DAnimation"><option value="0">Loading Walk / Run…</option></select></label>
           <label class="guriya-rigged-field">Zoom<input type="range" min="1.8" max="5" step="0.05" value="3.2" oninput="setGuriya3DZoom(this.value)"></label>
         </div>
+        <div class="guriya-rigged-camera-views" role="group" aria-label="Camera framing"><button type="button" data-guriya-camera-view="full" aria-pressed="true" onclick="setGuriya3DView('full')">Full body</button><button type="button" data-guriya-camera-view="threequarter" aria-pressed="false" onclick="setGuriya3DView('threequarter')">3/4 view</button><button type="button" data-guriya-camera-view="portrait" aria-pressed="false" onclick="setGuriya3DView('portrait')">Portrait</button></div>
         <div class="guriya-rigged-actions"><button type="button" class="primary" onclick="playGuriya3DAnimation()">▶ Play animation</button><button type="button" onclick="resetGuriya3DPose()">Reset pose</button><button type="button" onclick="scanGuriya3DRig()">Scan rig</button></div>
         <h4>POSE CHECKS</h4>
         <div class="guriya-rigged-pose-list">
