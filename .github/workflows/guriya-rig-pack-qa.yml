@@ -1,0 +1,59 @@
+name: Validate quarantined Guriya rig-pack tooling
+
+on:
+  push:
+    branches:
+      - feat/guriya-rig-pack-tools
+    paths:
+      - "tools/inspect_glb.py"
+      - "tools/qa/**"
+      - "tools/reference/**"
+      - "docs/GURIYA_CANONICAL_RIG.md"
+      - "tests/guriya-rig-pack-tools.test.mjs"
+      - ".github/workflows/guriya-rig-pack-qa.yml"
+  pull_request:
+    paths:
+      - "tools/inspect_glb.py"
+      - "tools/qa/**"
+      - "tools/reference/**"
+      - "docs/GURIYA_CANONICAL_RIG.md"
+      - "tests/guriya-rig-pack-tools.test.mjs"
+      - ".github/workflows/guriya-rig-pack-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-existing-technical-rig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pinned QA dependency without changing the lockfile
+        run: npm install --no-save --package-lock=false three@0.170.0
+      - name: Inspect the existing Quaternius technical rig
+        run: |
+          mkdir -p reports/rig-pack-qa
+          python3 tools/inspect_glb.py public/assets/guriya/wardrobe/casual.glb --json > reports/rig-pack-qa/quaternius-casual-rig.json
+          cat reports/rig-pack-qa/quaternius-casual-rig.json
+      - name: Run procedural wardrobe headless QA against the technical rig
+        run: |
+          node tools/qa/headless-wardrobe-qa.mjs public/assets/guriya/wardrobe/casual.glb | tee reports/rig-pack-qa/quaternius-casual-wardrobe.txt
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guriya-rig-pack-qa-evidence
+          path: reports/rig-pack-qa/
+          if-no-files-found: warn
+          retention-days: 14
