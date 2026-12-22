@@ -1,0 +1,154 @@
+name: Acquire and validate Grab3D rigged Guriya candidate
+
+on:
+  push:
+    branches:
+      - feat/guriya-rig-pack-tools
+    paths:
+      - ".github/workflows/guriya-grab3d-acquisition.yml"
+      - "tools/inspect_glb.py"
+      - "tools/qa/headless-wardrobe-qa.mjs"
+      - "tools/reference/guriya-3d-wardrobe.reference.js"
+      - "source-assets/guriya/woman-base-character/**"
+  pull_request:
+    paths:
+      - ".github/workflows/guriya-grab3d-acquisition.yml"
+      - "tools/inspect_glb.py"
+      - "tools/qa/headless-wardrobe-qa.mjs"
+      - "tools/reference/guriya-3d-wardrobe.reference.js"
+      - "source-assets/guriya/woman-base-character/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acquire-and-validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare report directory
+        run: mkdir -p reports/grab3d
+      - name: Reuse a previously acquired candidate or download from the official model page
+        id: acquire
+        shell: bash
+        run: |
+          set -euo pipefail
+          TARGET="source-assets/guriya/woman-base-character/woman-base-character-rigged.glb"
+          TEMP="/tmp/woman-base-character-rigged.glb"
+          if [ -s "$TARGET" ]; then
+            cp "$TARGET" "$TEMP"
+            echo "Using the already acquired source file from $TARGET"
+          else
+            echo "Downloading the official CC0 rigged GLB advertised on Grab3D."
+            set +e
+            curl --fail --location --show-error --retry 2 --retry-all-errors --max-time 300 \
+              --user-agent "Mozilla/5.0 (compatible; EMMO-Guriya-Asset-Validation/1.0)" \
+              "https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb" \
+              --output "$TEMP"
+            CURL_STATUS=$?
+            set -e
+            if [ "$CURL_STATUS" -ne 0 ] || [ ! -s "$TEMP" ]; then
+              echo "downloaded=false" >> "$GITHUB_OUTPUT"
+              printf 'Grab3D direct download was not reachable from this CI runner (curl exit %s). No file was staged.\n' "$CURL_STATUS" > reports/grab3d/acquisition-status.txt
+              exit 0
+            fi
+          fi
+          BYTES=$(stat -c%s "$TEMP")
+          if [ "$BYTES" -lt 100000 ] || [ "$BYTES" -gt 30000000 ]; then
+            echo "downloaded=false" >> "$GITHUB_OUTPUT"
+            printf 'Rejected candidate with unexpected byte size: %s\n' "$BYTES" > reports/grab3d/acquisition-status.txt
+            exit 0
+          fi
+          python3 - "$TEMP" <<'PY'
+          import pathlib, sys
+          path = pathlib.Path(sys.argv[1])
+          if path.read_bytes()[:4] != b"glTF":
+              raise SystemExit("Download is not a binary glTF/GLB file.")
+          print("GLB header validated; bytes:", path.stat().st_size)
+          PY
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+          printf 'Official Grab3D rigged candidate downloaded; bytes: %s\n' "$BYTES" > reports/grab3d/acquisition-status.txt
+      - name: Inspect real GLB joints, hierarchy, weights and animation clips
+        if: steps.acquire.outputs.downloaded == 'true'
+        run: |
+          python3 tools/inspect_glb.py /tmp/woman-base-character-rigged.glb --json > reports/grab3d/woman-base-character-rigged-inspection.json
+          cat reports/grab3d/woman-base-character-rigged-inspection.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("reports/grab3d/woman-base-character-rigged-inspection.json").read_text())
+          if not report.get("skins") or not any(item.get("jointCount", 0) > 0 for item in report["skins"]):
+              raise SystemExit("Grab3D file has no usable skin/joints; refusing to stage it as a rigged body.")
+          if not report.get("animations"):
+              raise SystemExit("Grab3D file has no animation clips; refusing to stage it as Walk/Run rigged source.")
+          names = [item.get("name", "") for item in report["animations"]]
+          if not any("walk" in name.lower() for name in names):
+              raise SystemExit("Walk clip is missing.")
+          if not any("run" in name.lower() for name in names):
+              raise SystemExit("Run clip is missing.")
+          print("Rigged GLB gate passed. Joints:", report["skins"][0]["jointCount"], "clips:", names)
+          PY
+      - name: Install Three.js for headless wardrobe validation
+        if: steps.acquire.outputs.downloaded == 'true'
+        run: npm install --no-save --package-lock=false three@0.170.0
+      - name: Run all outfit styles and scan real bone mappings
+        if: steps.acquire.outputs.downloaded == 'true'
+        shell: bash
+        run: |
+          set -o pipefail
+          node tools/qa/headless-wardrobe-qa.mjs /tmp/woman-base-character-rigged.glb | tee reports/grab3d/woman-base-character-rigged-wardrobe-qa.txt
+          if grep -q '^MISSING' reports/grab3d/woman-base-character-rigged-wardrobe-qa.txt; then
+            echo "At least one required pose mapping is missing; keep this GLB quarantined and fix the mapping first."
+            exit 1
+          fi
+      - name: Stage the validated source GLB and CC0 provenance
+        if: steps.acquire.outputs.downloaded == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEST="source-assets/guriya/woman-base-character/woman-base-character-rigged.glb"
+          mkdir -p "$(dirname "$DEST")"
+          if [ ! -s "$DEST" ]; then cp /tmp/woman-base-character-rigged.glb "$DEST"; fi
+          cat > source-assets/guriya/woman-base-character/GRAB3D-WOMAN-BASE-LICENSE.md <<'EOF'
+          # Grab3D Woman Base Mesh — rigged source
+
+          Source page: https://grab3d.com/models/characters/woman-base-character/
+          Rigged GLB download: https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb
+          Publisher-declared license: CC0 1.0.
+          Publisher-described animation set: Walk and Run.
+          Downloaded and validated by the guriya-grab3d-acquisition GitHub Actions workflow.
+
+          This file is a candidate for the Guriya wardrobe pipeline, not an automatic production
+          release. Preserve the inspection report and headless QA output with any later promotion.
+          Do not copy it into public/ until visual fit, garment coverage, clipping, mobile
+          performance and final-avatar approval have been completed.
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST" source-assets/guriya/woman-base-character/GRAB3D-WOMAN-BASE-LICENSE.md
+          if git diff --cached --quiet; then echo "Candidate already staged."; else git commit -m "Add inspected Grab3D rigged female source candidate"; git push origin "HEAD:${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"; fi
+      - name: Record unavailable or rejected candidate without claiming success
+        if: steps.acquire.outputs.downloaded != 'true'
+        run: |
+          echo "No rigged Grab3D GLB was acquired. The static Blender/GLB source remains unrigged, and no canonical rig was promoted."
+      - name: Upload acquisition and validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grab3d-guriya-rig-validation
+          path: reports/grab3d/
+          if-no-files-found: warn
+          retention-days: 14
