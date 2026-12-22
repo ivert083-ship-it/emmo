@@ -124,6 +124,9 @@
       try {
         const response = await fetch("/api/health", { method: "GET", cache: "no-store", headers: { "Accept": "application/json" }, signal: controller.signal });
         if (!response.ok) throw new Error("Health check HTTP " + response.status);
+        const health = await response.json().catch(() => ({}));
+        const configured = Boolean(health.configured || health.cloudflare?.configured);
+        if (!configured) throw new Error("AI provider is not configured");
         setChatConnectivity("online");
         return true;
       } catch (error) {
