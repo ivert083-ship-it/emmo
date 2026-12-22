@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { generateCloudflareChat, generateCloudflareImage, CLOUDFLARE_TEXT_MODEL, CLOUDFLARE_IMAGE_MODEL } from "../netlify/functions/_shared/cloudflare-ai.mjs";
-import { DEFAULT_TEXT_MODEL, geminiHealth } from "../netlify/functions/_shared/gemini.mjs";
+import { DEFAULT_TEXT_MODEL, geminiHealth, generateChat, generateImage } from "../netlify/functions/_shared/gemini.mjs";
 
 function withEnv(values, fn) {
   const before = Object.fromEntries(Object.keys(values).map(key => [key, process.env[key]]));
@@ -60,5 +60,47 @@ test("health reports whether Cloudflare backup credentials are configured", asyn
     assert.equal(health.backupConfigured, true);
     assert.equal(health.backupTextModel, CLOUDFLARE_TEXT_MODEL);
     assert.equal(health.backupImageModel, CLOUDFLARE_IMAGE_MODEL);
+  });
+});
+
+test("Gemini quota failure automatically switches chat to Cloudflare", async () => {
+  await withEnv({
+    GEMINI_API_KEY: "test-google-key", GEMINI_API_KEY_BACKUP: "", GEMINI_API_KEY_3: "", GEMINI_API_KEY_4: "", GEMINI_API_KEYS: "",
+    CLOUDFLARE_ACCOUNT_ID: "account-test", CLOUDFLARE_API_TOKEN: "server-only-test-token"
+  }, async () => {
+    const originalFetch = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = async () => {
+      calls += 1;
+      if (calls === 1) return new Response(JSON.stringify({ error: { message: "quota exceeded" } }), { status: 429 });
+      return new Response(JSON.stringify({ success: true, result: { response: "Cloudflare backup reply" } }), { status: 200 });
+    };
+    try {
+      const result = await generateChat({ message: "Hello" });
+      assert.equal(result.provider, "cloudflare");
+      assert.equal(result.text, "Cloudflare backup reply");
+      assert.equal(calls, 2);
+    } finally { globalThis.fetch = originalFetch; }
+  });
+});
+
+test("Gemini image quota failure automatically switches to FLUX Schnell", async () => {
+  await withEnv({
+    GEMINI_API_KEY: "test-google-key", GEMINI_API_KEY_BACKUP: "", GEMINI_API_KEY_3: "", GEMINI_API_KEY_4: "", GEMINI_API_KEYS: "",
+    CLOUDFLARE_ACCOUNT_ID: "account-test", CLOUDFLARE_API_TOKEN: "server-only-test-token"
+  }, async () => {
+    const originalFetch = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = async () => {
+      calls += 1;
+      if (calls === 1) return new Response(JSON.stringify({ error: { message: "quota exceeded" } }), { status: 429 });
+      return new Response(JSON.stringify({ success: true, result: { image: "B".repeat(180) } }), { status: 200 });
+    };
+    try {
+      const result = await generateImage({ prompt: "A cute cartoon doll" });
+      assert.equal(result.provider, "cloudflare");
+      assert.equal(result.modelUsed, CLOUDFLARE_IMAGE_MODEL);
+      assert.equal(calls, 2);
+    } finally { globalThis.fetch = originalFetch; }
   });
 });
