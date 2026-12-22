@@ -134,12 +134,20 @@ Run: node tools/qa/headless-wardrobe-qa.mjs source-assets/guriya/woman-base-char
 Workflow: [50974410456](https://github.com/ivert083-ship-it/emmo/actions/runs/50974410456).
 
 - GLB load passed: 24 bones and two animation clips detected.
-- All 14 prototype recipes generated successfully: basewear (20 skinned parts), shalwar (28), peshwas (28), gharara (28), sharara (28), lehenga (23), maxi (21), skirt/blouse (22), jeans (25), hoodie (27), nightwear (27), abaya (27), kurti (27), and winter (28).
+- All 14 prototype recipes generated successfully: basewear (0 generated overlay parts; uses the baked source outfit), shalwar (28), peshwas (28), gharara (28), sharara (28), lehenga (23), maxi (21), skirt/blouse (22), jeans (25), hoodie (27), nightwear (27), abaya (27), kurti (27), and winter (28).
 - All eight pose-control mappings resolved: Left/Right arm, Left/Right forearm, Left/Right upper leg, Head, and Waist (Spine01). Hips, Feet, Hands and Neck were also detected.
 - Follow-the-body samples: left arm 90° median error 2.9 cm (100% within 5 cm); right leg 40° 1.3 cm (96%); left elbow 90° 1.3 cm (100%); waist twist 30° 0.5 cm (100%).
 - Head turn mapped to Head, but the sampler found zero comparable moved body vertices. Its deformation check is **INCONCLUSIVE**, not a measured pass.
 
 The exact console output is in reports/grab3d/woman-base-character-rigged-wardrobe-qa.txt; the acquisition record is in reports/grab3d/acquisition-status.txt.
+
+### Basewear correction — use the source mesh, do not add a duplicate shell
+
+The Grab3D candidate is a single skinned mesh whose base outfit is already baked into the source geometry. The previous prototype generated an additional white torso shell, leggings and sleeves on top of that base outfit. Screenshots showed this duplicate layer was not clean: source shorts could show through around the hips and the doubled geometry looked bulky.
+
+The current runtime and reference QA now treat `basewear` as the original Grab3D source outfit with **zero generated overlay meshes**. Other Pakistani outfit styles are generated as outer layers on that same avatar. This avoids duplicating the source garment, but it also means there is not yet a separately removable, independently modeled permanent innerwear mesh. The source outfit remains part of the skinned body mesh itself.
+
+The geometry follow-up also widened the body-surface sample around the hip/torso cross-sections, reduced generated sleeve and trouser radii, tightened lower-leg offsets, narrowed the side-drape dupatta ribbon and moved its front-surface sampling closer to the body. These are prototype-fit improvements only; screenshot review still shows areas that need further manual refinement.
 
 ### Chromium browser visual QA — automated PASS
 
