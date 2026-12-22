@@ -2560,3 +2560,13 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .pocket-paint-pro .paint-note{padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.76);color:#71657f}
 @media(max-width:900px){.paint-control-deck{grid-template-columns:repeat(2,minmax(0,1fr))}.paint-control-card:first-child{grid-column:1/-1}}
 @media(max-width:560px){.paint-control-deck{grid-template-columns:1fr}.paint-control-card:first-child{grid-column:auto}.pocket-paint-pro .pocket-paint-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.pocket-paint-board-pro{max-height:60vh}}
+
+/* Painting Studio starter aids */
+.paint-starter-aids{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:12px 0;padding:11px;border:1px solid #e7ddec;border-radius:13px;background:#fbf8ff}
+.paint-starter-aids label{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:#584d66}
+.paint-starter-aids select{max-width:150px;min-height:38px;padding:6px 9px;border:1px solid #ded5e8;border-radius:9px;background:#fff;color:#3f344d}
+.paint-starter-aids button{min-height:38px}
+.paint-mirror-toggle input{width:17px;height:17px;accent-color:#c34e91}
+#emmoPaintBoard{touch-action:pan-y}
+#emmoPaintCanvas{touch-action:none}
+@media(max-width:560px){.paint-starter-aids{display:grid;grid-template-columns:1fr 1fr}.paint-starter-aids label{min-width:0;flex-wrap:wrap}.paint-starter-aids select{max-width:100%;width:100%}}
