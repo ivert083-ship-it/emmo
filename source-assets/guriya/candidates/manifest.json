@@ -21,6 +21,39 @@
       "animations": [],
       "productionAvatar": false,
       "productionGarmentTarget": false
+    },
+    {
+      "id": "mint-womens-blouse",
+      "name": "Mint Women's Blouse",
+      "sourceUrl": "https://mint.gg/free-3d-models/womens-blouse",
+      "license": "CC0-1.0",
+      "role": "static-garment-reference",
+      "status": "source-page-verified-binary-not-downloaded",
+      "sha256": null,
+      "skins": null,
+      "productionGarment": false
+    },
+    {
+      "id": "mint-white-wedding-dress",
+      "name": "Mint White Wedding Dress",
+      "sourceUrl": "https://mint.gg/free-3d-models/collection/shirts-pants-and-dresses/realistic",
+      "license": "CC0-1.0",
+      "role": "static-garment-reference",
+      "status": "collection-listing-only-binary-not-downloaded",
+      "sha256": null,
+      "skins": null,
+      "productionGarment": false
+    },
+    {
+      "id": "mint-pakistani-shalwar-kameez",
+      "name": "Mint Pakistani Woman in Shalwar Kameez",
+      "sourceUrl": "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
+      "license": "CC0-1.0",
+      "role": "static-cultural-silhouette-reference",
+      "status": "known-static-combined-character",
+      "sha256": null,
+      "skins": 0,
+      "productionGarment": false
     }
   ],
   "releaseCounts": {
