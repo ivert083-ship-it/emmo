@@ -50,9 +50,10 @@ async function cloudflareRun(model, input, timeoutMs = 50_000) {
 }
 
 export async function generateCloudflareChat({ message, systemInstruction, history = [] }) {
+  const historyItems = Array.isArray(history) ? history : [];
   const messages = [
     { role: "system", content: String(systemInstruction || "You are EMMO, a helpful and accurate assistant. Reply in the user's language and style. Avoid repetitive templates; answer the exact request directly. If unsure, say so.").slice(0, 12000) },
-    ...history.slice(-8).map(item => ({ role: item?.role === "model" || item?.role === "assistant" ? "assistant" : "user", content: String(item?.text || "").slice(0, 1800) })).filter(item => item.content),
+    ...historyItems.slice(-8).map(item => ({ role: item?.role === "model" || item?.role === "assistant" ? "assistant" : "user", content: String(item?.text || "").slice(0, 1800) })).filter(item => item.content),
     { role: "user", content: String(message || "").slice(0, 7000) }
   ];
   let last;
@@ -98,7 +99,9 @@ export async function storeImageInR2(image) {
   if (endpoint.protocol !== "https:") throw new Error("R2_ENDPOINT must use HTTPS.");
   const bytes = Buffer.from(image.data, "base64");
   if (!bytes.length || bytes.length > 12 * 1024 * 1024) throw new Error("Generated image is empty or exceeds the 12 MB storage limit.");
-  const key = `generated/${new Date().toISOString().slice(0,10)}/${randomUUID()}.jpg`;
+  const mimeType = ["image/png", "image/webp", "image/jpeg"].includes(image.mimeType) ? image.mimeType : "image/jpeg";
+  const extension = mimeType === "image/png" ? "png" : mimeType === "image/webp" ? "webp" : "jpg";
+  const key = `generated/${new Date().toISOString().slice(0,10)}/${randomUUID()}.${extension}`;
   const encodedKey = key.split("/").map(encodeURIComponent).join("/");
   const canonicalUri = `${endpoint.pathname.replace(/\/$/, "")}/${encodeURIComponent(c.bucket)}/${encodedKey}`.replace(/^$/, "/");
   const url = new URL(endpoint.origin + canonicalUri);
@@ -107,7 +110,7 @@ export async function storeImageInR2(image) {
   const date = amzDate.slice(0,8);
   const payloadHash = sha256(bytes);
   const headers = {
-    "content-type": "image/jpeg",
+    "content-type": mimeType,
     host: url.host,
     "x-amz-content-sha256": payloadHash,
     "x-amz-date": amzDate
@@ -125,7 +128,7 @@ export async function storeImageInR2(image) {
   const authorization = `AWS4-HMAC-SHA256 Credential=${c.accessKey}/${scope}, SignedHeaders=${signedHeaders}, Signature=${signature}`;
   const response = await fetch(url, { method: "PUT", headers: { ...headers, Authorization: authorization }, body: bytes });
   if (!response.ok) throw new Error(`R2 returned HTTP ${response.status}`);
-  return { saved: true, key, ...(c.publicUrl ? { url: `${c.publicUrl}/${key.split("/").map(encodeURIComponent).join("/")}` } : {}) };
+  return { saved: true, key, mimeType, ...(c.publicUrl ? { url: `${c.publicUrl}/${key.split("/").map(encodeURIComponent).join("/")}` } : {}) };
 }
 
 export async function testCloudflareConnection() {
