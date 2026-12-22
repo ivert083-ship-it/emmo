@@ -243,15 +243,30 @@ export async function generateImage(body) {
 }
 
 export async function testGeminiConnection() {
-  const result = await runModelFallback([DEFAULT_TEXT_MODEL], model => ({
-    model,
-    input: "Reply with exactly: EMMO AI connection OK",
-    store: false,
-    generation_config: { max_output_tokens: 24, thinking_level: "low" }
-  }));
-  if (!extractText(result.data)) throw new HttpError(502, "Google received the test request but returned no text. Check project model access.");
-  return { ok: true, configured: true, provider: "Google Gemini", modelUsed: result.modelUsed,
-    keyUsed: keyLabel(result.keyIndex), message: "Google Gemini se real API response receive ho gaya." };
+  // Har text model ko order se try karo taake connection test sirf is liye fail na ho
+  // ke ek model Google par temporarily down ho. Not-configured error foran rethrow.
+  const testOrder = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", DEFAULT_TEXT_MODEL];
+  const problems = [];
+  for (const model of testOrder) {
+    try {
+      const result = await callWithKeyFallback({
+        model,
+        input: "Reply with exactly: EMMO AI connection OK",
+        store: false,
+        generation_config: { max_output_tokens: 24, thinking_level: "low" }
+      });
+      if (!extractText(result.data)) {
+        problems.push(`${model}: Google ne test request par text nahi diya.`);
+        continue;
+      }
+      return { ok: true, configured: true, provider: "Google Gemini", modelUsed: model,
+        keyUsed: keyLabel(result.keyIndex), message: `Google Gemini se real API response receive ho gaya (model: ${model}).` };
+    } catch (error) {
+      if (error.status === 503 && /not configured/i.test(error.message)) throw error;
+      problems.push(`${model}: ${error.message}`);
+    }
+  }
+  throw new HttpError(502, `Connection test har text model par fail hua. ${problems.join(" | ")}`);
 }
 
 export function geminiHealth() {
