@@ -36,7 +36,7 @@ test("offline intent detector classifies 60 labelled English and Roman Urdu samp
 test("20,000 offline outputs are sampled and duplicate/window repeat rates are reported", () => {
   const outputs = [];
   for (let i = 0; i < 20000; i++) {
-    outputs.push(vault.build("tell me a funny joke please #" + i, { sequence: i, depth: "short" }));
+    outputs.push(vault.build("tell me a funny joke please", { sequence: i, depth: "short" }));
   }
   const unique = new Set(outputs);
   let windowRepeats = 0;
