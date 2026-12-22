@@ -25,7 +25,7 @@ jobs:
       - name: Syntax and repository checks
         run: npm run check
       - name: Mocked Gemini tests
-        run: npm test
+        run: npm run test:ai
 
   browser:
     runs-on: ubuntu-latest
