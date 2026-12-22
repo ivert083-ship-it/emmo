@@ -42,6 +42,18 @@ test("painting studio has pointer-first mobile tools and local export", async ()
   assert.match(js, /board.scrollLeft/);
   assert.match(js, /tool==="marker"/);
   assert.match(js, /const shortcuts=/);
+  for (const tool of ["gradient","blur","smudge","select"]) assert.match(js, new RegExp('\\\\b'+tool+'\\\\b'));
+  assert.match(js, /function paintLayer/);
+  assert.match(js, /function setActiveLayer/);
+  assert.match(js, /function composite/);
+  assert.match(js, /function cropSelection/);
+  assert.match(js, /function resizeArtwork/);
+  assert.match(html, /id="paintLayersList"/);
+  assert.match(html, /id="paintAddLayer"/);
+  assert.match(html, /id="paintCrop"/);
+  assert.match(html, /id="paintResize"/);
+  assert.match(css, /paint-layer-dock/);
+
   assert.match(js, /pressure/);
   for (const id of ["paintBrushType","paintFlow","paintSmoothing","paintZoom","paintTransparentExport"]) assert.match(html, new RegExp('id="'+id+'"'));
   assert.match(css, /touch-action:none/);
