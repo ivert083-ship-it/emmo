@@ -14,6 +14,7 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(inspector.includes("skeleton joints"));
   assert.ok(qa.includes('path.resolve(here, "../reference/guriya-3d-wardrobe.reference.js")'));
   assert.ok(qa.includes("wardrobe-under-test-"));
+  assert.ok(qa.includes("INCONCLUSIVE - no comparable body vertices moved."));
   assert.ok(reference.includes("Guriya.PermanentFullCoverageBasewear"));
   assert.ok(reference.includes("window.scanGuriya3DRig"));
   assert.ok(archiveReadme.includes("do not claim Grab3D bone data until inspected"));
