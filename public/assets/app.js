@@ -93,6 +93,21 @@
       }
     };
 
+    let offlineVaultLoadPromise = null;
+    function loadOfflineVault() {
+      if (window.EMMO_OFFLINE_RESPONSES) return Promise.resolve(window.EMMO_OFFLINE_RESPONSES);
+      if (offlineVaultLoadPromise) return offlineVaultLoadPromise;
+      offlineVaultLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "/assets/offline-responses.js";
+        script.async = true;
+        script.onload = () => resolve(window.EMMO_OFFLINE_RESPONSES || null);
+        script.onerror = () => { offlineVaultLoadPromise = null; reject(new Error("Offline vault could not be loaded")); };
+        document.head.appendChild(script);
+      });
+      return offlineVaultLoadPromise;
+    }
+
     /* Chat connectivity state: browser hint + bounded same-origin health probe. */
     const chatConnectivity = { mode: navigator.onLine === false ? "offline" : "degraded", reason: "Checking connection", checkedAt: 0 };
     let healthProbeTimer = null;
@@ -157,6 +172,9 @@
       renderChatConnectivity();
       probeChatHealth();
       scheduleHealthProbe();
+      const warmVault = () => loadOfflineVault().catch(() => {});
+      if ("requestIdleCallback" in window) requestIdleCallback(warmVault, { timeout: 1200 });
+      else setTimeout(warmVault, 900);
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       }
@@ -766,6 +784,7 @@
       try {
         if (navigator.onLine === false || chatConnectivity.mode === "offline") {
           removeTyping();
+          if (!wantsImage) await loadOfflineVault().catch(() => null);
           const message = wantsImage
             ? "Images need an internet connection. I cannot generate or edit an image while offline. I can write a detailed image prompt or offer an emoji/sticker idea instead."
             : makeOfflineReply(text, "offline", false);
