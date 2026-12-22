@@ -106,7 +106,7 @@ Image mode displays ON/OFF state. When ON, the send button says Generate image. 
 
 Run unit tests and syntax checks:
 
-    npm test
+    npm run test:ai
     npm run check
 
 The mocked-fetch unit suite covers model 404 fallback, 401/403/429/5xx backup-key failover, timeout, malformed JSON and Nano Banana response parsing.
