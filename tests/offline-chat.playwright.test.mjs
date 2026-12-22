@@ -25,7 +25,7 @@ test("offline chat answers immediately, labels vault replies, then returns to AI
     await page.route("**/api/chat", route => { chatCalls++; return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ text: "AI provider is back online. This is a live AI response." }) }); });
     await page.goto(origin + "/index.html");
     await page.evaluate(() => goToStudioTab("chatTab"));
-    await page.waitForFunction(() => Boolean(window.EMMO_OFFLINE_RESPONSES), { timeout: 5000 });
+    await page.waitForFunction(() => Boolean(window.EMMO_OFFLINE_RESPONSES), undefined, { timeout: 5000 });
     await context.setOffline(true);
     await page.waitForFunction(() => document.querySelector("#chatConnectivityBadge")?.textContent === "Offline vault active");
     const prompts = [
