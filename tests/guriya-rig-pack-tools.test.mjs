@@ -17,6 +17,10 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(qa.includes("wardrobe-under-test-"));
   assert.ok(qa.includes("INCONCLUSIVE - no comparable body vertices moved."));
   assert.ok(reference.includes("Guriya.PermanentFullCoverageBasewear"));
+  assert.ok(reference.includes("captureBodySurfaceSamples"));
+  assert.ok(reference.includes("bodyProfileAtY"));
+  assert.ok(reference.includes("measuredLimbRadius"));
+  assert.ok(reference.includes("final body/cloth visual fit still needs review"));
   assert.ok(reference.includes('"/assets/guriya/woman-base-character-rigged.glb"'));
   assert.equal(reference.includes("https://grab3d.com/dl/"), false);
   assert.ok(reference.includes("window.scanGuriya3DRig"));
@@ -117,13 +121,16 @@ test("real-browser Grab3D visual QA rendered all outfit styles and Walk/Run", as
     read("../docs/GURIYA_CANONICAL_RIG.md")
   ]);
   const report = JSON.parse(textReport);
-  assert.equal(report.status, "PASS");
+  assert.equal(report.status, "RENDER_PASS_REVIEW_REQUIRED");
+  assert.equal(report.visualFitApproval, "PENDING_HUMAN_REVIEW");
+  assert.equal(report.automatedChecks, "PASS");
   assert.equal(report.styles.length, 14);
   assert.deepEqual(report.animations.map(item => item.name), ["walk", "run"]);
   assert.equal(report.consoleErrors.length, 0);
   assert.ok(report.pixelMetrics.uniqueColorBuckets > 20);
   assert.ok(report.pixelMetrics.screenshotBytes > 12000);
-  assert.equal(report.screenshots.length, 7);
-  assert.match(doc, /Chromium browser visual QA — automated PASS/);
+  assert.equal(report.screenshots.length, 19);
+  assert.match(doc, /Chromium browser visual QA/);
+  assert.match(doc, /PENDING_HUMAN_REVIEW/);
   assert.match(doc, /human review/i);
 });
