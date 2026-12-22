@@ -293,6 +293,7 @@ function playTool(kind, colour, skinColour) {
   else actor.classList.remove("hd-tool-reach");
   window.setTimeout(() => {
     if (actor.parentNode) actor.parentNode.removeChild(actor);
+    if (applyMark.parentNode) applyMark.parentNode.removeChild(applyMark);
   }, reducedMotion() ? 950 : 2200);
   return true;
 }
