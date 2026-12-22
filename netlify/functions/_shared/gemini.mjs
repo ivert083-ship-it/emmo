@@ -6,7 +6,9 @@ const INTERACTIONS_URL = BASE + "/interactions";
 const API_REVISION = "2026-05-20";
 const CACHE_TTL = 10 * 60 * 1000;
 const REQUEST_TIMEOUT = 24_000;
+const IMAGE_REQUEST_TIMEOUT = 48_000;
 const DIAGNOSTIC_TIMEOUT = 12_000;
+const DIAGNOSTIC_IMAGE_TIMEOUT = 20_000;
 const MODEL_CACHE = new Map();
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const TEXT_PREFERENCE = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
@@ -381,7 +383,7 @@ export async function generateImage(body) {
     model: model.id,
     input,
     response_format: { type: "image" }
-  }), { preferredModel: typeof body.model === "string" ? body.model : "" });
+  }), { preferredModel: typeof body.model === "string" ? body.model : "", timeoutMs: IMAGE_REQUEST_TIMEOUT });
   const generated = imageFromInteraction(result.data);
   if (!generated) {
     throw new HttpError(502, "Google accepted the image request but returned no image data. Try a different prompt or image model.", {
@@ -465,7 +467,7 @@ async function diagnoseOneKey(key, index) {
         model: model.id,
         input: [{ type: "text", text: "Create a tiny simple blue circle on a plain white background." }],
         response_format: { type: "image" }
-      }, DIAGNOSTIC_TIMEOUT);
+      }, DIAGNOSTIC_IMAGE_TIMEOUT);
       const generated = imageFromInteraction(response.data);
       report.imageTest = {
         ok: Boolean(generated), status: response.status, latencyMs: Date.now() - started,
