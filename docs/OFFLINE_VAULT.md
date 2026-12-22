@@ -26,7 +26,7 @@ The module keeps phrase banks in JavaScript memory and a bounded recent-reply hi
 
 ## Loading and service worker
 
-The module is currently referenced by the app shell and listed in `public/sw.js`. It is therefore part of the service-worker shell cache rather than a separately fetched compressed corpus. Browser transport compression is controlled by the host/CDN; the audit's gzip value is an offline gzip-level-9 estimate of the source file, not a claim about the exact deployed transfer size.
+The module is currently referenced by the app shell and listed in `public/sw.js`. The script is not included as an eager HTML script tag: the app loads it after idle (or immediately when offline chat first needs it). The asset remains in the service-worker shell cache for offline availability. Browser transport compression is controlled by the host/CDN; the audit's gzip value is an offline gzip-level-9 estimate of the source file, not a claim about the exact deployed transfer size.
 
 ## Mode routing
 
