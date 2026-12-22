@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v64-offline-chat";
+const CACHE_NAME = "emmo-family-world-v65-offline-vault-grammar";
 const SHELL = [
   "/",
   "/index.html",
