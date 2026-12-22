@@ -60,17 +60,17 @@ How to read the results:
 
 ## 4. API contract and model selection
 
-Text uses the documented Gemini GenerateContent REST endpoint:
-- Catalog: GET https://generativelanguage.googleapis.com/v1beta/models
-- Generation: POST /v1beta/models/{model}:generateContent
-- Request body uses systemInstruction, contents[].parts[] and generationConfig.
-- Response parsing reads candidates[].content.parts[].text.
+Google's current API reference recommends the Interactions API as the standard API for new Gemini applications. EMMO uses the documented Interactions REST contract for BOTH text chat and Nano Banana image generation/editing:
 
-Image generation uses Google's documented Nano Banana Interactions API:
-- POST https://generativelanguage.googleapis.com/v1beta/interactions
-- Header: Api-Revision: 2026-05-20
-- Request body uses model and input blocks of type text and, for editing, type image.
-- Response parsing reads output_image.data and also supports interleaved steps[].content image blocks.
+- Request: POST https://generativelanguage.googleapis.com/v1beta/interactions
+- Headers: x-goog-api-key, Content-Type: application/json and Api-Revision: 2026-05-20.
+- Text body: model, system_instruction, input and generation_config.
+- Image body: model and input blocks of type text and, for image editing, type image with base64 data and mime_type.
+- Requests set store: false; conversation history needed by the chat is included in the current input rather than stored by Google.
+- Text response parser reads output_text and falls back to steps[].content[type=text].text.
+- Image response parser reads output_image.data and also supports steps[].content[type=image] blocks.
+
+Model discovery uses GET https://generativelanguage.googleapis.com/v1beta/models for each key. The supportedGenerationMethods array is used as a generic text-generation capability hint (generateContent); the actual generation request is sent through Interactions. A model is only attempted if that project's own models.list response returns it. The Interactions response is then checked at runtime; 404/model-not-found moves to the next listed model.
 
 ### Model IDs and verification
 
@@ -78,11 +78,11 @@ The code no longer treats a hard-coded list as proof of availability. Each Googl
 
 Text ranking hints are gemini-3.8-flash, gemini-3.5-flash-lite, then gemini-3.1-flash-lite. A text model is only eligible if the key's own model list returns it and supportedGenerationMethods includes generateContent. If those are unavailable, other listed generateContent models are ranked as fallback.
 
-Image ranking hints follow Google's Nano Banana documentation: gemini-nano-banana-3, gemini-nano-banana-2.1, gemini-3.1-flash-image, gemini-3.1-flash-lite-image, gemini-3-pro-image and gemini-2.5-flash-image. An image model is only eligible if the key's own model list returns that model ID. A live image request is the final access test. The list of hints is not a guarantee that a model is enabled for every Google project.
+Image ranking hints follow Google's Nano Banana documentation: gemini-nano-banana-3, gemini-nano-banana-2.1, gemini-3.1-flash-image, gemini-3.1-flash-lite-image, gemini-3-pro-image and gemini-2.5-flash-image. An image model is only eligible if the key's own model list returns that model ID. A live Interactions image request is the final access test. The list of hints is not a guarantee that a model is enabled for every Google project.
 
 Official references:
+- Interactions API (recommended standard API): https://ai.google.dev/api/interactions
 - Models API: https://ai.google.dev/api/models
-- GenerateContent API: https://ai.google.dev/api/generate-content
 - Nano Banana image generation/editing: https://ai.google.dev/gemini-api/docs/image-generation
 
 ## 5. Backup-key and model fallback rules
