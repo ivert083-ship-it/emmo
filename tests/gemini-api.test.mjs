@@ -10,9 +10,9 @@ const MODEL_LIST = {
 };
 
 function okText(text = "Mock Gemini answer") {
-  return new Response(JSON.stringify({
-    candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "STOP" }]
-  }), { status: 200, headers: { "content-type": "application/json" } });
+  return new Response(JSON.stringify({ output_text: text, status: "completed" }), {
+    status: 200, headers: { "content-type": "application/json" }
+  });
 }
 
 function setKeys(primary = "unit-primary-key-0001", backup = "") {
@@ -39,9 +39,10 @@ function installFetch(handler) {
 test("404 model falls through to the next listed generateContent model", async () => {
   setKeys("404-primary-unique");
   const calls = [];
-  installFetch((url) => {
-    calls.push(url.pathname);
-    if (url.pathname.includes("gemini-3.8-flash")) {
+  installFetch((_url, options) => {
+    const model = JSON.parse(options.body).model;
+    calls.push(model);
+    if (model === "gemini-3.8-flash") {
       return new Response(JSON.stringify({ error: { code: 404, message: "Model not found" } }), { status: 404 });
     }
     return okText("Fallback model answered.");
@@ -49,15 +50,16 @@ test("404 model falls through to the next listed generateContent model", async (
   const result = await generateChat(requestBody());
   assert.equal(result.modelUsed, "gemini-3.5-flash-lite");
   assert.equal(result.text, "Fallback model answered.");
-  assert.equal(calls.length, 2);
+  assert.deepEqual(calls, ["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
 });
 
 test("backup key is tried only after the primary key's model fallback chain is exhausted", async () => {
   setKeys("model-chain-primary-unique", "model-chain-backup-unique");
   const calls = [];
-  installFetch((url, options) => {
+  installFetch((_url, options) => {
     const key = options.headers["x-goog-api-key"];
-    calls.push({ model: url.pathname.includes("gemini-3.8-flash") ? "gemini-3.8-flash" : "gemini-3.5-flash-lite", key });
+    const model = JSON.parse(options.body).model;
+    calls.push({ model, key });
     if (key === "model-chain-primary-unique") {
       return new Response(JSON.stringify({ error: { code: 404, message: "Model not found for this project." } }), { status: 404 });
     }
