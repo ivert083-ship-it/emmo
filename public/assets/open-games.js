@@ -39,6 +39,8 @@
         </div>
         <iframe class="offline-game-frame" title="${game[2]}" src="/free-games/extra/${id}.html" allow="fullscreen" allowfullscreen loading="eager"></iframe>`;
       frameHost.hidden = false;
+      frameHost.dataset.gameActive = "true";
+      frameHost.setAttribute("aria-live", "polite");
       grid.hidden = true;
       $("closeOfflineGame").addEventListener("click", closeGame);
       $("fullscreenOfflineGame").addEventListener("click", toggleGameFullscreen);
@@ -47,30 +49,26 @@
     async function toggleGameFullscreen() {
       const frame = frameHost.querySelector("iframe");
       if (!frame) return;
-      if (document.fullscreenElement === frame) {
-        try { await document.exitFullscreen(); } catch (_) {}
-        try { screen.orientation?.unlock?.(); } catch (_) {}
-        return;
+      if (window.EMMO_GAMEPLAY) {
+        await window.EMMO_GAMEPLAY.toggle(frameHost, true);
+        const active = window.EMMO_GAMEPLAY.isActive(frameHost);
+        $("fullscreenOfflineGame").textContent = active ? "↙ Exit full screen" : "⛶ Full screen";
+      } else {
+        const expanded = frameHost.classList.toggle("offline-game-player-expanded");
+        $("fullscreenOfflineGame").textContent = expanded ? "↙ Exit expanded" : "⛶ Full screen";
       }
-      if (frame.requestFullscreen) {
-        try {
-          await frame.requestFullscreen({ navigationUI: "hide" });
-          try { await screen.orientation?.lock?.("landscape"); } catch (_) {}
-          return;
-        } catch (_) {}
-      }
-      const expanded = frameHost.classList.toggle("offline-game-player-expanded");
-      $("fullscreenOfflineGame").textContent = expanded ? "↙ Exit expanded" : "⛶ Full screen";
       frameHost.scrollIntoView({behavior:"smooth",block:"start"});
     }
     async function closeGame() {
-      const frame = frameHost.querySelector("iframe");
-      if (frame && document.fullscreenElement === frame) {
-        try { await document.exitFullscreen(); } catch (_) {}
+      if (window.EMMO_GAMEPLAY) await window.EMMO_GAMEPLAY.exit(frameHost);
+      else {
+        const frame = frameHost.querySelector("iframe");
+        if (frame && document.fullscreenElement === frame) { try { await document.exitFullscreen(); } catch (_) {} }
+        try { screen.orientation?.unlock?.(); } catch (_) {}
       }
-      try { screen.orientation?.unlock?.(); } catch (_) {}
       frameHost.classList.remove("offline-game-player-expanded");
       frameHost.innerHTML = "";
+      delete frameHost.dataset.gameActive;
       frameHost.hidden = true;
       grid.hidden = false;
     }
