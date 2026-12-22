@@ -27,7 +27,7 @@ globalThis.__THREE = { ...T, WebGLRenderer: FakeRenderer }; globalThis.__GL = GL
 let src = fs.readFileSync(WARDROBE, "utf8").replace(/^import \* as THREE from .*$/m, "").replace(/^import \{ GLTFLoader \} from .*$/m, "");
 const tmp = path.join(here, `.wardrobe-under-test-${process.pid}.mjs`);
 process.on("exit", () => { try { fs.rmSync(tmp, { force: true }); } catch {} });
-fs.writeFileSync(tmp, "const THREE=globalThis.__THREE;const GLTFLoader=globalThis.__GL;\\n" + src);
+fs.writeFileSync(tmp, ["const THREE=globalThis.__THREE;const GLTFLoader=globalThis.__GL;", src].join("\n"));
 await import(tmp);
 await window.loadGuriya3DWardrobe();
 const status = () => els.guriya3DWardrobeStatus;
