@@ -158,17 +158,17 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
                         raw_value = match.group(1)
                         value = raw_value.lower()
                         context = assignment_context(content, match, name)
-                        if re.fullmatch(rb"[A-Za-z_$][A-Za-z0-9_$]*", raw_value):
-                            variable_assignments.append({
-                                **context,
-                                "valueLength": len(raw_value),
-                                "classification": "variable-reference; no inline secret value",
-                            })
-                        elif any(marker in value for marker in PLACEHOLDER_MARKERS):
+                        if any(marker in value for marker in PLACEHOLDER_MARKERS):
                             placeholder_assignments.append({
                                 **context,
                                 "valueLength": len(value),
                                 "classification": "placeholder-like; value withheld",
+                            })
+                        elif re.fullmatch(rb"[A-Za-z_$][A-Za-z0-9_$]*", raw_value):
+                            variable_assignments.append({
+                                **context,
+                                "valueLength": len(raw_value),
+                                "classification": "variable-reference; no inline secret value",
                             })
                         else:
                             secret_findings.append({
