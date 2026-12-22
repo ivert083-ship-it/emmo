@@ -522,7 +522,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       if(basewearPartCount>0) {
         setStatus("Permanent full-coverage basewear is fitted directly to the Grab3D body triangles and original skin weights. Outer Pakistani garments can be layered on this same avatar.","success");
       } else {
-        setStatus("This technical rig keeps its original baked base outfit; no unverified duplicate basewear shell was added.","success");
+        setStatus("Using the built-in Grab3D base outfit baked into this technical rig; no duplicate basewear shell was added.","success");
       }
       return;
     }
