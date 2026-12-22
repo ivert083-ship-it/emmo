@@ -16,7 +16,8 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(qa.includes('path.resolve(here, "../reference/guriya-3d-wardrobe.reference.js")'));
   assert.ok(qa.includes("wardrobe-under-test-"));
   assert.ok(qa.includes("INCONCLUSIVE - no comparable body vertices moved."));
-  assert.ok(reference.includes("Guriya.PermanentFullCoverageBasewear"));
+  assert.ok(reference.includes("Using the built-in Grab3D base outfit"));
+  assert.doesNotMatch(reference, /Guriya\.PermanentFullCoverageBasewear/);
   assert.ok(reference.includes("captureBodySurfaceSamples"));
   assert.ok(reference.includes("bodyProfileAtY"));
   assert.ok(reference.includes("measuredLimbRadius"));
@@ -25,7 +26,7 @@ test("rig pack tools are stored outside public runtime assets", async () => {
   assert.ok(reference.includes("skinIndex.getX(i)"));
   assert.ok(reference.includes("skinWeight.getX(i)"));
   assert.ok(reference.includes("layerOffset:.012"));
-  assert.ok(reference.includes("layerOffset:.004"));
+  assert.ok(reference.includes("No duplicate basewear shell was added"));
   assert.ok(reference.includes("leftUpperArm=boneBy(bones,\"left\",[/upperarm|arm$/]"));
   assert.ok(reference.includes("rightUpperArm=boneBy(bones,\"right\",[/upperarm|arm$/]"));
   assert.ok(reference.includes("makeDupatta(bounds,bones,clothMat)"));
