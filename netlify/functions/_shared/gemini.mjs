@@ -293,11 +293,16 @@ export async function testGeminiConnection() {
 
 export function geminiHealth() {
   const keys = getApiKeys();
+  const backupConfigured = cloudflareAiConfigured();
   return {
-    configured: keys.length > 0,
+    configured: keys.length > 0 || backupConfigured,
+    geminiConfigured: keys.length > 0,
     availableKeys: keys.length,
     textModel: DEFAULT_TEXT_MODEL,
     imageModel: DEFAULT_IMAGE_MODEL,
+    backupConfigured,
+    backupTextModel: CLOUDFLARE_TEXT_MODEL,
+    backupImageModel: CLOUDFLARE_IMAGE_MODEL,
     apiRevision: API_REVISION
   };
 }
