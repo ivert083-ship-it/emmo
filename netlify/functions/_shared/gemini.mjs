@@ -1,4 +1,5 @@
 import { HttpError } from "./http.mjs";
+import { generateCloudflareChat, generateCloudflareImage, cloudflareHealth } from "./cloudflare.mjs";
 
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
@@ -202,16 +203,17 @@ export async function generateChat(body) {
   input.push({ type: "text", text: message });
 
   const models = modelTextFallbacks(requestedModel);
-  const result = await runModelFallback(models, model => ({
-    model,
-    system_instruction: systemInstruction,
-    input,
-    store: false,
-    generation_config: { max_output_tokens: 8192, thinking_level: "low" }
-  }));
-  const text = extractText(result.data);
-  if (!text) throw new HttpError(502, "Gemini returned no text output. Please retry the message.");
-  return { text, modelUsed: result.modelUsed, keyUsed: keyLabel(result.keyIndex) };
+  try {
+    const result = await runModelFallback(models, model => ({ model, system_instruction: systemInstruction, input, store: false, generation_config: { max_output_tokens: 8192, thinking_level: "low" } }));
+    const text = extractText(result.data);
+    if (!text) throw new HttpError(502, "Gemini returned no text output. Please retry the message.");
+    return { text, provider: "Google Gemini", modelUsed: result.modelUsed, keyUsed: keyLabel(result.keyIndex) };
+  } catch (geminiError) {
+    if (!process.env.CLOUDFLARE_API_TOKEN || !process.env.CLOUDFLARE_ACCOUNT_ID) throw geminiError;
+    console.warn("Gemini failed; attempting Cloudflare Workers AI fallback:", geminiError?.message || geminiError);
+    try { return await generateCloudflareChat({ message, systemInstruction, history: body.history || [] }); }
+    catch (cloudflareError) { throw new HttpError(cloudflareError.status || 502, "Gemini failed: " + String(geminiError.message).slice(0,180) + ". Cloudflare fallback failed: " + String(cloudflareError.message).slice(0,220)); }
+  }
 }
 
 export async function generateImage(body) {
@@ -223,11 +225,14 @@ export async function generateImage(body) {
   input.push({ type: "text", text: prompt });
 
   const models = modelImageFallbacks(requestedModel);
-  const result = await runModelFallback(models, model => ({
-    model,
-    input,
-    store: false
-  }));
+  let result;
+  try { result = await runModelFallback(models, model => ({ model, input, store: false })); }
+  catch (geminiError) {
+    if (!process.env.CLOUDFLARE_API_TOKEN || !process.env.CLOUDFLARE_ACCOUNT_ID) throw geminiError;
+    console.warn("Gemini image generation failed; attempting Cloudflare FLUX fallback:", geminiError?.message || geminiError);
+    try { return await generateCloudflareImage({ prompt }); }
+    catch (cloudflareError) { throw new HttpError(cloudflareError.status || 502, "Gemini image failed: " + String(geminiError.message).slice(0,160) + ". Cloudflare FLUX failed: " + String(cloudflareError.message).slice(0,220)); }
+  }
   const blocks = outputBlocks(result.data);
   const generated = (typeof result.data?.output_image?.data === "string" && result.data.output_image.data.length > 100)
     ? result.data.output_image
@@ -237,6 +242,7 @@ export async function generateImage(body) {
   return {
     image: { mimeType: generated.mime_type || generated.mimeType || "image/png", data: generated.data },
     text,
+    provider: "Google Gemini",
     modelUsed: result.modelUsed,
     keyUsed: keyLabel(result.keyIndex)
   };
@@ -276,6 +282,7 @@ export function geminiHealth() {
     availableKeys: keys.length,
     textModel: DEFAULT_TEXT_MODEL,
     imageModel: DEFAULT_IMAGE_MODEL,
-    apiRevision: API_REVISION
+    apiRevision: API_REVISION,
+    cloudflare: cloudflareHealth()
   };
 }
