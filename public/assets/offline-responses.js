@@ -436,7 +436,20 @@
     const actionText = uniquePick(bank.actions, seed, 3);
     const caveatText = pick(bank.caveats, seed, 4);
     const humourText = pick(bank.humour, seed, 5);
-    const closeText = pick(CLOSE, seed, 6);\n\n    const directReplies = {\n      greeting: ["Hello! Main yahin hoon. Kya help chahiye? 🌸", "Wa alaikum assalam! Batao, kis cheez mein madad karun? 🤍"],\n      thanks: ["You are very welcome! Khushi hui ke madad kar saki. 💗", "Koi baat nahi — jab chaho pooch lena. 🌷"],\n      joke: ["Teacher: Homework kahan hai? Student: Sir, cloud mein save tha… badal baras gaye. 😂", "Mera focus itna loyal hai ke kaam dekhte hi mujhe chhor kar chala jata hai. 🤣"],\n      yesno: ["Seedha yes/no dene ke liye thora context chahiye. Faislay ka goal aur risk bata do.", "Abhi itni information nahi ke responsible yes/no doon. Ek line mein situation clear kar do."]\n    };\n    if (directReplies[intent] && !options.wantsImage) {\n      const reply = pick(directReplies[intent], seed, 41);\n      if (!recentReplies.includes(reply)) { recentReplies.push(reply); if (recentReplies.length > 50) recentReplies.shift(); return reply; }\n    }
+    const closeText = pick(CLOSE, seed, 6);\n\n    const answerFirst = {
+      emotion: "Pehla jawab: abhi ek chhota pause lo, pani piyo, aur kisi trusted insan se baat karo. Tumhari feeling ko ignore karna zaroori nahi.",
+      study: "Pehla qadam: exact question ko Given, Required aur Concept mein divide karo; phir concept samajh kar ek worked example solve karo.",
+      tech: "Pehla qadam: exact error reproduce karo, full error text note karo, aur recent change identify karo. Ek waqt mein ek fix test karo.",
+      islamic: "Pehla jawab: narmi, sachai aur achhay akhlaq ko apnao. Qur'an/Hadith ka exact matn ya reference verify kiye baghair quote nahi karungi.",
+      game: "Pehla qadam: objective aur controls samjho, phir ek short practice round khelo. Har attempt ke baad sirf ek cheez improve karo.",
+      general: "Pehla jawab: apna goal aur exact constraint clear karo; phir sab se chhota practical next step choose karo."
+    };
+    if (intent === "recipe") answerFirst.general = "Pehla jawab: ingredients aur cooking time pehle ready karo; phir recipe ko preparation, cooking aur final seasoning mein divide karo.";
+    if (intent === "travel") answerFirst.general = "Pehla jawab: destination, dates aur budget pehle fix karo. Current fares, visa rules aur opening hours offline verify nahi ho sakte.";
+    if (intent === "howto") answerFirst.general = "Pehla jawab: task ko 3-5 small steps mein todo, pehla step complete karo, phir result check karke agla step lo.";
+    if (answerFirst[intent] && !options.wantsImage) coreText = answerFirst[intent];
+
+    const directReplies = {\n      greeting: ["Hello! Main yahin hoon. Kya help chahiye? 🌸", "Wa alaikum assalam! Batao, kis cheez mein madad karun? 🤍"],\n      thanks: ["You are very welcome! Khushi hui ke madad kar saki. 💗", "Koi baat nahi — jab chaho pooch lena. 🌷"],\n      joke: ["Teacher: Homework kahan hai? Student: Sir, cloud mein save tha… badal baras gaye. 😂", "Mera focus itna loyal hai ke kaam dekhte hi mujhe chhor kar chala jata hai. 🤣"],\n      yesno: ["Seedha yes/no dene ke liye thora context chahiye. Faislay ka goal aur risk bata do.", "Abhi itni information nahi ke responsible yes/no doon. Ek line mein situation clear kar do."]\n    };\n    if (directReplies[intent] && !options.wantsImage) {\n      const reply = pick(directReplies[intent], seed, 41);\n      if (!recentReplies.includes(reply)) { recentReplies.push(reply); if (recentReplies.length > 50) recentReplies.shift(); return reply; }\n    }
 
     recentCores.push(coreText);
     if (recentCores.length > 4) recentCores.shift();
