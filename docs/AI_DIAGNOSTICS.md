@@ -65,7 +65,7 @@ Google's current API reference recommends the Interactions API as the standard A
 - Request: POST https://generativelanguage.googleapis.com/v1beta/interactions
 - Headers: x-goog-api-key, Content-Type: application/json and Api-Revision: 2026-05-20.
 - Text body: model, system_instruction, input and generation_config.
-- Image body: model and input blocks of type text and, for image editing, type image with base64 data and mime_type.
+- Image body: model, input blocks (image first when editing, then text), and response_format: { type: "image" } so the provider is explicitly asked to return image data.
 - Requests set store: false; conversation history needed by the chat is included in the current input rather than stored by Google.
 - Text response parser reads output_text and falls back to steps[].content[type=text].text.
 - Image response parser reads output_image.data and also supports steps[].content[type=image] blocks.
