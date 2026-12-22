@@ -744,7 +744,7 @@
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text && !state.attachedImage) {
-        if (navigator.onLine === false || chatConnectivity.mode === "offline") {
+        if (navigator.onLine === false || chatConnectivity.mode === "offline" || (chatConnectivity.mode === "degraded" && chatConnectivity.checkedAt && Date.now() - chatConnectivity.checkedAt < 5000)) {
           appendMessage("ai", "Please type a question or choose a topic, and I will help you from the offline vault.", null, "", "Offline vault active • waiting for your question");
         }
         return;
