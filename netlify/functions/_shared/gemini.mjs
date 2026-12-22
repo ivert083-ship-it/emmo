@@ -20,6 +20,8 @@ const IMAGE_PREFERENCE = [
   "gemini-3-pro-image",
   "gemini-2.5-flash-image"
 ];
+export const DEFAULT_TEXT_MODEL = TEXT_PREFERENCE[0];
+export const DEFAULT_IMAGE_MODEL = IMAGE_PREFERENCE[0];
 
 function apiKeyEntries() {
   const values = [
@@ -206,7 +208,7 @@ function rankModels(models, type, requested = "") {
   const preferred = type === "image" ? IMAGE_PREFERENCE : TEXT_PREFERENCE;
   const candidates = models.filter(model => type === "image"
     ? /image|nano-banana/i.test(model.id)
-    : model.methods.includes("generateContent"));
+    : model.methods.includes("generateContent") && !/image|nano-banana/i.test(model.id));
   const unique = [...new Map(candidates.map(model => [model.id, model])).values()];
   return unique.sort((a, b) => {
     if (requested && (a.id === requested || b.id === requested)) return a.id === requested ? -1 : 1;
