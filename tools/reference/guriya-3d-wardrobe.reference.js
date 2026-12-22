@@ -218,6 +218,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       const bodywearGeometry=new THREE.BufferGeometry();
       for(const [name,attribute] of Object.entries(original.attributes))bodywearGeometry.setAttribute(name,attribute);
       bodywearGeometry.setIndex(new THREE.BufferAttribute(new Uint32Array(covered),1));
+      bodywearGeometry.clearGroups();
+      bodywearGeometry.addGroup(0,covered.length,0);
       bodywearGeometry.computeBoundingSphere();
       const bodywear=new THREE.SkinnedMesh(bodywearGeometry,bodywearMaterial);
       bodywear.name="Guriya.PermanentFullCoverageBasewear";
@@ -231,6 +233,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
       bodywear.bind(source.skeleton,source.bindMatrix.clone());
       (source.parent||state.root).add(bodywear);
       original.setIndex(new THREE.BufferAttribute(new Uint32Array(remaining),1));
+      original.clearGroups();
+      original.addGroup(0,remaining.length,0);
       original.computeBoundingSphere();
       state.permanentBasewearMeshes.push(bodywear);
     }
