@@ -20,9 +20,10 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "README.md").write_text("same", encoding="utf-8")
-            archive = self.write_zip(root, {"README.md": b"same", "public/app.js": b"old"})
+            archive = self.write_zip(root, {"README.md": b"same", "public/app.js": b"old", "public/models/avatar.glb": b"model"})
             result = inspect_archive(archive, root)
-            self.assertEqual(result["entryCount"], 2)
+            self.assertEqual(result["entryCount"], 3)
+            self.assertEqual(result["assetCandidates"], ["public/models/avatar.glb"])
             self.assertEqual(result["secretFindings"], [])
             self.assertEqual(result["workingTreeDifferences"], [
                 {"path": "public/app.js", "status": "not in working tree"}
