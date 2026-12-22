@@ -9,7 +9,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   // Load a reviewed local asset. Never fetch the Grab3D download endpoint from the client.
   const MODEL_URL = window.GURIYA_RIG_URL || "/assets/guriya/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
-  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
+  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyWeightGrid:null, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
   const palettes = {
     ruby:{main:"#a51f42",trim:"#f4d18a"}, emerald:{main:"#176b55",trim:"#d9c79a"},
     cobalt:{main:"#244f91",trim:"#f1d18a"}, blush:{main:"#d98da4",trim:"#fff0e4"},
@@ -88,7 +88,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const candidates=candidatesFor(bones,pattern,side);
     const skinIndex=[],skinWeight=[];
     for(let i=0;i<vertices.length;i+=3){
-      const p=new THREE.Vector3(vertices[i],vertices[i+1],vertices[i+2]),weights=nearestWeights(p,candidates);
+      const p=new THREE.Vector3(vertices[i],vertices[i+1],vertices[i+2]),weights=nearestBodyWeights(p)||nearestWeights(p,candidates);
       skinIndex.push(...weights.idx);skinWeight.push(...weights.w);
     }
     const geometry=new THREE.BufferGeometry();
@@ -103,24 +103,70 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
   }
 
   function captureBodySurfaceSamples() {
-    if(state.bodySurfaceSamples?.length)return;
+    if(state.bodySurfaceSamples?.length&&state.bodyWeightGrid)return;
     state.bodySurfaceSamples=[];
+    state.bodyWeightGrid=null;
     if(!state.root)return;
     state.root.updateMatrixWorld(true);
     state.skeleton?.update();
     const inverseRoot=state.root.matrixWorld.clone().invert();
-    const point=new THREE.Vector3();
+    const point=new THREE.Vector3(),cellSize=.05,bins=new Map();
     state.root.traverse(object=>{
       if(!object.isSkinnedMesh||object.name.startsWith("Guriya."))return;
-      const positions=object.geometry?.attributes?.position;
-      if(!positions)return;
-      const stride=Math.max(1,Math.floor(positions.count/24000));
+      const geometry=object.geometry;
+      const positions=geometry?.attributes?.position;
+      const skinIndex=geometry?.attributes?.skinIndex;
+      const skinWeight=geometry?.attributes?.skinWeight;
+      if(!positions||!skinIndex||!skinWeight)return;
+      const stride=Math.max(1,Math.floor(positions.count/36000));
       for(let i=0;i<positions.count;i+=stride){
         object.getVertexPosition(i,point);
         point.applyMatrix4(object.matrixWorld).applyMatrix4(inverseRoot);
-        if(Number.isFinite(point.x)&&Number.isFinite(point.y)&&Number.isFinite(point.z))state.bodySurfaceSamples.push(point.clone());
+        if(!Number.isFinite(point.x)||!Number.isFinite(point.y)||!Number.isFinite(point.z))continue;
+        const p=point.clone();
+        state.bodySurfaceSamples.push(p);
+        const sample={
+          p,
+          idx:[skinIndex.getX(i),skinIndex.getY(i),skinIndex.getZ(i),skinIndex.getW(i)],
+          w:[skinWeight.getX(i),skinWeight.getY(i),skinWeight.getZ(i),skinWeight.getW(i)]
+        };
+        const cell=[Math.floor(p.x/cellSize),Math.floor(p.y/cellSize),Math.floor(p.z/cellSize)].join("|");
+        if(!bins.has(cell))bins.set(cell,[]);
+        bins.get(cell).push(sample);
       }
     });
+    state.bodyWeightGrid={cellSize,bins};
+  }
+  function nearestBodyWeights(point) {
+    const grid=state.bodyWeightGrid;
+    if(!grid?.bins?.size)return null;
+    const {cellSize,bins}=grid;
+    const cx=Math.floor(point.x/cellSize),cy=Math.floor(point.y/cellSize),cz=Math.floor(point.z/cellSize);
+    const nearby=[];
+    for(let radius=0;radius<=3&&nearby.length<12;radius++){
+      for(let dx=-radius;dx<=radius;dx++)for(let dy=-radius;dy<=radius;dy++)for(let dz=-radius;dz<=radius;dz++){
+        if(radius>0&&Math.max(Math.abs(dx),Math.abs(dy),Math.abs(dz))!==radius)continue;
+        const bucket=bins.get([cx+dx,cy+dy,cz+dz].join("|"));
+        if(bucket)nearby.push(...bucket);
+      }
+    }
+    if(!nearby.length)return null;
+    const ranked=nearby.map(sample=>({sample,d:point.distanceToSquared(sample.p)})).sort((a,b)=>a.d-b.d).slice(0,8);
+    if(ranked[0].d<1e-8)return {idx:ranked[0].sample.idx.slice(),w:ranked[0].sample.w.slice()};
+    const totals=new Map();
+    for(const entry of ranked){
+      const influence=1/Math.max(.0001,entry.d);
+      for(let j=0;j<4;j++){
+        const bone=entry.sample.idx[j],weight=entry.sample.w[j];
+        if(weight>1e-6)totals.set(bone,(totals.get(bone)||0)+influence*weight);
+      }
+    }
+    const strongest=[...totals.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const sum=strongest.reduce((total,item)=>total+item[1],0);
+    if(!sum)return null;
+    const idx=[0,0,0,0],w=[0,0,0,0];
+    strongest.forEach(([bone,weight],i)=>{idx[i]=bone;w[i]=weight/sum;});
+    return {idx,w};
   }
   function samplePercentile(values,fraction) {
     if(!values.length)return 0;
@@ -273,7 +319,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     const mesh=new THREE.SkinnedMesh(geometry,material);mesh.name=name;mesh.frustumCulled=false;
     const skinIndex=[],skinWeight=[],pos=geometry.attributes.position,candidates=candidatesFor(bones,/foot|ankle/,side);
     for(let i=0;i<pos.count;i++){
-      const p=new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i)),weights=nearestWeights(p,candidates);
+      const p=new THREE.Vector3(pos.getX(i),pos.getY(i),pos.getZ(i)),weights=nearestBodyWeights(p)||nearestWeights(p,candidates);
       skinIndex.push(...weights.idx);skinWeight.push(...weights.w);
     }
     geometry.setAttribute("skinIndex",new THREE.Uint16BufferAttribute(skinIndex,4));
