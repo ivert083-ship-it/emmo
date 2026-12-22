@@ -743,7 +743,12 @@
     async function handleSend() {
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
-      if (!text && !state.attachedImage) return;
+      if (!text && !state.attachedImage) {
+        if (navigator.onLine === false || chatConnectivity.mode === "offline") {
+          appendMessage("ai", "Please type a question or choose a topic, and I will help you from the offline vault.", null, "", "Offline vault active • waiting for your question");
+        }
+        return;
+      }
 
       const currentAttachment = state.attachedImage ? { ...state.attachedImage } : null;
       const wantsImage = isImageIntent(text);
