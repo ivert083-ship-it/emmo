@@ -189,7 +189,7 @@
               </div>
             </div>
             <div style="display:flex; gap:6px;">
-              <button class="btn-glass" style="padding:6px 11px; font-size:0.78rem;" onclick="toggleImageMode()" id="headerImgBtn">
+              <button class="btn-glass" style="padding:6px 11px; font-size:0.78rem;" id="headerImgBtn">
                 🍌 Tasveer Mode: OFF
               </button>
             </div>
@@ -224,7 +224,7 @@
                   📷 Tasveer Upload
                   <input type="file" id="chatFileInput" accept="image/*" style="display:none;" onchange="handleChatFileUpload(event)" />
                 </label>
-                <button class="mode-pill" id="nanoModePill" onclick="toggleImageMode()" aria-pressed="false">
+                <button class="mode-pill" id="nanoModePill" aria-pressed="false">
                   🍌 Image Mode: OFF
                 </button>
                 <button class="mode-pill" onclick="startVoiceInput()" title="Speak in Urdu/English">
@@ -236,7 +236,7 @@
 
             <div class="composer-row">
               <textarea id="chatInput" class="composer-input" rows="1" placeholder="Ask anything — Roman Urdu, English or another language…"></textarea>
-              <button class="btn-luxury" id="sendBtn" onclick="handleSend()">Send 🚀</button>
+              <button class="btn-luxury" id="sendBtn">Send 🚀</button>
             </div>
           </div>
         </div>
