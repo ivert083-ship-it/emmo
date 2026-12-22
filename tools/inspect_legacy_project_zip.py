@@ -24,8 +24,17 @@ SECRET_PATTERNS = {
     "OpenAI-style key": re.compile(rb"\bsk-(?:proj-)?[A-Za-z0-9_-]{20,}\b"),
 }
 ASSIGNMENT_PATTERN = re.compile(rb"(?i)\bGEMINI_API_KEY\s*[:=]\s*['\x22]?([A-Za-z0-9_-]{12,})")
-PLACEHOLDER_MARKERS = (b"example", b"your_", b"your-", b"test", b"dummy", b"placeholder", b"replace", b"changeme", b"fake", b"not-a-key", b"sample")
-SECRET_NAME_PARTS = {".env", ".npmrc", "credentials.json", "secrets.json", "id_rsa", "id_ed25519"}
+GENERAL_SECRET_REDACTORS = (
+    re.compile(rb"AIza[0-9A-Za-z_-]{20,}"),
+    re.compile(rb"\bsk-(?:proj-)?[A-Za-z0-9_-]{12,}\b"),
+)
+PLACEHOLDER_MARKERS = (
+    b"example", b"your_", b"your-", b"test", b"dummy", b"placeholder",
+    b"replace", b"changeme", b"fake", b"not-a-key", b"sample",
+)
+SECRET_NAME_PARTS = {
+    ".env", ".npmrc", "credentials.json", "secrets.json", "id_rsa", "id_ed25519",
+}
 
 
 def safe_name(raw: str) -> str:
@@ -33,6 +42,30 @@ def safe_name(raw: str) -> str:
     if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
         raise ValueError(f"Unsafe ZIP member path: {raw!r}")
     return path.as_posix()
+
+
+def redact_line(raw: bytes) -> str:
+    value = ASSIGNMENT_PATTERN.sub(lambda m: m.group(0)[:m.start(1) - m.start()] + b"[REDACTED]", raw)
+    for pattern in GENERAL_SECRET_REDACTORS:
+        value = pattern.sub(b"[REDACTED]", value)
+    return value.decode("utf-8", errors="replace")[:280]
+
+
+def assignment_context(content: bytes, match: re.Match[bytes], name: str) -> dict:
+    line_start = content.rfind(b"\n", 0, match.start()) + 1
+    line_end = content.find(b"\n", match.end())
+    if line_end < 0:
+        line_end = len(content)
+    line_number = content.count(b"\n", 0, match.start()) + 1
+    # Include one neighbouring line on each side, with every recognised key redacted.
+    lines = content.splitlines()
+    low = max(0, line_number - 2)
+    high = min(len(lines), line_number + 1)
+    return {
+        "path": name,
+        "lineNumber": line_number,
+        "redactedContext": "\n".join(redact_line(line) for line in lines[low:high])[:700],
+    }
 
 
 def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
@@ -56,6 +89,28 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
         infos = archive.infolist()
         if len(infos) > 20_000:
             raise ValueError("Archive contains too many entries.")
+
+        file_names = []
+        for info in infos:
+            if info.is_dir():
+                continue
+            try:
+                file_names.append(safe_name(info.filename))
+            except ValueError:
+                continue
+
+        first_parts = {
+            PurePosixPath(name).parts[0]
+            for name in file_names
+            if PurePosixPath(name).parts
+        }
+        archive_root = (
+            next(iter(first_parts))
+            if len(first_parts) == 1
+            and all(len(PurePosixPath(name).parts) > 1 for name in file_names)
+            else None
+        )
+
         for info in infos:
             if info.is_dir():
                 continue
@@ -64,6 +119,7 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
             except ValueError as exc:
                 unsafe_entries.append({"entry": info.filename, "reason": str(exc)})
                 continue
+
             if name in seen:
                 duplicate_names.append(name)
             seen.add(name)
@@ -77,46 +133,64 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
             if total_uncompressed > MAX_TOTAL_UNCOMPRESSED_BYTES:
                 raise ValueError("Archive exceeds the configured total uncompressed-size limit.")
 
-            secret_name = any(part.lower() in SECRET_NAME_PARTS for part in PurePosixPath(name).parts)
+            secret_name = any(
+                part.lower() in SECRET_NAME_PARTS
+                for part in PurePosixPath(name).parts
+            )
             if secret_name and not name.endswith(".env.example"):
                 secret_findings.append({"path": name, "match": "Secret-like file name"})
 
             digest = None
             content = None
-            if info.file_size <= MAX_ENTRY_BYTES and (Path(name).suffix.lower() in TEXT_SUFFIXES):
+            if (
+                info.file_size <= MAX_ENTRY_BYTES
+                and Path(name).suffix.lower() in TEXT_SUFFIXES
+            ):
                 content = archive.read(info)
                 digest = hashlib.sha256(content).hexdigest()
                 if len(content) <= MAX_TEXT_SCAN_BYTES:
                     for label, pattern in SECRET_PATTERNS.items():
                         if pattern.search(content):
                             secret_findings.append({"path": name, "match": label})
+
                     for match in ASSIGNMENT_PATTERN.finditer(content):
                         value = match.group(1).lower()
+                        context = assignment_context(content, match, name)
                         if any(marker in value for marker in PLACEHOLDER_MARKERS):
                             placeholder_assignments.append({
-                                "path": name,
+                                **context,
                                 "valueLength": len(value),
                                 "classification": "placeholder-like; value withheld",
                             })
                         else:
                             secret_findings.append({
-                                "path": name,
+                                **context,
                                 "match": "Gemini key assignment (redacted)",
                                 "valueLength": len(value),
                                 "valueFormat": "Google-style" if value.startswith(b"AIza") else "unclassified",
                             })
 
-            current = repo_root / name
+            logical_name = (
+                name[len(archive_root) + 1:]
+                if archive_root and name.startswith(archive_root + "/")
+                else name
+            )
+            current = repo_root / logical_name
             comparison = "not in working tree"
             if current.is_file() and info.file_size <= MAX_ENTRY_BYTES:
                 archived = content if content is not None else archive.read(info)
                 current_bytes = current.read_bytes()
-                comparison = "same" if hashlib.sha256(archived).digest() == hashlib.sha256(current_bytes).digest() else "different"
+                comparison = (
+                    "same"
+                    if hashlib.sha256(archived).digest() == hashlib.sha256(current_bytes).digest()
+                    else "different"
+                )
             elif info.file_size > MAX_ENTRY_BYTES:
                 comparison = "skipped: entry exceeds comparison limit"
 
             entry = {
                 "path": name,
+                "logicalPath": logical_name,
                 "compressedBytes": info.compress_size,
                 "uncompressedBytes": info.file_size,
                 "crc32": f"{info.CRC:08x}",
@@ -126,13 +200,20 @@ def inspect_archive(archive_path: Path, repo_root: Path) -> dict:
                 entry["sha256"] = digest
             entries.append(entry)
             if comparison != "same":
-                source_differences.append({"path": name, "status": comparison})
+                source_differences.append({"path": logical_name, "status": comparison})
 
     return {
         "archive": archive_path.name,
         "archiveBytes": archive_path.stat().st_size,
         "entryCount": len(entries),
         "totalUncompressedBytes": total_uncompressed,
+        "archiveRoot": archive_root,
+        "comparisonSummary": {
+            "same": sum(1 for item in entries if item["workingTreeComparison"] == "same"),
+            "different": sum(1 for item in entries if item["workingTreeComparison"] == "different"),
+            "notInWorkingTree": sum(1 for item in entries if item["workingTreeComparison"] == "not in working tree"),
+            "skipped": sum(1 for item in entries if item["workingTreeComparison"].startswith("skipped:")),
+        },
         "secretFindings": secret_findings,
         "placeholderAssignments": placeholder_assignments,
         "unsafeEntries": unsafe_entries,
