@@ -504,20 +504,22 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     state.root.updateMatrixWorld(true);
     state.garmentSkeleton=new THREE.Skeleton(state.skeleton.bones);
     captureBodySurfaceSamples();
-    ensurePermanentBasewear();
+    const basewearPartCount=ensurePermanentBasewear();
     const bones=getBonePositions(state.root,state.skeleton),box=new THREE.Box3().setFromObject(state.root);
     const inv=state.root.matrixWorld.clone().invert(),corners=[];
     for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])corners.push(new THREE.Vector3(x,y,z).applyMatrix4(inv));
     const bounds=new THREE.Box3().setFromPoints(corners),width=bounds.max.x-bounds.min.x,height=bounds.max.y-bounds.min.y;
     if(width<=0||height<=0)throw new Error("Avatar bounds could not be detected.");
     const palette=palettes[$("guriya3DPalette")?.value]||palettes.ruby,style=styles[$("guriya3DStyle")?.value]||styles.shalwar;
-    // This Grab3D source mesh already contains its base outfit. Do not add a second
-    // white bodysuit/leggings shell over it: that creates visible duplicate layers
-    // and exposes black source shorts at the hips. Basewear-only means the source
-    // avatar as authored, with no generated overlay geometry.
+    // Only the measured Grab3D skeleton can be split into a permanent opaque
+    // underlayer. Other technical rigs retain their original baked outfit unchanged.
     if(style.basewearOnly){
       state.garments=[];
-      setStatus("Permanent full-coverage basewear uses the original Grab3D body geometry and skin weights. Outer Pakistani garments can be layered on this same avatar.","success");
+      if(basewearPartCount>0) {
+        setStatus("Permanent full-coverage basewear is fitted directly to the Grab3D body triangles and original skin weights. Outer Pakistani garments can be layered on this same avatar.","success");
+      } else {
+        setStatus("This technical rig keeps its original baked base outfit; no unverified duplicate basewear shell was added.","success");
+      }
       return;
     }
     const patternKind=$("guriya3DPattern")?.value||"plain",withBorder=!!$("guriya3DBorder")?.checked;
