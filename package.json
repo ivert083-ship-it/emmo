@@ -14,6 +14,7 @@
     "vercel-build": "npm run check && npm test",
     "start": "node server.mjs",
     "guriya:audit": "node tools/validate-guriya-release.mjs",
-    "test:e2e": "playwright test tests/e2e/ai-chat.spec.mjs"
+    "test:e2e": "playwright test tests/e2e/ai-chat.spec.mjs",
+    "test:ai": "node --test tests/gemini-api.test.mjs tests/ai-backend-contract.test.mjs tests/ai-connection-ui.test.mjs tests/functions.test.mjs"
   }
 }
