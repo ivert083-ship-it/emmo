@@ -76,7 +76,12 @@ const server = http.createServer((req, res) => {
     res.end(html);
     return;
   }
-  const file = path.resolve(root, "." + decodeURIComponent(url.pathname));
+  const requestPath = decodeURIComponent(url.pathname);
+  const relativePath = requestPath.replace(/^\\/+/, "");
+  const file = path.resolve(
+    root,
+    relativePath.startsWith("assets/") ? path.join("public", relativePath) : relativePath
+  );
   if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     res.writeHead(404); res.end("not found"); return;
   }
