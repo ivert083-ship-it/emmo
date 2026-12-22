@@ -44,7 +44,11 @@ for (const st of styles) {
   for (const c of ["guriya3DDupatta", "guriya3DShoes", "guriya3DScarf", "guriya3DNecklace", "guriya3DBelt", "guriya3DBangles", "guriya3DEarrings"]) mk(c).checked = true;
   window.applyGuriya3DOutfit();
   if (status().dataset.state !== "success") failures++;
-  console.log(st.padEnd(12), status().dataset.state, status().textContent.slice(0, 80));
+  if (st === "basewear" && !status().textContent.includes("built-in Grab3D base outfit")) {
+    failures++;
+    console.error("basewear did not use the baked source outfit layer; duplicate overlay may have returned.");
+  }
+  console.log(st.padEnd(12), status().dataset.state, status().textContent.slice(0, 120));
 }
 await window.scanGuriya3DRig();
 console.log(els.guriya3DScanReport.textContent.split("\n").filter(l => !l.startsWith("Bone names")).join("\n"));
