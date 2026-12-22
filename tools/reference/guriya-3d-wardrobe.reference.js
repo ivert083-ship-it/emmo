@@ -419,7 +419,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
     rightElbow:{label:"Right elbow bend",axis:[1,0,0],side:"right",prefer:[/forearm|lowerarm|lower_arm/],invert:true},
     leftLeg:{label:"Left leg swing",axis:[1,0,0],side:"left",prefer:[/upleg|thigh|upperleg/],invert:true},
     rightLeg:{label:"Right leg swing",axis:[1,0,0],side:"right",prefer:[/upleg|thigh|upperleg/],invert:true},
-    head:{label:"Head turn",axis:[0,1,0],prefer:[/^(?!.*(end|top)).*head/,/head/,/neck/]},
+    head:{label:"Head turn",axis:[0,1,0],prefer:[/^head$/, /^(?!.*(end|top)).*head/,/neck/]},
     waist:{label:"Waist twist",axis:[0,1,0],prefer:[/spine1|spine_1|spine\.?001/,/abdomen/,/torso/,/spine/]}
   };
   function capturePose(){
