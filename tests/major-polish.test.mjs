@@ -33,6 +33,15 @@ test("Guriya makeup actions animate the selected face area and clean up", async 
   assert.match(studio, /kind: "blush", label: "🖌 Blend Blush"/);
 });
 
+test("Offline games use the shared mobile fullscreen and landscape session", async () => {
+  const games = await read("../public/assets/open-games.js");
+  const mobile = await read("../public/assets/gameplay-mobile.js");
+  assert.match(games, /EMMO_GAMEPLAY\.toggle\(frameHost, true\)/);
+  assert.match(games, /EMMO_GAMEPLAY\.exit\(frameHost\)/);
+  assert.match(mobile, /orientation\.lock\("landscape"\)/);
+  assert.match(mobile, /emmo-game-fallback-fullscreen/);
+});
+
 test("Gemini multi-key fallback remains server-side and quota-aware", async () => {
   const gemini = await read("../netlify/functions/_shared/gemini.mjs");
   assert.match(gemini, /GEMINI_API_KEY_BACKUP/);
