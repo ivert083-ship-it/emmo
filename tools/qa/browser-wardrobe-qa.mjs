@@ -19,7 +19,7 @@ const styles = [
   "basewear", "shalwar", "peshwas", "gharara", "sharara", "lehenga", "maxi",
   "skirtblouse", "jeans", "hoodie", "nightwear", "abaya", "kurti", "winter"
 ];
-const screenshotStyles = new Set(["basewear", "shalwar", "lehenga", "abaya"]);
+const screenshotStyles = new Set(styles);
 
 if (!fs.existsSync(glb)) throw new Error("Missing source GLB: " + glb);
 fs.mkdirSync(outputDir, { recursive: true });
@@ -90,7 +90,8 @@ let exitCode = 0;
 const report = {
   source: "source-assets/guriya/woman-base-character/woman-base-character-rigged.glb",
   rendering: "Playwright Chromium with SwiftShader software WebGL",
-  styles: [], animations: [], screenshots: [], consoleErrors: [], poseScan: "", pixelMetrics: null
+  styles: [], animations: [], screenshots: [], consoleErrors: [], poseScan: "", pixelMetrics: null,
+  automatedChecks: "PENDING", visualFitApproval: "PENDING_HUMAN_REVIEW"
 };
 
 try {
@@ -173,8 +174,10 @@ try {
   }
 
   if (report.consoleErrors.length) throw new Error("Browser console errors: " + report.consoleErrors.slice(0,10).join(" | "));
-  report.status = "PASS";
-  report.summary = "Real Grab3D GLB rendered in Chromium; 14 style recipes, 8 pose mappings, Walk/Run selectors and screenshot evidence passed. Human review is still required for cloth/body intersections.";
+  report.status = "RENDER_PASS_REVIEW_REQUIRED";
+  report.automatedChecks = "PASS";
+  report.visualFitApproval = "PENDING_HUMAN_REVIEW";
+  report.summary = "Real Grab3D GLB rendered in Chromium; 14 outfit prototypes, bone mappings and Walk/Run controls passed automated checks. Every outfit screenshot is saved for human review; this is not a collision-free garment approval.";
   console.log(JSON.stringify(report, null, 2));
 } catch (error) {
   exitCode = 1;
