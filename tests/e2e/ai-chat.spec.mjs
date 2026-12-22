@@ -6,6 +6,7 @@ test.setTimeout(60000);
 
 async function openApp(page) {
   await page.goto(baseURL, { waitUntil: "commit", timeout: 15000 });
+  await page.locator('.nav-tab[data-tab="chatTab"]').click();
   await page.locator("#chatInput").waitFor({ state: "visible", timeout: 15000 });
 }
 
