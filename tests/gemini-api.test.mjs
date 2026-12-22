@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateChat } from "../netlify/functions/_shared/gemini.mjs";
+import { generateChat, imageFromInteraction } from "../netlify/functions/_shared/gemini.mjs";
 
 const MODEL_LIST = {
   models: [
@@ -52,7 +52,7 @@ test("404 model falls through to the next listed generateContent model", async (
   assert.equal(calls.length, 2);
 });
 
-for (const [status, label] of [[403, "forbidden"], [429, "quota"], [503, "server error"]]) {
+for (const [status, label] of [[401, "unauthorized"], [403, "forbidden"], [429, "quota"], [503, "server error"]]) {
   test(`${status} ${label} tries the backup project key`, async () => {
     setKeys(`primary-${status}-unique`, `backup-${status}-unique`);
     installFetch((url, options) => {
@@ -92,4 +92,22 @@ test("malformed provider JSON is reported as a provider error", async () => {
     assert.match(error.message, /malformed JSON/i);
     return true;
   });
+});
+
+test("Nano Banana parser extracts the documented output_image block", () => {
+  const image = imageFromInteraction({ output_image: { data: "A".repeat(160), mime_type: "image/png" } });
+  assert.equal(image.mimeType, "image/png");
+  assert.equal(image.data.length, 160);
+});
+
+test("Nano Banana parser supports interleaved model_output image blocks", () => {
+  const image = imageFromInteraction({
+    steps: [{ type: "model_output", content: [{ type: "image", data: "B".repeat(160), mime_type: "image/webp" }] }]
+  });
+  assert.equal(image.mimeType, "image/webp");
+  assert.equal(image.data.length, 160);
+});
+
+test("Nano Banana parser rejects successful responses without image data", () => {
+  assert.equal(imageFromInteraction({ output_text: "I cannot create that image." }), null);
 });
