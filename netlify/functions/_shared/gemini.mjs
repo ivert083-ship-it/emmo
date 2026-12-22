@@ -283,13 +283,18 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
   }
 
   let lastError = null;
-  for (const model of models) {
-    let missingOnPrimary = false;
-    for (const catalog of catalogs) {
-      const keyIndex = catalog.keyIndex;
-      const keyEntry = entries[keyIndex];
-      const key = keyEntry.key;
+  // Try the full model fallback chain on the primary project first. If every
+  // listed model is missing, only then retry that chain on the backup project.
+  for (const catalog of catalogs) {
+    const keyIndex = catalog.keyIndex;
+    const keyEntry = entries[keyIndex];
+    const key = keyEntry.key;
+    let attemptedModel = false;
+    let moveToNextKey = false;
+
+    for (const model of models) {
       if (!catalog.models.some(item => item.id === model.id)) continue;
+      attemptedModel = true;
       try {
         const response = type === "text"
           ? await callText(key, model, bodyBuilder(model), options.timeoutMs)
@@ -300,19 +305,23 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
         lastError = error;
         const status = error?.details?.providerStatus || error?.status;
         if (isModelMissing(error)) {
-          // Model fallback comes before backup-key failover for a model-not-found response.
-          missingOnPrimary = true;
-          break;
+          console.warn(`Gemini ${type} model=${model.id} unavailable for key=${keyLabel(keyEntry.index)}; trying the next listed model.`);
+          continue;
         }
         if (canFailoverKey(error) && keyIndex < keys.length - 1) {
           console.warn(`Gemini ${type} key=${keyLabel(keyEntry.index)} model=${model.id} status=${status}; trying next configured key.`);
-          continue;
+          moveToNextKey = true;
+          break;
         }
         throw error;
       }
     }
-    if (missingOnPrimary) {
-      console.warn(`Gemini ${type} model=${model.id} unavailable; trying next model from models.list.`);
+
+    if (moveToNextKey) continue;
+    // A 404/model-not-found chain is exhausted for this project. Now test the
+    // backup project's catalog rather than abandoning failover on model errors.
+    if (attemptedModel && lastError && isModelMissing(lastError) && keyIndex < keys.length - 1) {
+      console.warn(`Gemini ${type} exhausted listed models for key=${keyLabel(keyEntry.index)}; trying the next configured key.`);
       continue;
     }
   }
