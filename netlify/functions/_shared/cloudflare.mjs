@@ -63,9 +63,9 @@ export async function generateCloudflareChat({ message, systemInstruction, histo
       const text = String(result?.response || result?.output_text || result?.choices?.[0]?.message?.content || "").trim();
       if (!text) throw new Error("Cloudflare model returned an empty response.");
       return { text, provider: "Cloudflare Workers AI", modelUsed: model };
-    } catch (error) { last = error; if (error.status === 400 || error.status === 401 || error.status === 403) break; }
+    } catch (error) { last = error; if ([400, 401, 403].includes(error.providerStatus || error.status)) break; }
   }
-  throw new HttpError(last?.status || 502, `Gemini and Cloudflare AI both failed. Cloudflare: ${String(last?.message || "unknown error").slice(0, 260)}`);
+  throw new HttpError(last?.status || last?.providerStatus || 502, `Gemini and Cloudflare AI both failed. Cloudflare: ${String(last?.message || "unknown error").slice(0, 260)}`);
 }
 
 function toBase64(value) {
