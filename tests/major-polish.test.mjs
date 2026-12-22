@@ -49,6 +49,6 @@ test("Gemini model discovery and multi-key fallback remain server-side", async (
   assert.match(gemini, /CACHE_TTL = 10 \* 60 \* 1000/);
   assert.match(gemini, /function canFailoverKey/);
   assert.match(gemini, /function isModelMissing/);
-  assert.match(gemini, /models\.list/);
+  assert.match(gemini, /fetchModelCatalog/);
   assert.match(gemini, /model=\$\{model\.id\}/);
 });
