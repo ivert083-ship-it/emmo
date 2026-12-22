@@ -6,7 +6,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
 
 (() => {
   "use strict";
-  const MODEL_URL = "https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb";
+  // Load a reviewed local asset. Never fetch the Grab3D download endpoint from the client.
+  const MODEL_URL = window.GURIYA_RIG_URL || "/assets/guriya/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
   const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, loaded:false, generation:0 };
   const palettes = {
