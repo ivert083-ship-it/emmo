@@ -38,6 +38,6 @@ test("the rig-pack reference is not connected to the live public app", async () 
 test("canonical rig notes do not promote the absent Grab3D GLB", async () => {
   const doc = await read("../docs/GURIYA_CANONICAL_RIG.md");
   assert.match(doc, /Grab3D.*NOT INSPECTED/s);
-  assert.match(doc, /fittedWearables must stay 0/);
+  assert.match(doc, /fittedWearables` must stay 0/);
   assert.match(doc, /not a substitute for visual QA/);
 });
