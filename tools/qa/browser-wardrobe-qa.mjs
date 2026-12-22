@@ -10,7 +10,7 @@ import http from "node:http";
 import { chromium } from "playwright";
 
 const root = process.cwd();
-const source = path.join(root, "tools/reference/guriya-3d-wardrobe.reference.js");
+const source = path.join(root, "public/assets/guriya-3d-wardrobe.js");
 const tempModule = path.join(root, "tools/qa/.browser-wardrobe-under-test.mjs");
 const glb = path.join(root, "source-assets/guriya/woman-base-character/woman-base-character-rigged.glb");
 const outputDir = path.join(root, "reports/grab3d/browser-visual");
@@ -47,7 +47,9 @@ const html = [
 '#guriya3DWardrobeStatus{max-width:760px;padding:8px 0;font-weight:600}#guriya3DScanReport{white-space:pre-wrap;max-width:760px;font:12px/1.4 ui-monospace,monospace}',
 '@media(max-width:650px){.controls{grid-template-columns:repeat(2,minmax(120px,1fr))}#guriya3DStage{height:760px}}</style>',
 '<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body>',
-'<h1>Guriya — actual Grab3D GLB visual QA</h1><div class="controls">',
+'<h1>Guriya — actual Grab3D GLB visual QA</h1>',
+'<div id="guriyaReferenceGallery">Original 3D reference gallery</div><div id="guriyaOptionalModelLibrary">Optional model studies</div>',
+'<section id="guriyaRiggedWardrobePanel" hidden><div class="controls">',
 '<select id="guriya3DStyle">' + styles.map(style => '<option value="' + style + '">' + style + '</option>').join("") + '</select>',
 '<select id="guriya3DPalette"><option value="ruby">ruby</option><option value="emerald">emerald</option><option value="lavender">lavender</option><option value="pearl">pearl</option></select>',
 '<select id="guriya3DPattern"><option value="floral">floral</option><option value="plain">plain</option><option value="paisley">paisley</option><option value="royal">royal</option></select>',
@@ -55,9 +57,9 @@ const html = [
 ...["guriya3DBorder","guriya3DDupatta","guriya3DShoes","guriya3DScarf","guriya3DNecklace","guriya3DBelt","guriya3DBangles","guriya3DEarrings"].map(id => '<label><input type="checkbox" id="' + id + '" checked>' + id.replace("guriya3D","") + '</label>'),
 '<select id="guriya3DAnimation"></select></div>',
 '<div id="guriya3DStage"><canvas id="guriya3DCanvas"></canvas></div>',
-'<div id="guriya3DWardrobeStatus" data-state="loading">Starting browser QA…</div><pre id="guriya3DScanReport" hidden></pre>',
+'<div id="guriya3DWardrobeStatus" data-state="loading">Starting browser QA…</div><pre id="guriya3DScanReport" hidden></pre></section>',
 '<script>window.GURIYA_RIG_URL="/source-assets/guriya/woman-base-character/woman-base-character-rigged.glb";</script>',
-'<script type="module">try { await import("/tools/qa/.browser-wardrobe-under-test.mjs"); await window.loadGuriya3DWardrobe(); await window.scanGuriya3DRig(); window.__guriyaQaReady = true; } catch(error) { window.__guriyaQaError = String(error && error.stack || error); const n=document.getElementById("guriya3DWardrobeStatus"); n.textContent=window.__guriyaQaError; n.dataset.state="error"; }</script>',
+'<script type="module">try { await import("/tools/qa/.browser-wardrobe-under-test.mjs"); window.openGuriyaRiggedWardrobe(); await new Promise((resolve,reject)=>{ const started=Date.now(); const tick=()=>{ const n=document.getElementById("guriya3DWardrobeStatus"); if(n.dataset.state==="success") return resolve(); if(n.dataset.state==="error") return reject(new Error(n.textContent)); if(Date.now()-started>180000) return reject(new Error("Timed out loading rigged wardrobe")); requestAnimationFrame(tick); }; tick(); }); await window.scanGuriya3DRig(); window.__guriyaQaReady = true; } catch(error) { window.__guriyaQaError = String(error && error.stack || error); const n=document.getElementById("guriya3DWardrobeStatus"); n.textContent=window.__guriyaQaError; n.dataset.state="error"; }</script>',
 '</body></html>'
 ].join("\n");
 
@@ -173,6 +175,20 @@ try {
     report.screenshots.push(path.relative(root, file));
   }
 
+  await page.evaluate(() => window.closeGuriyaRiggedWardrobe());
+  await page.waitForFunction(() =>
+    document.getElementById("guriyaRiggedWardrobePanel").hidden &&
+    !document.getElementById("guriyaReferenceGallery").hidden &&
+    !document.getElementById("guriyaOptionalModelLibrary").hidden
+  );
+  report.singleViewerSwitch = "PASS: rigged panel hidden; reference gallery and optional library restored.";
+  await page.evaluate(() => window.openGuriyaRiggedWardrobe());
+  await page.waitForFunction(() =>
+    !document.getElementById("guriyaRiggedWardrobePanel").hidden &&
+    document.getElementById("guriyaReferenceGallery").hidden &&
+    document.getElementById("guriyaOptionalModelLibrary").hidden
+  );
+  report.singleViewerSwitch += " PASS: rigged panel reopened as the only visible viewer.";
   if (report.consoleErrors.length) throw new Error("Browser console errors: " + report.consoleErrors.slice(0,10).join(" | "));
   report.status = "RENDER_PASS_REVIEW_REQUIRED";
   report.automatedChecks = "PASS";
