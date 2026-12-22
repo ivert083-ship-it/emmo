@@ -11,6 +11,14 @@ on:
       - "docs/GURIYA_CANONICAL_RIG.md"
       - "tests/guriya-rig-pack-tools.test.mjs"
       - ".github/workflows/guriya-rig-pack-qa.yml"
+      - "public/assets/guriya-3d-wardrobe.js"
+      - "public/assets/guriya-3d-wardrobe.css"
+      - "public/assets/guriya-rigged-wardrobe-loader.js"
+      - "public/index.html"
+      - "public/sw.js"
+      - "public/assets/guriya/wardrobe/manifest.json"
+      - "package.json"
+      - "tests/*.test.mjs"
   pull_request:
     paths:
       - "tools/inspect_glb.py"
@@ -19,6 +27,14 @@ on:
       - "docs/GURIYA_CANONICAL_RIG.md"
       - "tests/guriya-rig-pack-tools.test.mjs"
       - ".github/workflows/guriya-rig-pack-qa.yml"
+      - "public/assets/guriya-3d-wardrobe.js"
+      - "public/assets/guriya-3d-wardrobe.css"
+      - "public/assets/guriya-rigged-wardrobe-loader.js"
+      - "public/index.html"
+      - "public/sw.js"
+      - "public/assets/guriya/wardrobe/manifest.json"
+      - "package.json"
+      - "tests/*.test.mjs"
   workflow_dispatch:
 
 permissions:
@@ -41,6 +57,11 @@ jobs:
           python-version: "3.12"
       - name: Install the pinned QA dependency without changing the lockfile
         run: npm install --no-save --package-lock=false three@0.170.0
+      - name: Run complete EMMO app checks and tests on this feature branch
+        run: |
+          npm run check
+          npm test
+          npm run guriya:audit
       - name: Inspect all ten existing Quaternius technical rigs
         run: |
           mkdir -p reports/rig-pack-qa/quaternius
