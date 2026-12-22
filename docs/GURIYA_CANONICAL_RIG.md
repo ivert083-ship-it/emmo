@@ -201,3 +201,19 @@ The real 24-bone Grab3D headless run again generated all 14 outfit prototypes an
 These are automated vertex-following regression signals; the measurement is still noisy near joints and does not prove cloth/body collision freedom. The browser screenshot run for this weight-transfer revision is separate and must be inspected before any garment is promoted.
 
 **Release gate remains closed:** `fittedWearables` stays 0; all 14 generated styles remain prototypes; visual body coverage, knee/hip poke-through, dupatta behaviour in motion, and real-phone GPU performance still require review.
+
+
+## Permanent basewear — measured source geometry split
+
+Validated on 22 Dec 2026 in Grab3D workflow [50982345469](https://github.com/ivert083-ship-it/emmo/actions/runs/50982345469).
+
+The original Grab3D skinned body is now split by skin influence rather than covered with approximate generated cylinders:
+- **1** permanent full-coverage underlayer mesh created from the original source body geometry.
+- **134,686 triangles** moved to the opaque basewear layer (torso, shoulders, arms, hips and legs).
+- **165,314 triangles** remain on the original source mesh (head, neck, hands and feet regions).
+- Both outputs share the original vertex attributes, UVs, JOINTS_0 and WEIGHTS_0; only the index buffers are separated. The basewear therefore uses the exact original surface and skin deformation instead of a separately guessed shell.
+- The split is enabled only when all nine identifying Grab3D joints are present. Quaternius technical rigs keep their original baked clothing unchanged.
+
+The same run rechecked 14 outfit prototypes and pose mappings. Source-weight follow checks: left arm 90° median 0.7 cm (100% within 5 cm); right leg 40° median 0.8 cm (100%); left elbow 90° median 0.6 cm (100%); waist twist 30° median 0.3 cm (100%). Head turn remains inconclusive (zero comparable moved vertices).
+
+This is an exact-source basewear construction and a strong deformation regression result, not proof that every outer garment is free of visual intersections. The latest Chromium render must still be visually reviewed; `fittedWearables` remains 0 until that review and device checks are complete.
