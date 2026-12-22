@@ -26,7 +26,7 @@ async function cloudflareRun(model, input, timeoutMs = 50_000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(`${CF_API}/accounts/${encodeURIComponent(accountId)}/ai/run/${encodeURIComponent(model)}`, {
+    const response = await fetch(`${CF_API}/accounts/${encodeURIComponent(accountId)}/ai/run/${encodeURIComponent(model).replace(/%2F/gi, "/").replace(/%40/gi, "@")}`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify(input),
