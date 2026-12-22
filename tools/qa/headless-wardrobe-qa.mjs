@@ -15,6 +15,10 @@ const els = {};
 const mk = id => els[id] || (els[id] = { id, value: "", checked: false, textContent: "", dataset: {}, hidden: true, replaceChildren() {}, appendChild() {}, append() {}, addEventListener() {}, clientWidth: 400, clientHeight: 500, style: {} });
 const ctx = () => new Proxy({}, { get: (t, k) => (k === "fillStyle" || k === "strokeStyle" ? "" : () => {}), set: () => true });
 globalThis.document = { getElementById: mk, addEventListener() {}, querySelectorAll: () => [], createElement: () => ({ width: 0, height: 0, getContext: ctx }) };
+// Three.js GLTFLoader uses browser globals when a GLB contains embedded textures.
+// The headless wardrobe QA measures geometry only, so use a tiny texture placeholder.
+globalThis.self = globalThis;
+globalThis.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
 globalThis.window = globalThis; globalThis.ResizeObserver = class { observe() {} };
 globalThis.requestAnimationFrame = () => 1; globalThis.cancelAnimationFrame = () => {}; globalThis.addEventListener = () => {};
 let gltf = null;
