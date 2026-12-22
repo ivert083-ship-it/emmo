@@ -26,7 +26,8 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
             self.assertEqual(result["assetCandidates"], ["public/models/avatar.glb"])
             self.assertEqual(result["secretFindings"], [])
             self.assertEqual(result["workingTreeDifferences"], [
-                {"path": "public/app.js", "status": "not in working tree"}
+                {"path": "public/app.js", "status": "not in working tree"},
+                {"path": "public/models/avatar.glb", "status": "not in working tree"},
             ])
             self.assertEqual(
                 next(x for x in result["entries"] if x["path"] == "README.md")["workingTreeComparison"],
@@ -41,7 +42,8 @@ class LegacyProjectZipInspectionTests(unittest.TestCase):
             result = inspect_archive(archive, root)
             self.assertTrue(result["secretFindings"])
             self.assertNotIn("AIza", json_dumps(result))
-            self.assertIn("[REDACTED]", result["secretFindings"][0]["redactedContext"])
+            finding = next(x for x in result["secretFindings"] if x["match"] == "Gemini key assignment (redacted)")
+            self.assertIn("[REDACTED]", finding["redactedContext"])
 
     def test_detects_secret_file_names(self):
         with tempfile.TemporaryDirectory() as temp:
