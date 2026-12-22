@@ -63,7 +63,7 @@ jobs:
             set -e
             if [ "$CURL_STATUS" -ne 0 ] || [ ! -s "$TEMP" ]; then
               echo "downloaded=false" >> "$GITHUB_OUTPUT"
-              printf 'Grab3D direct download was not reachable from this CI runner (curl exit %s). No file was staged.\n' "$CURL_STATUS" > reports/grab3d/acquisition-status.txt
+              printf 'Grab3D direct download was not reachable from this CI runner (curl exit %s). No file was staged.\n' "$CURL_STATUS" >acquisition-status.txt
               exit 0
             fi
           fi
