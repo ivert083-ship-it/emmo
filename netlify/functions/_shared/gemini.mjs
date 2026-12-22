@@ -275,7 +275,7 @@ export async function testGeminiConnection() {
       return { ok: true, configured: true, provider: "Google Gemini", modelUsed: model,
         keyUsed: keyLabel(result.keyIndex), message: `Google Gemini se real API response receive ho gaya (model: ${model}).` };
     } catch (error) {
-      if (error.status === 503 && /not configured/i.test(error.message)) throw error;
+      if (error.status === 503 && /not configured/i.test(error.message) && !cloudflareAiConfigured()) throw error;
       problems.push(`${model}: ${error.message}`);
     }
   }
