@@ -329,7 +329,7 @@
 
   // No-repeat guard: yaad rakhta hai ke pichle kuch replies ka core text kya tha,
   // taake ek hi core line baar baar na aaye.
-  const recentCores = [];
+  const recentCores = [];\n  const recentReplies = [];
 
   function uniquePick(list, seed, salt) {
     let attempt = 0;
@@ -353,15 +353,47 @@
     return pick(variants, seed, 7);
   }
 
+  function normalize(text) {
+    return String(text || "").toLowerCase().normalize("NFKD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/(plz|pls)/g, "please")
+      .replace(/(thnx|thx|shukriyaaa)/g, "thanks")
+      .replace(/(plz|pleasee)/g, "please")
+      .replace(/(mazak|mazaq|mzaak)/g, "joke")
+      .replace(/(hansao|hasao|hansna)/g, "laugh")
+      .replace(/(udaas|udas|sadly)/g, "sad")
+      .replace(/(parhai|padhai|study)/g, "study")
+      .replace(/(masla|problem|issue|error)/g, "problem")
+      .replace(/[^\\p{L}\\p{N}\\s?!.😂😅🤣]/gu, " ").replace(/\\s+/g, " ").trim();
+  }
+
+  const INTENT_RULES = [
+    ["greeting", 8, /^(hi|hello|hey|salam|assalam|aoa|good morning|good evening|salam alaikum)\\b/],
+    ["thanks", 8, /\\b(thanks|thank you|shukriya|jazakallah)\\b/],
+    ["joke", 7, /\\b(joke|funny|laugh|comedy|meme|mazak|roast|banter)\\b|😂|🤣/],
+    ["emotion", 7, /\\b(sad|udaas|rona|pareshan|tension|gham|anxiety|lonely|akela|stress|hurt|ghabra)\\b/],
+    ["islamic", 7, /\\b(dua|allah|islam|namaz|quran|hadith|sunnah|roza|salah|wazu|zikr)\\b/],
+    ["study", 6, /\\b(study|parhai|exam|homework|math|english|science|chapter|lesson|assignment|formula)\\b/],
+    ["tech", 6, /\\b(code|website|app|html|css|javascript|sql|api|vercel|github|deploy|error|bug|database|oracle|apex|wifi|phone|computer)\\b/],
+    ["game", 6, /\\b(game|gaming|khelo|level|score|snake|arcade|tetris|chess)\\b/],
+    ["recipe", 5, /\\b(recipe|cook|cooking|biryani|chai|food|ingredients|khana)\\b/],
+    ["travel", 5, /\\b(travel|trip|hotel|flight|safar|tour|destination)\\b/],
+    ["howto", 4, /\\b(how to|kaise|kaisay|steps|guide|tareeqa|method)\\b/],
+    ["yesno", 3, /\\b(yes or no|should i|kya main|karun|karoon|theek hai)\\b/]
+  ];
+
+  function detectIntent(text) {
+    const q = normalize(text);
+    const scores = INTENT_RULES.map(([intent, weight, pattern]) => ({
+      intent, score: pattern.test(q) ? weight + Math.min(3, (q.match(pattern) || []).length - 1) : 0
+    })).sort((a,b) => b.score - a.score);
+    return scores[0]?.score ? scores[0].intent : "general";
+  }
+
   function topicFor(text) {
-    const q = String(text || "").toLowerCase();
-    if (/(dua|allah|islam|namaz|quran|qur'an|hadith|sunnah|roza|salah|wazu)/i.test(q)) return "islamic";
-    if (/(funny|joke|mazak|mazaq|roast|hasao|hansao|meme|comedy|drama|😂|😜)/i.test(q)) return "funny";
-    if (/(udaas|sad|rona|ro raha|pareshan|tension|gham|dil|anxiety|lonely|akela|stress|hurt)/i.test(q)) return "emotion";
-    if (/(study|parhai|padhai|exam|homework|math|english|science|chapter|lesson|assignment)/i.test(q)) return "study";
-    if (/(game|gaming|khelo|level|score|snake|arcade|tic.?tac|ball bounce)/i.test(q)) return "game";
-    if (/(code|website|app|html|css|javascript|sql|api|vercel|github|deploy|error|bug|database|oracle|apex)/i.test(q)) return "tech";
-    return "general";
+    const intent = detectIntent(text);
+    return ({ joke: "funny", emotion: "emotion", islamic: "islamic", study: "study", tech: "tech", game: "game",
+      recipe: "general", travel: "general", howto: "general", greeting: "general", thanks: "general", yesno: "general" })[intent] || "general";
   }
 
   function hashText(value) {
@@ -404,7 +436,7 @@
     const actionText = uniquePick(bank.actions, seed, 3);
     const caveatText = pick(bank.caveats, seed, 4);
     const humourText = pick(bank.humour, seed, 5);
-    const closeText = pick(CLOSE, seed, 6);
+    const closeText = pick(CLOSE, seed, 6);\n\n    const directReplies = {\n      greeting: ["Hello! Main yahin hoon. Kya help chahiye? 🌸", "Wa alaikum assalam! Batao, kis cheez mein madad karun? 🤍"],\n      thanks: ["You are very welcome! Khushi hui ke madad kar saki. 💗", "Koi baat nahi — jab chaho pooch lena. 🌷"],\n      joke: ["Teacher: Homework kahan hai? Student: Sir, cloud mein save tha… badal baras gaye. 😂", "Mera focus itna loyal hai ke kaam dekhte hi mujhe chhor kar chala jata hai. 🤣"],\n      yesno: ["Seedha yes/no dene ke liye thora context chahiye. Faislay ka goal aur risk bata do.", "Abhi itni information nahi ke responsible yes/no doon. Ek line mein situation clear kar do."]\n    };\n    if (directReplies[intent] && !options.wantsImage) {\n      const reply = pick(directReplies[intent], seed, 41);\n      if (!recentReplies.includes(reply)) { recentReplies.push(reply); if (recentReplies.length > 50) recentReplies.shift(); return reply; }\n    }
 
     recentCores.push(coreText);
     if (recentCores.length > 4) recentCores.shift();
@@ -445,7 +477,7 @@
   window.EMMO_OFFLINE_RESPONSES = Object.freeze({
     build,
     variantCount: VARIANT_COUNT,
-    categoryCount: Object.keys(BANKS).length,
+    categoryCount: Object.keys(BANKS).length,\n    normalize,\n    detectIntent,
     layoutCount: LAYOUTS.length,
     description: "Locally composed Roman Urdu replies: multiple layouts, rotating sections and a no-repeat guard. Prepared phrase banks, not a live AI model."
   });
