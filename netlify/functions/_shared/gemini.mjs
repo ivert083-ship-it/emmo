@@ -188,15 +188,13 @@ async function fetchModelCatalog(key, options = {}) {
 }
 
 async function catalogsForKeys(keys, options = {}) {
-  const result = [];
-  for (let i = 0; i < keys.length; i += 1) {
+  return Promise.all(keys.map(async (key, keyIndex) => {
     try {
-      result.push({ keyIndex: i, models: await fetchModelCatalog(keys[i], options), error: null });
+      return { keyIndex, models: await fetchModelCatalog(key, options), error: null };
     } catch (error) {
-      result.push({ keyIndex: i, models: [], error });
+      return { keyIndex, models: [], error };
     }
-  }
-  return result;
+  }));
 }
 
 function rankModels(models, type, requested = "") {
