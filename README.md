@@ -5,8 +5,8 @@ A responsive personal family app for Emmo with duas, messages, memories, calenda
 ## What's included
 
 - **General-purpose AI chat** — handles everyday questions, learning, research, writing, translation, coding and more. The Ahmad–Imama (Emmo) family context is added to a request only when the visitor mentions that family context; it is not sent with unrelated questions.
-- **Gemini text models** — discovered at runtime from each key's Google models.list catalog; prefers current Flash/Flash-Lite models and falls back to other listed models advertising generateContent.
-- **Nano Banana image generation/editing** — discovers image/Nano Banana model IDs from each project's live model catalog and uses Google's documented Interactions request/response shape.
+- **Gemini text models** — discovered at runtime from each key's Google models.list catalog; prefers current Flash/Flash-Lite models and falls back to other listed text-capable models. Text and image requests use Google's recommended Interactions API.
+- **Nano Banana image generation/editing** — discovers image/Nano Banana model IDs from each project's live model catalog and parses documented output_image / model_output image blocks.
 - **Multi-key server-side failover** — `GEMINI_API_KEY`, `GEMINI_API_KEY_BACKUP`, optional extra key slots and `GEMINI_API_KEYS`. HTTP 401/403/429/5xx can try the next project key; a model-not-found response tries the next listed model first. Credentials stay in server-side environment variables.
 - **Offline Reply Vault** — used automatically only when the browser reports offline, or when the visitor explicitly chooses the offline action after an AI error. Local answers are clearly labelled and never presented as live AI.
 - **Model discovery and diagnostics** — per-key model catalogs are cached for 10 minutes; protected deep diagnostics verify key presence, model listing, real text generation and real image generation.
