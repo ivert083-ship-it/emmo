@@ -737,7 +737,7 @@
       if (!text && !state.attachedImage) return;
 
       const currentAttachment = state.attachedImage ? { ...state.attachedImage } : null;
-      const wantsImage = isImageIntent(text);
+      const wantsImage = state.imageMode || isImageIntent(text);
       appendMessage("user", formatMarkdown(text || "Is pic ko dekho / edit karo! ✨"),
         currentAttachment ? currentAttachment.dataUrl : null,
         currentAttachment ? currentAttachment.label : "");
