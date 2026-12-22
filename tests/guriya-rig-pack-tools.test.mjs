@@ -48,7 +48,7 @@ test("Grab3D candidate has a measured rig report but is not falsely release-appr
   assert.equal(rig.skins[0].jointCount, 24);
   assert.deepEqual(rig.animations.map(x => x.name), ["run", "walk"]);
   assert.match(doc, /Grab3D Woman Base — acquired and inspected/);
-  assert.match(doc, /24**/);
+  assert.ok(doc.includes("**24**"));
   assert.match(doc, /visual review/);
   assert.match(doc, /fittedWearables stays 0/);
   assert.match(qa, /INCONCLUSIVE - no comparable body vertices moved/);
