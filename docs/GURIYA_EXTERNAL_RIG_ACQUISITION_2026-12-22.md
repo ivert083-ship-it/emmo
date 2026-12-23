@@ -43,3 +43,19 @@ The repo's previously uploaded `woman-base-character.blend` was inspected in Ble
 - External rigged base candidate: source listing verified; binary download and structural inspection are not yet verified in this environment.
 - Garment source meshes: visual references only unless individually downloaded, licensed, and checked.
 - No candidate or placeholder may be marked production-ready.
+
+
+## Source-page verification update — 2026-12-23
+
+The Grab3D model page was reopened and verified:
+- The page labels the model **High Detail / Rigged** and advertises a separate rigged version with Walk and Run clips; the rigged GLB download is listed as approximately 12 MB.
+- The model page links a family-level `LICENSE.txt` that explicitly states CC0 1.0 Universal and includes an AI-assisted-content disclosure.
+- The linked `manifest.json` describes the static package (13,261,824-byte GLB, 305,702 triangles, 4K textures); it does **not** describe the separate rigged variant. Do not copy those static-file byte/triangle/texture values into the rigged candidate ledger.
+- The direct rigged GLB URL is queued for an automated GitHub Actions download and Blender inspection. The actual binary, SHA-256, skin count, joint hierarchy and animation clips remain NOT VERIFIED until that workflow artifact is produced.
+
+Source references:
+- Model page: https://grab3d.com/models/characters/woman-base-character/
+- CC0 license: https://grab3d.com/dl/woman-base-character/LICENSE.txt
+- Family manifest (static variant): https://grab3d.com/dl/woman-base-character/manifest.json
+
+This model remains a **noncanonical pipeline reference only**. Its CC0 license does not make it Guriya's original avatar or prove compatibility with Guriya's garment geometry.
