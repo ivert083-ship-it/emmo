@@ -2575,3 +2575,9 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .paint-layer-row .paint-layer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:0 9px}
 .paint-layer-row input[type=range]{width:100%;min-width:0;accent-color:#8b55b7}
 @media(max-width:560px){.paint-layer-panel{padding:10px}.paint-layer-heading{align-items:flex-start}.paint-layer-actions{width:100%;margin-left:0}.paint-layer-actions button{flex:1}.paint-layer-row{grid-template-columns:minmax(60px,1fr) 38px minmax(55px,1fr) 34px 34px 34px;gap:4px;padding:5px}.paint-layer-row button{min-height:42px}.paint-layer-row .paint-layer-name{font-size:.7rem;padding:0 5px}}
+
+
+/* Keep the mobile navigation trigger visible at the responsive breakpoint. */
+@media (max-width: 860px) {
+  .mobile-menu-btn { display: inline-flex !important; }
+}
