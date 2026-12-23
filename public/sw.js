@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v62-local-model-viewer-r1";
+const CACHE_NAME = "emmo-family-world-v63-local-model-viewer-fonts-r1";
 const SHELL = [
   "/",
   "/index.html",
@@ -38,6 +38,10 @@ const SHELL = [
   "/assets/guriya/hd-studio.js",
   "/assets/guriya-studio.js",
   "/assets/vendor/model-viewer/model-viewer.min.js",
+  "/assets/vendor/fonts/amiri/index.css",
+  "/assets/vendor/fonts/fredoka/index.css",
+  "/assets/vendor/fonts/outfit/index.css",
+  "/assets/vendor/fonts/plus-jakarta-sans/index.css",
   "/assets/guriya-look-builder.js",
   "/assets/offline-responses.js",
   "/assets/app.js",
