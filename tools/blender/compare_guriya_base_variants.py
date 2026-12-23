@@ -107,7 +107,8 @@ def main():
     target_vertices = target.data.vertices
     stride = max(1, len(target_vertices) // max(1, args.sample_count))
     distances = []
-    for vertex in target_vertices[::stride]:
+    for vertex_index in range(0, len(target_vertices), stride):
+        vertex = target_vertices[vertex_index]
         point = target.matrix_world @ vertex.co
         _nearest, _index, distance = tree.find(point)
         distances.append(float(distance))
