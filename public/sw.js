@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v64-local-model-viewer-cache";
+const CACHE_NAME = "emmo-family-world-v65-local-paint-layers-cache";
 const SHELL = [
   "/",
   "/index.html",
