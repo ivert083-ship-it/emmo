@@ -134,13 +134,9 @@ test("offline reload keeps all sections, local games and Guriya Studio shell ava
   const watched = watchBrowser(page);
   await mockAi(page);
   await page.goto("/");
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-    if (!navigator.serviceWorker.controller) {
-      await new Promise(resolve => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
-    }
-  });
+  await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller), null, { timeout: 10_000 });
   await expect(page.locator("#homeTab")).toBeVisible();
 
   // Visit each lazy section once while online so same-origin assets enter the runtime cache.
