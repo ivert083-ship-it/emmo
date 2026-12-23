@@ -2,7 +2,7 @@ name: Inspect Guriya Blender source
 
 on:
   push:
-    branches: [main, testing]
+    branches: [main]
     paths:
       - 'source-assets/guriya/**'
       - 'tools/blender/**'
@@ -17,6 +17,7 @@ on:
       - 'tests/guriya-rigged-outfit-workflow.test.mjs'
       - '.github/workflows/guriya-blender-inspection.yml'
   pull_request:
+    branches: [main]
     paths:
       - 'source-assets/guriya/**'
       - 'tools/blender/inspect_guriya_blend_scene.py'

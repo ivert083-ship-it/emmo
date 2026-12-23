@@ -2,7 +2,7 @@ name: Mobile Playwright and Artwork Pixel QA
 
 on:
   pull_request:
-    branches: [main, testing]
+    branches: [main]
   push:
     branches: [main, testing]
   workflow_dispatch:
