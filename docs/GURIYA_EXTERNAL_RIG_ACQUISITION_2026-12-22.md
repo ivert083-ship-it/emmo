@@ -112,3 +112,7 @@ The first normalized nearest-surface comparison did **not** pass the strict equi
 - Dimension-ratio spread: 2.895 (threshold 0.05).
 
 This is a material pose/orientation/proportion mismatch in the current imported rest state. The two files share the same listing and mesh name, but that alone is not enough to declare them geometrically equivalent. A visual front/side render is being added to determine whether a pose/axis alignment can make weight transfer safe. Until then, no weights are transferred and canonical promotion remains false.
+
+## Corrected comparison pose
+
+The front/side renders from run #51269242093 revealed the rigged GLB was displayed in its Run animation pose, while the static Blender source is neutral. Therefore the earlier dimension and nearest-surface mismatch cannot be treated as a geometry rejection. The comparison script now forces the imported armature to REST pose and frame 0 before measuring or rendering. Re-run required.
