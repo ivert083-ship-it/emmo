@@ -192,6 +192,9 @@ test("deep Gemini diagnostics require a private request header, never a query-st
   process.env.AI_DIAGNOSTICS_SECRET = "private-diagnostics-test-secret";
   delete process.env.GEMINI_API_KEY;
   delete process.env.GEMINI_API_KEY_BACKUP;
+  delete process.env.GEMINI_API_KEY_3;
+  delete process.env.GEMINI_API_KEY_4;
+  delete process.env.GEMINI_API_KEYS;
   const denied = await healthHandler(request("/api/health?deep=1&secret=private-diagnostics-test-secret"));
   assert.equal(denied.status, 403);
   const allowed = await healthHandler(new Request("https://studio.test/api/health?deep=1", {
