@@ -62,3 +62,24 @@
 - VERIFIED: The current wardrobe scan found ten skinned/animated character GLBs with 62 joints and 24 animations each, one 80-joint unanimated research GLB, and the unrigged original base.
 - NOT VERIFIED: The ten animated character models are not certified as modular garment geometry or interchangeable on one canonical avatar.
 - Evidence: workflow run https://github.com/ivert083-ship-it/emmo/actions/runs/51260399602; artifact https://github.com/ivert083-ship-it/emmo/actions/runs/51260399602/artifacts/17631194070; report `docs/GURIYA_RIG_INSPECTION.md`.
+
+
+## Phase 0 — Integration synchronization
+- PR #43 merged: current `main` was synchronized into `release/integration` at merge commit `b2694b5f593bb35fe56caa75959fe9a1d87e40b6`.
+- PR #45 merged: verified Guriya rig inspection report is now in `docs/GURIYA_RIG_INSPECTION.md`.
+- The integration CI workflow is configured to run for pull requests targeting `release/integration`.
+
+## Phase 4 — Playwright release gate
+- Original browser run #51260399574: Node checks and Guriya structural audit passed; browser suite failed 18 tests / 2 passed.
+- Verified root cause from screenshot and DOM snapshot: Snake fullscreen overlay was automatically opened on DOMContentLoaded by `window.selectArcadeGame("snake", false)`, covering the navigation. Removed this startup call.
+- Added regression coverage proving the overlay starts closed, opens only after selecting Snake, and closes with Back.
+- Mobile drawer state and independent sidebar scrolling fixes remain included.
+- Superseded PRs #38 and #41 were closed after their relevant browser/app changes were ported; no unique Playwright changes were intentionally dropped.
+- Current staging branch: `test/playwright-release-gates-integration`; active PR #46. Browser and Netlify preview verification are NOT VERIFIED until exact-head CI completes.
+- Browser evidence from the failed run: https://github.com/ivert083-ship-it/emmo/actions/runs/51260399574/artifacts/17633290337.
+
+## Phase 7 — Deployment and live verification blockers
+- VERIFIED: Vercel production deployment `dpl_HKsoeGheLFJjhRqzZzrDQvBkPsXB` is READY but serves commit `4c31e5e810a29de977e968e6a573aaa2ae9729e6`, behind current main `5cd951b7eafe1b0961205a71c7b29a9deeaac943`.
+- VERIFIED: PR preview Vercel status reports the daily deployment build-rate limit. No new preview for the current staging head is available.
+- NOT VERIFIED: live `curl -I` headers. The execution container cannot resolve `emmobablii.vercel.app` (curl exit 6, Could not resolve host); no headers are fabricated.
+- Final release remains NO-GO until the latest main commit has a READY Vercel production deployment and live browser/offline/header checks pass.
