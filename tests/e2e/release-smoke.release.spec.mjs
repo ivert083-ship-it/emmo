@@ -88,6 +88,8 @@ test("all main-menu sections open, show content and remain keyboard reachable", 
   await mockAi(page);
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#homeTab")).toBeVisible();
+  await expect(page.locator("#arcadePlayOverlay")).not.toHaveClass(/is-open/);
+  await expect(page.locator("#arcadePlayOverlay")).toHaveAttribute("aria-hidden", "true");
   await page.waitForFunction(() => typeof window.goToStudioTab === "function" && typeof window.toggleAppMenu === "function");
   const menuButton = page.locator(".mobile-menu-btn");
   if (await menuButton.isVisible()) {
@@ -128,6 +130,21 @@ test("Guriya HD Beauty Studio page loads its local interface", async ({ page }) 
   expect(watched.pageErrors).toEqual([]);
   expect(watched.failedRequests).toEqual([]);
 });
+
+test("local arcade stays closed on load and opens only after a game is selected", async ({ page }) => {
+  const watched = watchBrowser(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await openSection(page, "gamesTab");
+  const overlay = page.locator("#arcadePlayOverlay");
+  await expect(overlay).not.toHaveClass(/is-open/);
+  await page.locator("#snakeGameCard .game-actions button").first().click();
+  await expect(overlay).toHaveClass(/is-open/);
+  await expect(overlay).toHaveAttribute("aria-hidden", "false");
+  await page.locator("#arcadePlayOverlay .arcade-close-button").click();
+  await expect(overlay).not.toHaveClass(/is-open/);
+  expect(watched.pageErrors).toEqual([]);
+});
+
 
 for (const status of [200, 401, 403, 404, 429, 500, 503]) {
   test(`chat client handles mocked AI response status ${status}`, async ({ page }) => {
