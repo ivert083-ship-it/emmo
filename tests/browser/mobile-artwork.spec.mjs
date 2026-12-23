@@ -26,6 +26,7 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
   await openSection(page, "paintingStudioTab");
   const canvas = page.locator("#emmoPaintCanvas");
   await expect(canvas).toBeVisible();
+  await page.waitForFunction(() => document.querySelector("#emmoPaintCanvas")?.dataset.ready === "true");
   await expect(page.locator("#paintLayerCount")).toContainText("1");
 
   const drawAt = async (fraction, color) => {
@@ -64,6 +65,7 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
 
   await page.reload();
   await openSection(page, "paintingStudioTab");
+  await page.waitForFunction(() => document.querySelector("#emmoPaintCanvas")?.dataset.ready === "true");
   await expect(page.locator("#paintLayerCount")).toContainText("2");
   await expect.poll(artworkPixelCount).toBe(beforeReload);
   const downloadPromise = page.waitForEvent("download");
