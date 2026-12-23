@@ -209,7 +209,7 @@
       title: "Red Bridal Lehenga Look",
       short: "Red bridal · gold details",
       description: "A complete bridal character in a deep red lehenga look with gold-inspired details and dupatta.",
-      type: "character", typeLabel: "Complete 3D character",
+      type: "character", typeLabel: "Static 3D character · no rig",
       silhouette: "Fitted blouse + flared lehenga",
       fabric: "Bridal silk-style finish",
       craft: "Gold-style trims and coordinated dupatta",
@@ -224,7 +224,7 @@
       title: "Embroidered Long Dress",
       short: "Dark dress · red detailing",
       description: "A fully dressed figure wearing a dark floor-length embroidered dress and white headscarf.",
-      type: "character", typeLabel: "Complete 3D character",
+      type: "character", typeLabel: "Static 3D character · no rig",
       silhouette: "Floor-length straight dress",
       fabric: "Dark woven look with scarf",
       craft: "Deep red embroidery across the upper dress",
@@ -239,7 +239,7 @@
       title: "Black Abaya Character",
       short: "Black abaya · modest look",
       description: "A complete character in a black abaya and matching hijab.",
-      type: "character", typeLabel: "Complete 3D character",
+      type: "character", typeLabel: "Static 3D character · no rig",
       silhouette: "Long modest outer layer",
       fabric: "Matte black abaya finish",
       craft: "Flowing sleeves and simple clean lines",
@@ -254,7 +254,7 @@
       title: "Navy Tunic & Grey Hijab",
       short: "Navy tunic · grey hijab",
       description: "A realistic full-body woman wearing a navy long tunic, loose grey trousers, light grey hijab and flats.",
-      type: "character", typeLabel: "Complete 3D character",
+      type: "character", typeLabel: "Static 3D character · no rig",
       silhouette: "Long tunic + loose trousers",
       fabric: "Matte navy and grey outfit",
       craft: "Layered hijab and simple crossbody detail",
@@ -269,7 +269,7 @@
       title: "Teal Salwar with Mustard Dupatta",
       short: "Teal salwar · mustard dupatta",
       description: "A complete figure wearing a teal salwar kameez with matching trousers and bright mustard dupatta.",
-      type: "character", typeLabel: "Complete 3D character",
+      type: "character", typeLabel: "Static 3D character · no rig",
       silhouette: "Classic salwar kameez",
       fabric: "Teal woven suit with contrasting dupatta",
       craft: "Contrasting dupatta styling",
@@ -374,7 +374,7 @@
       title: "Ruby Red Traditional Sari",
       short: "Red sari · broad gold border",
       description: "A complete dressed figure wearing a deep red sari with broad gold edging, matching blouse and a long braid.",
-      type: "character", typeLabel: "Complete 3D character",
+      type: "character", typeLabel: "Static 3D character · no rig",
       silhouette: "Draped sari + fitted short-sleeve blouse",
       fabric: "Deep red sari with gold woven-looking border",
       craft: "Wide gold pallu edge and matching blouse accents",
@@ -389,7 +389,7 @@
       title: "Royal Purple Maharani Lehenga",
       short: "Purple lehenga · royal gold",
       description: "A complete royal character in a purple lehenga with elaborate gold embroidery, crown, sheer veil and jewellery.",
-      type: "character", typeLabel: "Complete 3D character",
+      type: "character", typeLabel: "Static 3D character · no rig",
       silhouette: "Full lehenga + fitted ornate bodice",
       fabric: "Purple velvet/silk-look bridal fabric with veil",
       craft: "Gold ornamental bodice and lehenga hem with jewellery",
@@ -1029,7 +1029,7 @@
         if (generation !== state.generation || state.loadedSrc === model.src) return;
         setPoster(model, "Model abhi load ho raha hai. Retry ya source link available hai.");
         setStatus("Model response slow hai. Internet/CORS/CDN check karo.", "warning");
-      }, 30000);
+      }, 20000);
     } catch (error) {
       console.error("Guriya 3D load error:", error);
       if (generation !== state.generation) return;
@@ -1148,10 +1148,9 @@
   }
   function toggleFaceCamera() {
     const viewer = $("guriyaLookViewer"); if (!viewer) return;
-    const zoom = viewer.dataset.faceZoomed !== "true"; viewer.dataset.faceZoomed = String(zoom);
-    viewer.cameraTarget = zoom ? "0m 1.45m 0m" : "0m 1m 0m";
-    viewer.cameraOrbit = zoom ? "0deg 75deg 1.15m" : "35deg 75deg auto";
-    viewer.fieldOfView = zoom ? "24deg" : "30deg";
+    const zoom = viewer.dataset.faceZoomed !== "true";
+    viewer.dataset.faceZoomed = String(zoom);
+    frameModel(zoom ? "face" : "full");
     const button = $("guriyaFaceCameraToggle");
     if (button) { button.textContent = zoom ? "↩ Full body" : "🔍 Face close-up"; button.setAttribute("aria-pressed", String(zoom)); }
   }
