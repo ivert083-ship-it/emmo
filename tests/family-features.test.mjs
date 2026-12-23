@@ -1,3 +1,4 @@
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -72,5 +73,5 @@ test("painting studio is a local-first pointer canvas with mobile tools", () => 
   assert.match(painting, /pointerup/);
   assert.match(painting, /toBlob/);
   assert.match(sw, /assets\/painting-studio\.js/);
-  assert.match(sw, /emmo-family-world-v61/);
+  assert.ok(sw.includes(CACHE_NAME));
 });
