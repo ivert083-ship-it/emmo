@@ -83,6 +83,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "Vendor bundle already up to date."
           else
-            git commit -m "chore: vendor model-viewer 4.4.0 for offline use"
-            git push origin "HEAD:$GITHUB_REF_NAME"
+            git commit -m "chore: vendor model-viewer 4.4.0 and offline fonts"
           fi
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
