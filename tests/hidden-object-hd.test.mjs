@@ -25,7 +25,7 @@ test("Hidden Treasures renders ten detailed scenes and four difficulty tiers", a
   assert.match(html,/id="hiddenObjectBoard"/);
   assert.match(css,/hidden-object-board/);
   assert.match(mini,/hidden-object-settings/);
-  assert.match(sw,/emmo-family-world-v61/);
+  assert.ok(sw.includes(activeCacheName));
   assert.match(sw,/guriya-hd-studio\.html/);
   assert.match(pkg,/guriya\/hd-studio\.js/);
 });
