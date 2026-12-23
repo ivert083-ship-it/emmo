@@ -179,7 +179,7 @@
       title: "Burgundy Pakistani Shalwar Kameez",
       short: "Burgundy suit · cream dupatta",
       description: "Long burgundy kameez with matching loose trousers, cream dupatta and traditional flats.",
-      type: "character", typeLabel: "Complete 3D character",
+      type: "character", typeLabel: "Static 3D character · no rig",
       silhouette: "Long kameez + loose shalwar",
       fabric: "Matte woven suit with a soft dupatta",
       craft: "Clean neckline and coordinated dupatta drape",
@@ -851,12 +851,44 @@
     }
   }
 
+  function frameModel(preset = "full") {
+    const viewer = $("guriyaLookViewer");
+    if (!viewer?.model || typeof viewer.getDimensions !== "function") return false;
+    const size = viewer.getDimensions();
+    const center = viewer.getBoundingBoxCenter?.();
+    if (!size || !center) return false;
+    const width = Math.max(0.001, Number(size.x));
+    const height = Math.max(0.001, Number(size.y));
+    const depth = Math.max(0.001, Number(size.z));
+    const aspect = Math.max(0.45, (viewer.clientWidth || 1) / Math.max(1, viewer.clientHeight || 1));
+    const framing = {
+      full: { fraction: 1, offset: 0, fov: 34, padding: 1.18 },
+      upper: { fraction: 0.58, offset: 0.20, fov: 30, padding: 1.16 },
+      face: { fraction: 0.23, offset: 0.37, fov: 26, padding: 1.18 }
+    }[preset] || { fraction: 1, offset: 0, fov: 34, padding: 1.18 };
+    const targetY = Number(center.y) + height * framing.offset;
+    const target = [Number(center.x), targetY, Number(center.z)];
+    const targetHeight = height * framing.fraction;
+    const fitDimension = Math.max(targetHeight, width / aspect, depth / aspect);
+    const radius = Math.max(0.05, (fitDimension / (2 * Math.tan((framing.fov * Math.PI / 180) / 2))) * framing.padding);
+    viewer.cameraTarget = target.map(value => value.toFixed(4) + "m").join(" ");
+    viewer.cameraOrbit = "35deg 75deg " + radius.toFixed(3) + "m";
+    viewer.fieldOfView = framing.fov + "deg";
+    viewer.jumpCameraToGoal?.();
+    document.querySelectorAll("[data-guriya-framing]").forEach(button => {
+      button.classList.toggle("active", button.dataset.guriyaFraming === preset);
+      button.setAttribute("aria-pressed", String(button.dataset.guriyaFraming === preset));
+    });
+    return true;
+  }
+
   function setCamera(preset) {
     const viewer = $("guriyaLookViewer");
     if (!viewer) return;
-    const angles = { front:"0deg 75deg auto", threeQuarter:"35deg 75deg auto", side:"90deg 75deg auto", back:"180deg 75deg auto" };
-    viewer.cameraOrbit = angles[preset] || angles.threeQuarter;
-    viewer.fieldOfView = "30deg";
+    const angles = { front:"0deg 75deg", threeQuarter:"35deg 75deg", side:"90deg 75deg", back:"180deg 75deg" };
+    const angle = angles[preset] || angles.threeQuarter;
+    const radius = viewer.getCameraOrbit?.()?.radius;
+    viewer.cameraOrbit = angle + " " + (Number.isFinite(radius) ? radius + "m" : "auto");
     viewer.jumpCameraToGoal?.();
     document.querySelectorAll("[data-guriya-camera]").forEach(button => {
       button.classList.toggle("active", button.dataset.guriyaCamera === preset);
@@ -959,6 +991,7 @@
         const poster = $("guriyaLookPoster");
         if (poster) poster.style.display = "none";
         setStatus("3D ready · " + model.typeLabel + " · CC0 1.0 · drag/pinch to explore.", "success");
+        frameModel("full");
         setCamera("threeQuarter");
         refreshMaterialLab();
         updateAnimationControls(Array.from(viewer.availableAnimations || []));
@@ -1403,6 +1436,9 @@
     $("guriyaAnimationSeek")?.addEventListener("input", seekAnimation);
     $("guriyaAnimationRestart")?.addEventListener("click", restartAnimation);
     $("guriyaFaceCameraToggle")?.addEventListener("click", toggleFaceCamera);
+    document.querySelectorAll("[data-guriya-framing]").forEach(button => {
+      button.addEventListener("click", () => frameModel(button.dataset.guriyaFraming));
+    });
     window.addEventListener("pagehide", stopAnimationTimelineSync, { once: true });
     document.querySelectorAll("[data-guriya-motion]").forEach(button => button.addEventListener("click", () => playNamedAnimation(button.dataset.guriyaMotion)));
     $("guriyaMaterialColor")?.addEventListener("input", event => recolorSelectedMaterial(event.target.value));
@@ -1444,6 +1480,7 @@
   }
 
   window.loadGuriyaLook = loadLook;
+  window.frameGuriyaModel = frameModel;
   window.loadGuriyaLookGallery = function () {
     const viewer = $("guriyaLookViewer");
     if (!viewer) return;
