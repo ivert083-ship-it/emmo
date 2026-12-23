@@ -57,5 +57,5 @@
 - CI uses Ubuntu 24.04 (Playwright 1.56.1 does not support the Ubuntu 26.04 runner image) and runs a remote Netlify deploy-preview suite.
 - Verification: NOT VERIFIED until the fresh PR's browser and remote-preview jobs complete. Vercel preview is currently rate-limited for 24 hours.
 
-- Additional browser-suite finding: the main `app.js` DOMContentLoaded closure did not export its inline-handler functions to `window`, and `toggleAppMenu` was missing. Added explicit global handler exports, implemented the mobile sidebar open/close behavior with Escape support and ARIA state, and added a Playwright assertion for the menu.
+- Additional browser-suite finding: the main `app.js` DOMContentLoaded closure did not export its inline-handler functions to `window`, and `toggleAppMenu` was missing. Added the missing top-level `toggleAppMenu` handler, implemented mobile sidebar open/close behavior with Escape support and ARIA state, and added a Playwright assertion that the existing top-level navigation handlers are globally reachable.
 - Bumped service-worker cache from v61 to v62 for the changed app bundle and added `node --check public/assets/app.js` to the required syntax gate.
