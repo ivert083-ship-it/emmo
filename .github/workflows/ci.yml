@@ -28,6 +28,8 @@ jobs:
         run: npm test
       - name: Run Guriya structural release audit
         run: npm run guriya:audit
+      - name: Measure offline reply vault
+        run: npm run offline:audit
 
   browser-release-gate:
     name: Browser release gate (desktop, 390x844 mobile, offline)

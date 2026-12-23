@@ -14,7 +14,8 @@
     "vercel-build": "npm run check",
     "start": "node server.mjs",
     "guriya:audit": "node tools/validate-guriya-release.mjs",
-    "test:e2e": "playwright test --config=playwright.config.mjs"
+    "test:e2e": "playwright test --config=playwright.config.mjs",
+    "offline:audit": "node tools/audit-offline-vault.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1"
