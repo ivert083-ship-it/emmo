@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { readCacheName } from "./helpers/cache-name.mjs";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
 test("Hidden Treasures renders ten detailed scenes and four difficulty tiers", async () => {
