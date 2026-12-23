@@ -73,3 +73,11 @@
 - Duplicate triage: older PR #38 and the diverged original PR #41 were closed as superseded after their relevant Playwright and app changes were ported to staging PR #44. No unique browser-suite changes were intentionally dropped.
 - Active integration PR: #44 only. Await exact-head CI/browser results before merge.
 
+
+## Phase 4 — Browser regression root cause corrected
+- VERIFIED: Playwright run https://github.com/ivert083-ship-it/emmo/actions/runs/51260399574 completed with Node checks green but 18 browser failures / 2 passes.
+- VERIFIED: The failure screenshot and DOM snapshot show the Snake Challenge fullscreen overlay already open on initial page load, covering the sidebar. Root cause: `public/assets/mini-games.js` called `window.selectArcadeGame("snake", false)` on DOMContentLoaded; that function opens the fullscreen play layer.
+- Fix: removed the startup auto-open call. The game picker remains initialized from its existing active markup; the overlay now opens only after the visitor selects a game.
+- Regression: Playwright now asserts the overlay is closed on initial load and verifies a deliberate Snake selection opens it and the Back button closes it.
+- The previous menu scroll/mobile-drawer correction remains in place. Fresh exact-head browser CI is required; no pass is claimed yet.
+- Browser artifact: https://github.com/ivert083-ship-it/emmo/actions/runs/51260399574/artifacts/17633290337
