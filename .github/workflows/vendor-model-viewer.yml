@@ -54,10 +54,32 @@ jobs:
           echo "VENDORED_MODEL_VIEWER_VERSION=4.4.0"
           echo "VENDORED_MODEL_VIEWER_BYTES=$JS_BYTES"
           echo "VENDORED_MODEL_VIEWER_SHA256=$JS_SHA"
+          mkdir -p /tmp/fontsource-packages
+          for FONT in amiri fredoka outfit plus-jakarta-sans; do
+            WORK="/tmp/fontsource-packages/$FONT"
+            mkdir -p "$WORK"
+            cd "$WORK"
+            FONT_TARBALL="$(npm pack "@fontsource/$FONT" --silent)"
+            tar -xzf "$FONT_TARBALL"
+            FONT_VERSION="$(node -p "require('./package/package.json').version")"
+            FONT_DEST="$GITHUB_WORKSPACE/public/assets/vendor/fonts/$FONT"
+            mkdir -p "$FONT_DEST"
+            cp -R package/files "$FONT_DEST/files"
+            cp package/index.css "$FONT_DEST/index.css"
+            echo "@fontsource/$FONT@$FONT_VERSION" >> /tmp/fontsource-versions.txt
+            rm -rf package "$FONT_TARBALL"
+          done
+          cat > "$GITHUB_WORKSPACE/public/assets/vendor/fonts/VENDOR.md" <<EOF
+          # Vendored fonts
+
+          These packages are self-hosted so the family PWA does not depend on Google Fonts at runtime.
+          $(cat /tmp/fontsource-versions.txt)
+          Each package's upstream license and metadata are retained in the npm package; see the package index and font file names.
+          EOF
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/assets/vendor/model-viewer/
+          git add public/assets/vendor/model-viewer/ public/assets/vendor/fonts/
           if git diff --cached --quiet; then
             echo "Vendor bundle already up to date."
           else
