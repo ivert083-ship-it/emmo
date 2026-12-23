@@ -18,7 +18,7 @@ test("Guriya viewer has camera controls, retry, source links and a truthful stat
   assert.ok(html.includes('data-guriya-camera="back"'));
   assert.ok(html.includes('id="guriyaLookRetry"'));
   assert.ok(studio.includes("CC0 1.0"));
-  assert.ok(studio.includes("unpkg.com/@google/model-viewer"));
+  assert.ok(studio.includes("/assets/vendor/model-viewer/model-viewer.min.js"));
   assert.ok(studio.includes("viewer.addEventListener(\"load\""));
   assert.ok(studio.includes("viewer.addEventListener(\"error\""));
   assert.ok(studio.includes("No skeleton") || docs.includes("skeletal rigging"));
