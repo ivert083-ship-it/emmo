@@ -1,3 +1,4 @@
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -16,7 +17,7 @@ test("shared gameplay manager supports fullscreen, landscape and fallback", asyn
   assert.match(css, /orientation:landscape/);
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(sw, /gameplay-mobile\.js/);
-  assert.match(sw, /emmo-family-world-v61/);
+  assert.ok(sw.includes(CACHE_NAME));
   assert.match(pkg, /node --check public\/assets\/gameplay-mobile\.js/);
 });
 test("all arcade families expose fullscreen session controls", async () => {
