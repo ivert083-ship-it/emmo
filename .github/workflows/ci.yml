@@ -25,3 +25,68 @@ jobs:
         run: npm test
       - name: Run Guriya structural release audit
         run: npm run guriya:audit
+
+  browser-release-gate:
+    needs: test-and-check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop and mobile release smoke suite
+        run: npm run test:e2e
+      - name: Upload browser traces, screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emmo-playwright-release-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+
+  browser-netlify-preview:
+    needs: browser-release-gate
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 41
+    runs-on: ubuntu-24.04
+    env:
+      BASE_URL: https://deploy-preview-41--emmobabli.netlify.app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Wait for Netlify deploy preview
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error "$BASE_URL/" >/dev/null; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Netlify deploy preview did not become reachable."
+          exit 1
+      - name: Run same desktop/mobile/offline suite against Netlify preview
+        run: npm run test:e2e
+      - name: Upload remote preview browser artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emmo-netlify-preview-playwright-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
