@@ -189,7 +189,7 @@
               </div>
             </div>
             <div style="display:flex; gap:6px;">
-              <button class="btn-glass" style="padding:6px 11px; font-size:0.78rem;" onclick="toggleImageMode()" id="headerImgBtn">
+              <button class="btn-glass" style="padding:6px 11px; font-size:0.78rem;" id="headerImgBtn">
                 🍌 Tasveer Mode: OFF
               </button>
             </div>
@@ -224,8 +224,8 @@
                   📷 Tasveer Upload
                   <input type="file" id="chatFileInput" accept="image/*" style="display:none;" onchange="handleChatFileUpload(event)" />
                 </label>
-                <button class="mode-pill" id="nanoModePill" onclick="toggleImageMode()">
-                  🍌 Tasveer Banao / Photo Badlo
+                <button class="mode-pill" id="nanoModePill" aria-pressed="false">
+                  🍌 Image Mode: OFF
                 </button>
                 <button class="mode-pill" onclick="startVoiceInput()" title="Speak in Urdu/English">
                   🎙️ Voice
@@ -236,7 +236,7 @@
 
             <div class="composer-row">
               <textarea id="chatInput" class="composer-input" rows="1" placeholder="Ask anything — Roman Urdu, English or another language…"></textarea>
-              <button class="btn-luxury" id="sendBtn" onclick="handleSend()">Send 🚀</button>
+              <button class="btn-luxury" id="sendBtn">Send 🚀</button>
             </div>
           </div>
         </div>
@@ -262,7 +262,7 @@
          TAB 2: MEME & STICKER VAULT
          ========================================================= -->
 <section id="responsesTab" class="tab-panel">
-<style>.response-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}.response-card{padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);display:flex;flex-direction:column;gap:9px}.response-card p,.response-card small{color:var(--text-muted);font-size:.82rem}.response-toolbar{display:grid;grid-template-columns:1fr 240px 180px;gap:10px;margin:12px 0}@media(max-width:760px){.response-toolbar{grid-template-columns:1fr}}</style>
+<style>.response-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}.response-card{padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);display:flex;flex-direction:column;gap:9px}.response-card p,.response-card small{color:var(--text-muted);font-size:.82rem}.response-toolbar{display:grid;grid-template-columns:1fr 240px 180px;gap:10px;margin:12px 0}.ai-error-chip{border:1px solid #d66b6b;background:rgba(180,35,35,.09);border-radius:12px;padding:10px 12px;color:var(--text);line-height:1.5}.ai-error-chip strong{display:inline-block;color:#d94b4b;margin-bottom:4px}.ai-error-actions .chip-btn{cursor:pointer}.ai-diagnostic-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--border,rgba(120,120,120,.2));font-size:.82rem}.ai-diagnostic-row strong{font-size:.72rem}.ai-diagnostic-last-error{font-size:.78rem;margin-top:8px;overflow-wrap:anywhere}.ai-diagnostic-row.pass strong{color:#238b57}.ai-diagnostic-row.fail strong{color:#d64545}@media(max-width:760px){.response-toolbar{grid-template-columns:1fr}}</style>
 <div class="love-hero"><span class="pill-tag">5,000 Response Playbooks • 25 Domains • 50 Workflows • 4 Depths</span><h2 style="font-family:Outfit,sans-serif;font-size:1.55rem;margin:9px 0">📚 Jawabat ki Library</h2><p class="section-intro">5,000 reusable answer frameworks. Ye factual answer database nahi; AI ko explain, compare, debug, research, study aur writing requests ko behtar structure karne mein guide karte hain.</p><div class="response-stats" id="responseLibraryStatus">Library opening par load hogi…</div></div>
 <div class="response-toolbar"><input id="responseSearch" class="styled-input" type="search" placeholder="Search response playbooks…" oninput="renderResponseLibrary(true)"/><select id="responseDomain" class="styled-select" onchange="renderResponseLibrary(true)"><option value="">All domains</option></select><select id="responseLevel" class="styled-select" onchange="renderResponseLibrary(true)"><option value="">All depths</option><option>Quick</option><option>Practical</option><option>Detailed</option><option>Expert</option></select></div>
 <div class="small-muted" id="responseResultCount"></div><div class="response-grid" id="responseGrid"></div><button class="btn-glass" id="responseLoadMore" onclick="renderResponseLibrary(false)">Load more ↓</button>
@@ -966,7 +966,7 @@
         <div>
           <label style="font-size:0.8rem;font-weight:700;color:var(--accent);display:block;margin-bottom:5px;">🔐 Secure AI Connection</label>
           <div class="status-line" id="apiStatus">Checking secure server connection…</div>
-          <p class="small-muted" style="margin-top:6px;">API key browser mein kabhi mat likho. Google AI Studio se fresh Gemini API key banao, phir Vercel → Project Settings → Environment Variables mein GEMINI_API_KEY add/update karo (Production + Preview) aur Redeploy karo. Purani unrestricted keys reject ho sakti hain; backup key alag Google project se rakho.</p>
+          <p class="small-muted" style="margin-top:6px;">API keys are server-only. Add GEMINI_API_KEY and GEMINI_API_KEY_BACKUP in Vercel for Production AND Preview, then Redeploy. Never paste an API key into this screen or chat.</p><label for="aiDiagnosticsSecret" style="font-size:0.78rem;font-weight:700;display:block;margin:10px 0 5px;">Protected diagnostics secret (AI_DIAGNOSTICS_SECRET)</label><input id="aiDiagnosticsSecret" class="styled-input" type="password" autocomplete="off" placeholder="Enter diagnostics secret — not your Gemini API key" /><div id="aiDiagnosticsChecklist" class="small-muted" aria-live="polite" style="margin-top:9px;white-space:normal;">Connection test will check key presence, model availability, text and image generation.</div><p class="small-muted" style="margin-top:6px;display:none;">API key browser mein kabhi mat likho. Google AI Studio se fresh Gemini API key banao, phir Vercel → Project Settings → Environment Variables mein GEMINI_API_KEY add/update karo (Production + Preview) aur Redeploy karo. Purani unrestricted keys reject ho sakti hain; backup key alag Google project se rakho.</p>
         </div>
 
         <div class="model-select-box">
