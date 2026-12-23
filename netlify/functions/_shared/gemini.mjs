@@ -3,7 +3,6 @@ import { HttpError } from "./http.mjs";
 
 const BASE = "https://generativelanguage.googleapis.com/v1beta";
 const INTERACTIONS_URL = BASE + "/interactions";
-const API_REVISION = "2026-05-20";
 const CACHE_TTL = 10 * 60 * 1000;
 const REQUEST_TIMEOUT = 24_000;
 const IMAGE_REQUEST_TIMEOUT = 48_000;
@@ -126,8 +125,7 @@ async function fetchJson(url, key, options = {}) {
       method: options.method || "GET",
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": key,
-        ...(options.interactions ? { "Api-Revision": API_REVISION } : {})
+        "x-goog-api-key": key
       },
       ...(options.body ? { body: JSON.stringify(options.body) } : {}),
       signal: controller.signal
@@ -276,7 +274,6 @@ async function callInteraction(key, body, timeoutMs = REQUEST_TIMEOUT) {
   return fetchJson(INTERACTIONS_URL, key, {
     method: "POST",
     body: { ...body, store: false },
-    interactions: true,
     timeoutMs
   });
 }
