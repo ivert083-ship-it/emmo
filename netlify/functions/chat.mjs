@@ -1,4 +1,4 @@
-import { jsonResponse, readJson, methodGuard, errorResponse, HttpError } from "./_shared/http.mjs";
+import { jsonResponse, readJson, methodGuard, errorResponse } from "./_shared/http.mjs";
 import { generateChat } from "./_shared/gemini.mjs";
 import { enforceAiRequest } from "./_shared/rate-limit.mjs";
 
