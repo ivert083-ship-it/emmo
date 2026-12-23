@@ -101,3 +101,14 @@ A further source comparison changes the classification from "unrelated reference
 - Both have one mesh and one material. The rigged variant adds a 24-joint armature and the Walk/Run clips.
 
 A new Blender workflow step compares normalized bounds and sampled nearest-surface distances between the original static mesh and the rigged counterpart. It does not transfer weights or promote the candidate yet. If the geometry comparison passes, the next step is to transfer the 24-joint weights to the original mesh, validate deformation, and export an optimized GLB. Until then, canonical promotion remains false.
+
+
+## Geometry comparison result — 2026-12-23
+
+The first normalized nearest-surface comparison did **not** pass the strict equivalence thresholds:
+- Original static mesh bounds: 0.904 × 0.302 × 1.680 m.
+- Rigged counterpart bounds: 0.643 × 1.032 × 1.567 m.
+- After uniform height/center alignment: p95 nearest-surface distance 0.044 m (2.62% of original height); p99 0.068 m (4.04%).
+- Dimension-ratio spread: 2.895 (threshold 0.05).
+
+This is a material pose/orientation/proportion mismatch in the current imported rest state. The two files share the same listing and mesh name, but that alone is not enough to declare them geometrically equivalent. A visual front/side render is being added to determine whether a pose/axis alignment can make weight transfer safe. Until then, no weights are transferred and canonical promotion remains false.
