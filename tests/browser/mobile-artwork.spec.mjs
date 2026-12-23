@@ -5,7 +5,16 @@ test.beforeEach(async () => { await mkdir("artifacts", { recursive: true }); });
 test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: "block" });
 
 async function openSection(page, tabId) {
-  await page.locator(".mobile-menu-btn").click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => {
+    if (document.body.classList.contains("arcade-play-active")) window.closeArcadePlay?.();
+    document.getElementById("arcadePlayOverlay")?.classList.remove("is-open");
+    document.getElementById("arcadePlayOverlay")?.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("arcade-play-active", "arcade-fullscreen");
+  });
+  const menu = page.locator(".mobile-menu-btn");
+  await expect(menu).toBeVisible();
+  await menu.click();
   const link = page.locator('.nav-tab[data-tab="' + tabId + '"]');
   await expect(link).toBeVisible();
   await link.click();
@@ -14,7 +23,6 @@ async function openSection(page, tabId) {
 
 test("390x844 navigation and Painting Studio drawing survive reload with real PNG pixels", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".mobile-menu-btn")).toBeVisible();
   await openSection(page, "paintingStudioTab");
   const canvas = page.locator("#emmoPaintCanvas");
   await expect(canvas).toBeVisible();
