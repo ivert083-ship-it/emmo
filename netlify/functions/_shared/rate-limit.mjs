@@ -20,6 +20,10 @@ return { 1, 0, 0 }
 `;
 
 const memory = new Map();
+const isProductionRuntime = () => process.env.NODE_ENV === "production"
+  || (process.env.VERCEL === "1" && process.env.VERCEL_ENV === "production")
+  || (process.env.NETLIFY === "true" && process.env.CONTEXT === "production")
+  || process.env.RENDER === "true";
 const positiveInt = (name, fallback) => {
   const value = Number.parseInt(process.env[name] || "", 10);
   return Number.isFinite(value) && value > 0 ? value : fallback;
@@ -105,14 +109,14 @@ export async function enforceAiRequest(request, kind) {
     if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
       const result = await upstashEval(keys, limits, ttls);
       outcome = { allowed: Number(result[0]) === 1, index: Number(result[1]) || 0, retryAfter: Math.max(1, Number(result[2]) || 60) };
-    } else if (process.env.NODE_ENV === "production") {
+    } else if (isProductionRuntime()) {
       throw new Error("Shared rate-limit storage is not configured.");
     } else {
       outcome = localConsume(keys, limits, ttls);
     }
   } catch (error) {
     console.error("AI rate-limit storage unavailable:", error?.message || error);
-    if (process.env.NODE_ENV === "production") {
+    if (isProductionRuntime()) {
       throw new HttpError(503, "AI is temporarily unavailable because request protection is not ready. Please try again later.", { code: "RATE_LIMIT_STORE_UNAVAILABLE" });
     }
     outcome = localConsume(keys, limits, ttls);
