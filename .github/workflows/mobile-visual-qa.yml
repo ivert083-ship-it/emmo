@@ -2,9 +2,9 @@ name: Mobile Playwright and Artwork Pixel QA
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, testing]
   push:
-    branches: [main]
+    branches: [main, testing]
   workflow_dispatch:
 
 permissions:
@@ -33,12 +33,12 @@ jobs:
           cat /tmp/emmo-http.log
           exit 1
       - name: Run 390x844 mobile browser and pixel tests
-        run: npx playwright test tests/browser/mobile-artwork.spec.mjs --reporter=line
+        run: npx playwright test --config=playwright.mobile.config.mjs tests/browser/mobile-artwork.spec.mjs --reporter=line
         env:
           CI: true
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:4173
       - name: Verify deployed Netlify preview and local assets
-        run: npx playwright test tests/browser/deployment-preview.spec.mjs --reporter=line
+        run: npx playwright test --config=playwright.mobile.config.mjs tests/browser/deployment-preview.spec.mjs --reporter=line
         env:
           CI: true
           PLAYWRIGHT_BASE_URL: https://deploy-preview-55--emmobabli.netlify.app
