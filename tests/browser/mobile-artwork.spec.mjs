@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 test.beforeEach(async () => { await mkdir("artifacts", { recursive: true }); });
 
-test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: "block" });
 
 async function openSection(page, tabId) {
   await page.locator(".mobile-menu-btn").click();
