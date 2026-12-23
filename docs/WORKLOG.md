@@ -38,3 +38,10 @@
 - Added `*.zip` and generated build/test output to `.gitignore`.
 - Added `docs/BRANCH_TRIAGE.md` covering all 38 branches, including exact owner deletion commands.
 - Verification: NOT VERIFIED until CI completes. Branch deletion is NOT PERFORMED because the available GitHub actions do not expose a delete-ref operation.
+
+## Phase 6 — README and owner checklist
+- Branch: `docs/release-readiness-readme-final`
+- Status: IMPLEMENTED — awaiting CI/PR review.
+- Rewrote README with architecture, local setup, Vercel/Netlify/Render deployment, environment variables, test commands, offline boundaries, verified vs experimental status and known limitations.
+- Added `docs/OWNER_RELEASE_CHECKLIST.md` with eight manual owner actions.
+- Verification: documentation reviewed against current repository configuration; CI pending.
