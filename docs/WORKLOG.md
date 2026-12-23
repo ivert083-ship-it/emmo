@@ -59,3 +59,5 @@
 
 - Additional browser-suite finding: the main `app.js` DOMContentLoaded closure did not export its inline-handler functions to `window`, and `toggleAppMenu` was missing. Added the missing top-level `toggleAppMenu` handler, implemented mobile sidebar open/close behavior with Escape support and ARIA state, and added a Playwright assertion that the existing top-level navigation handlers are globally reachable.
 - Bumped service-worker cache from v61 to v62 for the changed app bundle and added `node --check public/assets/app.js` to the required syntax gate.
+
+- CI test run `51256190172` verified app.js syntax but found 10 legacy tests still hard-coded to cache v61. Updated all affected tests (arcade-fashion, challenge-arcade, family-features, gameplay-mobile, guriya-hd-studio, guriya-rigged-outfit-workflow, hidden-object-hd, mobile-arcade and mobile-touch) to import the shared dynamic `CACHE_NAME`. The next CI run must confirm the full Node suite is green before browser tests execute.
