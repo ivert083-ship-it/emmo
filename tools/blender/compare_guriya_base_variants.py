@@ -64,13 +64,22 @@ def main():
     imported = [obj for obj in bpy.data.objects if obj not in before]
     candidate_meshes = [obj for obj in imported if obj.type == "MESH"]
     candidate_armatures = [obj for obj in imported if obj.type == "ARMATURE"]
-    if len(candidate_meshes) != 1 or len(candidate_armatures) != 1:
+    if not candidate_meshes or len(candidate_armatures) != 1:
         raise SystemExit(
-            f"Expected one imported mesh and armature; found {len(candidate_meshes)} mesh(es), "
+            f"Expected imported mesh parts and one armature; found {len(candidate_meshes)} mesh(es), "
             f"{len(candidate_armatures)} armature(s)"
         )
 
-    source = candidate_meshes[0]
+    # Blender may split a single glTF mesh with multiple primitives/material
+    # assignments into multiple objects. Join those imported parts before the
+    # surface comparison; the glTF source itself has one mesh node.
+    bpy.ops.object.select_all(action="DESELECT")
+    for obj in candidate_meshes:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = candidate_meshes[0]
+    if len(candidate_meshes) > 1:
+        bpy.ops.object.join()
+    source = bpy.context.view_layer.objects.active
     armature = candidate_armatures[0]
     target_bounds = world_bounds(target)
     source_bounds = world_bounds(source)
@@ -135,6 +144,7 @@ def main():
         },
         "riggedVariant": {
             "meshName": source.name,
+            "importedMeshObjectCount": len(candidate_meshes),
             "vertices": len(source.data.vertices),
             "polygons": len(source.data.polygons),
             "vertexGroups": len(source.vertex_groups),
