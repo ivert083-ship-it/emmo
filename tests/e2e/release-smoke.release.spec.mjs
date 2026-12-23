@@ -84,6 +84,16 @@ test("all main-menu sections open, show content and remain keyboard reachable", 
   await mockAi(page);
   await page.goto("/");
   await expect(page.locator("#homeTab")).toBeVisible();
+  await page.waitForFunction(() => typeof window.goToStudioTab === "function" && typeof window.toggleAppMenu === "function");
+  const menuButton = page.locator(".mobile-menu-btn");
+  if (await menuButton.isVisible()) {
+    await menuButton.click();
+    await expect(page.locator("#appSidebar")).toHaveClass(/open/);
+    await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+    await menuButton.click();
+    await expect(page.locator("#appSidebar")).not.toHaveClass(/open/);
+    await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+  }
 
   for (const [id] of sections) await openSection(page, id);
   await openAiSettings(page);
