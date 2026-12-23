@@ -1,3 +1,4 @@
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
@@ -15,7 +16,8 @@ test("Guriya pages load model-viewer from the same-origin vendored bundle", asyn
 
 test("service worker precaches the same-origin model-viewer runtime under a new cache version", async () => {
   const sw = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /emmo-family-world-v63-local-model-viewer-fonts-r1/);
+  assert.ok(sw.includes(CACHE_NAME));
+  assert.match(CACHE_NAME, /local-model-viewer-fonts/);
   assert.ok(sw.includes(localRuntime));
 });
 
