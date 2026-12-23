@@ -90,3 +90,14 @@ Evidence:
 - Machine-readable report: `reports/grab3d-rig-inspection.json` inside the artifact.
 
 Decision: **ACCEPTED AS A NONCANONICAL RIG-PIPELINE TEST FIXTURE; REJECTED AS THE PRODUCTION GURIYA BASE OR MODULAR WARDROBE SOURCE.**
+
+
+## Same-listing counterpart verification — pending
+
+A further source comparison changes the classification from "unrelated reference" to **same-listing rigged counterpart, pending geometry validation**:
+- The original Blender scene contains one mesh named `woman-base-character`.
+- The downloaded rigged GLB's mesh is also named `woman-base-character`.
+- Both are linked from the same Grab3D model page; the static source has 166,130 vertices and the rigged GLB has 163,993 vertices.
+- Both have one mesh and one material. The rigged variant adds a 24-joint armature and the Walk/Run clips.
+
+A new Blender workflow step compares normalized bounds and sampled nearest-surface distances between the original static mesh and the rigged counterpart. It does not transfer weights or promote the candidate yet. If the geometry comparison passes, the next step is to transfer the 24-joint weights to the original mesh, validate deformation, and export an optimized GLB. Until then, canonical promotion remains false.
