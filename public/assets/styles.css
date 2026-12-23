@@ -2560,3 +2560,18 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .pocket-paint-pro .paint-note{padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.76);color:#71657f}
 @media(max-width:900px){.paint-control-deck{grid-template-columns:repeat(2,minmax(0,1fr))}.paint-control-card:first-child{grid-column:1/-1}}
 @media(max-width:560px){.paint-control-deck{grid-template-columns:1fr}.paint-control-card:first-child{grid-column:auto}.pocket-paint-pro .pocket-paint-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.pocket-paint-board-pro{max-height:60vh}}
+
+
+/* Keep the long section menu independently scrollable on desktop and mobile. */
+.app-sidebar .nav-tabs {
+  min-height: 0;
+  max-height: calc(100vh - 310px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+@media (max-width: 860px) {
+  .app-sidebar .nav-tabs {
+    max-height: calc(100dvh - 220px);
+  }
+}
