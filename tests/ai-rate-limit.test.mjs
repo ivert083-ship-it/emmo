@@ -97,13 +97,17 @@ test("HTTP error response includes Retry-After for rate-limited requests", async
 
 
 test("Vercel and Render route chat/image through the same protected Netlify handlers", async () => {
-  const [apiChat, apiImage, server] = await Promise.all([
+  const [apiChat, apiImage, server, chatHandler, imageHandler] = await Promise.all([
     readFile(new URL("../api/chat.mjs", import.meta.url), "utf8"),
     readFile(new URL("../api/image.mjs", import.meta.url), "utf8"),
-    readFile(new URL("../server.mjs", import.meta.url), "utf8")
+    readFile(new URL("../server.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../netlify/functions/chat.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../netlify/functions/image.mjs", import.meta.url), "utf8")
   ]);
   assert.match(apiChat, /\.\.\/netlify\/functions\/chat\.mjs/);
   assert.match(apiImage, /\.\.\/netlify\/functions\/image\.mjs/);
   assert.match(server, /\.\/netlify\/functions\/chat\.mjs/);
   assert.match(server, /\.\/netlify\/functions\/image\.mjs/);
+  assert.doesNotMatch(chatHandler, /rateLimit\s*:/);
+  assert.doesNotMatch(imageHandler, /rateLimit\s*:/);
 });
