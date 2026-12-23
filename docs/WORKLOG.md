@@ -29,3 +29,14 @@
 - Status: IMPLEMENTED — awaiting CI verification.
 - Changes: X-Frame-Options is SAMEORIGIN in Vercel, Netlify and Render configurations; added Content-Security-Policy-Report-Only with frame-ancestors 'self'; added a regression test.
 - Verification: NOT VERIFIED until PR CI and hosting preview complete.
+
+## Phase 4 — Playwright browser and offline release gates
+- Branch: `test/playwright-release-gates`
+- Status: IMPLEMENTED — awaiting CI execution.
+- Added Playwright desktop 1366x768 and mobile 390x844 projects.
+- Added navigation smoke coverage for all 19 data-tab sections plus AI Settings, keyboard focus, browser console errors, uncaught page errors and failed network requests.
+- Added a separate Guriya HD Studio page test.
+- Added mocked chat/image endpoints for success and chat failure classes 401/403/404/429/500/503.
+- Added first-load/service-worker/offline reload coverage for all main sections, local Snake/2048 pages and Guriya Studio shell.
+- CI installs pinned Playwright, installs Chromium and uploads traces/screenshots/report.
+- Verification: NOT VERIFIED until the GitHub Actions browser job completes. Remote preview/production execution remains a separate release gate.
