@@ -42,7 +42,8 @@ export function isRateLimited(key, max, now = Date.now()) {
 function securityHeaders(extra = {}) {
   return {
     "X-Content-Type-Options":"nosniff",
-    "X-Frame-Options":"DENY",
+    "X-Frame-Options":"SAMEORIGIN",
+    "Content-Security-Policy-Report-Only":"frame-ancestors 'self'",
     "Referrer-Policy":"strict-origin-when-cross-origin",
     "Permissions-Policy":"camera=(), microphone=(self), geolocation=()",
     "Cross-Origin-Opener-Policy":"same-origin",

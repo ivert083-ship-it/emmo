@@ -22,3 +22,10 @@
 - Phase 5: NOT VERIFIED
 - Phase 6: NOT VERIFIED
 - Phase 7: NOT VERIFIED
+
+## Phase 2.1 — Same-origin game iframe headers
+- Branch: `fix/game-iframe-security-headers`
+- PR: https://github.com/ivert083-ship-it/emmo/pull/34
+- Status: IMPLEMENTED — awaiting CI verification.
+- Changes: X-Frame-Options is SAMEORIGIN in Vercel, Netlify and Render configurations; added Content-Security-Policy-Report-Only with frame-ancestors 'self'; added a regression test.
+- Verification: NOT VERIFIED until PR CI and hosting preview complete.
