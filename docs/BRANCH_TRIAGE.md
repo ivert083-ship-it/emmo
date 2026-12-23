@@ -47,7 +47,7 @@ Every legacy branch below has exactly one disposition:
 | SUPERSEDED | `fix/ai-online-detection` | Current app already handles navigator-offline state and explicit offline replies; no duplicate app.js patch copied. |
 | SUPERSEDED | `fix/game-iframe-security-headers` | Main already has SAMEORIGIN plus frame-ancestors 'self'; the security change is present. |
 | PORTED | `fix/open-games-same-origin-frames` | Adapted tools/audit-offline-vault.mjs to the real build() API and added docs/OFFLINE_VAULT.md plus its measured API test. Authored docs/PAINTING_STUDIO.md and tests/painting-studio-integration.test.mjs for current main, retaining its multilayer engine; the branch’s older canvas-only rewrite/test was not copied. |
-| PORTED | `fix/vendor-model-viewer-local` | Ported licensed local font assets/CSS and their licences; wired index.html/styles.css/sw.js and tests/offline-font-assets.test.mjs. model-viewer itself was already vendored in main. |
+| PORTED | `fix/vendor-model-viewer-local` | Ported licensed local font assets/CSS and their licences; wired index.html/styles.css/sw.js and tests/offline-font-assets.test.mjs. All 15 gallery model refs and the 3 inline reference cards are marked online-only with no unsupported CC0 claim. model-viewer itself was already vendored in main. |
 | SUPERSEDED | `fix/vercel-header-patterns` | Main already has the current iframe/security headers; older Vercel/header configuration was not copied. |
 | SUPERSEDED | `guriya-3d-mobile-pinch-controls` | Current model-viewer touch controls already provide mobile orbit/zoom; the branch's separate wardrobe runtime was not imported. |
 | SUPERSEDED | `guriya-ghar-feature` | The current Guriya Ghar/HD Studio shell is already in main; no unique tested source was needed. |

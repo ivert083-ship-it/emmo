@@ -44,4 +44,8 @@ test("all 15 remote Mint model sources are visibly marked online-only", async ()
   const html = await read("public/index.html");
   assert.match(html, /Online-only references: 15 Mint-hosted 3D models/);
   assert.match(html, /not bundled or certified for offline use/);
+  assert.match(html, /ONLINE ONLY \(not wearable Guriya outfits\)/);
+  assert.equal((html.match(/data-guriya-ref-load=/g) || []).length, 3);
+  assert.match(html, /external preview downloads require internet/);
+  assert.doesNotMatch(html, /CC0 static design references|Source \+ CC0 licence/);
 });
