@@ -136,7 +136,10 @@ test("offline reload keeps all sections, local games and Guriya Studio shell ava
   const watched = watchBrowser(page);
   await mockAi(page);
   await page.goto("/");
-  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return Boolean(registration?.active);
+  }, null, { timeout: 20_000 });
   await page.reload();
   await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller), null, { timeout: 10_000 });
   await expect(page.locator("#homeTab")).toBeVisible();
