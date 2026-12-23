@@ -83,3 +83,6 @@
 - Comparison run #51266030514 successfully decompressed both sources and downloaded the rigged GLB, but the comparison script initially found two Blender mesh objects for the single glTF mesh (multiple primitives/material assignments). The script now joins imported candidate mesh parts before building the nearest-surface comparison; a fresh comparison run is required.
 
 - Comparison run #51267339843 reached the geometry script but Blender's `bpy_prop_collection` does not support Python slice steps. Replaced the sampled-vertex slice with an indexed range loop; the next Blender run must produce the comparison JSON before any geometry claim.
+
+- VERIFIED comparison result from run #51268084740: original dimensions 0.904×0.302×1.680 m; rigged counterpart 0.643×1.032×1.567 m. After height/center alignment, p95 nearest-surface distance is 0.044 m (2.62% of height), p99 is 0.068 m (4.04%); dimension-ratio spread is 2.895. This fails the strict geometry-equivalence thresholds. It may reflect a different rest pose/axis orientation, but that is not proven.
+- No weight transfer or canonical promotion. Added headless rendering libraries to CI so front/side comparison screenshots can be generated and reviewed before deciding whether pose alignment can make the same-source rig usable.
