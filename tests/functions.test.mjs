@@ -25,6 +25,7 @@ const originalBackup = process.env.GEMINI_API_KEY_BACKUP;
 const originalKey3 = process.env.GEMINI_API_KEY_3;
 const originalKey4 = process.env.GEMINI_API_KEY_4;
 const originalKeysList = process.env.GEMINI_API_KEYS;
+const originalDiagnosticsSecret = process.env.AI_DIAGNOSTICS_SECRET;
 
 test.after(() => {
   global.fetch = originalFetch;
@@ -33,6 +34,7 @@ test.after(() => {
   if (originalKey3 === undefined) delete process.env.GEMINI_API_KEY_3; else process.env.GEMINI_API_KEY_3 = originalKey3;
   if (originalKey4 === undefined) delete process.env.GEMINI_API_KEY_4; else process.env.GEMINI_API_KEY_4 = originalKey4;
   if (originalKeysList === undefined) delete process.env.GEMINI_API_KEYS; else process.env.GEMINI_API_KEYS = originalKeysList;
+  if (originalDiagnosticsSecret === undefined) delete process.env.AI_DIAGNOSTICS_SECRET; else process.env.AI_DIAGNOSTICS_SECRET = originalDiagnosticsSecret;
 });
 
 test("health endpoint does not reveal API keys", async () => {
@@ -183,4 +185,20 @@ test("chat and image endpoints have per-visitor rate limits", () => {
   assert.equal(imageConfig.rateLimit.windowSize, 60);
   assert.equal(imageConfig.rateLimit.windowLimit, 5);
   assert.deepEqual(chatConfig.rateLimit.aggregateBy, ["ip", "domain"]);
+});
+
+
+test("deep Gemini diagnostics require a private request header, never a query-string secret", async () => {
+  process.env.AI_DIAGNOSTICS_SECRET = "private-diagnostics-test-secret";
+  delete process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY_BACKUP;
+  const denied = await healthHandler(request("/api/health?deep=1&secret=private-diagnostics-test-secret"));
+  assert.equal(denied.status, 403);
+  const allowed = await healthHandler(new Request("https://studio.test/api/health?deep=1", {
+    headers: { "x-emmo-diagnostics-secret": "private-diagnostics-test-secret" }
+  }));
+  const data = await allowed.json();
+  assert.equal(allowed.status, 200);
+  assert.equal(data.deep.summary.keysPresent, 0);
+  assert.equal(JSON.stringify(data).includes("private-diagnostics-test-secret"), false);
 });
