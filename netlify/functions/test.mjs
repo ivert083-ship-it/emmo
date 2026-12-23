@@ -1,9 +1,15 @@
-import { jsonResponse, methodGuard, errorResponse } from "./_shared/http.mjs";
-import { testGeminiConnection } from "./_shared/gemini.mjs";
+import { jsonResponse, methodGuard, errorResponse, HttpError } from "./_shared/http.mjs";
+import { authorizeDiagnostics, runGeminiDiagnostics, testGeminiConnection } from "./_shared/gemini.mjs";
 import { testCloudflareConnection, cloudflareHealth } from "./_shared/cloudflare.mjs";
 export default async function testHandler(request) {
   try {
     methodGuard(request,"POST");
+    const url = new URL(request.url);
+    if (url.searchParams.get("deep") === "1") {
+      const access = authorizeDiagnostics(url);
+      if (!access.ok) throw new HttpError(access.status, access.message, { category: "diagnostics_locked" });
+      return jsonResponse(200, { ok: true, deep: await runGeminiDiagnostics() });
+    }
     const checks = { gemini: null, cloudflare: null };
     try { checks.gemini = await testGeminiConnection(); } catch (error) { checks.gemini = { ok: false, message: error.message }; }
     try { checks.cloudflare = await testCloudflareConnection(); } catch (error) { checks.cloudflare = { ok: false, configured: cloudflareHealth().configured, message: error.message, r2: cloudflareHealth().r2 }; }
