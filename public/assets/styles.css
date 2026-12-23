@@ -2560,3 +2560,28 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .pocket-paint-pro .paint-note{padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.76);color:#71657f}
 @media(max-width:900px){.paint-control-deck{grid-template-columns:repeat(2,minmax(0,1fr))}.paint-control-card:first-child{grid-column:1/-1}}
 @media(max-width:560px){.paint-control-deck{grid-template-columns:1fr}.paint-control-card:first-child{grid-column:auto}.pocket-paint-pro .pocket-paint-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.pocket-paint-board-pro{max-height:60vh}}
+
+/* Real independent artwork layers — compact on phones and touch-friendly. */
+.paint-layer-panel{margin:12px 0;padding:12px;border:1px solid #e4dced;border-radius:15px;background:rgba(255,255,255,.9)}
+.paint-layer-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#39294e}
+.paint-layer-heading>strong{font-size:.9rem}.paint-layer-heading>span{font-size:.68rem;color:#857694}
+.paint-layer-actions{display:flex;gap:7px;margin-left:auto}.paint-layer-actions button{min-height:42px;padding:8px 11px}
+.paint-layer-help{margin:7px 0 10px;color:#766a82;font-size:.7rem}
+.paint-layers-list{display:grid;gap:7px}
+.paint-layer-row{display:grid;grid-template-columns:minmax(75px,1fr) 42px minmax(70px,1.2fr) 38px 38px 38px;align-items:center;gap:6px;padding:7px;border:1px solid #e8e1ef;border-radius:11px;background:#fff}
+.paint-layer-row.active{border-color:#9b6bc4;background:#fbf7ff;box-shadow:0 0 0 2px rgba(139,85,183,.1)}
+.paint-layer-row button{min-width:36px;min-height:38px;border:1px solid #e6deed;border-radius:8px;background:#fff;color:#59466d;font-weight:800;touch-action:manipulation}
+.paint-layer-row button:disabled{opacity:.35}
+.paint-layer-row .paint-layer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:0 9px}
+.paint-layer-row input[type=range]{width:100%;min-width:0;accent-color:#8b55b7}
+@media(max-width:560px){.paint-layer-panel{padding:10px}.paint-layer-heading{align-items:flex-start}.paint-layer-actions{width:100%;margin-left:0}.paint-layer-actions button{flex:1}.paint-layer-row{grid-template-columns:minmax(60px,1fr) 38px minmax(55px,1fr) 34px 34px 34px;gap:4px;padding:5px}.paint-layer-row button{min-height:42px}.paint-layer-row .paint-layer-name{font-size:.7rem;padding:0 5px}}
+
+
+/* Keep the mobile navigation trigger visible at the responsive breakpoint. */
+@media (max-width: 860px) {
+  .mobile-menu-btn { display: inline-flex !important; }
+}
+
+@media (max-device-width: 860px) {
+  .mobile-menu-btn { display: inline-flex !important; }
+}

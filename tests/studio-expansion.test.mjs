@@ -11,11 +11,11 @@ test("Islamic companion offers 200,000 clearly-labelled personal dua combination
  assert.match(dua,/window\.generateIslamicDua/);
 });
 test("painting studio supports touch pointer input, undo and PNG export",async()=>{
- const js=await read("../public/assets/painting-studio.js"),html=await read("../public/index.html");
+ const js=await read("../public/assets/painting-studio.js"),html=await read("../public/index.html"),engine=await read("../public/assets/painting-layer-engine.mjs");
  for(const tool of ["brush","pencil","marker","highlighter","eraser","spray","line","rect","ellipse","pointer"])assert.ok(html.includes(`data-paint-tool="${tool}"`));
  for(const fn of ["emmoPaintSetColor","emmoPaintSave"])assert.ok(js.includes("window."+fn));
  for(const event of ["pointerdown","pointermove","pointerup"])assert.ok(js.includes(event));
- assert.ok(js.includes("toBlob"));assert.ok(js.includes("localStorage"));
+ assert.ok(js.includes("toBlob"));assert.ok(js.includes("layerStack.persist"));assert.ok(engine.includes("localStorage"));assert.ok(engine.includes("PAINT_LAYER_STORAGE_KEY"));
  assert.ok(html.includes('id="emmoPaintCanvas"'));
  assert.ok(html.includes('id="paintingStudioTab"'));
 });
@@ -32,6 +32,7 @@ test("new features are linked in navigation and cached by the PWA",async()=>{
  assert.ok(sw.includes(cacheName));
  assert.ok(sw.includes("/assets/islamic-companion.js"));
  assert.ok(sw.includes("/assets/painting-studio.js"));
+ assert.ok(sw.includes("/assets/painting-layer-engine.mjs"));
  assert.ok(sw.includes("/assets/open-games.js"));
  assert.ok(sw.includes("/free-games/extra/snake.html"));
  assert.ok(sw.includes("/free-games/2048/index.html"));

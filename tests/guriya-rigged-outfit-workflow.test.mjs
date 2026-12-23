@@ -375,3 +375,18 @@ test("Guriya modular and standalone clothing research has clear licensing and in
   assert.ok(female.license.includes("CC-BY"));
   assert.ok(fantasy.license.includes("CC-BY"));
 });
+
+test("Guriya local viewer rejects stale outfit loads and keeps camera recovery controls",async()=>{
+  const [studio,html]=await Promise.all([
+    read("../public/assets/guriya-studio.js"),
+    read("../public/index.html")
+  ]);
+  assert.ok(studio.includes("const generation = ++state.generation"));
+  assert.ok((studio.match(/if \(generation !== state\.generation\) return;/g)||[]).length>=4);
+  assert.ok(studio.includes('injectViewer("/assets/vendor/model-viewer/model-viewer.min.js")'));
+  assert.doesNotMatch(studio,/injectViewer\(["']https?:\/\//);
+  assert.ok(studio.includes('id="guriyaLookRetry"')===false || html.includes('id="guriyaLookRetry"'));
+  assert.ok(studio.includes('viewer.fieldOfView = "30deg"'));
+  assert.ok(studio.includes('viewer.cameraTarget = zoom ? "0m 1.45m 0m" : "0m 1m 0m"'));
+  assert.ok(studio.includes("local 3D viewer runtime unavailable"));
+});

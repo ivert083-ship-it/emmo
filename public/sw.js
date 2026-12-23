@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v64-local-model-viewer-cache";
+const CACHE_NAME = "emmo-family-world-v65-local-paint-layers-cache";
 const SHELL = [
   "/",
   "/index.html",
@@ -8,6 +8,7 @@ const SHELL = [
   "/assets/response-library.js",
   "/assets/islamic-companion.js",
   "/assets/painting-studio.js",
+  "/assets/painting-layer-engine.mjs",
   "/assets/open-games.js",
   "/assets/love-world.js",
   "/assets/story-world.js",

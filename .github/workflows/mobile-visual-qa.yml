@@ -1,0 +1,54 @@
+name: Mobile Playwright and Artwork Pixel QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright test runner
+        run: npm install --no-save --no-package-lock @playwright/test@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local app server
+        run: |
+          python3 -m http.server 4173 --directory public > /tmp/emmo-http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/emmo-http.log
+          exit 1
+      - name: Run 390x844 mobile browser and pixel tests
+        run: npx playwright test tests/browser/mobile-artwork.spec.mjs --reporter=line
+        env:
+          CI: true
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:4173
+      - name: Verify deployed Netlify preview and local assets
+        run: npx playwright test tests/browser/deployment-preview.spec.mjs --reporter=line
+        env:
+          CI: true
+          PLAYWRIGHT_BASE_URL: https://deploy-preview-55--emmobabli.netlify.app
+      - name: Upload mobile screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emmo-mobile-visual-qa
+          path: |
+            artifacts/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 14
