@@ -62,7 +62,7 @@ jobs:
             FONT_TARBALL="$(npm pack "@fontsource/$FONT@5.3.1" --silent)"
             tar -xzf "$FONT_TARBALL"
             FONT_VERSION="$(node -p "require('./package/package.json').version")"
-            FONT_LICENSE="$(find package -maxdepth 2 -type f \\( -iname 'LICENSE*' -o -iname 'OFL.txt' \\) | head -n 1)"
+            FONT_LICENSE="$(find package -maxdepth 2 -type f \( -iname 'LICENSE*' -o -iname 'OFL.txt' \) | head -n 1)"
             test -n "$FONT_LICENSE"
             FONT_DEST="$GITHUB_WORKSPACE/public/assets/vendor/fonts/$FONT"
             mkdir -p "$FONT_DEST"
