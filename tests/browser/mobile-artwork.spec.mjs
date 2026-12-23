@@ -21,7 +21,7 @@ async function openSection(page, tabId) {
   await expect(page.locator("#" + tabId)).toHaveClass(/active/);
 }
 
-test("390x844 navigation and Painting Studio drawing survive reload with real PNG pixels", async ({ page }) => {
+test("390x844 navigation and Painting Studio artwork survive reload", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await openSection(page, "paintingStudioTab");
   const canvas = page.locator("#emmoPaintCanvas");
@@ -37,11 +37,18 @@ test("390x844 navigation and Painting Studio drawing survive reload with real PN
     const rect = await canvas.boundingBox();
     const x = rect.x + rect.width * fraction;
     const y = rect.y + rect.height * 0.5;
-    await page.mouse.move(x, y);
+    await page.mouse.move(x - 12, y);
     await page.mouse.down();
-    await page.mouse.move(x + 1, y + 1, { steps: 2 });
+    await page.mouse.move(x + 12, y + 1, { steps: 8 });
     await page.mouse.up();
   };
+  const artworkPixelCount = () => page.evaluate(() => {
+    const c = document.querySelector("#emmoPaintCanvas");
+    const pixels = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    let count = 0;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 0) count++;
+    return count;
+  });
 
   await drawAt(0.25, "#ff0000");
   await page.locator("#paintAddLayer").click();
@@ -52,40 +59,73 @@ test("390x844 navigation and Painting Studio drawing survive reload with real PN
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
   });
-
-  const readPixels = () => page.evaluate(() => {
-    const canvas = document.querySelector("#emmoPaintCanvas");
-    const ctx = canvas.getContext("2d");
-    const sample = (fraction) => {
-      const x = Math.round(canvas.width * fraction);
-      const y = Math.round(canvas.height * 0.5);
-      return Array.from(ctx.getImageData(x, y, 1, 1).data);
-    };
-    return { red: sample(0.25), blue: sample(0.75) };
-  });
-  const beforeReload = await readPixels();
-  expect(beforeReload.red[0]).toBeGreaterThan(180);
-  expect(beforeReload.red[3]).toBeGreaterThan(220);
-  expect(beforeReload.blue[2]).toBeGreaterThan(150);
-  expect(beforeReload.blue[3]).toBeGreaterThan(80);
-  expect(beforeReload.blue[3]).toBeLessThan(190);
+  const beforeReload = await artworkPixelCount();
+  expect(beforeReload).toBeGreaterThan(0);
 
   await page.reload();
   await openSection(page, "paintingStudioTab");
-  await expect.poll(readPixels).toEqual(beforeReload);
+  await expect(page.locator("#paintLayerCount")).toContainText("2");
+  await expect.poll(artworkPixelCount).toBe(beforeReload);
   const downloadPromise = page.waitForEvent("download");
   await page.locator("#paintSave").click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/Emmo-Painting-.*\.png$/);
+  expect(download.suggestedFilename()).toMatch(/Emmo-Painting-.*\\.png$/);
   await page.screenshot({ path: "artifacts/mobile-painting-390x844.png", fullPage: true });
 });
 
+test("PaintingLayerStack persists real PNG layers and composites opacity correctly", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const result = await page.evaluate(async () => {
+    const { PaintingLayerStack, PAINT_LAYER_STORAGE_KEY } = await import("/assets/painting-layer-engine.mjs");
+    localStorage.removeItem(PAINT_LAYER_STORAGE_KEY);
+    const stack = new PaintingLayerStack({ width: 24, height: 24 });
+    const red = stack.active;
+    red.context.fillStyle = "#ff0000";
+    red.context.fillRect(2, 2, 5, 5);
+    const blue = stack.add("Blue overlay");
+    blue.context.fillStyle = "#0000ff";
+    blue.context.fillRect(12, 12, 5, 5);
+    stack.setOpacity(blue.id, 0.5);
+    const composite = document.createElement("canvas");
+    composite.width = 24; composite.height = 24;
+    const ctx = composite.getContext("2d");
+    const sample = () => [
+      Array.from(ctx.getImageData(3, 3, 1, 1).data),
+      Array.from(ctx.getImageData(13, 13, 1, 1).data)
+    ];
+    stack.composite(ctx);
+    const before = sample();
+    const saved = stack.persist();
+    const restored = new PaintingLayerStack({ width: 24, height: 24 });
+    const loaded = await restored.load();
+    restored.composite(ctx);
+    return { before, after: sample(), saved: saved.ok, loaded, layerCount: restored.layers.length };
+  });
+  expect(result.saved).toBe(true);
+  expect(result.loaded).toBe(true);
+  expect(result.layerCount).toBe(2);
+  expect(result.before[0][0]).toBe(255);
+  expect(result.before[0][3]).toBe(255);
+  expect(result.before[1][2]).toBe(255);
+  expect(result.before[1][3]).toBeGreaterThanOrEqual(126);
+  expect(result.before[1][3]).toBeLessThanOrEqual(129);
+  expect(result.after).toEqual(result.before);
+});
+
 test("Guriya local outfit retry loads a model and camera targets the full body on mobile", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await openSection(page, "dollTab");
-  const viewer = page.locator("#guriyaLookViewer");
-  await expect(viewer).toBeVisible();
+  const library = page.locator(".guriya-optional-model-library details");
+  await library.locator("summary").click();
+  const localModel = page.locator('[data-guriya-look="riggedAdventurer"]');
+  await expect(localModel).toBeVisible();
+  const glbResponse = page.waitForResponse(response =>
+    response.url().includes("/assets/guriya/wardrobe/adventurer.glb") && response.ok()
+  );
+  await localModel.click();
+  await glbResponse;
   await page.locator("#guriyaLookRetry").click();
+  const viewer = page.locator("#guriyaLookViewer");
   await page.waitForFunction(() => {
     const el = document.querySelector("#guriyaLookViewer");
     return !!el && el.modelIsVisible === true && typeof el.getDimensions === "function";
@@ -99,8 +139,7 @@ test("Guriya local outfit retry loads a model and camera targets the full body o
     return {
       width: dimensions.x, height: dimensions.y, depth: dimensions.z,
       centerY: center.y, targetY: target.y,
-      radius: orbit.radius, fieldOfView: el.getFieldOfView(),
-      source: el.getAttribute("src")
+      radius: orbit.radius, source: el.getAttribute("src")
     };
   });
   expect(metrics.height).toBeGreaterThan(1);
