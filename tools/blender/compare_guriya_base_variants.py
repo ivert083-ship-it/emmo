@@ -47,6 +47,67 @@ def percentile(values, fraction):
     return ordered[index]
 
 
+
+def render_side_by_side(target, source, armature, output_path, view_name):
+    scene = bpy.context.scene
+    original_target_matrix = target.matrix_world.copy()
+    original_source_matrix = source.matrix_world.copy()
+    original_armature_matrix = armature.matrix_world.copy()
+    target.color = (0.16, 0.48, 0.82, 1.0)
+    source.color = (0.86, 0.38, 0.16, 1.0)
+    armature.hide_render = True
+
+    target.matrix_world = Matrix.Translation(Vector((-1.0, 0.0, 0.0))) @ original_target_matrix
+    armature.matrix_world = Matrix.Translation(Vector((1.0, 0.0, 0.0))) @ original_armature_matrix
+    source.matrix_world = Matrix.Translation(Vector((1.0, 0.0, 0.0))) @ original_source_matrix
+
+    camera_data = bpy.data.cameras.new("GuriyaVariantCompareCamera")
+    camera = bpy.data.objects.new("GuriyaVariantCompareCamera", camera_data)
+    scene.collection.objects.link(camera)
+    if view_name == "front":
+        camera.location = (0.0, -6.0, 0.88)
+    else:
+        camera.location = (6.0, 0.0, 0.88)
+    target_point = Vector((0.0, 0.0, 0.84))
+    camera.rotation_euler = (target_point - camera.location).to_track_quat("-Z", "Y").to_euler()
+    camera_data.type = "ORTHO"
+    camera_data.ortho_scale = 3.35
+    scene.camera = camera
+
+    previous_engine = scene.render.engine
+    previous_path = scene.render.filepath
+    previous_x = scene.render.resolution_x
+    previous_y = scene.render.resolution_y
+    previous_percentage = scene.render.resolution_percentage
+    previous_color = scene.display.shading.color_type
+    previous_light = scene.display.shading.light
+    try:
+        scene.render.engine = "BLENDER_WORKBENCH"
+        scene.display.shading.color_type = "OBJECT"
+        scene.display.shading.light = "STUDIO"
+        scene.display.shading.show_shadows = True
+        scene.display.shading.show_cavity = True
+        scene.render.resolution_x = 1400
+        scene.render.resolution_y = 900
+        scene.render.resolution_percentage = 100
+        scene.render.image_settings.file_format = "PNG"
+        scene.render.filepath = str(output_path)
+        bpy.ops.render.render(write_still=True)
+    finally:
+        scene.render.engine = previous_engine
+        scene.render.filepath = previous_path
+        scene.render.resolution_x = previous_x
+        scene.render.resolution_y = previous_y
+        scene.render.resolution_percentage = previous_percentage
+        scene.display.shading.color_type = previous_color
+        scene.display.shading.light = previous_light
+        scene.camera = None
+        bpy.data.objects.remove(camera, do_unlink=True)
+        target.matrix_world = original_target_matrix
+        armature.matrix_world = original_armature_matrix
+        source.matrix_world = original_source_matrix
+        armature.hide_render = False
+
 def main():
     args = parse_args()
     output = Path(args.output)
@@ -175,6 +236,8 @@ def main():
         },
     }
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    render_side_by_side(target, source, armature, output.parent / "guriya-base-variants-front.png", "front")
+    render_side_by_side(target, source, armature, output.parent / "guriya-base-variants-side.png", "side")
     print(json.dumps(report, indent=2))
     print("GEOMETRY_COMPARISON_STATUS:", report["status"])
 
