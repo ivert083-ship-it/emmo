@@ -45,3 +45,14 @@
 - Rewrote README with architecture, local setup, Vercel/Netlify/Render deployment, environment variables, test commands, offline boundaries, verified vs experimental status and known limitations.
 - Added `docs/OWNER_RELEASE_CHECKLIST.md` with eight manual owner actions.
 - Verification: documentation reviewed against current repository configuration; CI pending.
+
+## Phase 4 — Playwright browser and offline release gates
+- Branch: `test/playwright-release-gates-release`
+- Status: IMPLEMENTED — awaiting CI execution.
+- Added Playwright desktop 1366x768 and mobile 390x844 projects.
+- Smoke all 19 main content sections plus AI Settings, keyboard focus, console/page errors and failed network requests.
+- Added a Guriya HD Studio page test.
+- Mocked chat/image APIs and added chat success plus 401/403/404/429/500/503 failure coverage.
+- Added online-first/service-worker/offline-reload coverage for all sections, local Snake/2048 pages and Guriya Studio shell.
+- CI uses Ubuntu 24.04 (Playwright 1.56.1 does not support the Ubuntu 26.04 runner image) and runs a remote Netlify deploy-preview suite.
+- Verification: NOT VERIFIED until the fresh PR's browser and remote-preview jobs complete. Vercel preview is currently rate-limited for 24 hours.
