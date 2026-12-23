@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { readCacheName } from "./helpers/cache-name.mjs";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
 test("Guriya HD Beauty Studio is integrated into the app and cached offline", async () => {
@@ -80,7 +81,7 @@ test("Guriya studio cache version is bumped so updated wardrobe and animation mo
     read("../public/sw.js"),
     read("../public/assets/guriya-studio.js")
   ]);
-  assert.ok(sw.includes('emmo-family-world-v61'));
+  assert.ok(sw.includes(await readCacheName()), "service-worker cache assertions must follow the active cache version");
   assert.ok(sw.includes('/assets/guriya-studio.js'));
   for (const file of ["hd-data.js", "hd-svg.js", "hd-wardrobe.js", "hd-motion.js", "hd-studio.js"]) {
     assert.ok(sw.includes('/assets/guriya/' + file));
