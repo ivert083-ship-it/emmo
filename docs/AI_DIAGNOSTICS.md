@@ -63,7 +63,7 @@ How to read the results:
 Google's current API reference recommends the Interactions API as the standard API for new Gemini applications. EMMO uses the documented Interactions REST contract for BOTH text chat and Nano Banana image generation/editing:
 
 - Request: POST https://generativelanguage.googleapis.com/v1beta/interactions
-- Headers: x-goog-api-key, Content-Type: application/json and Api-Revision: 2026-05-20.
+- Headers: x-goog-api-key and Content-Type: application/json. The current REST examples do not require the legacy Api-Revision header.
 - Text body: model, system_instruction, input and generation_config.
 - Image body: model, input blocks (image first when editing, then text), and response_format: { type: "image" } so the provider is explicitly asked to return image data.
 - Requests set store: false; conversation history needed by the chat is included in the current input rather than stored by Google.
@@ -128,3 +128,8 @@ In a second terminal:
 - If text works but image fails, inspect imageTest; image models can have separate access/quota.
 - If health reports zero keys after a Vercel update, confirm Production and Preview scopes and redeploy both.
 - Never paste an API key into ChatGPT to debug it. A sanitized deep diagnostic report is enough.
+
+
+## Current official Google API references
+- Interactions API REST example: https://ai.google.dev/gemini-api/docs/get-started (POST /v1beta/interactions with x-goog-api-key, Content-Type, and a JSON body containing model and input).
+- Models API reference: https://ai.google.dev/api/models (GET /v1beta/models; model metadata includes baseModelId and supportedGenerationMethods).
