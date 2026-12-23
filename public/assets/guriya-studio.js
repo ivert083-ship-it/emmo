@@ -756,9 +756,9 @@
       script.type = "module";
       script.src = url;
       script.crossOrigin = "anonymous";
-      const timer = window.setTimeout(() => { script.remove(); reject(new Error("3D viewer CDN timeout")); }, 15000);
+      const timer = window.setTimeout(() => { script.remove(); reject(new Error("local 3D viewer runtime timeout")); }, 15000);
       script.onload = () => { window.clearTimeout(timer); resolve(); };
-      script.onerror = () => { window.clearTimeout(timer); script.remove(); reject(new Error("3D viewer CDN unavailable")); };
+      script.onerror = () => { window.clearTimeout(timer); script.remove(); reject(new Error("local 3D viewer runtime unavailable")); };
       document.head.appendChild(script);
     });
   }
@@ -990,13 +990,13 @@
       state.timeout = window.setTimeout(() => {
         if (generation !== state.generation || state.loadedSrc === model.src) return;
         setPoster(model, "Model abhi load ho raha hai. Retry ya source link available hai.");
-        setStatus("Model response slow hai. Internet/CORS/CDN check karo.", "warning");
+        setStatus("Model response slow hai. Local cache ya model asset availability check karo.", "warning");
       }, 30000);
     } catch (error) {
       console.error("Guriya 3D load error:", error);
       if (generation !== state.generation) return;
       setPoster(model, "3D viewer connect nahi hua. Internet connection check karo.");
-      setStatus("3D viewer CDN load nahi hui. Page refresh karke retry karo.", "error");
+      setStatus("local 3D viewer runtime load nahi hui. Page refresh karke retry karo.", "error");
     }
   }
 
