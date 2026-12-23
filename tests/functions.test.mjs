@@ -149,7 +149,7 @@ test("GEMINI_API_KEYS comma list supplies extra rotation keys", async () => {
   const response = await chatHandler(request("/api/chat", "POST", { message: "Hello", model: "gemini-3.5-flash-lite" }));
   const data = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(data.keyUsed, "backup");
+  assert.equal(data.keyUsed, "key6");
   assert.deepEqual(attempts, ["list-key-one", "list-key-two"]);
 });
 
@@ -161,7 +161,7 @@ test("image endpoint returns actual Gemini image bytes", async () => {
     if (String(_url).includes("/models")) return catalogResponse();
     const body = JSON.parse(options.body);
     assert.equal(body.model, "gemini-3.1-flash-lite-image");
-    assert.equal(body.response_format, undefined);
+    assert.deepEqual(body.response_format, { type: "image" });
     return new Response(JSON.stringify({
       status: "completed",
       output_image: { mime_type: "image/png", data: fakeImage }
