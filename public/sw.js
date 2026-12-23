@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v63-resilient-offline-cache";
+const CACHE_NAME = "emmo-family-world-v64-local-model-viewer-cache";
 const SHELL = [
   "/",
   "/index.html",
@@ -37,6 +37,7 @@ const SHELL = [
   "/assets/guriya/hd-house.js",
   "/assets/guriya/hd-studio.js",
   "/assets/guriya-studio.js",
+  "/assets/vendor/model-viewer/model-viewer.min.js",
   "/assets/guriya-look-builder.js",
   "/assets/offline-responses.js",
   "/assets/app.js",
