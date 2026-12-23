@@ -1,0 +1,45 @@
+# Guriya external rig and garment acquisition — 2026-12-22
+
+## Scope
+This workstream is limited to Guriya Wardrobe and 3D garment fitting. It does not change AI, painting, games, chat, calendar, or unrelated app modules.
+
+## Newly verified external candidate: Grab3D Woman Base Mesh (rigged variant)
+
+Source page: https://grab3d.com/models/characters/woman-base-character/
+Direct rigged GLB link shown by the source page:
+https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb
+Rigged FBX: https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.fbx
+Rigged Blender source: https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.blend
+License page for the model family: https://grab3d.com/dl/woman-base-character/LICENSE.txt
+Published license: CC0 1.0. Source page describes a separate rigged version with Walk and Run clips; page lists rigged GLB as approximately 12 MB, FBX 18 MB and BLEND 13 MB.
+
+Important: this is **not the original Guriya avatar**. It is an external neutral female base model and must never silently replace Guriya or be labelled canonical. It may only be stored as a clearly marked noncanonical pipeline test/reference candidate after its own downloaded package license/manifest and GLB structure have been checked. The standard non-rigged package manifest lists a 305,702-triangle mesh, 4K textures and a 13,261,824-byte GLB; those figures must not be assumed to describe the rigged variant.
+
+## Why this is useful but not the final answer
+The repo's previously uploaded `woman-base-character.blend` was inspected in Blender and found to have no armature, vertex groups, Armature modifier or animation actions. The source page now separately advertises a rigged variant. Acquiring and inspecting that exact rigged variant can validate the Blender/GLB pipeline, but its skeleton is not evidence of Guriya's canonical rig. Garments weighted to this model will not automatically fit the original Guriya.
+
+## Acquisition and acceptance checklist
+1. Download the rigged GLB/FBX/BLEND from the direct source links above.
+2. Save the source's matching `LICENSE.txt` and `manifest.json` alongside the asset. Do not infer rigged-file metadata from the static package manifest.
+3. Record SHA-256, byte size, source URL, retrieval date and license in the candidate asset ledger.
+4. Run `tools/blender/validate_downloaded_glb.py` and `tools/blender/inspect_guriya_rig_sources.py` against the candidate.
+5. Confirm skin count, joint count, full joint names and parents, mesh parts, vertex groups, animations, transforms, scale and material texture sizes from actual downloaded bytes.
+6. Keep candidate under `source-assets/guriya/candidates/` and label it `noncanonical-reference`.
+7. Never point the live Guriya avatar or production garment manifest at this candidate.
+8. Continue canonical source discovery for the actual original Guriya body/armature and ownership/derivative permission.
+9. Only after the real canonical source is verified, fit separate Pakistani garments and run structural plus visual deformation QA.
+
+## Pakistani outfit research leads
+
+- Mint Pakistani Woman in Shalwar Kameez: https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez — combined static visual reference, not a wearable rigged garment.
+- Mint Women's Salwar Kameez: https://mint.gg/free-3d-models/womens-salwar-kameez — combined static visual reference, not a wearable rigged garment.
+- Mint Traditional Clothing collection: https://mint.gg/free-3d-models/collection/traditional-clothing — inspect each item and its individual package/license before use.
+- TurboSquid Kurta Shalwar: https://www.turbosquid.com/3d-models/3d-kurta-shalwar-1454560 — Standard License; do not redistribute its source mesh in this repository without a separate redistribution grant.
+- MPFB / MakeHuman: https://extensions.blender.org/add-ons/mpfb/ — procedural human generator and clothing/material asset-library workflow; useful for authoring new garments, not a source of Guriya's original rig.
+
+## Current release truth
+- Canonical original Guriya armature: still unverified.
+- Independent Guriya-skinned Pakistani garments: 0 release-verified.
+- External rigged base candidate: source listing verified; binary download and structural inspection are not yet verified in this environment.
+- Garment source meshes: visual references only unless individually downloaded, licensed, and checked.
+- No candidate or placeholder may be marked production-ready.
