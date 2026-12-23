@@ -62,3 +62,14 @@
 - VERIFIED: The current wardrobe scan found ten skinned/animated character GLBs with 62 joints and 24 animations each, one 80-joint unanimated research GLB, and the unrigged original base.
 - NOT VERIFIED: The ten animated character models are not certified as modular garment geometry or interchangeable on one canonical avatar.
 - Evidence: workflow run https://github.com/ivert083-ship-it/emmo/actions/runs/51260399602; artifact https://github.com/ivert083-ship-it/emmo/actions/runs/51260399602/artifacts/17631194070; report `docs/GURIYA_RIG_INSPECTION.md`.
+
+## Phase 2.5 — Grab3D rigged reference acquisition
+- VERIFIED by current source-page inspection: Grab3D advertises a separate rigged Woman Base Mesh GLB (~12 MB) with Walk/Run clips and links a CC0 1.0 family license.
+- VERIFIED: the linked family manifest describes the static variant only; it must not be used as metadata for the separate rigged binary.
+- Change: Blender inspection workflow now downloads the exact rigged GLB URL, saves the linked license/family manifest, records SHA-256, and inspects the actual binary's skins/joints/animations. Candidate remains noncanonical.
+- NOT VERIFIED: binary download and actual rig structure until the new workflow run completes. This cannot be treated as Guriya's original avatar or as modular garment geometry.
+- Source: https://grab3d.com/models/characters/woman-base-character/
+
+- VERIFIED: Grab3D rigged binary downloaded successfully in workflow run https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828. It is 12,902,608 bytes, SHA-256 `ea49ef6644dfcaa503b2e009f37b43cf6b2069501201552dc10a5b5ab1fc8bfa`, one mesh/material, one skin, 24 joints, and two clips (`run`, `walk`).
+- VERIFIED: Three embedded textures are 2048×2048. It exceeds the 4 MiB model and 1024 px texture budgets, and its 24-joint skeleton does not match the 62-joint wardrobe armature. It remains an artifact-only noncanonical test fixture, not a runtime asset or modular garment source.
+- Evidence artifact: https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828/artifacts/17633562397.

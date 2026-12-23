@@ -1,0 +1,105 @@
+{
+  "scope": "Guriya wardrobe only",
+  "updated": "2026-12-22",
+  "canonicalGuriyaRig": {
+    "status": "blocked-unverified",
+    "required": "Original Guriya body-only mesh with exact armature hierarchy and derivative-use permission"
+  },
+  "candidates": [
+    {
+      "id": "grab3d-woman-base-rigged",
+      "name": "Grab3D Woman Base Mesh — Rigged variant",
+      "sourceUrl": "https://grab3d.com/models/characters/woman-base-character/",
+      "downloadUrl": "https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb",
+      "license": "CC0-1.0 (model family; preserve package license with actual download)",
+      "role": "noncanonical-reference",
+      "status": "downloaded-inspected-noncanonical-reference-only-over-4MiB-and-2048px-textures",
+      "estimatedGlbBytes": null,
+      "sha256": "ea49ef6644dfcaa503b2e009f37b43cf6b2069501201552dc10a5b5ab1fc8bfa",
+      "skins": null,
+      "jointCount": 24,
+      "animations": [],
+      "productionAvatar": false,
+      "productionGarmentTarget": false,
+      "productionGarment": false,
+      "listingVerifiedAt": "2026-12-23",
+      "advertisedRiggedGlbBytesApprox": 12000000,
+      "advertisedAnimations": [
+        "Walk",
+        "Run"
+      ],
+      "familyLicenseUrl": "https://grab3d.com/dl/woman-base-character/LICENSE.txt",
+      "familyManifestUrl": "https://grab3d.com/dl/woman-base-character/manifest.json",
+      "familyManifestAppliesToRiggedVariant": false,
+      "downloadedTo": "GitHub Actions artifact only; not committed to public runtime assets",
+      "downloadedAt": "2026-12-23",
+      "fileBytes": 12902608,
+      "skinCount": 1,
+      "animationCount": 2,
+      "animationNames": [
+        "run",
+        "walk"
+      ],
+      "meshCount": 1,
+      "materialCount": 1,
+      "textureInventory": [
+        {
+          "name": "rig_normal",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "name": "rig_basecolor",
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "name": "rig_metallic-rig_roughness",
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "runtimeStatus": "not-added",
+      "compatibilityNote": "24-joint Armature differs from the 62-joint CharacterArmature used by the ten existing wardrobe GLBs; one mesh/material does not provide separate modular clothing."
+    },
+    {
+      "id": "mint-womens-blouse",
+      "name": "Mint Women's Blouse",
+      "sourceUrl": "https://mint.gg/free-3d-models/womens-blouse",
+      "license": "CC0-1.0",
+      "role": "static-garment-reference",
+      "status": "source-page-verified-binary-not-downloaded",
+      "sha256": null,
+      "skins": null,
+      "productionGarment": false,
+      "productionAvatar": false
+    },
+    {
+      "id": "mint-white-wedding-dress",
+      "name": "Mint White Wedding Dress",
+      "sourceUrl": "https://mint.gg/free-3d-models/collection/shirts-pants-and-dresses/realistic",
+      "license": "CC0-1.0",
+      "role": "static-garment-reference",
+      "status": "collection-listing-only-binary-not-downloaded",
+      "sha256": null,
+      "skins": null,
+      "productionGarment": false,
+      "productionAvatar": false
+    },
+    {
+      "id": "mint-pakistani-shalwar-kameez",
+      "name": "Mint Pakistani Woman in Shalwar Kameez",
+      "sourceUrl": "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
+      "license": "CC0-1.0",
+      "role": "static-cultural-silhouette-reference",
+      "status": "known-static-combined-character",
+      "sha256": null,
+      "skins": 0,
+      "productionGarment": false,
+      "productionAvatar": false
+    }
+  ],
+  "releaseCounts": {
+    "independentPakistaniWearableGlbsVerified": 0
+  }
+}
