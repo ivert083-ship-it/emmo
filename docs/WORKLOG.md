@@ -87,3 +87,5 @@
 - VERIFIED: Amiri (static) and variable Fredoka, Outfit, Plus Jakarta Sans are vendored at Fontsource 5.3.1. Selected WOFF2 faces: Amiri 3, Fredoka 2, Outfit 2, Plus Jakarta Sans 2. Each family includes its upstream license.
 - Change: Guriya studios load the local model-viewer bundle; Google Fonts and jsDelivr/unpkg model-viewer runtime links are removed. PWA shell precaches local model-viewer JS and local font CSS; CACHE_NAME is v63.
 - NOT VERIFIED: full browser/offline release gate until the vendor PR is merged into integration and tested with the Playwright suite. CSP and Upstash rate limiting remain outstanding.
+
+- NOT VERIFIED: Vercel preview for this PR is blocked before a build by the platform's `build-rate-limit` status (check URL: https://vercel.com/ahmad5-dbff?upgradeToPro=build-rate-limit). This is not a source-code build failure; no preview READY state or deployment log is available. Owner unblock: open the Vercel check link and wait for quota reset or resolve the account's build-rate limit. Do not treat the preview as deployed.
