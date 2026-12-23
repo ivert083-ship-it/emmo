@@ -14,6 +14,7 @@ const OPTIONAL_SHELL = [
   "/assets/mini-games.js", "/assets/arcade-career.js", "/assets/secret-arcade.js",
   "/assets/hd-arcade.js", "/assets/relax-arcade.js", "/assets/challenge-arcade.js",
   "/assets/mobile-touch.js", "/assets/gameplay-mobile.js", "/assets/guriya-studio.js",
+  "/assets/guriya/beauty-state.js",
   "/assets/guriya-look-builder.js", "/assets/offline-responses.js", "/assets/app.js",
   "/assets/app-tools.js", "/guriya-hd-studio.html", "/assets/guriya/hd-data.js",
   "/assets/guriya/hd-svg.js", "/assets/guriya/hd-wardrobe.js",
