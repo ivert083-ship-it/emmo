@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import { readFile } from "node:fs/promises";
 const read=(path)=>readFile(new URL(path,import.meta.url),"utf8");
 const [html,games,studio,app,css,sw,pkg]=await Promise.all([
@@ -92,7 +93,7 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(sw.includes("/assets/guriya-studio.js"));
   assert.ok(sw.includes("emmo-guriya-models-v1"));
   assert.ok(sw.includes("emmo-guriya-models-v2"));
-  assert.match(sw,/emmo-family-world-v61/);
+  assert.ok(sw.includes(CACHE_NAME));
   assert.match(pkg,/node --check public\/assets\/guriya-studio\.js/);
 });
 
