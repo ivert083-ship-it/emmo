@@ -1,3 +1,4 @@
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -17,7 +18,7 @@ test("Guriya viewer has camera controls, retry, source links and a truthful stat
   assert.ok(html.includes('data-guriya-camera="back"'));
   assert.ok(html.includes('id="guriyaLookRetry"'));
   assert.ok(studio.includes("CC0 1.0"));
-  assert.ok(studio.includes("unpkg.com/@google/model-viewer"));
+  assert.ok(studio.includes("/assets/vendor/model-viewer/model-viewer.min.js"));
   assert.ok(studio.includes("viewer.addEventListener(\"load\""));
   assert.ok(studio.includes("viewer.addEventListener(\"error\""));
   assert.ok(studio.includes("No skeleton") || docs.includes("skeletal rigging"));
@@ -315,7 +316,7 @@ test("Guriya HD makeup studio supports close-up, full-view return, illustrated o
   for (const key of ["lipstick","eyeLook","eyeliner","blush","highlighter","mascara","nails","bindi"]) assert.ok(studio.includes(key));
   assert.ok(worker.includes("function renderOutfit(root, suit)"));
   assert.ok(html.includes("@media (max-width:860px)"));
-  assert.ok(sw.includes("emmo-family-world-v61"));
+  assert.ok(sw.includes(CACHE_NAME));
 });
 
 test("Guriya makeup vanity offers lazy 3D CC0 brush and lipstick props with source notices", async () => {
