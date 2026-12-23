@@ -142,6 +142,10 @@ def main():
         bpy.ops.object.join()
     source = bpy.context.view_layer.objects.active
     armature = candidate_armatures[0]
+    # The GLB importer may leave the Run action active at frame 1. Compare the
+    # neutral bind/rest pose, not an animated frame, against the static source.
+    armature.data.pose_position = "REST"
+    bpy.context.scene.frame_set(0)
     target_bounds = world_bounds(target)
     source_bounds = world_bounds(source)
     target_dims = Vector(target_bounds["dimensions"])
@@ -196,7 +200,8 @@ def main():
     report = {
         "status": "GEOMETRY_EQUIVALENT_CANDIDATE" if geometry_equivalent else "GEOMETRY_NOT_YET_EQUIVALENT",
         "canonicalPromotion": False,
-        "note": "Evidence-only comparison. No weights were transferred and no runtime asset was changed.",
+        "note": "Evidence-only comparison in armature REST pose. No weights were transferred and no runtime asset was changed.",
+        "comparisonPose": "armature.data.pose_position=REST; scene frame 0",
         "original": {
             "name": target.name,
             "vertices": len(target.data.vertices),
