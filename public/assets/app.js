@@ -729,20 +729,38 @@
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 58_000);
       try {
-        const response = await fetch(path, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          const message = data.message || (response.status === 429
-            ? "Request limit reach ho gayi. Thori dair, taqreeban 1 minute, baad dobara try karein."
-            : `Server returned ${response.status}`);
-          throw new Error(message);
+        const send = async pin => {
+          const headers = { "Content-Type": "application/json", "Accept": "application/json" };
+          if (pin) headers["x-family-pin"] = pin;
+          const response = await fetch(path, {
+            method: "POST",
+            headers,
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            const error = new Error(data.message || (response.status === 429
+              ? "Request limit reached. Please wait and try again."
+              : `Server returned ${response.status}`));
+            error.status = response.status;
+            error.data = data;
+            throw error;
+          }
+          return data;
+        };
+        let savedPin = localStorage.getItem("emmo-family-pin") || "";
+        try {
+          return await send(savedPin);
+        } catch (error) {
+          const pinCode = error.data?.details?.code;
+          if (![ "FAMILY_PIN_REQUIRED", "FAMILY_PIN_INVALID" ].includes(pinCode)) throw error;
+          if (pinCode === "FAMILY_PIN_INVALID") localStorage.removeItem("emmo-family-pin");
+          const pin = window.prompt("Enter the family PIN to use AI:");
+          if (!pin) throw new Error("A family PIN is required to use AI.");
+          localStorage.setItem("emmo-family-pin", pin);
+          return await send(pin);
         }
-        return data;
       } catch (error) {
         if (error.name === "AbortError") throw new Error("Request timeout ho gayi. Thori dair baad dobara try karein.");
         throw error;
