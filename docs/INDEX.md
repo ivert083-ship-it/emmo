@@ -1,6 +1,6 @@
 # Documentation index
 
-This index is the entry point for the 31 existing documents in `docs/`. The subject-specific research notes are retained for traceability; they are not independent release approvals. Where documents overlap, follow the current-status pages listed first.
+This index is the entry point for the specialist documents in `docs/`. The subject-specific research notes are retained for traceability; they are not independent release approvals. Where documents overlap, follow the current-status pages listed first.
 
 ## Release and repository operations
 

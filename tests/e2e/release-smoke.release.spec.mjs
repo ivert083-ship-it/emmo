@@ -133,6 +133,7 @@ test("Painting Studio draws pixels, restores undo/redo, manages layers and expor
   const canvas = page.locator("#emmoPaintCanvas");
   await expect(canvas).toHaveAttribute("data-ready", "true");
   await expect(canvas).toBeVisible();
+  await canvas.scrollIntoViewIfNeeded();
 
   const pixelCount = () => canvas.evaluate(element => {
     const context = element.getContext("2d");
