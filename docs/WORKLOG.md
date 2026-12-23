@@ -95,3 +95,9 @@
 - VERIFIED: The d346 browser artifact shows desktop sidebar entries below the first visible group clipped at the bottom, while mobile had the menu control hidden. The CSS menu-control fix addresses mobile opening; the test helper also needed to scroll the actual nested sidebar containers.
 - Fix: scope tab locators to `#appSidebar`, walk the target's scrollable ancestors, and adjust their scrollTop before clicking. This avoids relying on browser auto-scroll when the menu is nested in sticky/fixed overflow containers.
 - Regression: the complete section smoke test iterates through every tab, including items below the initial viewport. Exact-head Playwright result pending.
+
+## Phase 4 — Additional browser test corrections
+- VERIFIED: Run #51265196997: 5 tests passed, 18 failed. The mobile menu visibility test passed on mobile; the drawer now opens. The remaining main-menu failure included a strict-mode duplicate because AI Settings exists in both the header and sidebar.
+- Fix: scope AI Settings to the page banner and scope section navigation to the sidebar.
+- Fix: the local arcade test now selects Snake from the visible `#gameQuickNav [data-game-select="snake"]` picker; the legacy `#snakeGameCard` is intentionally hidden by the one-active-game design.
+- Remaining real release blocker: browser console shows `Guriya 3D load error: 3D viewer CDN unavailable` in both online chat smoke and offline Guriya shell tests. Model-viewer is still CDN-hosted; Phase 3 must vendor it locally before the zero-console-error browser gate can pass.
