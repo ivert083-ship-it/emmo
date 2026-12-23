@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { readCacheName } from "./helpers/cache-name.mjs";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
 test("Guriya viewer has camera controls, retry, source links and a truthful static-mesh boundary", async () => {
@@ -310,7 +311,7 @@ test("Guriya HD makeup studio supports close-up, full-view return, illustrated o
   for (const key of ["lipstick","eyeLook","eyeliner","blush","highlighter","mascara","nails","bindi"]) assert.ok(studio.includes(key));
   assert.ok(worker.includes("function renderOutfit(root, suit)"));
   assert.ok(html.includes("@media (max-width:860px)"));
-  assert.ok(sw.includes("emmo-family-world-v61"));
+  assert.ok(sw.includes(await readCacheName()), "HD studio must remain in the active service-worker cache");
 });
 
 test("Guriya makeup vanity offers lazy 3D CC0 brush and lipstick props with source notices", async () => {
