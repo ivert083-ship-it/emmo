@@ -517,9 +517,9 @@ export async function runGeminiDiagnostics() {
   };
 }
 
-export function authorizeDiagnostics(url) {
-  const configuredSecret = String(process.env.AI_DIAGNOSTICS_SECRET || process.env.EMMO_FAMILY_PIN || "").trim();
-  const supplied = String(url.searchParams.get("secret") || url.searchParams.get("pin") || "").trim();
+export function authorizeDiagnostics(request) {
+  const configuredSecret = String(process.env.AI_DIAGNOSTICS_SECRET || "").trim();
+  const supplied = String(request?.headers?.get?.("x-emmo-diagnostics-secret") || "").trim();
   if (!configuredSecret) return { ok: false, status: 503, message: "Deep diagnostics are disabled. Configure AI_DIAGNOSTICS_SECRET on the server." };
   const a = Buffer.from(configuredSecret);
   const b = Buffer.from(supplied);
