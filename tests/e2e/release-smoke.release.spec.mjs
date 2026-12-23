@@ -58,10 +58,18 @@ async function mockAi(page, status = 200) {
 
 async function openSection(page, id) {
   const navButton = page.locator(`.nav-tabs button[data-tab="${id}"]`);
-  if (!(await navButton.isVisible())) {
-    const menuButton = page.locator(".mobile-menu-btn");
-    if (await menuButton.isVisible()) await menuButton.click();
+  const menuButton = page.locator(".mobile-menu-btn");
+  const sidebar = page.locator("#appSidebar");
+
+  // A transformed-offscreen mobile sidebar still reports its descendants as visible.
+  // Check the actual open state instead of relying on isVisible() for the nav item.
+  if (await menuButton.isVisible() && !(await sidebar.evaluate(element => element.classList.contains("open")))) {
+    await menuButton.click();
+    await expect(sidebar).toHaveClass(/open/);
   }
+
+  // The desktop sidebar and mobile drawer each have their own scroll container.
+  await navButton.scrollIntoViewIfNeeded();
   await navButton.click();
   await expect(page.locator(`#${id}`)).toBeVisible();
 }
