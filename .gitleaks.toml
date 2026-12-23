@@ -32,3 +32,10 @@ condition = "AND"
 regexTarget = "match"
 paths = [ '''public/assets/mini-games\.js$''' ]
 regexes = [ '''emmo_arcade_badges_v3''' ]
+
+[[allowlists]]
+description = "Painting layer engine browser-local migration key; not an authentication credential"
+condition = "AND"
+regexTarget = "match"
+paths = [ '''public/assets/painting-layer-engine\\.mjs$''' ]
+regexes = [ '''emmo-pocket-paint-v3''' ]

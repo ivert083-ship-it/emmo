@@ -179,12 +179,9 @@ test("image endpoint returns actual Gemini image bytes", async () => {
 });
 
 
-test("chat and image endpoints have per-visitor rate limits", () => {
-  assert.equal(chatConfig.rateLimit.windowSize, 60);
-  assert.equal(chatConfig.rateLimit.windowLimit, 20);
-  assert.equal(imageConfig.rateLimit.windowSize, 60);
-  assert.equal(imageConfig.rateLimit.windowLimit, 5);
-  assert.deepEqual(chatConfig.rateLimit.aggregateBy, ["ip", "domain"]);
+test("chat and image handlers delegate to the shared limiter instead of platform-local limits", () => {
+  assert.deepEqual(chatConfig, { path: "/api/chat", method: "POST" });
+  assert.deepEqual(imageConfig, { path: "/api/image", method: "POST" });
 });
 
 

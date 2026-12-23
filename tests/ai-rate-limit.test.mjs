@@ -64,15 +64,15 @@ test("shared limiter returns scoped 429 details and HTTP Retry-After", async t =
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => new Response(JSON.stringify({ result: [0, 2, 83] }), { status: 200 });
   t.after(() => { globalThis.fetch = originalFetch; });
-  await assert.rejects(() => enforceAiRequest(req(), "chat"), async error => {
-    assert.equal(error.status, 429);
-    assert.equal(error.details.limitScope, "daily");
-    assert.equal(error.details.retryAfter, 83);
-    const response = errorResponse(error);
-    assert.equal(response.headers.get("Retry-After"), "83");
-    assert.equal((await response.json()).details.code, "RATE_LIMITED");
-    return true;
-  });
+  let caught;
+  try { await enforceAiRequest(req(), "chat"); } catch (error) { caught = error; }
+  assert.ok(caught instanceof HttpError);
+  assert.equal(caught.status, 429);
+  assert.equal(caught.details.limitScope, "daily");
+  assert.equal(caught.details.retryAfter, 83);
+  const response = errorResponse(caught);
+  assert.equal(response.headers.get("Retry-After"), "83");
+  assert.equal((await response.json()).details.code, "RATE_LIMITED");
 });
 
 test("local development limiter applies configurable chat caps without shared credentials", async t => {
