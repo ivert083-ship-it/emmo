@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import { readFile } from "node:fs/promises";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -80,7 +81,7 @@ test("Guriya studio cache version is bumped so updated wardrobe and animation mo
     read("../public/sw.js"),
     read("../public/assets/guriya-studio.js")
   ]);
-  assert.ok(sw.includes('emmo-family-world-v61'));
+  assert.ok(sw.includes(CACHE_NAME));
   assert.ok(sw.includes('/assets/guriya-studio.js'));
   for (const file of ["hd-data.js", "hd-svg.js", "hd-wardrobe.js", "hd-motion.js", "hd-studio.js"]) {
     assert.ok(sw.includes('/assets/guriya/' + file));
