@@ -42,13 +42,13 @@ jobs:
           cat > "$DEST/VENDOR.md" <<EOF
           # Vendored model-viewer
 
-          - Package: `@google/model-viewer`
-          - Version: `4.4.0`
+          - Package: @google/model-viewer
+          - Version: 4.4.0
           - Source: https://www.npmjs.com/package/@google/model-viewer/v/4.4.0
-          - License: see `LICENSE` (copied from the pinned npm package).
-          - File: `model-viewer.min.js`
+          - License: see LICENSE (copied from the pinned npm package).
+          - File: model-viewer.min.js
           - Bytes: $JS_BYTES
-          - SHA-256: `$JS_SHA`
+          - SHA-256: $JS_SHA
           - Reason: self-hosted for same-origin loading and PWA offline support.
           EOF
           echo "VENDORED_MODEL_VIEWER_VERSION=4.4.0"
