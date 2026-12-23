@@ -1,5 +1,5 @@
 /* EMMO PWA worker — critical shell first, optional features best-effort, bounded runtime cache. */
-const CACHE_NAME = "emmo-family-world-v62-fast-shell";
+const CACHE_NAME = "emmo-family-world-v63-guriya-beauty";
 const MODEL_CACHES = new Set(["emmo-guriya-models-v1", "emmo-guriya-models-v2"]);
 const CORE_SHELL = [
   "/", "/index.html", "/assets/styles.css", "/manifest.webmanifest", "/assets/favicon.svg",
