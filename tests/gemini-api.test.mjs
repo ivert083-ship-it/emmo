@@ -47,7 +47,7 @@ test("text requests use the documented stateless Interactions contract", async (
   const result = await generateChat(requestBody());
   assert.equal(result.text, "Interactions contract works.");
   assert.equal(captured.url.pathname, "/v1beta/interactions");
-  assert.equal(captured.headers["Api-Revision"], "2026-05-20");
+  assert.equal(captured.headers["Api-Revision"], undefined);
   assert.equal(captured.body.model, "gemini-3.8-flash");
   assert.equal(captured.body.store, false);
   assert.equal(captured.body.system_instruction, "Be helpful.");
@@ -168,7 +168,7 @@ test("image generation requests image output and parses the Interactions respons
   assert.equal(captured.body.response_format.type, "image");
   assert.equal(captured.body.store, false);
   assert.equal(captured.body.input[0].type, "text");
-  assert.equal(captured.headers["Api-Revision"], "2026-05-20");
+  assert.equal(captured.headers["Api-Revision"], undefined);
 });
 
 test("Nano Banana parser extracts the documented output_image block", () => {
