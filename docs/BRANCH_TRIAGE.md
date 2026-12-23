@@ -1,6 +1,6 @@
 # Branch Triage
 
-Inventory checked on 2026-12-23. The repository currently has **38 branches**, including `main`.
+Inventory checked on 2026-12-23. The repository currently has **43 branches**, including `main`.
 
 Status meanings:
 - **KEEP** — active release/integration branch or branch used by an open PR.
@@ -14,7 +14,7 @@ Status meanings:
 |---|---|---|
 | `main` | KEEP | Protected release target; branch protection is not currently enabled. |
 | `release/integration` | KEEP | Staging/integration branch; PR #33 has been merged to main. Rebase/refresh from main before next integration cycle. |
-| `cleanup/root-archives-and-branch-triage` | KEEP | This cleanup PR branch. |
+| `cleanup/root-archives-and-branch-triage` | DELETE | PR #36 merged; cleanup work is now in main. |
 | `security/shared-ai-rate-limits` | KEEP | Active PR #35; requires owner Upstash credentials before production merge. |
 | `feat/emmo-major-polish-dec22` | KEEP | Base branch for active PRs #26 and #30. |
 | `feat/emmo-paint-studio-brush-engine` | KEEP | Active PR #26. |
@@ -28,6 +28,11 @@ Status meanings:
 | `fix/open-games-same-origin-frames` | KEEP | Active draft PR #29. |
 | `feat/cloudflare-workers-ai-fallback` | PORT | Older three-commit Cloudflare fallback branch. Compare/port any unique model/fallback tests into PR #25, then delete. |
 | `work/default-project` | REVIEW | No common Git ancestor with current main; inspect its owner/purpose before deleting. |
+| `docs/release-readiness-readme` | DELETE | PR #37 closed after its documentation changes were recreated on a fresh branch. |
+| `docs/release-readiness-readme-final` | DELETE | PR #39 merged. |
+| `test/playwright-release-gates` | DELETE | Superseded by fresh PR #41 branch after the initial runner attempt. |
+| `test/playwright-release-gates-final` | DELETE | PR #40 closed after re-creating the branch from current main. |
+| `test/playwright-release-gates-release` | KEEP | Active PR #41; contains the Playwright suite and discovered mobile-menu fix. |
 | `advanced-guriya-fashion-reliability` | DELETE | PR #3 merged. |
 | `deploy/vercel-fast-production` | DELETE | PR #7 merged. |
 | `deploy/vercel-production` | DELETE | PR #6 merged. |
@@ -78,7 +83,12 @@ git push origin --delete \
   guriya-hd-studio-v3 \
   guriya-procedural-3d-outfit-studio \
   vip-adult-fashion-wardrobe \
-  vip-fashion-basewear-main-sync
+  vip-fashion-basewear-main-sync \
+  cleanup/root-archives-and-branch-triage \
+  docs/release-readiness-readme \
+  docs/release-readiness-readme-final \
+  test/playwright-release-gates \
+  test/playwright-release-gates-final
 ```
 
 Do not delete the KEEP, PORT or REVIEW branches until their PRs/unique changes are resolved. The GitHub branch list showed all 38 branches unprotected; enable protection on `main` with required CI and Playwright checks after the Playwright workflow is added.
