@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { readCacheName } from "./helpers/cache-name.mjs";
+const activeCacheName = await readCacheName();
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 const [html, app, calendar, games, sw, islamic, painting, paintEngine] = await Promise.all([
@@ -73,5 +74,5 @@ test("painting studio is a local-first pointer canvas with mobile tools", () => 
   assert.match(painting, /pointerup/);
   assert.match(painting, /toBlob/);
   assert.match(sw, /assets\/painting-studio\.js/);
-  assert.ok(sw.includes(await readCacheName()), "service-worker cache assertions must follow the active cache version");
+  assert.ok(sw.includes(activeCacheName), "service-worker cache assertions must follow the active cache version");
 });
