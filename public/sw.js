@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v61-ai-paint-couture-r2";
+const CACHE_NAME = "emmo-family-world-v63-resilient-offline-cache";
 const SHELL = [
   "/",
   "/index.html",
@@ -70,25 +70,75 @@ const SHELL = [
   "/free-games/2048/js/tile.js"
 ];
 
+const REQUIRED_SHELL = new Set(["/", "/index.html"]);
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const results = await Promise.allSettled(SHELL.map(async path => {
+      const response = await fetch(path, { cache: "reload" });
+      if (!response.ok) throw new Error(`Precache failed (${response.status}): ${path}`);
+      await cache.put(path, response);
+    }));
+    const requiredFailures = results
+      .map((result, index) => ({ result, path: SHELL[index] }))
+      .filter(({ result, path }) => result.status === "rejected" && REQUIRED_SHELL.has(path));
+    if (requiredFailures.length) {
+      throw new Error("Required offline app shell could not be cached: " + requiredFailures.map(item => item.path).join(", "));
+    }
+    const optionalFailures = results.filter(result => result.status === "rejected").length;
+    if (optionalFailures) console.warn(`EMMO offline cache: ${optionalFailures} optional assets will be cached on first visit.`);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME && key !== "emmo-guriya-models-v1" && key !== "emmo-guriya-models-v2").map(key => caches.delete(key)))));
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key !== CACHE_NAME && key !== "emmo-guriya-models-v1" && key !== "emmo-guriya-models-v2")
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", event => {
-  const url = new URL(event.request.url);
+  const request = event.request;
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
-  if (event.request.method !== "GET") return;
-  event.respondWith(fetch(event.request).then(response => {
-    if (response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+  if (request.method !== "GET") return;
+
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put("/", response.clone());
+        }
+        return response;
+      } catch {
+        return (await caches.match(request)) || (await caches.match("/")) || (await caches.match("/index.html"));
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch {
+      return new Response("This EMMO resource is not available offline yet.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+      });
     }
-    return response;
-  }).catch(() => caches.match(event.request).then(cached => cached || caches.match("/index.html"))));
+  })());
 });
