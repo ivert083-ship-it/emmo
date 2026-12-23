@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "notice": "No profile is makeup-ready until GLB inspection and screenshot evidence are committed.",
+  "models": {
+    "riggedAdventurer": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedCasual": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedFormal": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedMedieval": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedPunk": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedScifi": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedSoldier": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedSuit": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedWitch": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "riggedWorker": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "pakistani": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "teal": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "bridal": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "embroidered": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "abaya": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "hijabWoman": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "indianSalwar": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "lehengaForm": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "anarkali": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "cottonKurti": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "abayaForm": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "hijabForm": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "bollywoodDancer": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "traditionalSari": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    },
+    "maharani": {
+      "status": "pending-inspection",
+      "method": null,
+      "headMesh": null,
+      "headBone": null,
+      "skinMaterials": [],
+      "uvProfile": null,
+      "decalTransform": null,
+      "evidence": [],
+      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+    }
+  }
+}
