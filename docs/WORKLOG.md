@@ -73,3 +73,9 @@
 - VERIFIED: Grab3D rigged binary downloaded successfully in workflow run https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828. It is 12,902,608 bytes, SHA-256 `ea49ef6644dfcaa503b2e009f37b43cf6b2069501201552dc10a5b5ab1fc8bfa`, one mesh/material, one skin, 24 joints, and two clips (`run`, `walk`).
 - VERIFIED: Three embedded textures are 2048×2048. It exceeds the 4 MiB model and 1024 px texture budgets, and its 24-joint skeleton does not match the 62-joint wardrobe armature. It remains an artifact-only noncanonical test fixture, not a runtime asset or modular garment source.
 - Evidence artifact: https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828/artifacts/17633562397.
+
+## Phase 2.5 — Same-source rig compatibility investigation
+- VERIFIED: The original Blender scene mesh and the downloaded rigged GLB mesh both identify as `woman-base-character` and are linked from the same Grab3D model page.
+- VERIFIED: Original static mesh has 166,130 vertices; rigged variant has 163,993 vertices, one mesh/material, a 24-joint armature and two animations.
+- Change: added `tools/blender/compare_guriya_base_variants.py` and a Blender CI step to normalize height/center and measure sampled nearest-surface distances. This is evidence-only; it does not transfer weights or modify runtime assets.
+- NOT VERIFIED: geometry equivalence until the comparison artifact is produced. Canonical promotion remains false pending that result.
