@@ -1138,4 +1138,89 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         showToast("Secure HTTPS page par clipboard copy available hogi.");
       }
     }
-  
+    function toggleAppMenu(forceOpen) {
+      const sidebar = document.getElementById("appSidebar");
+      const scrim = document.getElementById("sidebarScrim");
+      if (!sidebar) return;
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !sidebar.classList.contains("open");
+      sidebar.classList.toggle("open", shouldOpen);
+      if (scrim) scrim.classList.toggle("show", shouldOpen);
+      const menuButton = document.querySelector(".mobile-menu-btn");
+      if (menuButton) menuButton.setAttribute("aria-expanded", String(shouldOpen));
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && document.getElementById("appSidebar")?.classList.contains("open")) {
+        toggleAppMenu(false);
+        document.querySelector(".mobile-menu-btn")?.focus();
+      }
+    });
+
+    Object.assign(window, {
+      renderSkillHub,
+      launchSkill,
+      loadResponseLibrary,
+      responseTokens,
+      rankResponsePlaybooks,
+      getResponsePlaybookContext,
+      renderResponseLibrary,
+      launchResponsePlaybook,
+      showToast,
+      setTheme,
+      goToStudioTab,
+      switchTab,
+      openModal,
+      closeModal,
+      closeModalOnBg,
+      saveSelectedModel,
+      saveSelectedImageModel,
+      updateModelLabel,
+      refreshApiStatus,
+      testAIConnection,
+      saveSettings,
+      saveContext,
+      resetDefaultContext,
+      triggerLoveBlast,
+      incrementAmeen,
+      addWelcomeMessage,
+      clearChat,
+      toggleImageMode,
+      attachDataUrl,
+      clearAttachment,
+      handleChatFileUpload,
+      renderSidebarStickers,
+      sendQuickPrompt,
+      sendQuickImage,
+      formatMarkdown,
+      appendMessage,
+      makeOfflineReply,
+      showTyping,
+      removeTyping,
+      isImageIntent,
+      handleSend,
+      postStudioApi,
+      generateChatReply,
+      generateOrEditWithNanoBanana,
+      startVoiceInput,
+      renderGallery,
+      filterGallery,
+      openLightboxById,
+      openLightbox,
+      sendGalleryItemToChat,
+      saveDataUrlToVault,
+      initEditor,
+      openInEditor,
+      selectEditorBaseImage,
+      loadCustomEditorImage,
+      setEditorFilter,
+      setEditorPresetText,
+      setEditorEmoji,
+      renderEditorCanvas,
+      downloadEditedImage,
+      saveEditedToVault,
+      sendCanvasToNanoBanana,
+      renderDuas,
+      copyDua,
+      toggleAppMenu
+    });
+  });
