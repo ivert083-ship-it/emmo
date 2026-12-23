@@ -10,7 +10,7 @@ function environment() {
     assert.equal(tag,"canvas");
     const canvas={width:0,height:0,state:0,toDataURL:()=> "data:image/png;base64,layer"+canvas.state};
     const context={
-      globalAlpha:1, operations:[],
+      canvas, globalAlpha:1, operations:[],
       clearRect(){canvas.state=0;this.operations.push(["clear"]);},
       fillRect(){this.operations.push(["fill"]);},
       drawImage(source){canvas.state=Number(source?.state)||canvas.state+1;this.operations.push(["draw",canvas.state]);},
@@ -92,4 +92,18 @@ test("legacy single-canvas artwork is migrated into the first independent layer"
   assert.equal(result.migrated,true);
   assert.ok(env.store.has(PAINT_LAYER_STORAGE_KEY));
   assert.equal(stack.layers.length,1);
+});
+
+test("Painting Studio connects the layer engine, touch controls and offline cache",async()=>{
+  const {readFile}=await import("node:fs/promises");
+  const [html,studio,worker]=await Promise.all([
+    readFile(new URL("../public/index.html",import.meta.url),"utf8"),
+    readFile(new URL("../public/assets/painting-studio.js",import.meta.url),"utf8"),
+    readFile(new URL("../public/sw.js",import.meta.url),"utf8")
+  ]);
+  assert.match(html,/<script type="module" src="\/assets\/painting-studio.js"><\/script>/);
+  for(const id of ["paintLayersList","paintAddLayer","paintDuplicateLayer","paintLayerCount"])assert.ok(html.includes('id="'+id+'"'));
+  assert.match(studio,/import \{ PaintingLayerStack \} from "\.\/painting-layer-engine\.mjs"/);
+  for(const action of ["setVisible","setOpacity","duplicate","move","remove","undo","redo","composite","persist"])assert.ok(studio.includes(action));
+  assert.ok(worker.includes('"/assets/painting-layer-engine.mjs"'));
 });
