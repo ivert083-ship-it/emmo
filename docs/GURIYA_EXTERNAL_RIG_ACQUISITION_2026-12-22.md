@@ -59,3 +59,34 @@ Source references:
 - Family manifest (static variant): https://grab3d.com/dl/woman-base-character/manifest.json
 
 This model remains a **noncanonical pipeline reference only**. Its CC0 license does not make it Guriya's original avatar or prove compatibility with Guriya's garment geometry.
+
+
+## Actual rigged binary inspection — 2026-12-23
+
+<badge>VERIFIED</badge> GitHub Actions downloaded and inspected the separate rigged GLB. The exact file was preserved in the workflow artifact only; it was not copied into the production runtime.
+
+| Property | Observed |
+|---|---:|
+| GLB size | 12,902,608 bytes (12.3 MiB) |
+| SHA-256 | `ea49ef6644dfcaa503b2e009f37b43cf6b2069501201552dc10a5b5ab1fc8bfa` |
+| Meshes | 1 |
+| Materials | 1 |
+| Skins | 1 |
+| Armature | `Armature` |
+| Joints | 24 |
+| Animations | 2 (`run`, `walk`) |
+| Textures | 3 × 2048×2048 |
+| glTF inspection errors | 0 |
+
+The file is a genuine skinned and animated GLB, unlike the earlier InnerScene placeholder. It is still **not a canonical Guriya avatar or modular garment pack**:
+- Its 24-joint skeleton does not match the 62-joint `CharacterArmature` found in the ten existing wardrobe character GLBs.
+- It contains one mesh and one material, so it does not provide separately fitted Pakistani garments.
+- It exceeds the 4 MiB mobile model budget and its 2048 px textures exceed the 1024 px texture budget.
+- It remains in the GitHub Actions evidence artifact only and is not shipped in `public/assets`.
+
+Evidence:
+- Workflow run: https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828
+- Artifact: https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828/artifacts/17633562397
+- Machine-readable report: `reports/grab3d-rig-inspection.json` inside the artifact.
+
+Decision: **ACCEPTED AS A NONCANONICAL RIG-PIPELINE TEST FIXTURE; REJECTED AS THE PRODUCTION GURIYA BASE OR MODULAR WARDROBE SOURCE.**
