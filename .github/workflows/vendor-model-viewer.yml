@@ -59,7 +59,7 @@ jobs:
             WORK="/tmp/fontsource-packages/$FONT"
             mkdir -p "$WORK"
             cd "$WORK"
-            FONT_TARBALL="$(npm pack "@fontsource/$FONT" --silent)"
+            FONT_TARBALL="$(npm pack "@fontsource/$FONT@5.3.1" --silent)"
             tar -xzf "$FONT_TARBALL"
             FONT_VERSION="$(node -p "require('./package/package.json').version")"
             FONT_LICENSE="$(find package -maxdepth 2 -type f \\( -iname 'LICENSE*' -o -iname 'OFL.txt' \\) | head -n 1)"
