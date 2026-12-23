@@ -756,9 +756,9 @@
       script.type = "module";
       script.src = url;
       script.crossOrigin = "anonymous";
-      const timer = window.setTimeout(() => { script.remove(); reject(new Error("3D viewer CDN timeout")); }, 15000);
+      const timer = window.setTimeout(() => { script.remove(); reject(new Error("3D viewer library timed out")); }, 15000);
       script.onload = () => { window.clearTimeout(timer); resolve(); };
-      script.onerror = () => { window.clearTimeout(timer); script.remove(); reject(new Error("3D viewer CDN unavailable")); };
+      script.onerror = () => { window.clearTimeout(timer); script.remove(); reject(new Error("3D viewer library unavailable")); };
       document.head.appendChild(script);
     });
   }
@@ -766,12 +766,7 @@
     if (customElements.get("model-viewer")) return;
     if (!state.viewerPromise) {
       state.viewerPromise = (async () => {
-        try {
-          await injectViewer("https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js");
-        } catch (primaryError) {
-          console.warn("Primary model-viewer CDN failed; trying fallback.", primaryError);
-          await injectViewer("https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js");
-        }
+        await injectViewer("/assets/vendor/model-viewer/model-viewer.min.js");
         await customElements.whenDefined("model-viewer");
       })().catch(error => { state.viewerPromise = null; throw error; });
     }
