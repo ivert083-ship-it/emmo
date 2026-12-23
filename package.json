@@ -13,6 +13,10 @@
     "test": "node --test tests/*.test.mjs",
     "vercel-build": "npm run check",
     "start": "node server.mjs",
-    "guriya:audit": "node tools/validate-guriya-release.mjs"
+    "guriya:audit": "node tools/validate-guriya-release.mjs",
+    "test:e2e": "playwright test --config=playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
   }
 }
