@@ -926,6 +926,7 @@
     const viewer = $("guriyaLookViewer");
     if (!model || !viewer) return;
     state.currentId = id;
+    window.EMMO_GURIYA_BEAUTY?.setModel({ id, src: model.src, title: model.title });
     const generation = ++state.generation;
     updateLookInfo(id);
     renderModels();
