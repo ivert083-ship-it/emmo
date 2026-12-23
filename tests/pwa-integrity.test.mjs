@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFile, access } from "node:fs/promises";
+import { readCacheName } from "./helpers/cache-name.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFile(new URL(path, root), "utf8");
@@ -9,8 +10,8 @@ const read = path => readFile(new URL(path, root), "utf8");
 test("PWA service worker parses and every precache asset exists", async () => {
   const sw = await read("public/sw.js");
   assert.equal(sw.includes("\\n"), false, "service worker must not contain literal escaped newlines");
-  assert.doesNotMatch(sw, /emmo-family-world-v31/);
-  assert.match(sw, /emmo-family-world-v61/);
+  const cacheName = await readCacheName();
+  assert.ok(sw.includes(cacheName), "active service-worker cache name must be present");
   assert.doesNotThrow(() => new vm.Script(sw, { filename: "public/sw.js" }));
   const start = sw.indexOf("const SHELL = [");
   const end = sw.indexOf("];", start);

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readCacheName } from "./helpers/cache-name.mjs";
 import { readFile } from "node:fs/promises";
 const read=(p)=>readFile(new URL(p,import.meta.url),"utf8");
 test("Islamic companion offers 200,000 clearly-labelled personal dua combinations",async()=>{
@@ -26,8 +27,9 @@ test("MIT 2048 game is bundled with its required source files and license",async
 });
 test("new features are linked in navigation and cached by the PWA",async()=>{
  const html=await read("../public/index.html"),sw=await read("../public/sw.js");
+ const cacheName=await readCacheName();
  for(const id of ["islamicCompanionTab","paintingStudioTab","openGamesTab"])assert.ok(html.includes('id="'+id+'"'));
- assert.ok(sw.includes("emmo-family-world-v61"));
+ assert.ok(sw.includes(cacheName));
  assert.ok(sw.includes("/assets/islamic-companion.js"));
  assert.ok(sw.includes("/assets/painting-studio.js"));
  assert.ok(sw.includes("/assets/open-games.js"));
