@@ -30,11 +30,8 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
   await expect(page.locator("#paintLayerCount")).toContainText("1");
 
   const drawAt = async (fraction, color) => {
-    await page.locator("#paintColor").evaluate((el, value) => {
-      el.value = value;
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-    }, color);
+    const paletteColor = color === "#ff0000" ? "#ef4444" : "#3b82f6";
+    await page.locator('[data-paint-color="' + paletteColor + '"]').click();
     const rect = await canvas.boundingBox();
     const x = rect.x + rect.width * fraction;
     const y = rect.y + rect.height * 0.5;
@@ -65,7 +62,7 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
       let red = 0, blue = 0;
       for (let i = 0; i < data.length; i += 4) {
         if (data[i] > 180 && data[i + 1] < 90 && data[i + 2] < 90 && data[i + 3] > 0) red++;
-        if (data[i + 2] > 180 && data[i] < 90 && data[i + 1] < 90 && data[i + 3] > 0) blue++;
+        if (data[i + 2] > 180 && data[i] < 100 && data[i + 2] > data[i + 1] * 1.2 && data[i + 3] > 0) blue++;
       }
       return { red, blue };
     }));
