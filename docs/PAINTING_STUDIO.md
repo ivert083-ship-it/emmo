@@ -24,7 +24,7 @@ The history implementation currently captures canvas image data for edits. The o
 
 - `tests/painting-layer-engine.test.mjs` tests layer CRUD/order/visibility/opacity, per-layer undo/redo, persistence/restore, legacy migration and service-worker integration.
 - `tests/painting-studio-integration.test.mjs` verifies the real markup/module wiring, one canvas CSS rule, lazy initialization and service-worker precache declarations.
-- `tests/e2e/release-smoke.release.spec.mjs` opens every main-menu section at desktop and 390 × 844 and checks offline reload. A separate drawing-specific browser test is the next visual QA gate; do not interpret the menu smoke alone as proof of pixel-level brush behavior.
+- `tests/e2e/release-smoke.release.spec.mjs` opens every main-menu section at desktop and 390 × 844, checks offline reload, then draws a real mouse stroke, verifies nontransparent pixels, undo/redo, layer add/duplicate and PNG download in both browser projects. The test saves before/after screenshots and belongs to the browser release artifact.
 
 ## Boundaries
 

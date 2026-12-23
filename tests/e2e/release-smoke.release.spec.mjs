@@ -122,6 +122,65 @@ test("all main-menu sections open, show content and remain keyboard reachable", 
   expect(watched.failedRequests, "failed network requests (AI endpoints are mocked)").toEqual([]);
 });
 
+
+test("Painting Studio draws pixels, restores undo/redo, manages layers and exports PNG", async ({ page }, testInfo) => {
+  test.setTimeout(60_000);
+  const watched = watchBrowser(page);
+  await mockAi(page);
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await openSection(page, "paintingStudioTab");
+
+  const canvas = page.locator("#emmoPaintCanvas");
+  await expect(canvas).toHaveAttribute("data-ready", "true");
+  await expect(canvas).toBeVisible();
+
+  const pixelCount = () => canvas.evaluate(element => {
+    const context = element.getContext("2d");
+    const pixels = context.getImageData(0, 0, element.width, element.height).data;
+    let count = 0;
+    for (let index = 3; index < pixels.length; index += 4) {
+      if (pixels[index] > 0) count += 1;
+    }
+    return count;
+  });
+
+  expect(await pixelCount()).toBe(0);
+  await page.screenshot({ path: testInfo.outputPath("painting-studio-before.png"), fullPage: true });
+
+  const bounds = await canvas.boundingBox();
+  expect(bounds).not.toBeNull();
+  const startX = bounds.x + bounds.width * 0.24;
+  const startY = bounds.y + bounds.height * 0.3;
+  await page.mouse.move(startX, startY);
+  await page.mouse.down();
+  await page.mouse.move(startX + 90, startY + 42, { steps: 8 });
+  await page.mouse.up();
+
+  await expect.poll(pixelCount, { timeout: 5_000 }).toBeGreaterThan(0);
+  await expect(page.locator("#paintUndo")).toBeEnabled();
+  await page.screenshot({ path: testInfo.outputPath("painting-studio-after-brush.png"), fullPage: true });
+
+  await page.locator("#paintUndo").click();
+  await expect.poll(pixelCount, { timeout: 5_000 }).toBe(0);
+  await expect(page.locator("#paintRedo")).toBeEnabled();
+  await page.locator("#paintRedo").click();
+  await expect.poll(pixelCount, { timeout: 5_000 }).toBeGreaterThan(0);
+
+  await page.locator("#paintAddLayer").click();
+  await expect(page.locator("#paintLayerCount")).toHaveText("2 layers");
+  await page.locator("#paintDuplicateLayer").click();
+  await expect(page.locator("#paintLayerCount")).toHaveText("3 layers");
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#paintSave").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^Emmo-Painting-.*\.png$/);
+
+  expect(watched.consoleErrors).toEqual([]);
+  expect(watched.pageErrors).toEqual([]);
+  expect(watched.failedRequests).toEqual([]);
+});
+
 test("Guriya HD Beauty Studio page loads its local interface", async ({ page }) => {
   const watched = watchBrowser(page);
   await mockAi(page);

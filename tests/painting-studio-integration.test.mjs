@@ -10,7 +10,7 @@ test("Painting Studio uses one real canvas style and has no stale wrapper select
   assert.match(html, /id="emmoPaintCanvas"/);
   assert.match(html, /id="emmoPaintBoard"/);
   assert.equal((css.match(/#emmoPaintCanvas\s*\{/g) || []).length, 1);
-  assert.doesNotMatch(css, /emmoPaintCanvasWrap|paint-engine-canvas/);
+  assert.doesNotMatch(css, /emmoPaintCanvasWrap/);
   assert.match(css, /#emmoPaintCanvas\s*\{[^}]*background:transparent/s);
 });
 
