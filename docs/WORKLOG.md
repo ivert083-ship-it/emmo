@@ -73,3 +73,12 @@
 - VERIFIED: Grab3D rigged binary downloaded successfully in workflow run https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828. It is 12,902,608 bytes, SHA-256 `ea49ef6644dfcaa503b2e009f37b43cf6b2069501201552dc10a5b5ab1fc8bfa`, one mesh/material, one skin, 24 joints, and two clips (`run`, `walk`).
 - VERIFIED: Three embedded textures are 2048×2048. It exceeds the 4 MiB model and 1024 px texture budgets, and its 24-joint skeleton does not match the 62-joint wardrobe armature. It remains an artifact-only noncanonical test fixture, not a runtime asset or modular garment source.
 - Evidence artifact: https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828/artifacts/17633562397.
+
+## Phase 3 — Shared AI rate limiting and family PIN
+- Ported PR #35 onto the current `release/integration` base without replacing newer application files wholesale.
+- Shared Redis Lua EVAL limiter now runs inside the common Netlify chat/image handlers; Vercel API routes and Render server import those same handlers, so all three deployment paths share the same enforcement.
+- Removed Netlify's separate per-function `config.rateLimit` entries to avoid double-limiting and inconsistent 20/hour vs 20/minute behavior.
+- Defaults: chat 20/IP/hour, 150/IP/day, 1,500 global/day; image 6/IP/hour, 20/IP/day, 150 global/day. IPs are SHA-256 hashed before Redis keys are created.
+- Production fails closed with HTTP 503 if Upstash REST credentials/store are unavailable; 429 responses include Retry-After. Optional FAMILY_PIN uses timing-safe hash comparison and a local browser prompt/storage flow.
+- Added full-history Gitleaks workflow (fetch-depth 0, all refs/tags) and secret rotation procedure.
+- NOT VERIFIED: branch CI and full-history Gitleaks rerun are pending. Production AI remains intentionally unavailable until the owner adds Upstash REST URL/token in hosting Preview and Production environments.
