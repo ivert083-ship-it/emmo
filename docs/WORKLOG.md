@@ -54,3 +54,16 @@
 - Current PR #41 Node tests and Guriya audit passed in run `51256435925`; desktop/mobile browser and Netlify-preview jobs are still running.
 - Live `curl -I` for the four required production paths was NOT VERIFIED. Container DNS/network access to the Vercel host failed; no headers are fabricated.
 - Added `docs/RELEASE_REPORT.md` with FIXED/PARTLY/NOT FIXED status and evidence links. Final decision: NO-GO until Upstash credentials, current-main Vercel deployment, browser/offline checks and live headers are complete.
+
+
+## Phase 0 — Staging synchronization
+- PR #43 merged: `main` was synchronized into `release/integration` at merge commit `b2694b5f593bb35fe56caa75959fe9a1d87e40b6`.
+- Merged PR #34 is included in the synchronized mainline; its same-origin iframe header test passed in GitHub Actions run `51252422263`.
+- The staging CI workflow now includes `release/integration` as a pull-request target.
+
+## Phase 4 — Staging-based browser gate repair
+- Original PR #41 browser run `51256435925`: Node syntax/tests/Guriya audit passed; browser job failed with 18 failures and 2 passes due to the sidebar/drawer navigation interaction.
+- The navigation helper now checks the actual mobile drawer open state and scrolls the chosen section into view. The sidebar's long menu has a bounded independent scroll area.
+- Changes were ported onto a branch created from the synchronized `release/integration` base to avoid the 7-commit divergence of the original PR #41 branch.
+- Branch: `test/playwright-release-gates-staging`.
+- Verification: NOT VERIFIED on the staging-based branch until its PR CI and browser suite finish. Vercel deployments for the preview branch are still subject to the observed daily deployment rate limit.
