@@ -69,3 +69,6 @@
 - Verification: NOT VERIFIED on the staging-based branch until its PR CI and browser suite finish. Vercel deployments for the preview branch are still subject to the observed daily deployment rate limit.
 
 - CI wiring: ported the browser-release gate into the staging PR workflow and changed the Netlify remote job to target PR #44. The required local desktop/mobile suite runs first; remote Netlify coverage runs only after it passes.
+
+- Duplicate triage: older PR #38 and the diverged original PR #41 were closed as superseded after their relevant Playwright and app changes were ported to staging PR #44. No unique browser-suite changes were intentionally dropped.
+- Active integration PR: #44 only. Await exact-head CI/browser results before merge.
