@@ -1,0 +1,34 @@
+title = "EMMO secret scanning configuration"
+
+[extend]
+useDefault = true
+
+# These are stable browser storage identifiers or environment-variable names,
+# not credentials. Keep each exception constrained to its exact source path.
+[[allowlists]]
+description = "Painting Studio local-storage migration keys"
+condition = "AND"
+regexTarget = "match"
+paths = [ '''public/assets/painting-studio\.js$''' ]
+regexes = [ '''emmo-pocket-paint-v[23]''' ]
+
+[[allowlists]]
+description = "AI contract test references environment variable names only"
+condition = "AND"
+regexTarget = "match"
+paths = [ '''tests/ai-backend-contract\.test\.mjs$''' ]
+regexes = [ '''process\.env\.GEMINI_API_KEY(?:_BACKUP)?''' ]
+
+[[allowlists]]
+description = "Guriya favourites browser storage key"
+condition = "AND"
+regexTarget = "match"
+paths = [ '''public/assets/guriya-studio\.js$''' ]
+regexes = [ '''emmo_guriya_favorites_v2''' ]
+
+[[allowlists]]
+description = "Arcade achievements browser storage key"
+condition = "AND"
+regexTarget = "match"
+paths = [ '''public/assets/mini-games\.js$''' ]
+regexes = [ '''emmo_arcade_badges_v3''' ]
