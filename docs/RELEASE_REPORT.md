@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-23  
 **Base audited:** `main` at `9d53bfbd9be1ede7f89d2d32cfd33836840eeb94`  
-**Integration under test:** `testing` at `fc61b4d960eb0a3a9e1e0772800ea538dbfeb41d`  
+**Latest fully completed unit/release-check run:** `testing` commit `592b63ac65d1438c7422d87717ec15f41e162c24` (the branch has subsequent report/workflow-only updates).  
 **Release decision:** **NO-GO**
 
 This report records evidence generated during the current branch audit. Work on `testing` has not yet been merged to `main`. Passing structural/unit checks do not equal visual wardrobe approval or external-provider verification.
@@ -27,7 +27,8 @@ This report records evidence generated during the current branch audit. Work on 
 | Makeup-to-3D bridge | **REJECTED / NOT PORTED** | Face profiles and beauty state have no screenshot proof on the actual selected 3D face. | Port only after real-face before/after screenshots and state persistence tests. |
 | Offline Reply Vault | **VERIFIED — MEASURED API SAMPLE** | `npm run offline:audit` in the passing unit/release job sampled 500 outputs for each of 7 current routes: 3,500 total outputs and 70 unique topic/reply hashes. The tool exercises the real `EMMO_OFFLINE_RESPONSES.build()` API and documents that this is not exhaustive grammar enumeration or a local LLM. | Treat measurements as a sample of the current deterministic composer, not as a unique-response catalogue or factual AI engine. |
 | Branch triage | **VERIFIED — 54 LEGACY REFS REVIEWED** | `docs/BRANCH_TRIAGE.md` has one row for every legacy branch: 14 PORTED, 31 SUPERSEDED, 9 REJECTED. `work/default-project` has no common ancestor with `main` and is excluded. | Branch deletion remains blocked until the required mirror/bundle archive is created and verified. |
-| Branch count | **VERIFIED — 56 REFS AT LAST CHECK** | GitHub branch listing contained `main`, `testing`, and 54 legacy branches. | Do not delete any branch before archive verification, merge, green main CI and triage completion. |
+| Branch count | **VERIFIED — 56 BRANCHES** | GitHub Actions mirror job [51310757563](https://github.com/ivert083-ship-it/emmo/actions/runs/51310757563) enumerated exactly 56 branch refs: `main`, `testing`, and 54 legacy branches. | Delete legacy branches only after the merge and main CI are green, the owner has downloaded the bundle, and triage remains complete. |
+| Branch-count and archive backup | **VERIFIED — PASS** | Workflow run [51310757563](https://github.com/ivert083-ship-it/emmo/actions/runs/51310757563) ran `git clone --mirror`, enumerated 56 branch heads, created `emmo-branches-backup.bundle` with `git bundle create --all`, passed `git bundle verify` (126 refs), and compared all 56 bundled branch heads to the mirror. Download artifact: [emmo-branches-backup](https://github.com/ivert083-ship-it/emmo/actions/runs/51310757563/artifacts/17651314504) (90-day retention; 93.8 MB bundle). No branch was deleted. | Owner must download and retain the artifact before any legacy branch deletion. The archive job is configured to produce another verified snapshot on future `testing` pushes, including the post-merge sync. |
 | Merge protection | **NOT VERIFIED** | The repository rulesets endpoint returned one ruleset (`ad`) with `enforcement: disabled`; reading `branches/main/protection` returned HTTP 403 `Resource not accessible by integration`. | Owner must confirm/configure a required `Browser release gate (desktop, 390x844 mobile, offline)` check in GitHub branch protection before relying on required-check enforcement. The workflow itself makes the browser job a dependent gate for CI. |
 | Current `main` contents | **NOT YET MERGED** | The audited `main` SHA remains `9d53bfbd9be1ede7f89d2d32cfd33836840eeb94`. The safe ports/evidence above are on `testing`. | Merge the reviewed testing commit only after all required CI jobs pass. |
 
@@ -43,7 +44,7 @@ The fabric presets and makeup-to-3D bridge were not imported because the user-sp
 2. Add GitHub Actions secrets `GEMINI_API_KEY` and `GEMINI_API_KEY_BACKUP`, then rerun the real model-catalog workflow. Keep its result **NOT VERIFIED** until it lists the actual model IDs and supported methods.
 3. Complete the compatible rig/outfit pipeline: preserve the model licence, reduce to at most 4 MiB without changing skin weights or clips, and capture idle/walk/run front/side screenshots for every outfit. Keep fitted wearable count zero until the visual review passes.
 4. Wait for the desktop/mobile/offline release-gate job in run [51309186822](https://github.com/ivert083-ship-it/emmo/actions/runs/51309186822) to complete green, then re-run CI on the final testing commit.
-5. Confirm GitHub branch protection requires the browser release gate; this cannot be verified through the available integration permission. Create and verify the required mirror/bundle archive before deleting any legacy branch. No branch has been deleted during this audit.
+5. Download and retain the verified [emmo-branches-backup bundle](https://github.com/ivert083-ship-it/emmo/actions/runs/51310757563/artifacts/17651314504). The backup workflow automatically makes a fresh snapshot on later `testing` pushes. Confirm GitHub branch protection requires the browser release gate; this cannot be verified through the available integration permission. No branch has been deleted during this audit.
 
 ## Final decision
 

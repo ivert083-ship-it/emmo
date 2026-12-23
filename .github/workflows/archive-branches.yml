@@ -3,8 +3,6 @@ name: Create verified all-branches backup
 on:
   push:
     branches: [testing]
-    paths:
-      - ".github/workflows/archive-branches.yml"
   workflow_dispatch:
 
 permissions:
