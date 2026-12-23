@@ -1,0 +1,63 @@
+name: Create verified all-branches backup
+
+on:
+  push:
+    branches: [testing]
+    paths:
+      - ".github/workflows/archive-branches.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror-and-bundle:
+    name: Mirror clone, create and verify Git bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout workflow source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Clone every ref and create the all-refs bundle
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_BRANCH_COUNT: "56"
+        run: |
+          set -euo pipefail
+          printf 'machine github.com\nlogin x-access-token\npassword %s\n' "$GITHUB_TOKEN" > "$HOME/.netrc"
+          chmod 600 "$HOME/.netrc"
+          git clone --mirror "https://github.com/$GITHUB_REPOSITORY.git" emmo.git
+          rm -f "$HOME/.netrc"
+
+          git -C emmo.git for-each-ref --format='%(refname:short)' refs/heads | sort > branch-refs.txt
+          BRANCH_COUNT="$(wc -l < branch-refs.txt | tr -d ' ')"
+          printf 'Mirrored branch count: %s\n' "$BRANCH_COUNT"
+          cat branch-refs.txt
+          if [ "$BRANCH_COUNT" -ne "$EXPECTED_BRANCH_COUNT" ]; then
+            echo "Unexpected branch count; refusing to mark backup complete."
+            exit 1
+          fi
+          grep -qx 'main' branch-refs.txt
+          grep -qx 'testing' branch-refs.txt
+
+          git -C emmo.git bundle create "$GITHUB_WORKSPACE/emmo-branches-backup.bundle" --all
+          git -C emmo.git bundle verify "$GITHUB_WORKSPACE/emmo-branches-backup.bundle"
+
+          git -C emmo.git bundle list-heads "$GITHUB_WORKSPACE/emmo-branches-backup.bundle" \
+            | awk '$2 ~ /^refs\/heads\// {sub(/^refs\/heads\//, "", $2); print $2}' \
+            | sort > bundled-branch-refs.txt
+          diff -u branch-refs.txt bundled-branch-refs.txt
+
+          echo "Verified bundle SHA-256:"
+          sha256sum "$GITHUB_WORKSPACE/emmo-branches-backup.bundle"
+          echo "Verified bundle size:"
+          stat -c '%s bytes' "$GITHUB_WORKSPACE/emmo-branches-backup.bundle"
+      - name: Upload owner-downloadable backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: emmo-branches-backup
+          path: emmo-branches-backup.bundle
+          if-no-files-found: error
+          retention-days: 90
