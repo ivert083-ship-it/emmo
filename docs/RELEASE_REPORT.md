@@ -9,7 +9,7 @@ The repository has received several verified fixes, but the latest `main` commit
 
 | Area | Status | Evidence | Remaining risk |
 |---|---|---|---|
-| Main-menu navigation and mobile menu | PARTLY | [PR #41](https://github.com/ivert083-ship-it/emmo/pull/41) adds Playwright navigation coverage and fixes missing global app-handler exports plus the mobile sidebar menu. | PR #41 browser job is pending; not yet merged. |
+| Main-menu navigation and mobile menu | PARTLY | [PR #41](https://github.com/ivert083-ship-it/emmo/pull/41) adds Playwright navigation coverage and fixes the missing mobile sidebar toggle; the top-level navigation handlers are checked for browser reachability. | PR #41 browser job is pending; not yet merged. |
 | Games and iframe loading | PARTLY | [PR #34](https://github.com/ivert083-ship-it/emmo/pull/34) merged SAMEORIGIN and report-only frame-ancestors headers for Vercel, Netlify and Render. Its CI passed. | Every one of the 14 game pages has not yet been verified on mobile/offline. |
 | AI model discovery and provider failover | NOT FIXED | [PR #30](https://github.com/ivert083-ship-it/emmo/pull/30) remains open and targets the major-polish branch. | Main still requires verified current model discovery, request-shape validation and real backup-key failover. |
 | Offline Reply Vault | PARTLY | The local reply fallback exists in `public/assets/offline-responses.js`. | The requested measured distinct-output counts, duplicate-rate test, gzip size and offline state-machine certification have not been run. |
@@ -22,7 +22,7 @@ The repository has received several verified fixes, but the latest `main` commit
 | Live response headers | NOT VERIFIED | Repository configuration has Cache-Control rules and the merged SAMEORIGIN/report-only frame policy. | No real `curl -I` response was captured for `/`, Snake, `casual.glb` or `/api/health`. Outbound DNS from this execution environment failed, and the Vercel deployment limit prevents a fresh deployment check. |
 | Repository cleanup | FIXED | [PR #36](https://github.com/ivert083-ship-it/emmo/pull/36) merged. Root archives, duplicate authoring/model binaries and duplicate root PDFs were removed. Canonical source assets and public story PDFs remain; `.gitignore` includes `*.zip`. | Remote stale branches have not been deleted; exact owner command is in `docs/BRANCH_TRIAGE.md`. |
 | README and owner documentation | FIXED | [PR #39](https://github.com/ivert083-ship-it/emmo/pull/39) merged the architecture/deploy/test/offline README rewrite and `docs/OWNER_RELEASE_CHECKLIST.md`. | Update the docs again after the pending AI and Playwright PRs merge. |
-| Branch inventory and triage | PARTLY | `docs/BRANCH_TRIAGE.md` inventories 38 branches and provides delete commands. | Current branch count has grown to 43; refresh the inventory and delete confirmed stale refs. |
+| Branch inventory and triage | PARTLY | `docs/BRANCH_TRIAGE.md` inventories 43 branches and provides delete commands. | Current branch count has grown to 43; refresh the inventory and delete confirmed stale refs. |
 | Playwright and offline certification | PARTLY | [PR #41](https://github.com/ivert083-ship-it/emmo/pull/41) adds desktop 1366×768 and mobile 390×844 projects, all 19 main sections plus AI Settings, Guriya Studio, AI mocks, keyboard focus and offline reload checks. | The latest browser and remote Netlify preview jobs are pending. Vercel preview and production runs have not been completed. |
 
 ## Deployment evidence
