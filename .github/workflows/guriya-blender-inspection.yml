@@ -3,6 +3,8 @@ name: Inspect Guriya Blender source
 on:
   push:
     branches:
+      - 'main'
+      - 'release/integration'
       - 'feat/guriya-rigged-wardrobe-qa'
     paths:
       - 'source-assets/guriya/**'
@@ -17,6 +19,7 @@ on:
       - 'source-assets/guriya/**'
       - 'tools/blender/inspect_guriya_blend_scene.py'
       - 'tools/blender/inspect_guriya_rig_sources.py'
+      - 'tools/blender/compare_guriya_base_variants.py'
       - 'tests/guriya-rigged-outfit-workflow.test.mjs'
       - 'public/assets/guriya/wardrobe/manifest.json'
       - 'docs/GURIYA_UPLOADED_ASSET_INVENTORY.md'
@@ -78,8 +81,12 @@ jobs:
                   "joints": item.get("jointCount"),
                   "animations": item.get("animationCount"),
               })
-          print("NOTICE: CC0 candidate is a noncanonical reference only; never use it as the original Guriya avatar or garment target.")
+          print("NOTICE: this is the rigged variant from the same model listing; do not promote it until original-mesh geometry comparison passes.")
           PY
+      - name: Compare original Guriya mesh with same-listing rigged variant
+        continue-on-error: true
+        run: |
+          "$BLENDER_BIN" --background reports/woman-base-character.unpacked.blend --python tools/blender/compare_guriya_base_variants.py -- --candidate reports/grab3d-woman-base-rigged.glb --output reports/guriya-base-variant-comparison.json
       - name: Scan all repository GLB rigs
         run: |
           python3 tools/blender/inspect_guriya_rig_sources.py public/assets/guriya/wardrobe source-assets/guriya --output reports/repository-rig-inventory.json
