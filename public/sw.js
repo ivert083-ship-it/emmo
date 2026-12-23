@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v76-paint-doc-current";
+const CACHE_NAME = "emmo-family-world-v77-guriya-camera-fit";
 const SHELL = [
   "/",
   "/index.html",
@@ -82,7 +82,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;\n  // GLB files use the dedicated size-aware Guriya model cache, not the shell cache.\n  if (url.pathname.startsWith("/assets/guriya/") && url.pathname.endsWith(".glb")) return;
   if (event.request.method !== "GET") return;
   event.respondWith(fetch(event.request).then(response => {
     if (response.ok) {
