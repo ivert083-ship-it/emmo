@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import { readFile } from "node:fs/promises";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 test("mobile touch layer is loaded, cached and syntax checked", async () => {
@@ -15,7 +16,7 @@ test("mobile touch layer is loaded, cached and syntax checked", async () => {
   assert.match(css, /min-height:44px/);
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(sw, /mobile-touch\.js/);
-  assert.match(sw, /emmo-family-world-v61/);
+  assert.ok(sw.includes(CACHE_NAME));
   assert.match(pkg, /node --check public\/assets\/mobile-touch\.js/);
 });
 test("HD Arcade, Hidden Object and 2048 use unified pointer gestures", async () => {
