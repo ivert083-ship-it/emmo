@@ -7,6 +7,7 @@ test("same-listing Guriya rig comparison remains evidence-only", async () => {
   const workflow = await readFile(new URL("../.github/workflows/guriya-blender-inspection.yml", import.meta.url), "utf8");
   assert.match(script, /KDTree/);
   assert.match(script, /render_side_by_side/);
+  assert.match(script, /pose_position = "REST"/);
   assert.match(script, /nearestSurfaceSample/);
   assert.match(script, /canonicalPromotion/);
   assert.match(script, /No weights were transferred/);
