@@ -63,7 +63,7 @@ This model remains a **noncanonical pipeline reference only**. Its CC0 license d
 
 ## Actual rigged binary inspection — 2026-12-23
 
-<badge>VERIFIED</badge> GitHub Actions downloaded and inspected the separate rigged GLB. The exact file was preserved in the workflow artifact only; it was not copied into the production runtime.
+**VERIFIED** GitHub Actions downloaded and inspected the separate rigged GLB. The exact file was preserved in the workflow artifact only; it was not copied into the production runtime.
 
 | Property | Observed |
 |---|---:|
