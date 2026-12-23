@@ -67,3 +67,5 @@
 - Changes were ported onto a branch created from the synchronized `release/integration` base to avoid the 7-commit divergence of the original PR #41 branch.
 - Branch: `test/playwright-release-gates-staging`.
 - Verification: NOT VERIFIED on the staging-based branch until its PR CI and browser suite finish. Vercel deployments for the preview branch are still subject to the observed daily deployment rate limit.
+
+- CI wiring: ported the browser-release gate into the staging PR workflow and changed the Netlify remote job to target PR #44. The required local desktop/mobile suite runs first; remote Netlify coverage runs only after it passes.
