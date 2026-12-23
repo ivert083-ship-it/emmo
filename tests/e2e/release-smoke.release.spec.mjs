@@ -69,6 +69,25 @@ async function openSection(page, id) {
   }
 
   // The desktop sidebar and mobile drawer each have their own scroll container.
+  await sidebar.evaluate((el, tabId) => {
+    const target = el.querySelector(`button[data-tab="${tabId}"]`);
+    if (!target) throw new Error(`Missing sidebar tab: ${tabId}`);
+    let parent = target.parentElement;
+    while (parent && parent !== el) {
+      const overflowY = window.getComputedStyle(parent).overflowY;
+      if (/(auto|scroll)/.test(overflowY) && parent.scrollHeight > parent.clientHeight) {
+        const targetRect = target.getBoundingClientRect();
+        const parentRect = parent.getBoundingClientRect();
+        if (targetRect.bottom > parentRect.bottom) parent.scrollTop += targetRect.bottom - parentRect.bottom;
+        if (targetRect.top < parentRect.top) parent.scrollTop -= parentRect.top - targetRect.top;
+      }
+      parent = parent.parentElement;
+    }
+    const targetRect = target.getBoundingClientRect();
+    const sidebarRect = el.getBoundingClientRect();
+    if (targetRect.bottom > sidebarRect.bottom) el.scrollTop += targetRect.bottom - sidebarRect.bottom;
+    if (targetRect.top < sidebarRect.top) el.scrollTop -= sidebarRect.top - targetRect.top;
+  }, id);
   await navButton.scrollIntoViewIfNeeded();
   await navButton.click();
   await expect(page.locator(`#${id}`)).toBeVisible();
