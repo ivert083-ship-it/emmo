@@ -21,7 +21,16 @@
       "animations": [],
       "productionAvatar": false,
       "productionGarmentTarget": false,
-      "productionGarment": false
+      "productionGarment": false,
+      "listingVerifiedAt": "2026-12-23",
+      "advertisedRiggedGlbBytesApprox": 12000000,
+      "advertisedAnimations": [
+        "Walk",
+        "Run"
+      ],
+      "familyLicenseUrl": "https://grab3d.com/dl/woman-base-character/LICENSE.txt",
+      "familyManifestUrl": "https://grab3d.com/dl/woman-base-character/manifest.json",
+      "familyManifestAppliesToRiggedVariant": false
     },
     {
       "id": "mint-womens-blouse",
