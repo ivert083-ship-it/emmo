@@ -29,3 +29,12 @@
 - Status: IMPLEMENTED — awaiting CI verification.
 - Changes: X-Frame-Options is SAMEORIGIN in Vercel, Netlify and Render configurations; added Content-Security-Policy-Report-Only with frame-ancestors 'self'; added a regression test.
 - Verification: NOT VERIFIED until PR CI and hosting preview complete.
+
+## Phase 5 — Repository cleanup and branch triage
+- Branch: `cleanup/root-archives-and-branch-triage`
+- Status: IMPLEMENTED — awaiting CI and PR review.
+- Removed root-level ZIP archives, duplicate Blender/GLB assets, unused `medieval.glb`, and duplicate root PDFs. Canonical source-assets copies and the two app-served PDFs under `public/` remain.
+- Moved `SETUP-ROMAN-URDU.md` and `VERCEL-DEPLOY-ROMAN-URDU.md` into `docs/`.
+- Added `*.zip` and generated build/test output to `.gitignore`.
+- Added `docs/BRANCH_TRIAGE.md` covering all 38 branches, including exact owner deletion commands.
+- Verification: NOT VERIFIED until CI completes. Branch deletion is NOT PERFORMED because the available GitHub actions do not expose a delete-ref operation.
