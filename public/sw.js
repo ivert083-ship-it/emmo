@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v61-ai-paint-couture-r2";
+const CACHE_NAME = "emmo-family-world-v62-local-model-viewer-r1";
 const SHELL = [
   "/",
   "/index.html",
@@ -37,6 +37,7 @@ const SHELL = [
   "/assets/guriya/hd-house.js",
   "/assets/guriya/hd-studio.js",
   "/assets/guriya-studio.js",
+  "/assets/vendor/model-viewer/model-viewer.min.js",
   "/assets/guriya-look-builder.js",
   "/assets/offline-responses.js",
   "/assets/app.js",
