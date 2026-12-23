@@ -90,3 +90,8 @@
 - Fix: changed the hide selector to `.top-controls>.btn-glass:not(.mobile-menu-btn){display:none}`, preserving the hamburger/menu button while still hiding the other top controls on narrow screens.
 - Regression: added a mobile-only Playwright test that asserts the menu button is visible and opens `#appSidebar`. The prior Snake auto-open fix remains in place.
 - Fresh exact-head CI/browser run required; no browser pass is claimed yet.
+
+## Phase 4 — Explicit nested sidebar scrolling
+- VERIFIED: The d346 browser artifact shows desktop sidebar entries below the first visible group clipped at the bottom, while mobile had the menu control hidden. The CSS menu-control fix addresses mobile opening; the test helper also needed to scroll the actual nested sidebar containers.
+- Fix: scope tab locators to `#appSidebar`, walk the target's scrollable ancestors, and adjust their scrollTop before clicking. This avoids relying on browser auto-scroll when the menu is nested in sticky/fixed overflow containers.
+- Regression: the complete section smoke test iterates through every tab, including items below the initial viewport. Exact-head Playwright result pending.
