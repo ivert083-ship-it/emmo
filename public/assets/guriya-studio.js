@@ -766,23 +766,8 @@
     if (customElements.get("model-viewer")) return;
     if (!state.viewerPromise) {
       state.viewerPromise = (async () => {
-        const sources = [
-          "/assets/vendor/model-viewer/model-viewer.min.js",
-          "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js",
-          "https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
-        ];
-        let lastError;
-        for (const source of sources) {
-          try {
-            await injectViewer(source);
-            await customElements.whenDefined("model-viewer");
-            return source;
-          } catch (error) {
-            lastError = error;
-            console.warn("Guriya viewer source failed; trying next source:", source, error);
-          }
-        }
-        throw lastError || new Error("No model-viewer source available");
+        await injectViewer("/assets/vendor/model-viewer/model-viewer.min.js");
+        await customElements.whenDefined("model-viewer");
       })().catch(error => { state.viewerPromise = null; throw error; });
     }
     await state.viewerPromise;
