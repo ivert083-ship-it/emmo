@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { readCacheName } from "./helpers/cache-name.mjs";
+const activeCacheName = await readCacheName();
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -14,7 +15,7 @@ test("Brain & Reflex Challenge is wired into the app and PWA offline shell", asy
   ]);
   assert.match(html, /challenge-arcade\.js/);
   assert.match(sw, /\/assets\/challenge-arcade\.js/);
-  assert.ok(sw.includes(await readCacheName()), "service-worker cache assertions must follow the active cache version");
+  assert.ok(sw.includes(activeCacheName), "service-worker cache assertions must follow the active cache version");
   assert.match(pkg, /node --check public\/assets\/challenge-arcade\.js/);
   for (const name of ["math", "words", "reflex", "pattern"]) assert.ok(game.includes('id: "' + name + '"'));
   assert.match(game, /Math Sprint/);
