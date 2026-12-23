@@ -86,3 +86,6 @@
 
 - VERIFIED comparison result from run #51268084740: original dimensions 0.904×0.302×1.680 m; rigged counterpart 0.643×1.032×1.567 m. After height/center alignment, p95 nearest-surface distance is 0.044 m (2.62% of height), p99 is 0.068 m (4.04%); dimension-ratio spread is 2.895. This fails the strict geometry-equivalence thresholds. It may reflect a different rest pose/axis orientation, but that is not proven.
 - No weight transfer or canonical promotion. Added headless rendering libraries to CI so front/side comparison screenshots can be generated and reviewed before deciding whether pose alignment can make the same-source rig usable.
+
+- Visual evidence from run #51269242093 confirmed the candidate was imported in an active Run animation pose while the original was neutral. The side-by-side front render shows the candidate mid-run, so the first geometry mismatch was not a fair rest-pose comparison.
+- Fix: set `armature.data.pose_position = "REST"` and scene frame 0 before measuring bounds/surface distances and rendering. A new comparison run is required; no weights were transferred.
