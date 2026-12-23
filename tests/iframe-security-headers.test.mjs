@@ -14,6 +14,6 @@ test("same-origin game iframes are permitted while cross-origin framing remains 
     assert.match(source, /SAMEORIGIN/);
     assert.match(source, /Content-Security-Policy-Report-Only/);
     assert.ok(source.includes("frame-ancestors 'self'"));
-    assert.doesNotMatch(source, /X-Frame-Options[\\s\\S]{0,80}DENY/);
+    assert.doesNotMatch(source, /X-Frame-Options[\s\S]{0,80}DENY/);
   }
 });
