@@ -8,10 +8,10 @@
 - Open PRs require individual diff review and green checks before integration. No PR has been merged into this branch by this worklog entry.
 
 ## Phase 1 — Vercel build stability
-- Status: IN PROGRESS
-- Finding: `vercel-build` currently runs the entire test suite, and multiple tests hard-code the service-worker cache version.
-- Intended change: derive cache-version assertions from `public/sw.js` through a shared test helper; make Vercel's build command run syntax checks only, leaving the full suite in GitHub Actions.
-- Verification: NOT VERIFIED locally; require PR CI and Vercel preview.
+- Status: IMPLEMENTED — awaiting CI/preview verification
+- Changes: added `tests/helpers/cache-name.mjs`; updated `studio-expansion`, `pwa-integrity`, and `arcade-vault-deploy` tests to read the active `CACHE_NAME`; changed `vercel-build` to run `npm run check` only.
+- Commits: `1425cbc`, `5ddfdc6`, `5726110`, `8df3004`, `b367155` on `release/integration`.
+- Verification: NOT VERIFIED locally because outbound DNS to GitHub is unavailable in the execution container. GitHub PR CI and Vercel preview are the required verification.
 
 ## Remaining phases
 - Phase 2: NOT VERIFIED
