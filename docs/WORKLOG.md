@@ -73,3 +73,10 @@
 - VERIFIED: Grab3D rigged binary downloaded successfully in workflow run https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828. It is 12,902,608 bytes, SHA-256 `ea49ef6644dfcaa503b2e009f37b43cf6b2069501201552dc10a5b5ab1fc8bfa`, one mesh/material, one skin, 24 joints, and two clips (`run`, `walk`).
 - VERIFIED: Three embedded textures are 2048×2048. It exceeds the 4 MiB model and 1024 px texture budgets, and its 24-joint skeleton does not match the 62-joint wardrobe armature. It remains an artifact-only noncanonical test fixture, not a runtime asset or modular garment source.
 - Evidence artifact: https://github.com/ivert083-ship-it/emmo/actions/runs/51263412828/artifacts/17633562397.
+
+## Phase 3 — Self-hosted 3D viewer and fonts
+- VERIFIED: Pinned `@google/model-viewer@4.4.0` was vendored from npm into `public/assets/vendor/model-viewer/model-viewer.min.js` (1,069,272 bytes; SHA-256 `18b2e711035aa4705ee281530a55dc2338ff05eed3d70ae16d54105282a75ed5`); upstream license copied alongside.
+- VERIFIED: `@fontsource/amiri`, `fredoka`, `outfit`, and `plus-jakarta-sans` are self-hosted at pinned version 5.3.1, with their CSS, WOFF/WOFF2 files, and upstream licenses.
+- Change: both Guriya studios now load model-viewer from the same-origin vendor path; external jsDelivr/unpkg model-viewer fallbacks removed. Google Fonts link/preconnect removed and replaced with local font CSS.
+- Change: service-worker cache bumped to `emmo-family-world-v63-local-model-viewer-fonts-r1`; local model-viewer JS and font CSS added to the shell precache. Font files are same-origin and runtime-cached on first online load.
+- NOT VERIFIED: exact-head Playwright/offline run until PR CI completes. CSP Report-Only/enforcement and shared Upstash rate limits remain separate Phase 3 tasks.
