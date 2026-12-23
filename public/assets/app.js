@@ -1138,4 +1138,20 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         showToast("Secure HTTPS page par clipboard copy available hogi.");
       }
     }
-  
+    function toggleAppMenu(forceOpen) {
+      const sidebar = document.getElementById("appSidebar");
+      const scrim = document.getElementById("sidebarScrim");
+      if (!sidebar) return;
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !sidebar.classList.contains("open");
+      sidebar.classList.toggle("open", shouldOpen);
+      if (scrim) scrim.classList.toggle("show", shouldOpen);
+      const menuButton = document.querySelector(".mobile-menu-btn");
+      if (menuButton) menuButton.setAttribute("aria-expanded", String(shouldOpen));
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && document.getElementById("appSidebar")?.classList.contains("open")) {
+        toggleAppMenu(false);
+        document.querySelector(".mobile-menu-btn")?.focus();
+      }
+    });
