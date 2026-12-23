@@ -1,0 +1,66 @@
+{
+  "scope": "Guriya wardrobe only",
+  "updated": "2026-12-22",
+  "canonicalGuriyaRig": {
+    "status": "blocked-unverified",
+    "required": "Original Guriya body-only mesh with exact armature hierarchy and derivative-use permission"
+  },
+  "candidates": [
+    {
+      "id": "grab3d-woman-base-rigged",
+      "name": "Grab3D Woman Base Mesh — Rigged variant",
+      "sourceUrl": "https://grab3d.com/models/characters/woman-base-character/",
+      "downloadUrl": "https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb",
+      "license": "CC0-1.0 (model family; preserve package license with actual download)",
+      "role": "noncanonical-reference",
+      "status": "source-listing-verified-download-not-yet-verified",
+      "estimatedGlbBytes": null,
+      "sha256": null,
+      "skins": null,
+      "jointCount": null,
+      "animations": [],
+      "productionAvatar": false,
+      "productionGarmentTarget": false,
+      "productionGarment": false
+    },
+    {
+      "id": "mint-womens-blouse",
+      "name": "Mint Women's Blouse",
+      "sourceUrl": "https://mint.gg/free-3d-models/womens-blouse",
+      "license": "CC0-1.0",
+      "role": "static-garment-reference",
+      "status": "source-page-verified-binary-not-downloaded",
+      "sha256": null,
+      "skins": null,
+      "productionGarment": false,
+      "productionAvatar": false
+    },
+    {
+      "id": "mint-white-wedding-dress",
+      "name": "Mint White Wedding Dress",
+      "sourceUrl": "https://mint.gg/free-3d-models/collection/shirts-pants-and-dresses/realistic",
+      "license": "CC0-1.0",
+      "role": "static-garment-reference",
+      "status": "collection-listing-only-binary-not-downloaded",
+      "sha256": null,
+      "skins": null,
+      "productionGarment": false,
+      "productionAvatar": false
+    },
+    {
+      "id": "mint-pakistani-shalwar-kameez",
+      "name": "Mint Pakistani Woman in Shalwar Kameez",
+      "sourceUrl": "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
+      "license": "CC0-1.0",
+      "role": "static-cultural-silhouette-reference",
+      "status": "known-static-combined-character",
+      "sha256": null,
+      "skins": 0,
+      "productionGarment": false,
+      "productionAvatar": false
+    }
+  ],
+  "releaseCounts": {
+    "independentPakistaniWearableGlbsVerified": 0
+  }
+}
