@@ -52,20 +52,33 @@ jobs:
           zstd --decompress --force "$SOURCE" -o reports/woman-base-character.unpacked.blend
           python3 -c "from pathlib import Path; p=Path('reports/woman-base-character.unpacked.blend'); print('Decoded source bytes:',p.stat().st_size,'header:',p.read_bytes()[:12])"
           "$BLENDER_BIN" --background reports/woman-base-character.unpacked.blend --python tools/blender/inspect_guriya_blend_scene.py -- --output reports/guriya-blend-inspection.json
-      - name: Acquire publisher CC0 rigged female base candidate for inspection
+      - name: Acquire Grab3D CC0 rigged reference candidate for inspection
         continue-on-error: true
         run: |
-          curl --fail --location --retry 3 --max-time 120 'https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download' --output reports/innerscene-female-base.glb
-          python3 tools/blender/inspect_guriya_rig_sources.py reports/innerscene-female-base.glb --output reports/innerscene-rig-inspection.json
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 600 'https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb' --output reports/grab3d-woman-base-rigged.glb
+          curl --fail --location --retry 3 --max-time 120 'https://grab3d.com/dl/woman-base-character/LICENSE.txt' --output reports/grab3d-license.txt
+          curl --fail --location --retry 3 --max-time 120 'https://grab3d.com/dl/woman-base-character/manifest.json' --output reports/grab3d-family-manifest.json
+          grep -q 'CC0 1.0 Universal' reports/grab3d-license.txt
+          sha256sum reports/grab3d-woman-base-rigged.glb reports/grab3d-license.txt reports/grab3d-family-manifest.json
+          python3 tools/blender/inspect_guriya_rig_sources.py reports/grab3d-woman-base-rigged.glb --output reports/grab3d-rig-inspection.json
           python3 - <<'PY'
           import json
           from pathlib import Path
-          report = json.loads(Path("reports/innerscene-rig-inspection.json").read_text())
+          report = json.loads(Path("reports/grab3d-rig-inspection.json").read_text())
           candidates = report.get("candidates", [])
           rigged = [item for item in candidates if item.get("skinCount", 0) > 0 and item.get("animationCount", 0) > 0]
           if not rigged:
-              raise SystemExit("Publisher response is not a rigged animated GLB; do not accept it as a clothing-fit base.")
-          print("Verified skinned and animated candidates:", len(rigged))
+              raise SystemExit("Grab3D binary did not contain a skinned animated character; reject it as a rig pipeline reference.")
+          for item in rigged:
+              print("VERIFIED_NONCANONICAL_REFERENCE", {
+                  "file": item.get("file"),
+                  "bytes": item.get("bytes"),
+                  "skins": item.get("skinCount"),
+                  "joints": item.get("jointCount"),
+                  "animations": item.get("animationCount"),
+              })
+          print("NOTICE: CC0 candidate is a noncanonical reference only; never use it as the original Guriya avatar or garment target.")
           PY
       - name: Scan all repository GLB rigs
         run: |
