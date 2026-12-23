@@ -60,7 +60,7 @@ Every legacy branch below has exactly one disposition:
 | PORTED | `research/guriya-grab3d-rig-inspection` | Ported updated external-rig acquisition notes and candidate manifest; Grab3D GLB remains research-only and absent from runtime. |
 | PORTED | `security/shared-ai-rate-limits` | Ported netlify/functions/_shared/rate-limit.mjs, common handler wiring, Retry-After, tests, docs/AI_RATE_LIMITS.md, docs/SECRET_RESPONSE.md and .github/workflows/gitleaks.yml. |
 | PORTED | `security/shared-ai-rate-limits-integration` | Ported the shared AI limiter/security workflow and selected candidate research ledger/docs; did not take its unrelated app.js/UI rewrite. |
-| PORTED | `test/playwright-release-gates` | Ported the release smoke suite and Playwright config into tests/e2e and added the required desktop/mobile/offline CI job. |
+| SUPERSEDED | `test/playwright-release-gates` | The selected release-smoke suite came from `test/playwright-release-gates-release`; this earlier variant is duplicate/superseded, so it was not independently ported. |
 | SUPERSEDED | `test/playwright-release-gates-final` | Duplicate/older release-gate variant; the release branch copy was selected and adapted instead. |
 | SUPERSEDED | `test/playwright-release-gates-integration` | Older integration variant changes additional runtime files; the smaller release smoke suite is the chosen gate. |
 | PORTED | `test/playwright-release-gates-release` | Ported tests/e2e/release-smoke.release.spec.mjs and playwright.config.mjs, then added explicit UI assertions for 401/403/404/429/500/503. |
