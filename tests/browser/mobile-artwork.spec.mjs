@@ -127,6 +127,7 @@ test("Guriya local outfit retry loads a model and camera targets the full body o
   const viewer = page.locator("#guriyaLookViewer");
   await viewer.scrollIntoViewIfNeeded();
   await page.locator("#guriyaLookRetry").click();
+  await viewer.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => {
     const el = document.querySelector("#guriyaLookViewer");
     return !!el && el.modelIsVisible === true && typeof el.getDimensions === "function";
