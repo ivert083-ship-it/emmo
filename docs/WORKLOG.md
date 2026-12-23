@@ -29,3 +29,10 @@
 - Status: IMPLEMENTED — awaiting CI verification.
 - Changes: X-Frame-Options is SAMEORIGIN in Vercel, Netlify and Render configurations; added Content-Security-Policy-Report-Only with frame-ancestors 'self'; added a regression test.
 - Verification: NOT VERIFIED until PR CI and hosting preview complete.
+
+## Phase 6 — README and owner checklist
+- Branch: `docs/release-readiness-readme`
+- Status: IMPLEMENTED — awaiting CI/PR review.
+- Rewrote README with architecture, local setup, Vercel/Netlify/Render deployment, environment variables, test commands, offline boundaries, verified vs experimental features and known limitations.
+- Added `docs/OWNER_RELEASE_CHECKLIST.md` with eight manual owner actions.
+- Verification: NOT VERIFIED until CI and documentation review complete.
