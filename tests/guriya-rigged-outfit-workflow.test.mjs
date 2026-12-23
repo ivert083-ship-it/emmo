@@ -241,7 +241,12 @@ test("Guriya Blender source inspection decompresses the source wrapper and inven
   assert.match(workflow, /inspect_guriya_rig_sources.py/);
   assert.match(workflow, /skinCount/);
   assert.match(workflow, /animationCount/);
-  assert.match(workflow, /do not accept it as a clothing-fit base/);
+  assert.match(workflow, /https:\/\/grab3d\.com\/dl\/woman-base-character-rigged\/woman-base-character-rigged\.glb/);
+  assert.match(workflow, /reports\/grab3d-rig-inspection\.json/);
+  assert.match(workflow, /reports\/grab3d-license\.txt/);
+  assert.match(workflow, /CC0 1\.0 Universal/);
+  assert.match(workflow, /sha256sum/);
+  assert.match(workflow, /noncanonical reference only/);
 });
 
 
