@@ -42,5 +42,7 @@ test("Grab3D rigged reference is structurally real but rejected from production 
   assert.equal(candidate.productionGarment, false);
   assert.equal(candidate.runtimeStatus, "not-added");
   assert.ok(candidate.textureInventory.every((texture) => texture.width === 2048 && texture.height === 2048));
-  assert.match(candidate.status, /over-4MiB-and-2048px-textures/);
+  assert.ok(candidate.fileBytes > 4 * 1024 * 1024);
+  assert.ok(candidate.textureInventory.every((texture) => texture.width > 1024 && texture.height > 1024));
+  assert.equal(candidate.geometryComparisonStatus, "pending");
 });
