@@ -15,7 +15,7 @@ test("Guriya pages load model-viewer from the same-origin vendored bundle", asyn
 
 test("service worker precaches the same-origin model-viewer runtime under a new cache version", async () => {
   const sw = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /emmo-family-world-v62-local-model-viewer-r1/);
+  assert.match(sw, /emmo-family-world-v63-local-model-viewer-fonts-r1/);
   assert.ok(sw.includes(localRuntime));
 });
 
@@ -28,4 +28,23 @@ test("vendored model-viewer bundle and license are present", async () => {
   assert.ok((await stat(license)).size > 500);
   assert.match(await readFile(vendor, "utf8"), /@google\/model-viewer/);
   assert.match(await readFile(vendor, "utf8"), /4\.4\.0/);
+});
+
+test("Google Fonts are replaced with self-hosted font stylesheets", async () => {
+  const html = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+  const sw = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+  for (const family of ["amiri", "fredoka", "outfit", "plus-jakarta-sans"]) {
+    assert.ok(html.includes(`/assets/vendor/fonts/${family}/index.css`));
+    assert.ok(sw.includes(`/assets/vendor/fonts/${family}/index.css`));
+  }
+});
+
+test("vendored font CSS and font files are present", async () => {
+  for (const family of ["amiri", "fredoka", "outfit", "plus-jakarta-sans"]) {
+    const css = new URL(`../public/assets/vendor/fonts/${family}/index.css`, import.meta.url);
+    const files = new URL(`../public/assets/vendor/fonts/${family}/files`, import.meta.url);
+    assert.ok((await stat(css)).size > 100);
+    assert.ok((await stat(files)).isDirectory());
+  }
 });
