@@ -75,6 +75,7 @@ function lookSummary() {
 
 function refreshAll() {
   try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
+  window.EMMO_GURIYA_BEAUTY?.setMakeup(state);
   if (root.layerTools) SVG.clear(root.layerTools);
   SVG.renderStage(root, byId[state.background]);
   SVG.renderBody(root, skin());
@@ -313,6 +314,15 @@ function makeSuitThumbnail(s) {
 function setFaceZoom(enabled) {
   faceZoomed=Boolean(enabled);
   if(stageSvg){stageSvg.setAttribute("viewBox",faceZoomed?"126 28 168 190":"0 0 420 760");stageSvg.classList.toggle("face-zoomed",faceZoomed);}
+  const live = document.getElementById("hdLiveFaceViewer");
+  if (live && !live.hidden && live.model) {
+    try {
+      const center=live.getBoundingBoxCenter(), dims=live.getDimensions(), orbit=live.getCameraOrbit();
+      live.cameraTarget=Number(center.x)+"m "+(Number(center.y)+(enabled?Number(dims.y)*.31:0))+"m "+Number(center.z)+"m";
+      live.cameraOrbit=orbit.theta+"rad "+orbit.phi+"rad "+(enabled?Math.max(.22,Number(dims.y)*.38):"auto");
+      live.fieldOfView=enabled?"18deg":"30deg";
+    } catch (_) { /* Default full model camera remains usable. */ }
+  }
   const b=document.getElementById("hdFaceZoom");
   if(b){b.textContent=faceZoomed?"↙ Full View":"🔍 Face Close-up";b.setAttribute("aria-pressed",faceZoomed?"true":"false");}
 }
@@ -761,6 +771,44 @@ function boot() {
   stage.appendChild(svg);
   root = SVG.ensureLayers(svg);
   try { const saved=JSON.parse(localStorage.getItem(AUTOSAVE_KEY)||"null"); if(saved&&typeof saved==="object") state=Object.assign({},DEFAULT_STATE,saved); } catch { /* ignore invalid local state */ }
+  const sharedMakeup = window.EMMO_GURIYA_BEAUTY?.getMakeup();
+  if (sharedMakeup?.state && typeof sharedMakeup.state === "object") state = Object.assign({}, DEFAULT_STATE, state, sharedMakeup.state);
+  const liveViewer = document.getElementById("hdLiveFaceViewer");
+  const illustrationLabel = document.getElementById("hdIllustrationLabel");
+  const syncLiveModel = record => {
+    if (!liveViewer || !stageSvg) return;
+    if (!record?.src || !record?.id) {
+      liveViewer.hidden = true;
+      stageSvg.closest(".stage")?.removeAttribute("hidden");
+      if (illustrationLabel) illustrationLabel.hidden = false;
+      return;
+    }
+    liveViewer.hidden = false;
+    stageSvg.closest(".stage")?.setAttribute("hidden", "");
+    if (illustrationLabel) illustrationLabel.hidden = true;
+    if (liveViewer.getAttribute("src") !== record.src) {
+      liveViewer.addEventListener("load", () => {
+        if (!faceZoomed) return;
+        try {
+          const center = liveViewer.getBoundingBoxCenter(), dims = liveViewer.getDimensions();
+          const orbit = liveViewer.getCameraOrbit();
+          liveViewer.cameraTarget = Number(center.x)+"m "+(Number(center.y)+Number(dims.y)*.31)+"m "+Number(center.z)+"m";
+          liveViewer.cameraOrbit = orbit.theta+"rad "+orbit.phi+"rad "+Math.max(.22,Number(dims.y)*.38)+"m";
+          liveViewer.fieldOfView = "18deg";
+        } catch (_) { /* Keep the model-viewer default camera if bounds are unavailable. */ }
+      }, { once: true });
+      liveViewer.src = record.src;
+    }
+  };
+  window.EMMO_GURIYA_BEAUTY?.subscribeModel(syncLiveModel);
+  window.EMMO_GURIYA_BEAUTY?.subscribeMakeup(payload => {
+    if (!payload?.state) return;
+    const incoming = Object.assign({}, DEFAULT_STATE, payload.state);
+    if (JSON.stringify(incoming) === JSON.stringify(state)) return;
+    state = incoming;
+    refreshAll();
+  });
+  syncLiveModel(window.EMMO_GURIYA_BEAUTY?.getModel());
   W.useDefs(SVG.getDefs());
   refreshAll();
   paintTabs();
