@@ -41,10 +41,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y zstd python3 curl xz-utils libegl1 libgl1 libxkbcommon0 libx11-6 libxi6 libxrender1 libxfixes3 libsm6
-          curl --fail --location --retry 3 --max-time 600 'https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz' --output /tmp/blender-5.3.0-linux-x64.tar.xz
-          tar -xJf /tmp/blender-5.3.0-linux-x64.tar.xz -C /opt
-          echo "BLENDER_BIN=/opt/blender-5.3.0-linux-x64/blender" >> "$GITHUB_ENV"
-          /opt/blender-5.3.0-linux-x64/blender --version
+          curl --fail --location --retry 3 --max-time 600 'https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz' --output /tmp/blender-4.5.3-linux-x64.tar.xz
+          tar -xJf /tmp/blender-4.5.3-linux-x64.tar.xz -C /opt
+          echo "BLENDER_BIN=/opt/blender-4.5.3-linux-x64/blender" >> "$GITHUB_ENV"
+          /opt/blender-4.5.3-linux-x64/blender --version
           zstd --version
       - name: Decompress and inspect uploaded woman base Blender source
         run: |
