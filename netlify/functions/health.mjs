@@ -6,7 +6,7 @@ export default async function healthHandler(request) {
     methodGuard(request, "GET");
     const url = new URL(request.url);
     if (url.searchParams.get("deep") === "1") {
-      const access = authorizeDiagnostics(url);
+      const access = authorizeDiagnostics(request);
       if (!access.ok) throw new HttpError(access.status, access.message, { category: "diagnostics_locked" });
       return jsonResponse(200, { ...geminiHealth(), deep: await runGeminiDiagnostics() });
     }
