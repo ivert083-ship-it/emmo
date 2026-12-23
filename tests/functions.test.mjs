@@ -13,6 +13,13 @@ function request(url, method = "GET", body = undefined) {
 }
 
 const originalFetch = global.fetch;
+const modelCatalog = { models: [
+  { name: "models/gemini-3.8-flash", baseModelId: "gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
+  { name: "models/gemini-3.5-flash-lite", baseModelId: "gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+  { name: "models/gemini-3.1-flash-lite-image", baseModelId: "gemini-3.1-flash-lite-image", supportedGenerationMethods: ["generateContent"] },
+  { name: "models/gemini-nano-banana-3", baseModelId: "gemini-nano-banana-3", supportedGenerationMethods: ["generateContent"] }
+] };
+const catalogResponse = () => new Response(JSON.stringify(modelCatalog), { status: 200, headers: { "Content-Type": "application/json" } });
 const originalPrimary = process.env.GEMINI_API_KEY;
 const originalBackup = process.env.GEMINI_API_KEY_BACKUP;
 const originalKey3 = process.env.GEMINI_API_KEY_3;
@@ -56,6 +63,7 @@ test("chat uses the secret header and returns provider text", async () => {
   let seenHeaders = {};
   let seenBody = {};
   global.fetch = async (url, options) => {
+    if (String(url).includes("/models")) return catalogResponse();
     seenUrl = String(url);
     seenHeaders = options.headers;
     seenBody = JSON.parse(options.body);
@@ -72,7 +80,7 @@ test("chat uses the secret header and returns provider text", async () => {
   assert.equal(data.modelUsed, "gemini-3.5-flash-lite");
   assert.equal(seenUrl.includes("unit-test-primary-secret"), false);
   assert.equal(seenHeaders["x-goog-api-key"], "unit-test-primary-secret");
-  assert.equal(seenHeaders["Api-Revision"], "2026-05-20");
+  assert.equal(seenHeaders["Api-Revision"], undefined);
   assert.equal(seenBody.store, false);
 });
 
@@ -81,6 +89,7 @@ test("chat tries the backup account after primary quota failure", async () => {
   process.env.GEMINI_API_KEY_BACKUP = "unit-test-backup-secret";
   const attempts = [];
   global.fetch = async (_url, options) => {
+    if (String(_url).includes("/models")) return catalogResponse();
     attempts.push(options.headers["x-goog-api-key"]);
     if (attempts.length === 1) {
       return new Response(JSON.stringify({ error: { message: "quota exceeded" } }), { status: 429 });
@@ -104,6 +113,7 @@ test("chat rotates through a third key when primary and backup fail", async () =
   delete process.env.GEMINI_API_KEYS;
   const attempts = [];
   global.fetch = async (_url, options) => {
+    if (String(_url).includes("/models")) return catalogResponse();
     attempts.push(options.headers["x-goog-api-key"]);
     if (attempts.length < 3) {
       return new Response(JSON.stringify({ error: { message: "temporarily overloaded" } }), { status: 503 });
@@ -127,6 +137,7 @@ test("GEMINI_API_KEYS comma list supplies extra rotation keys", async () => {
   process.env.GEMINI_API_KEYS = "list-key-one, list-key-two";
   const attempts = [];
   global.fetch = async (_url, options) => {
+    if (String(_url).includes("/models")) return catalogResponse();
     attempts.push(options.headers["x-goog-api-key"]);
     if (attempts.length === 1) {
       return new Response(JSON.stringify({ error: { message: "quota exceeded" } }), { status: 429 });
@@ -147,6 +158,7 @@ test("image endpoint returns actual Gemini image bytes", async () => {
   delete process.env.GEMINI_API_KEY_BACKUP;
   const fakeImage = Buffer.from("sample-png-image-data-".repeat(20)).toString("base64");
   global.fetch = async (_url, options) => {
+    if (String(_url).includes("/models")) return catalogResponse();
     const body = JSON.parse(options.body);
     assert.equal(body.model, "gemini-3.1-flash-lite-image");
     assert.equal(body.response_format, undefined);
