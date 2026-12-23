@@ -758,6 +758,5 @@
     ["snakeDifficulty","snakeMission","snakeWorld","snakeSkin","ballDifficulty","ballWorld"].forEach(id=>{
       const el=$(id);if(el&&saved[id])el.value=saved[id];
     });
-    window.selectArcadeGame("snake",false);
   });
 })();
