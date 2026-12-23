@@ -391,7 +391,7 @@
     <label class="paint-setting">Canvas zoom <input id="paintZoom" type="range" min="50" max="160" value="100"><output id="paintZoomValue">100%</output></label><button id="paintResetView" class="btn-glass" type="button">↗ Fit canvas</button>
    </div>
   </div>
-  <div id="emmoPaintBoard" class="pocket-paint-board pocket-paint-board-pro"><canvas id="emmoPaintCanvas" aria-label="Drawing canvas"></canvas></div>
+  <section class="paint-layer-panel" aria-label="Artwork layers"><div class="paint-layer-heading"><strong>Layers</strong><span id="paintLayerCount">1 layers</span><div class="paint-layer-actions"><button id="paintAddLayer" type="button" class="btn-glass">＋ Add</button><button id="paintDuplicateLayer" type="button" class="btn-glass">▣ Duplicate</button></div></div><p class="paint-layer-help">Har layer alag edit hoti hai. Eye se hide, slider se opacity, arrows se order change karein.</p><div id="paintLayersList" class="paint-layers-list" aria-live="polite"></div></section><div id="emmoPaintBoard" class="pocket-paint-board pocket-paint-board-pro"><canvas id="emmoPaintCanvas" aria-label="Drawing canvas"></canvas></div>
   <div class="pocket-paint-actions"><label class="btn-glass paint-import-button">🖼️ Import photo <input id="paintImport" type="file" accept="image/*"></label><button id="paintText" class="btn-glass" type="button">T Add text</button><button id="paintClear" class="btn-glass" type="button">🗑️ Clear canvas</button><button id="paintSave" class="btn-luxury" type="button">⬇️ Export PNG</button><label class="paint-export-toggle"><input id="paintTransparentExport" type="checkbox"> Transparent PNG</label></div>
   <p class="paint-note">True transparent eraser · pressure-aware strokes · flat marker and chisel nib · square / soft / calligraphy tips · airbrush · watercolour · spray · fill bucket · colour picker · arrows and shapes · text · photo import · undo / redo · zoom / grid · local auto-save.</p><p class="paint-note">Keyboard: B Brush · P Pencil · M Marker · H Highlighter · E Eraser · A Airbrush · W Watercolour · C Calligraphy · L Line · R Rectangle · O Ellipse · V Pointer · [ / ] Size · Ctrl+Z Undo · Ctrl+Shift+Z Redo · Ctrl+S Export. · Shift + drag: straight angles / perfect square and circle.</p>
  </div>
@@ -1070,7 +1070,7 @@
   <script src="/assets/guriya-studio.js" defer></script>
   <script src="/assets/guriya-look-builder.js" defer></script>
   <script src="/assets/islamic-companion.js" defer></script>
-  <script src="/assets/painting-studio.js" defer></script>
+  <script type="module" src="/assets/painting-studio.js"></script>
   <script src="/assets/open-games.js" defer></script>
   <script src="/assets/offline-responses.js" defer></script>
   <script src="/assets/app.js" defer></script>
