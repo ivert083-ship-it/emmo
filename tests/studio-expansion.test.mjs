@@ -27,7 +27,7 @@ test("MIT 2048 game is bundled with its required source files and license",async
 });
 test("new features are linked in navigation and cached by the PWA",async()=>{
  const html=await read("../public/index.html"),sw=await read("../public/sw.js");
- const cacheName=await readCacheName(read);
+ const cacheName=await readCacheName();
  for(const id of ["islamicCompanionTab","paintingStudioTab","openGamesTab"])assert.ok(html.includes('id="'+id+'"'));
  assert.ok(sw.includes(cacheName));
  assert.ok(sw.includes("/assets/islamic-companion.js"));
