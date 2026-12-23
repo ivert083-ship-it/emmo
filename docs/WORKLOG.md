@@ -81,3 +81,5 @@
 - NOT VERIFIED: geometry equivalence until the comparison artifact is produced. Canonical promotion remains false pending that result.
 
 - Comparison run #51266030514 successfully decompressed both sources and downloaded the rigged GLB, but the comparison script initially found two Blender mesh objects for the single glTF mesh (multiple primitives/material assignments). The script now joins imported candidate mesh parts before building the nearest-surface comparison; a fresh comparison run is required.
+
+- Comparison run #51267339843 reached the geometry script but Blender's `bpy_prop_collection` does not support Python slice steps. Replaced the sampled-vertex slice with an indexed range loop; the next Blender run must produce the comparison JSON before any geometry claim.
