@@ -10,7 +10,7 @@ const read = path => readFile(new URL(path, root), "utf8");
 test("PWA service worker parses and every precache asset exists", async () => {
   const sw = await read("public/sw.js");
   assert.equal(sw.includes("\\n"), false, "service worker must not contain literal escaped newlines");
-  const cacheName = await readCacheName(read);
+  const cacheName = await readCacheName();
   assert.ok(sw.includes(cacheName), "active service-worker cache name must be present");
   assert.doesNotThrow(() => new vm.Script(sw, { filename: "public/sw.js" }));
   const start = sw.indexOf("const SHELL = [");
