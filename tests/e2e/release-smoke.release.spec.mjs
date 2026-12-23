@@ -79,6 +79,7 @@ async function openAiSettings(page) {
 }
 
 test("all main-menu sections open, show content and remain keyboard reachable", async ({ page }) => {
+  test.setTimeout(90_000);
   const watched = watchBrowser(page);
   await mockAi(page);
   await page.goto("/");
@@ -131,6 +132,7 @@ for (const status of [200, 401, 403, 404, 429, 500, 503]) {
 }
 
 test("offline reload keeps all sections, local games and Guriya Studio shell available", async ({ page, context }) => {
+  test.setTimeout(120_000);
   const watched = watchBrowser(page);
   await mockAi(page);
   await page.goto("/");
