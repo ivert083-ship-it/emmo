@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v61-ai-paint-couture-r2";
+const CACHE_NAME = "emmo-family-world-v62-global-handlers-mobile-menu";
 const SHELL = [
   "/",
   "/index.html",
