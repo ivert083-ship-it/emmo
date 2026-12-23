@@ -169,8 +169,8 @@ async function ensureModelViewer() {
   window.__emmoModelViewerPromise = new Promise((resolve,reject)=>{
     const script=document.createElement("script");
     script.type="module";
-    script.src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js";
-    script.onload=resolve; script.onerror=()=>reject(new Error("3D viewer library load nahi hui."));
+    script.src="/assets/vendor/model-viewer/model-viewer.min.js";
+    script.onload=resolve; script.onerror=()=>reject(new Error("The 3D viewer library could not be loaded."));
     document.head.appendChild(script);
   });
   return window.__emmoModelViewerPromise;
