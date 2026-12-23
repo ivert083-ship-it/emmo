@@ -248,7 +248,9 @@ test("Guriya Blender source inspection decompresses the source wrapper and inven
   assert.match(workflow, /reports\/grab3d-license\.txt/);
   assert.match(workflow, /CC0 1\.0 Universal/);
   assert.match(workflow, /sha256sum/);
-  assert.match(workflow, /noncanonical reference only/);
+  assert.match(workflow, /same model listing/);
+  assert.match(workflow, /compare_guriya_base_variants\.py/);
+  assert.match(workflow, /guriya-base-variant-comparison\.json/);
 });
 
 
