@@ -99,7 +99,7 @@ test("PaintingLayerStack persists real PNG layers and composites opacity correct
     const restored = new PaintingLayerStack({ width: 24, height: 24 });
     const loaded = await restored.load();
     restored.composite(ctx);
-    return { before, after: sample(), saved: saved.ok, loaded, layerCount: restored.layers.length };
+    return { before, after: sample(), saved: saved.ok, loaded: loaded.ok, layerCount: restored.layers.length };
   });
   expect(result.saved).toBe(true);
   expect(result.loaded).toBe(true);
