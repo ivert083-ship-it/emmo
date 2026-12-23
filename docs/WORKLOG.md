@@ -79,3 +79,5 @@
 - VERIFIED: Original static mesh has 166,130 vertices; rigged variant has 163,993 vertices, one mesh/material, a 24-joint armature and two animations.
 - Change: added `tools/blender/compare_guriya_base_variants.py` and a Blender CI step to normalize height/center and measure sampled nearest-surface distances. This is evidence-only; it does not transfer weights or modify runtime assets.
 - NOT VERIFIED: geometry equivalence until the comparison artifact is produced. Canonical promotion remains false pending that result.
+
+- Comparison run #51266030514 successfully decompressed both sources and downloaded the rigged GLB, but the comparison script initially found two Blender mesh objects for the single glTF mesh (multiple primitives/material assignments). The script now joins imported candidate mesh parts before building the nearest-surface comparison; a fresh comparison run is required.
