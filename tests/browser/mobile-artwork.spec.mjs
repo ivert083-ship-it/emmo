@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 test.beforeEach(async () => { await mkdir("artifacts", { recursive: true }); });
 
-test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: "block" });
 
 async function openSection(page, tabId) {
   await page.locator(".mobile-menu-btn").click();
@@ -13,7 +13,7 @@ async function openSection(page, tabId) {
 }
 
 test("390x844 navigation and Painting Studio drawing survive reload with real PNG pixels", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".mobile-menu-btn")).toBeVisible();
   await openSection(page, "paintingStudioTab");
   const canvas = page.locator("#emmoPaintCanvas");
