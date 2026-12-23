@@ -40,9 +40,10 @@ test("shared Upstash limiter sends one atomic EVAL for per-IP and global daily c
   await enforceAiRequest(request, "chat");
   assert.equal(command[0], "EVAL");
   assert.equal(command[2], "3");
-  assert.equal(command.length, 13);
+  assert.equal(command.length, 12);
   assert.ok(command[3].includes("203.0.113.4") === false, "IP identifiers must be hashed");
-  assert.deepEqual(command.slice(10), ["3700", command[11], command[12]]);
+  assert.equal(command[9], "3700");
+  assert.equal(command[10], command[11]);
 });
 
 test("production fails closed when shared rate-limit credentials are absent", async t => {
