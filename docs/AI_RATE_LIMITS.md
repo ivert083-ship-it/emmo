@@ -45,3 +45,6 @@ Leave `FAMILY_PIN` empty to disable the gate.
 Never put the Upstash token or family PIN in source control, issue comments, screenshots or chat.
 
 Reference: [Upstash Redis REST API](https://upstash.com/docs/redis/features/restapi) — command-body format and atomic Lua scripting support.
+
+
+The Netlify function-level `config.rateLimit` declarations are intentionally omitted from `/api/chat` and `/api/image`: the shared Redis Lua limiter is the single source of truth for Netlify, Vercel and Render. The Vercel and Render adapters invoke these same Netlify handlers.
