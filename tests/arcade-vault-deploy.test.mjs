@@ -1,15 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { readCacheName } from "./helpers/cache-name.mjs";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
 test("six additional offline arcade rooms are wired, responsive and locally persisted", async () => {
-  const [arcade, html, sw, pkg] = await Promise.all([
+  const [arcade, html, sw, pkg, cacheName] = await Promise.all([
     read("../public/assets/secret-arcade.js"),
     read("../public/index.html"),
     read("../public/sw.js"),
-    read("../package.json")
+    read("../package.json"),
+    readCacheName(read)
   ]);
   for (const id of ["bubble", "memory", "color", "stars", "treasure", "pattern"]) {
     assert.ok(arcade.includes('id:"' + id + '"'), "missing game " + id);
@@ -21,7 +23,7 @@ test("six additional offline arcade rooms are wired, responsive and locally pers
   assert.ok(arcade.includes("unlock:1") && arcade.includes("unlock:3") && arcade.includes("unlock:5"));
   assert.ok(html.includes('/assets/secret-arcade.js'));
   assert.ok(sw.includes('/assets/secret-arcade.js'));
-  assert.ok(sw.includes("emmo-family-world-v61"));
+  assert.ok(sw.includes(cacheName));
   assert.ok(pkg.includes("node --check public/assets/secret-arcade.js"));
 });
 
