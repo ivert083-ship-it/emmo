@@ -44,7 +44,9 @@ test("vendored font CSS and font files are present", async () => {
   for (const family of ["amiri", "fredoka", "outfit", "plus-jakarta-sans"]) {
     const css = new URL(`../public/assets/vendor/fonts/${family}/index.css`, import.meta.url);
     const files = new URL(`../public/assets/vendor/fonts/${family}/files`, import.meta.url);
+    const license = new URL(`../public/assets/vendor/fonts/${family}/LICENSE`, import.meta.url);
     assert.ok((await stat(css)).size > 100);
     assert.ok((await stat(files)).isDirectory());
+    assert.ok((await stat(license)).size > 500);
   }
 });
