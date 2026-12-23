@@ -83,3 +83,10 @@
 - VERIFIED: PR preview Vercel status reports the daily deployment build-rate limit. No new preview for the current staging head is available.
 - NOT VERIFIED: live `curl -I` headers. The execution container cannot resolve `emmobablii.vercel.app` (curl exit 6, Could not resolve host); no headers are fabricated.
 - Final release remains NO-GO until the latest main commit has a READY Vercel production deployment and live browser/offline/header checks pass.
+
+## Phase 4 — Mobile navigation regression root cause
+- VERIFIED: Browser run https://github.com/ivert083-ship-it/emmo/actions/runs/51262597744 completed with 19 failures / 3 passes. The page snapshot showed the EMMO home screen with the sidebar closed; every section/chat/offline failure stemmed from the mobile drawer never opening.
+- VERIFIED: CSS inspection found a later mobile rule `.top-controls>.btn-glass{display:none}` that also hid the `.mobile-menu-btn.btn-glass`, overriding the earlier mobile display rule.
+- Fix: changed the hide selector to `.top-controls>.btn-glass:not(.mobile-menu-btn){display:none}`, preserving the hamburger/menu button while still hiding the other top controls on narrow screens.
+- Regression: added a mobile-only Playwright test that asserts the menu button is visible and opens `#appSidebar`. The prior Snake auto-open fix remains in place.
+- Fresh exact-head CI/browser run required; no browser pass is claimed yet.
