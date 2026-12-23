@@ -1,0 +1,66 @@
+name: Vendor pinned model-viewer runtime
+
+on:
+  push:
+    branches:
+      - fix/vendor-model-viewer-local
+    paths:
+      - .github/workflows/vendor-model-viewer.yml
+
+permissions:
+  contents: write
+
+jobs:
+  vendor-model-viewer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download pinned npm package and vendor its browser bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/model-viewer-package
+          cd /tmp/model-viewer-package
+          TARBALL="$(npm pack @google/model-viewer@4.4.0 --silent)"
+          tar -xzf "$TARBALL"
+          JS_FILE="$(find package -type f -path '*/dist/model-viewer.min.js' | head -n 1)"
+          LICENSE_FILE="$(find package -maxdepth 2 -type f -iname 'LICENSE*' | head -n 1)"
+          test -n "$JS_FILE"
+          test -s "$JS_FILE"
+          test -n "$LICENSE_FILE"
+          DEST="$GITHUB_WORKSPACE/public/assets/vendor/model-viewer"
+          mkdir -p "$DEST"
+          cp "$JS_FILE" "$DEST/model-viewer.min.js"
+          cp "$LICENSE_FILE" "$DEST/LICENSE"
+          JS_SHA="$(sha256sum "$DEST/model-viewer.min.js" | awk '{print $1}')"
+          JS_BYTES="$(stat -c '%s' "$DEST/model-viewer.min.js")"
+          cat > "$DEST/VENDOR.md" <<EOF
+          # Vendored model-viewer
+
+          - Package: `@google/model-viewer`
+          - Version: `4.4.0`
+          - Source: https://www.npmjs.com/package/@google/model-viewer/v/4.4.0
+          - License: see `LICENSE` (copied from the pinned npm package).
+          - File: `model-viewer.min.js`
+          - Bytes: $JS_BYTES
+          - SHA-256: `$JS_SHA`
+          - Reason: self-hosted for same-origin loading and PWA offline support.
+          EOF
+          echo "VENDORED_MODEL_VIEWER_VERSION=4.4.0"
+          echo "VENDORED_MODEL_VIEWER_BYTES=$JS_BYTES"
+          echo "VENDORED_MODEL_VIEWER_SHA256=$JS_SHA"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/vendor/model-viewer/
+          if git diff --cached --quiet; then
+            echo "Vendor bundle already up to date."
+          else
+            git commit -m "chore: vendor model-viewer 4.4.0 for offline use"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
