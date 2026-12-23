@@ -94,7 +94,7 @@ async function openSection(page, id) {
 }
 
 async function openAiSettings(page) {
-  const button = page.getByRole("button", { name: /AI Settings/ });
+  const button = page.getByRole("banner").getByRole("button", { name: /AI Settings/ });
   await button.click();
   await expect(page.locator("#settingsModal")).toBeVisible();
   await page.locator("#settingsModal button").first().click();
@@ -168,7 +168,7 @@ test("local arcade stays closed on load and opens only after a game is selected"
   await openSection(page, "gamesTab");
   const overlay = page.locator("#arcadePlayOverlay");
   await expect(overlay).not.toHaveClass(/is-open/);
-  await page.locator("#snakeGameCard .game-actions button").first().click();
+  await page.locator("#gameQuickNav [data-game-select=\"snake\"]").click();
   await expect(overlay).toHaveClass(/is-open/);
   await expect(overlay).toHaveAttribute("aria-hidden", "false");
   await page.locator("#arcadePlayOverlay .arcade-close-button").click();
