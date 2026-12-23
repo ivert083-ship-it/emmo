@@ -26,6 +26,7 @@ test("extra arcade games are bundled locally and usable on touch screens", async
 test("painting studio has pointer-first mobile tools and local export", async () => {
   const html = await read("public/index.html");
   const js = await read("public/assets/painting-studio.js");
+  const engine = await read("public/assets/painting-layer-engine.mjs");
   const css = await read("public/assets/styles.css");
   for (const tool of ["brush","pencil","marker","highlighter","eraser","spray","airbrush","watercolor","calligraphy","bucket","eyedropper","line","rect","ellipse","arrow","text","pointer"]) {
     assert.match(html, new RegExp(`data-paint-tool="${tool}"`));
@@ -34,7 +35,9 @@ test("painting studio has pointer-first mobile tools and local export", async ()
   assert.match(js, /pointermove/);
   assert.match(js, /pointerup/);
   assert.match(js, /toBlob/);
-  assert.match(js, /localStorage/);
+  assert.match(js, /layerStack\.persist/);
+  assert.match(engine, /localStorage/);
+  assert.match(engine, /PAINT_LAYER_STORAGE_KEY/);
   assert.match(js, /destination-out/);
   assert.match(js, /function flood/);
   assert.match(js, /function picker/);
