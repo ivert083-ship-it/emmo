@@ -32,6 +32,7 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
   const drawAt = async (fraction, color) => {
     const paletteColor = color === "#ff0000" ? "#ef4444" : "#3b82f6";
     await page.locator('[data-paint-color="' + paletteColor + '"]').click();
+    await canvas.scrollIntoViewIfNeeded();
     const rect = await canvas.boundingBox();
     const x = rect.x + rect.width * fraction;
     const y = rect.y + rect.height * 0.5;
