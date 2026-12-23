@@ -61,3 +61,11 @@
 - Bumped service-worker cache from v61 to v62 for the changed app bundle and added `node --check public/assets/app.js` to the required syntax gate.
 
 - CI test run `51256190172` verified app.js syntax but found 10 legacy tests still hard-coded to cache v61. Updated all affected tests (arcade-fashion, challenge-arcade, family-features, gameplay-mobile, guriya-hd-studio, guriya-rigged-outfit-workflow, hidden-object-hd, mobile-arcade and mobile-touch) to import the shared dynamic `CACHE_NAME`. The next CI run must confirm the full Node suite is green before browser tests execute.
+
+
+## Phase 4 — Playwright failure reproduction and targeted repair
+- Evidence: GitHub Actions run https://github.com/ivert083-ship-it/emmo/actions/runs/51256435925.
+- VERIFIED: Node syntax, full Node test suite, and Guriya structural audit passed in job `test-and-check`.
+- VERIFIED: Browser job failed with 18 tests failing and 2 passing. The repeated actionable failure was Playwright trying to click a navigation button outside the viewport; the helper treated a transformed/closed mobile drawer child as visible and did not open the drawer. The desktop sidebar also had no independent scroll region for its long menu.
+- Change: `openSection()` now checks the mobile drawer's actual `.open` state, opens it when needed, scrolls the selected item into view, and then performs a normal click. The sidebar menu now has its own bounded vertical scroll region on desktop and mobile.
+- Verification: NOT VERIFIED until the new CI browser run completes. No production or Vercel preview claim is made.
