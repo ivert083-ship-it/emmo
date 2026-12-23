@@ -117,6 +117,14 @@
       initEditor();
       addWelcomeMessage();
 
+      // Bind core chat/image actions explicitly (avoid fragile inline handlers).
+      window.handleSend = handleSend;
+      window.toggleImageMode = toggleImageMode;
+      document.getElementById("sendBtn")?.addEventListener("click", handleSend);
+      ["nanoModePill", "headerImgBtn"].forEach(id => {
+        document.getElementById(id)?.addEventListener("click", () => toggleImageMode());
+      });
+
       // Enter key to send
       const chatInput = document.getElementById("chatInput");
       chatInput.addEventListener("keydown", (e) => {
@@ -125,6 +133,7 @@
           handleSend();
         }
       });
+      window.__EMMO_APP_READY__ = true;
     });
 
     function renderSkillHub() {
@@ -330,10 +339,10 @@
       try {
         const response = await fetch("/api/health", { headers: { "Accept": "application/json" }, cache: "no-store" });
         const data = await response.json();
-        state.apiConfigured = Boolean(response.ok && (data.configured || data.cloudflare?.configured));
+        state.apiConfigured = Boolean(response.ok && data.configured);
         const message = state.apiConfigured
-          ? `AI backend configured hai: ${data.availableKeys || 0} Gemini key(s), Cloudflare Workers AI ${data.cloudflare?.configured ? "ready" : "not configured"}, R2 storage ${data.cloudflare?.r2?.configured ? "ready" : "bucket configuration incomplete"}. Live connection ke liye Test AI Connection dabao.`
-          : "Gemini aur Cloudflare Workers AI dono ki server configuration missing hai. Vercel Environment Variables check karke redeploy karo.";
+          ? `Server par ${data.availableKeys} Gemini key(s) configured hain. Google se live connection abhi verify nahi hui — Test Google Connection dabao.`
+          : "GEMINI_API_KEY server par missing hai. Vercel Environment Variables mein add karke redeploy karo.";
         statusEls.forEach(el => { el.textContent = message; el.className = `status-line ${state.apiConfigured ? "good" : "bad"}`; });
       } catch (error) {
         state.apiConfigured = false;
@@ -344,23 +353,47 @@
 
     async function testAIConnection() {
       const statusEls = [document.getElementById("apiStatus"), document.getElementById("aboutApiStatus")].filter(Boolean);
-      statusEls.forEach(el => { el.textContent = "Gemini aur Cloudflare AI ka live connection test ho raha hai…"; el.className = "status-line"; });
+      const secretInput = document.getElementById("aiDiagnosticsSecret");
+      const secret = secretInput?.value?.trim() || window.prompt("Enter the AI_DIAGNOSTICS_SECRET configured on the server. Never enter an API key here.");
+      if (!secret) return;
+      statusEls.forEach(el => { el.textContent = "Running protected Gemini connection diagnostics…"; el.className = "status-line"; });
+      const checklist = document.getElementById("aiDiagnosticsChecklist");
+      if (checklist) checklist.textContent = "Checking configured keys, model access, text generation and image generation…";
       try {
-        const response = await fetch("/api/test", { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: "{}", cache: "no-store" });
+        const response = await fetch("/api/health?deep=1", { headers: { "Accept": "application/json", "x-emmo-diagnostics-secret": secret }, cache: "no-store" });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.ok) throw new Error(data.message || "All AI provider connection checks failed (HTTP " + response.status + ").");
-        state.apiConfigured = true;
-        const active = data.providers?.gemini?.ok ? data.providers.gemini : data.providers?.cloudflare;
-        const providerName = active?.provider || (data.providers?.gemini?.ok ? "Google Gemini" : "Cloudflare Workers AI");
-        const modelName = active?.modelUsed || active?.model || "configured model";
-        const message = "Connected ✓ " + providerName + " · " + modelName;
-        statusEls.forEach(el => { el.textContent = message + ". " + (active?.message || data.message || "Live AI provider is responding."); el.className = "status-line good"; });
-        window.showToast?.(providerName + " connection successful ✅");
+        if (!response.ok || !data.deep) throw new Error(data.message || "Diagnostics failed (HTTP " + response.status + ").");
+        const summary = data.deep.summary || {};
+        state.apiConfigured = Boolean(summary.keysPresent);
+        const rows = [
+          ["Keys present", summary.keysPresent > 0],
+          ["Key valid", Boolean(summary.keysValid)],
+          ["Model available", Boolean(summary.textModelsAvailable && summary.imageModelsAvailable)],
+          ["Text works", Boolean(summary.textWorks)],
+          ["Image works", Boolean(summary.imageWorks)]
+        ];
+        if (checklist) {
+          checklist.innerHTML = rows.map(([label, ok]) =>
+            '<div class="ai-diagnostic-row ' + (ok ? "pass" : "fail") + '"><span>' + (ok ? "✓" : "✕") + " " + label + '</span><strong>' + (ok ? "PASS" : "FAIL") + "</strong></div>"
+          ).join("") + (data.deep.keys || []).filter(key => key.present).map(key => {
+            const text = key.textTest || {};
+            const image = key.imageTest || {};
+            const esc = value => String(value || "Not available").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+            return '<div class="ai-diagnostic-last-error"><strong>' + esc(key.label) + ':</strong> Text ' +
+              esc(text.model) + ' · HTTP ' + esc(text.status) + ' · ' + esc(text.latencyMs) +
+              'ms; Image ' + esc(image.model) + ' · HTTP ' + esc(image.status) + ' · ' + esc(image.latencyMs) + 'ms</div>';
+          }).join("") + '<div class="ai-diagnostic-last-error"><strong>Last error:</strong> ' +
+            (summary.lastError ? String(summary.lastError).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])) : "None") + "</div>";
+        }
+        const reportText = rows.map(([label, ok]) => (ok ? "✓ " : "✕ ") + label).join(" · ");
+        statusEls.forEach(el => { el.textContent = reportText; el.className = "status-line " + (rows.every(row => row[1]) ? "good" : "bad"); });
+        window.showToast?.(rows.every(row => row[1]) ? "Gemini text and image diagnostics passed." : "Gemini diagnostics found issues. See checklist.");
       } catch (error) {
         state.apiConfigured = false;
-        const message = error && error.message ? error.message : "Gemini connection test failed.";
+        const message = error?.message || "Gemini diagnostics failed.";
+        if (checklist) checklist.textContent = "✕ Diagnostics could not complete: " + message;
         statusEls.forEach(el => { el.textContent = message; el.className = "status-line bad"; });
-        window.showToast?.("AI connection issue: " + message);
+        window.showToast?.("AI diagnostics failed: " + message);
       }
       updateModelLabel();
     }
@@ -437,21 +470,22 @@
       const pill = document.getElementById("nanoModePill");
       const headerBtn = document.getElementById("headerImgBtn");
       const input = document.getElementById("chatInput");
-
-      if (state.imageMode) {
-        pill.classList.add("img-active");
-        pill.textContent = "🍌 Tasveer Mode: ON ✨";
-        headerBtn.classList.add("active");
-        headerBtn.textContent = "🍌 Tasveer Mode: ON";
-        input.placeholder = "Tasveer kaisi chahiye ya photo mein kya badalna hai?";
-        showToast("Tasveer Mode ON 🎨");
-      } else {
-        pill.classList.remove("img-active");
-        pill.textContent = "🍌 Tasveer Banao / Photo Badlo";
-        headerBtn.classList.remove("active");
-        headerBtn.textContent = "🍌 Tasveer Mode: OFF";
-        input.placeholder = "Emmo ya Ahmad bhai kuch bhi likhein... (Roman Urdu / English ya image prompt)";
+      const sendBtn = document.getElementById("sendBtn");
+      if (pill) {
+        pill.classList.toggle("img-active", state.imageMode);
+        pill.textContent = state.imageMode ? "🍌 Image Mode: ON" : "🍌 Image Mode: OFF";
+        pill.setAttribute("aria-pressed", String(state.imageMode));
       }
+      if (headerBtn) {
+        headerBtn.classList.toggle("active", state.imageMode);
+        headerBtn.textContent = state.imageMode ? "🍌 Image Mode: ON" : "🍌 Image Mode: OFF";
+        headerBtn.setAttribute("aria-pressed", String(state.imageMode));
+      }
+      if (sendBtn) sendBtn.textContent = state.imageMode ? "Generate image 🎨" : "Send 🚀";
+      if (input) input.placeholder = state.imageMode
+        ? "Describe the image to generate or how to edit your uploaded photo…"
+        : "Ask anything — Roman Urdu, English or another language…";
+      if (state.imageMode) showToast("Image Mode ON — next message generates an image.");
     }
 
     function attachDataUrl(dataUrl, label) {
@@ -475,21 +509,44 @@
       document.getElementById("chatFileInput").value = "";
     }
 
-    function handleChatFileUpload(e) {
+    async function handleChatFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      if (!file.type.startsWith("image/") || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
         showToast("Please choose a JPG, PNG or WebP image."); e.target.value = ""; return;
       }
-      if (file.size > 4 * 1024 * 1024) {
-        showToast("Image is too large. Please upload a file under 4 MB."); e.target.value = ""; return;
+      try {
+        showToast("Compressing image for secure upload…");
+        const bitmap = await createImageBitmap(file);
+        const maxSide = 1800;
+        let width = Math.max(1, Math.round(bitmap.width * Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))));
+        let height = Math.max(1, Math.round(bitmap.height * Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))));
+        let blob = null;
+        for (let attempt = 0; attempt < 7; attempt += 1) {
+          const canvas = document.createElement("canvas");
+          canvas.width = width; canvas.height = height;
+          const ctx = canvas.getContext("2d", { alpha: false });
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(bitmap, 0, 0, width, height);
+          const quality = Math.max(0.48, 0.84 - attempt * 0.06);
+          blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+          if (blob && blob.size <= 2_700_000) break;
+          width = Math.max(1, Math.round(width * 0.82));
+          height = Math.max(1, Math.round(height * 0.82));
+        }
+        bitmap.close?.();
+        if (!blob || blob.size > 2_700_000) throw new Error("Image could not be compressed below the upload limit.");
+        const reader = new FileReader();
+        reader.onload = () => attachDataUrl(reader.result, file.name + " (compressed)");
+        reader.onerror = () => showToast("Could not read this image. Try another file.");
+        reader.readAsDataURL(blob);
+      } catch (error) {
+        showToast(error.message || "Image compression failed. Please choose another photo.");
+      } finally {
+        e.target.value = "";
       }
-      const reader = new FileReader();
-      reader.onload = () => attachDataUrl(reader.result, file.name);
-      reader.onerror = () => showToast("Could not read this image. Try another file.");
-      reader.readAsDataURL(file);
     }
-
     function renderSidebarStickers() {
       const wrap = document.getElementById("sidebarStickers");
       const picks = [0, 1, 4, 5, 8, 9, 11, 13];
@@ -695,7 +752,7 @@
       if (!text && !state.attachedImage) return;
 
       const currentAttachment = state.attachedImage ? { ...state.attachedImage } : null;
-      const wantsImage = isImageIntent(text);
+      const wantsImage = state.imageMode || isImageIntent(text);
       appendMessage("user", formatMarkdown(text || "Is pic ko dekho / edit karo! ✨"),
         currentAttachment ? currentAttachment.dataUrl : null,
         currentAttachment ? currentAttachment.label : "");
@@ -708,20 +765,92 @@
       }, 1800);
 
       try {
-        // navigator.onLine is only a browser hint and can be false while internet works.
-      // Always try the same-origin API; use Reply Vault only after a real request failure.
-        if (wantsImage) {
-          await generateOrEditWithNanoBanana(text || "Make this super cute 3D pastel sticker with sparkles", currentAttachment);
+        if (navigator.onLine === false) {
+          removeTyping();
+          showOfflineReply(text, new Error("Your browser reports that it is offline."), wantsImage);
+        } else if (wantsImage) {
+          await generateOrEditWithNanoBanana(text || "Create a polished illustration.", currentAttachment);
         } else {
           await generateChatReply(text, currentAttachment);
         }
       } catch (err) {
         removeTyping();
-        const message = makeOfflineReply(text, err, wantsImage);
-        appendMessage("ai", formatMarkdown(message), null, "",
-          "Offline Reply Vault • local Roman Urdu response • internet/live facts unavailable");
+        showAiFailure(err, text, wantsImage, currentAttachment);
       } finally {
         clearTimeout(delayHint);
+      }
+    }
+
+    function aiErrorCategory(error) {
+      if (error?.category) return error.category;
+      const status = Number(error?.status || 0);
+      const message = String(error?.message || "").toLowerCase();
+      if (/not configured|missing.*key/.test(message)) return "not_configured";
+      if (status === 401 || status === 403 || /key rejected|api key/.test(message)) return "key_rejected";
+      if (status === 404 || /model.*(unavailable|not found)/.test(message)) return "model_unavailable";
+      if (status === 429 || /quota|rate.?limit/.test(message)) return "quota_reached";
+      if (status === 408 || /timed out|timeout/.test(message)) return "timed_out";
+      if (status === 0 || /failed to fetch|networkerror/.test(message)) return "network_offline";
+      return "provider_error";
+    }
+
+    function aiErrorLabel(category) {
+      return ({
+        not_configured: "AI not configured",
+        key_rejected: "Key rejected",
+        model_unavailable: "Model unavailable",
+        quota_reached: "Quota reached",
+        network_offline: "Network offline",
+        timed_out: "Timed out",
+        provider_error: "AI service error"
+      })[category] || "AI service error";
+    }
+
+    function showOfflineReply(text, error, wantsImage) {
+      const message = makeOfflineReply(text, error, wantsImage);
+      appendMessage("ai", formatMarkdown(message), null, "",
+        "OFFLINE REPLY VAULT • Local prepared response • Not a live AI answer");
+    }
+
+    function showAiFailure(error, text, wantsImage, attachment) {
+      const category = aiErrorCategory(error);
+      const title = aiErrorLabel(category);
+      const detail = String(error?.message || "The AI request failed. Please retry.").slice(0, 260);
+      appendMessage("ai",
+        '<div class="ai-error-chip" role="status"><strong>' + title + '</strong><br>' + formatMarkdown(detail) + '</div>',
+        null, "", "Live AI request failed • no offline answer was substituted");
+      const row = document.getElementById("chatMessages")?.lastElementChild;
+      const bubble = row?.querySelector(".msg-bubble");
+      if (!bubble) return;
+      const actions = document.createElement("div");
+      actions.className = "ai-error-actions";
+      actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;";
+      const retry = document.createElement("button");
+      retry.className = "chip-btn";
+      retry.textContent = "Retry";
+      retry.addEventListener("click", () => retryAiRequest(text, wantsImage, attachment));
+      const offline = document.createElement("button");
+      offline.className = "chip-btn";
+      offline.textContent = "Use offline reply instead";
+      offline.addEventListener("click", () => showOfflineReply(text, error, wantsImage));
+      actions.append(retry, offline);
+      bubble.appendChild(actions);
+    }
+
+    async function retryAiRequest(text, wantsImage, attachment) {
+      showTyping();
+      try {
+        if (navigator.onLine === false) {
+          removeTyping();
+          showOfflineReply(text, new Error("Your browser reports that it is offline."), wantsImage);
+        } else if (wantsImage) {
+          await generateOrEditWithNanoBanana(text || "Create a polished illustration.", attachment);
+        } else {
+          await generateChatReply(text, attachment);
+        }
+      } catch (error) {
+        removeTyping();
+        showAiFailure(error, text, wantsImage, attachment);
       }
     }
 
@@ -737,14 +866,20 @@
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          const message = data.message || (response.status === 429
-            ? "Request limit reach ho gayi. Thori dair, taqreeban 1 minute, baad dobara try karein."
-            : `Server returned ${response.status}`);
-          throw new Error(message);
+          const error = new Error(data.message || `AI request failed (HTTP ${response.status}).`);
+          error.status = response.status;
+          error.category = data.details?.category || data.category || aiErrorCategory(error);
+          throw error;
         }
         return data;
       } catch (error) {
-        if (error.name === "AbortError") throw new Error("Request timeout ho gayi. Thori dair baad dobara try karein.");
+        if (error.name === "AbortError") {
+          const timeoutError = new Error("The AI request timed out. Please retry.");
+          timeoutError.category = "timed_out";
+          timeoutError.status = 408;
+          throw timeoutError;
+        }
+        if (error instanceof TypeError && !error.category) error.category = "network_offline";
         throw error;
       } finally {
         clearTimeout(timeout);
