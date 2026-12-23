@@ -50,6 +50,26 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
     for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 0) count++;
     return count;
   });
+  const savedLayerColorCounts = () => page.evaluate(async () => {
+    const { PAINT_LAYER_STORAGE_KEY } = await import("/assets/painting-layer-engine.mjs");
+    const save = JSON.parse(localStorage.getItem(PAINT_LAYER_STORAGE_KEY));
+    return Promise.all(save.layers.map(async layer => {
+      const image = new Image();
+      image.src = layer.image;
+      await image.decode();
+      const probe = document.createElement("canvas");
+      probe.width = image.width; probe.height = image.height;
+      const ctx = probe.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      const data = ctx.getImageData(0, 0, probe.width, probe.height).data;
+      let red = 0, blue = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i] > 180 && data[i + 1] < 90 && data[i + 2] < 90 && data[i + 3] > 0) red++;
+        if (data[i + 2] > 180 && data[i] < 90 && data[i + 1] < 90 && data[i + 3] > 0) blue++;
+      }
+      return { red, blue };
+    }));
+  });
 
   await drawAt(0.25, "#ff0000");
   await page.locator("#paintAddLayer").click();
@@ -62,12 +82,17 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
   });
   const beforeReload = await artworkPixelCount();
   expect(beforeReload).toBeGreaterThan(0);
+  const layerColorsBefore = await savedLayerColorCounts();
+  expect(layerColorsBefore).toHaveLength(2);
+  expect(layerColorsBefore[0].red).toBeGreaterThan(0);
+  expect(layerColorsBefore[1].blue).toBeGreaterThan(0);
 
   await page.reload();
   await openSection(page, "paintingStudioTab");
   await page.waitForFunction(() => document.querySelector("#emmoPaintCanvas")?.dataset.ready === "true");
   await expect(page.locator("#paintLayerCount")).toContainText("2");
   await expect.poll(artworkPixelCount).toBe(beforeReload);
+  await expect.poll(savedLayerColorCounts).toEqual(layerColorsBefore);
   const downloadPromise = page.waitForEvent("download");
   await page.locator("#paintSave").click();
   const download = await downloadPromise;
