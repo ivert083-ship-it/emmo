@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
+import { readCacheName } from "./helpers/cache-name.mjs";
 
 const localRuntime = "/assets/vendor/model-viewer/model-viewer.min.js";
 
@@ -15,7 +16,7 @@ test("Guriya studios load the same-origin model-viewer bundle", async () => {
 
 test("service worker precaches the local 3D viewer runtime", async () => {
   const sw = await readFile(new URL("../public/sw.js", import.meta.url), "utf8");
-  assert.match(sw, /emmo-family-world-v64-local-model-viewer-cache/);
+  assert.ok(sw.includes(await readCacheName()));
   assert.ok(sw.includes(localRuntime));
 });
 
