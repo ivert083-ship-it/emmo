@@ -22,3 +22,35 @@
 - Phase 5: NOT VERIFIED
 - Phase 6: NOT VERIFIED
 - Phase 7: NOT VERIFIED
+
+## Phase 2.1 — Same-origin game iframe headers
+- Branch: `fix/game-iframe-security-headers`
+- PR: https://github.com/ivert083-ship-it/emmo/pull/34
+- Status: IMPLEMENTED — awaiting CI verification.
+- Changes: X-Frame-Options is SAMEORIGIN in Vercel, Netlify and Render configurations; added Content-Security-Policy-Report-Only with frame-ancestors 'self'; added a regression test.
+- Verification: NOT VERIFIED until PR CI and hosting preview complete.
+
+## Phase 5 — Repository cleanup and branch triage
+- Branch: `cleanup/root-archives-and-branch-triage`
+- Status: IMPLEMENTED — awaiting CI and PR review.
+- Removed root-level ZIP archives, duplicate Blender/GLB assets, unused `medieval.glb`, and duplicate root PDFs. Canonical source-assets copies and the two app-served PDFs under `public/` remain.
+- Moved `SETUP-ROMAN-URDU.md` and `VERCEL-DEPLOY-ROMAN-URDU.md` into `docs/`.
+- Added `*.zip` and generated build/test output to `.gitignore`.
+- Added `docs/BRANCH_TRIAGE.md` covering all 38 branches, including exact owner deletion commands.
+- Verification: NOT VERIFIED until CI completes. Branch deletion is NOT PERFORMED because the available GitHub actions do not expose a delete-ref operation.
+
+## Phase 6 — README and owner checklist
+- Branch: `docs/release-readiness-readme-final`
+- Status: IMPLEMENTED — awaiting CI/PR review.
+- Rewrote README with architecture, local setup, Vercel/Netlify/Render deployment, environment variables, test commands, offline boundaries, verified vs experimental status and known limitations.
+- Added `docs/OWNER_RELEASE_CHECKLIST.md` with eight manual owner actions.
+- Verification: documentation reviewed against current repository configuration; CI pending.
+
+## Phase 7 — Live ship verification
+- Branch: `docs/final-release-report`
+- Status: BLOCKED — NO-GO.
+- Latest main CI on commit `3fc0955` passed: https://github.com/ivert083-ship-it/emmo/actions/runs/51254436691.
+- Latest observed Vercel production deployment is READY but is for older commit `4c31...`, behind current main. Current Vercel preview deployments report a 24-hour deployment rate limit.
+- Current PR #41 Node tests and Guriya audit passed in run `51256435925`; desktop/mobile browser and Netlify-preview jobs are still running.
+- Live `curl -I` for the four required production paths was NOT VERIFIED. Container DNS/network access to the Vercel host failed; no headers are fabricated.
+- Added `docs/RELEASE_REPORT.md` with FIXED/PARTLY/NOT FIXED status and evidence links. Final decision: NO-GO until Upstash credentials, current-main Vercel deployment, browser/offline checks and live headers are complete.
