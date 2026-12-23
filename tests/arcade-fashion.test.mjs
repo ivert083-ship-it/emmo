@@ -1,3 +1,4 @@
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -82,7 +83,7 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(studio.includes("data-guriya-camera"));
   assert.ok(studio.includes("toggleFavorite"));
   assert.ok(studio.includes("modelMatches(id, model"));
-  assert.ok(studio.includes("unpkg.com/@google/model-viewer"));
+  assert.ok(studio.includes("/assets/vendor/model-viewer/model-viewer.min.js"));
   assert.ok(studio.includes("addEventListener(\"error\""));
   assert.ok(studio.includes("guriyaLookRetry"));
   assert.ok(html.includes('guriyaLookPosterImage'));
@@ -92,7 +93,7 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(sw.includes("/assets/guriya-studio.js"));
   assert.ok(sw.includes("emmo-guriya-models-v1"));
   assert.ok(sw.includes("emmo-guriya-models-v2"));
-  assert.match(sw,/emmo-family-world-v61/);
+  assert.ok(sw.includes(CACHE_NAME));
   assert.match(pkg,/node --check public\/assets\/guriya-studio\.js/);
 });
 
