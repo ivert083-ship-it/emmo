@@ -1,0 +1,22 @@
+# Guriya live 3D beauty bridge — implementation and face-profile audit
+
+## Implemented in this branch
+- A same-origin localStorage bridge (public/assets/guriya/beauty-state.js) stores active model identity/source and HD makeup state.
+- Guriya Ghar publishes its selected model using the original URL, not a page-local blob URL.
+- HD Beauty Studio loads that same model in a real model-viewer stage and attempts a head close-up using viewer bounds. If no model is selected or the 3D component cannot load, the existing SVG remains and is labelled Illustration preview.
+- Makeup state is shared between pages. The SVG remains an illustration renderer and is not represented as painted 3D makeup.
+
+## Rendering decision — gated on binary inspection
+Ten local Quaternius GLBs are reported as untextured with flat-colour Skin geometry. UV painting cannot create a texture where none exists. The intended route is a transparent face decal attached to verified head geometry and a verified head-bone transform. This is not enabled until the GLB node hierarchy, head mesh, normals, UVs, bone names and transforms are inspected.
+
+Fifteen other catalogue entries have remote source URLs. The user reports photo-like face textures, but the UV layout, baseColor texture slot, face UV islands and texture origin have not been inspected. Intended route: clone the baseColor texture to a canvas, composite makeup only inside verified face UV islands, create a model-viewer texture and assign it only to verified skin material(s).
+
+## Face profile status
+No model is marked makeup-ready by this change. The repository source connector provides text files, not a runnable GLB/Blender/Playwright environment or rendered screenshots. Do not fill guessed UV rectangles, head transforms or screenshot paths. Each profile must include GLB checksum/source, head mesh and bone names, UV face-island bounds or decal transform, skin-only material assignment, and evidence screenshots under docs/screenshots/face-profiles/<modelId>/.
+
+Until evidence exists, report each model as: 3D face view available; 3D makeup unsupported pending profile inspection. This is an honest limitation, not a claim that lipstick, blush or eyeshadow has been applied to the GLB.
+
+## Current catalogue inventory
+25 declared IDs: ten local Quaternius rigged variants (riggedAdventurer, riggedCasual, riggedFormal, riggedMedieval, riggedPunk, riggedScifi, riggedSoldier, riggedSuit, riggedWitch, riggedWorker) and fifteen other catalogue entries (pakistani, teal, bridal, embroidered, abaya, hijabWoman, indianSalwar, lehengaForm, anarkali, cottonKurti, abayaForm, hijabForm, bollywoodDancer, traditionalSari, maharani). Do not infer that all latter entries are realistic human heads or have usable face UVs from their titles.
+
+When a verified renderer is added: cap textures at 1024px, reuse canvases/textures, debounce to at most one redraw per animation frame, avoid full GLB reloads for makeup changes, dispose replaced GPU textures, and compare identical camera, lighting and face crops.
