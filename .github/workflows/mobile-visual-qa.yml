@@ -37,6 +37,11 @@ jobs:
         env:
           CI: true
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:4173
+      - name: Verify deployed Netlify preview and local assets
+        run: npx playwright test tests/browser/deployment-preview.spec.mjs --reporter=line
+        env:
+          CI: true
+          PLAYWRIGHT_BASE_URL: https://deploy-preview-55--emmobabli.netlify.app
       - name: Upload mobile screenshots and traces
         if: always()
         uses: actions/upload-artifact@v4
