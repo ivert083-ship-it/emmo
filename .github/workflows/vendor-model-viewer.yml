@@ -96,9 +96,9 @@ jobs:
               selected.push(block.replace(/src:\s*[^;]+;/, `src: url(./files/${file}) format('woff2');`));
             }
             if (!selected.length) throw new Error(`No matching WOFF2 faces found for ${font}`);
-            await writeFile(path.join(dest, "index.css"), selected.join("\\n\\n") + "\\n");
+            await writeFile(path.join(dest, "index.css"), selected.join("\n\n") + "\n");
             console.log(`Vendored ${font}: ${selected.length} WOFF2 faces`);
-            NODE
+          NODE
             cp "$FONT_LICENSE" "$FONT_DEST/LICENSE"
             echo "@fontsource/$FONT@$FONT_VERSION" >> /tmp/fontsource-versions.txt
             rm -rf package "$FONT_TARBALL"
