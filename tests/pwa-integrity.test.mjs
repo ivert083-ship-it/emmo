@@ -19,6 +19,11 @@ test("PWA service worker parses and every precache asset exists", async () => {
   const shellText = sw.slice(start, end);
   const assets = [...shellText.matchAll(/"([^"]+)"/g)].map(match => match[1]);
   assert.ok(assets.length >= 30, "offline shell should include core app and game assets");
+  assert.match(sw, /Promise\.allSettled\(SHELL\.map/, "one optional precache failure must not cancel the whole PWA install");
+  assert.match(sw, /const REQUIRED_SHELL = new Set/, "home documents must remain required offline assets");
+  assert.match(sw, /request\.mode === "navigate"/, "document navigation must use an explicit offline fallback");
+  assert.match(sw, /const cached = await caches\.match\(request\)/, "static same-origin assets should be served cache-first");
+  assert.match(sw, /status: 503/, "uncached offline assets should fail with a controlled response");
   for (const asset of assets) {
     const relative = asset === "/" ? "public/index.html" : "public" + asset;
     await assert.doesNotReject(() => access(new URL(relative, root)), "missing precache asset: " + asset);
