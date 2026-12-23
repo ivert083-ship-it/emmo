@@ -83,6 +83,7 @@ jobs:
               })
           print("NOTICE: this is the rigged variant from the same model listing; do not promote it until original-mesh geometry comparison passes.")
           PY
+      # Compare the static source against the same-listing rigged counterpart before any weight transfer.
       - name: Compare original Guriya mesh with same-listing rigged variant
         continue-on-error: true
         run: |
