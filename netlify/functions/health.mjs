@@ -1,9 +1,15 @@
-import { jsonResponse, methodGuard, errorResponse } from "./_shared/http.mjs";
-import { geminiHealth } from "./_shared/gemini.mjs";
+import { jsonResponse, methodGuard, errorResponse, HttpError } from "./_shared/http.mjs";
+import { authorizeDiagnostics, geminiHealth, runGeminiDiagnostics } from "./_shared/gemini.mjs";
 
 export default async function healthHandler(request) {
   try {
     methodGuard(request, "GET");
+    const url = new URL(request.url);
+    if (url.searchParams.get("deep") === "1") {
+      const access = authorizeDiagnostics(url);
+      if (!access.ok) throw new HttpError(access.status, access.message, { category: "diagnostics_locked" });
+      return jsonResponse(200, { ...geminiHealth(), deep: await runGeminiDiagnostics() });
+    }
     return jsonResponse(200, geminiHealth());
   } catch (error) {
     return errorResponse(error);
