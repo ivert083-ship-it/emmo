@@ -131,6 +131,18 @@ test("Guriya HD Beauty Studio page loads its local interface", async ({ page }) 
   expect(watched.failedRequests).toEqual([]);
 });
 
+test("mobile menu control remains visible and opens the sidebar", async ({ page }) => {
+  const viewport = page.viewportSize();
+  if (!viewport || viewport.width > 860) test.skip();
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const menuButton = page.locator(".mobile-menu-btn");
+  const sidebar = page.locator("#appSidebar");
+  await expect(menuButton).toBeVisible();
+  await menuButton.click();
+  await expect(sidebar).toHaveClass(/open/);
+});
+
+
 test("local arcade stays closed on load and opens only after a game is selected", async ({ page }) => {
   const watched = watchBrowser(page);
   await page.goto("/", { waitUntil: "domcontentloaded" });
