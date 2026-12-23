@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { readCacheName } from "./helpers/cache-name.mjs";
+const activeCacheName = await readCacheName();
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 test("shared gameplay manager supports fullscreen, landscape and fallback", async () => {
   const [manager, html, css, sw, pkg] = await Promise.all([
@@ -17,7 +18,7 @@ test("shared gameplay manager supports fullscreen, landscape and fallback", asyn
   assert.match(css, /orientation:landscape/);
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(sw, /gameplay-mobile\.js/);
-  assert.ok(sw.includes(await readCacheName()), "service-worker cache assertions must follow the active cache version");
+  assert.ok(sw.includes(activeCacheName), "service-worker cache assertions must follow the active cache version");
   assert.match(pkg, /node --check public\/assets\/gameplay-mobile\.js/);
 });
 test("all arcade families expose fullscreen session controls", async () => {
