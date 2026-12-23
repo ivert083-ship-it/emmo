@@ -13,7 +13,7 @@ test("same-origin game iframes are permitted while cross-origin framing remains 
   for (const source of [vercel, netlify, server]) {
     assert.match(source, /SAMEORIGIN/);
     assert.match(source, /Content-Security-Policy-Report-Only/);
-    assert.match(source, /frame-ancestors ['"]?\\?self/);
-    assert.doesNotMatch(source, /X-Frame-Options[^\\n]*DENY/);
+    assert.ok(source.includes("frame-ancestors 'self'"));
+    assert.doesNotMatch(source, /X-Frame-Options[\\s\\S]{0,80}DENY/);
   }
 });
