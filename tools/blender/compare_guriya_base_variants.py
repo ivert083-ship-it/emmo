@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Compare the uploaded static Guriya base with its same-listing rigged GLB variant.
+
+This is an evidence-only comparison. It does not alter the source mesh or promote
+the candidate to the canonical avatar. A separate reviewed step is required before
+any weights are transferred or runtime assets are replaced.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix, Vector
+from mathutils.kdtree import KDTree
+
+
+def parse_args():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--sample-count", type=int, default=10000)
+    return parser.parse_args(argv)
+
+
+def world_bounds(obj):
+    points = [obj.matrix_world @ Vector(corner) for corner in obj.bound_box]
+    minimum = Vector(tuple(min(p[i] for p in points) for i in range(3)))
+    maximum = Vector(tuple(max(p[i] for p in points) for i in range(3)))
+    return {
+        "min": list(minimum),
+        "max": list(maximum),
+        "center": list((minimum + maximum) * 0.5),
+        "dimensions": list(maximum - minimum),
+    }
+
+
+def percentile(values, fraction):
+    ordered = sorted(values)
+    if not ordered:
+        return None
+    index = min(len(ordered) - 1, max(0, math.ceil(fraction * len(ordered)) - 1))
+    return ordered[index]
+
+
+def main():
+    args = parse_args()
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    original_meshes = [obj for obj in bpy.data.objects if obj.type == "MESH"]
+    if len(original_meshes) != 1:
+        raise SystemExit(f"Expected exactly one original mesh, found {len(original_meshes)}")
+    target = original_meshes[0]
+    if target.name != "woman-base-character":
+        raise SystemExit(f"Unexpected original mesh name: {target.name}")
+
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=args.candidate)
+    imported = [obj for obj in bpy.data.objects if obj not in before]
+    candidate_meshes = [obj for obj in imported if obj.type == "MESH"]
+    candidate_armatures = [obj for obj in imported if obj.type == "ARMATURE"]
+    if len(candidate_meshes) != 1 or len(candidate_armatures) != 1:
+        raise SystemExit(
+            f"Expected one imported mesh and armature; found {len(candidate_meshes)} mesh(es), "
+            f"{len(candidate_armatures)} armature(s)"
+        )
+
+    source = candidate_meshes[0]
+    armature = candidate_armatures[0]
+    target_bounds = world_bounds(target)
+    source_bounds = world_bounds(source)
+    target_dims = Vector(target_bounds["dimensions"])
+    source_dims = Vector(source_bounds["dimensions"])
+    if target_dims.z <= 0 or source_dims.z <= 0:
+        raise SystemExit("Invalid mesh height; cannot normalize candidate geometry")
+
+    scale = target_dims.z / source_dims.z
+    target_center = Vector(target_bounds["center"])
+    source_center = Vector(source_bounds["center"])
+    alignment = Matrix.Translation(target_center - source_center * scale) @ Matrix.Scale(scale, 4)
+    aligned_source_matrix = alignment @ source.matrix_world
+    aligned_source_dims = source_dims * scale
+    dimension_ratios = [
+        aligned_source_dims[i] / target_dims[i] if target_dims[i] else None
+        for i in range(3)
+    ]
+
+    tree = KDTree(len(source.data.vertices))
+    for index, vertex in enumerate(source.data.vertices):
+        tree.insert(aligned_source_matrix @ vertex.co, index)
+    tree.balance()
+
+    target_vertices = target.data.vertices
+    stride = max(1, len(target_vertices) // max(1, args.sample_count))
+    distances = []
+    for vertex in target_vertices[::stride]:
+        point = target.matrix_world @ vertex.co
+        _nearest, _index, distance = tree.find(point)
+        distances.append(float(distance))
+
+    p50 = percentile(distances, 0.50)
+    p95 = percentile(distances, 0.95)
+    p99 = percentile(distances, 0.99)
+    max_distance = max(distances) if distances else None
+    ratio_values = [value for value in dimension_ratios if value is not None]
+    proportion_spread = max(ratio_values) - min(ratio_values) if ratio_values else None
+    height = target_dims.z
+    p95_normalized = p95 / height if p95 is not None else None
+    p99_normalized = p99 / height if p99 is not None else None
+
+    geometry_equivalent = bool(
+        p95_normalized is not None
+        and p99_normalized is not None
+        and proportion_spread is not None
+        and p95_normalized <= 0.01
+        and p99_normalized <= 0.03
+        and proportion_spread <= 0.05
+    )
+
+    report = {
+        "status": "GEOMETRY_EQUIVALENT_CANDIDATE" if geometry_equivalent else "GEOMETRY_NOT_YET_EQUIVALENT",
+        "canonicalPromotion": False,
+        "note": "Evidence-only comparison. No weights were transferred and no runtime asset was changed.",
+        "original": {
+            "name": target.name,
+            "vertices": len(target.data.vertices),
+            "polygons": len(target.data.polygons),
+            "vertexGroups": len(target.vertex_groups),
+            "bounds": target_bounds,
+        },
+        "riggedVariant": {
+            "meshName": source.name,
+            "vertices": len(source.data.vertices),
+            "polygons": len(source.data.polygons),
+            "vertexGroups": len(source.vertex_groups),
+            "armatureName": armature.name,
+            "jointCount": len(armature.data.bones),
+            "animationActions": sorted(action.name for action in bpy.data.actions),
+            "bounds": source_bounds,
+        },
+        "alignment": {
+            "uniformScale": scale,
+            "dimensionRatiosAfterHeightAlignment": dimension_ratios,
+            "proportionSpread": proportion_spread,
+        },
+        "nearestSurfaceSample": {
+            "sampledVertices": len(distances),
+            "p50Meters": p50,
+            "p95Meters": p95,
+            "p99Meters": p99,
+            "maxMeters": max_distance,
+            "p95NormalizedToHeight": p95_normalized,
+            "p99NormalizedToHeight": p99_normalized,
+        },
+        "thresholds": {
+            "p95NormalizedMax": 0.01,
+            "p99NormalizedMax": 0.03,
+            "dimensionRatioSpreadMax": 0.05,
+        },
+    }
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    print("GEOMETRY_COMPARISON_STATUS:", report["status"])
+
+
+if __name__ == "__main__":
+    main()
