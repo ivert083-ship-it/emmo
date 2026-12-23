@@ -298,6 +298,7 @@
       const button = document.querySelector('.nav-tab[data-tab="' + tabId + '"]');
       switchTab(tabId, button);
       if (tabId === "dollTab" && typeof window.loadGuriyaLookGallery === "function") window.loadGuriyaLookGallery();
+      if (tabId === "paintingStudioTab" && typeof window.emmoPaintInit === "function") window.emmoPaintInit();
       if (typeof toggleAppMenu === "function") toggleAppMenu(false);
     }
 

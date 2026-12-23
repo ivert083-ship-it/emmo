@@ -1499,10 +1499,7 @@ body.arcade-play-active{overflow:hidden!important;overscroll-behavior:none}
 
 .paint-studio{display:grid;gap:14px}.paint-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.paint-toolbar label{display:flex;gap:7px;align-items:center;font-size:.84rem;font-weight:700}.paint-canvas-wrap{width:100%;overflow:hidden;border:1px solid var(--border);border-radius:18px;background:#fff;box-shadow:0 12px 35px #0002}.paint-canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none;cursor:crosshair}.paint-note{color:var(--text-muted);font-size:.82rem;line-height:1.6}.islamic-dua-card{padding:clamp(18px,4vw,30px);border:1px solid var(--border);border-radius:22px;background:var(--surface);box-shadow:0 12px 32px #0002}.islamic-dua-text{font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.9;font-weight:600}.islamic-dua-label{font-size:.78rem;color:var(--text-muted);margin-top:12px}.islamic-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.open-source-game-frame{width:100%;height:min(850px,85vh);min-height:620px;border:0;border-radius:18px;background:#faf8ef}.open-source-game-shell{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--surface)}@media(max-width:700px){.paint-toolbar{gap:7px}.paint-toolbar button{min-height:42px}.open-source-game-frame{height:760px;min-height:680px}}
 
-/* Acrylic paint engine canvas host */
-.paint-canvas-wrap#emmoPaintCanvasWrap{position:relative;aspect-ratio:3/2;min-height:300px;height:auto;touch-action:none;isolation:isolate}
-.paint-engine-canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;touch-action:none}
-@media(max-width:560px){.paint-canvas-wrap#emmoPaintCanvasWrap{aspect-ratio:4/3;min-height:260px}}
+/* Legacy acrylic canvas host removed: current Painting Studio uses #emmoPaintBoard. */
 
 
 /* EMMO HD Arcade Collection — responsive premium game room */
@@ -2463,7 +2460,6 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .paint-palette button.active{outline:3px solid #c34e91;outline-offset:2px}
 .paint-fill-toggle input{width:18px;height:18px;accent-color:#c34e91}
 .pocket-paint-board{width:100%;overflow:hidden;border:1px solid #e7dbe9;border-radius:15px;background:#fff;box-shadow:inset 0 0 0 1px #fff}
-#emmoPaintCanvas{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none;cursor:crosshair;background:#fff}
 .pocket-paint-actions{justify-content:flex-start;margin-top:10px}
 .pocket-paint-actions button,.pocket-paint-history button{min-height:42px}
 .paint-import-button{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:42px;padding:9px 13px;cursor:pointer}

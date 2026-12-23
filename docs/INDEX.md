@@ -46,8 +46,8 @@ These are background/specialist references; they do not override the status page
 ## Games, offline, painting and other setup
 
 - [Offline Reply Vault](OFFLINE_VAULT.md) — scope and measured audit procedure.
+- [Painting Studio](PAINTING_STUDIO.md) — current layered-canvas implementation, local save/export behavior and test coverage.
 - [Arcade and model sources](ARCADE_AND_MODEL_SOURCES.md) — game and asset origin notes.
-- [Painting Studio](PAINTING_STUDIO.md) — painting implementation and tests.
 - [Roman Urdu setup guide](SETUP-ROMAN-URDU.md)
 - [Roman Urdu Vercel setup guide](VERCEL-DEPLOY-ROMAN-URDU.md)
 - [Work log](WORKLOG.md) — chronological notes, not the release authority.
