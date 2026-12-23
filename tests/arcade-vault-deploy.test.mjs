@@ -11,7 +11,7 @@ test("six additional offline arcade rooms are wired, responsive and locally pers
     read("../public/index.html"),
     read("../public/sw.js"),
     read("../package.json"),
-    readCacheName(read)
+    readCacheName()
   ]);
   for (const id of ["bubble", "memory", "color", "stars", "treasure", "pattern"]) {
     assert.ok(arcade.includes('id:"' + id + '"'), "missing game " + id);
