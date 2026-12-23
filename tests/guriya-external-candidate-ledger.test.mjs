@@ -26,3 +26,21 @@ test("static garment references cannot be counted as fitted wearable GLBs", () =
   assert.ok(staticRefs.length >= 1);
   assert.ok(staticRefs.every((candidate) => candidate.productionGarment === false));
 });
+
+test("Grab3D rigged reference is structurally real but rejected from production budgets", () => {
+  const candidate = manifest.candidates.find((item) => item.id === "grab3d-woman-base-rigged");
+  assert.ok(candidate);
+  assert.equal(candidate.fileBytes, 12902608);
+  assert.equal(candidate.sha256, "ea49ef6644dfcaa503b2e009f37b43cf6b2069501201552dc10a5b5ab1fc8bfa");
+  assert.equal(candidate.skinCount, 1);
+  assert.equal(candidate.jointCount, 24);
+  assert.equal(candidate.animationCount, 2);
+  assert.deepEqual(candidate.animationNames, ["run", "walk"]);
+  assert.equal(candidate.meshCount, 1);
+  assert.equal(candidate.materialCount, 1);
+  assert.equal(candidate.productionAvatar, false);
+  assert.equal(candidate.productionGarment, false);
+  assert.equal(candidate.runtimeStatus, "not-added");
+  assert.ok(candidate.textureInventory.every((texture) => texture.width === 2048 && texture.height === 2048));
+  assert.match(candidate.status, /over-4MiB-and-2048px-textures/);
+});
