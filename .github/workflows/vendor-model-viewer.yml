@@ -59,7 +59,12 @@ jobs:
             WORK="/tmp/fontsource-packages/$FONT"
             mkdir -p "$WORK"
             cd "$WORK"
-            FONT_TARBALL="$(npm pack "@fontsource/$FONT@5.3.1" --silent)"
+            if [ "$FONT" = "amiri" ]; then
+              FONT_PACKAGE="@fontsource/$FONT"
+            else
+              FONT_PACKAGE="@fontsource-variable/$FONT"
+            fi
+            FONT_TARBALL="$(npm pack "$FONT_PACKAGE@5.3.1" --silent)"
             tar -xzf "$FONT_TARBALL"
             FONT_VERSION="$(node -p "require('./package/package.json').version")"
             FONT_LICENSE="$(find package -maxdepth 2 -type f \( -iname 'LICENSE*' -o -iname 'OFL.txt' \) | head -n 1)"
@@ -74,10 +79,10 @@ jobs:
             const pkg = process.env.FONT_PACKAGE_DIR;
             const dest = process.env.FONT_DEST;
             const specs = {
-              amiri: { subsets: ["arabic", "latin", "latin-ext"], variants: ["400-normal", "700-normal", "400-italic"] },
-              fredoka: { subsets: ["latin", "latin-ext"], variants: ["500-normal", "600-normal", "700-normal"] },
-              outfit: { subsets: ["latin", "latin-ext"], variants: ["400-normal", "500-normal", "600-normal", "700-normal", "800-normal"] },
-              "plus-jakarta-sans": { subsets: ["latin", "latin-ext"], variants: ["400-normal", "500-normal", "600-normal", "700-normal"] }
+              amiri: { subsets: ["arabic", "latin", "latin-ext"], variants: ["400-normal"] },
+              fredoka: { subsets: ["latin", "latin-ext"], variants: ["wght-normal"] },
+              outfit: { subsets: ["latin", "latin-ext"], variants: ["wght-normal"] },
+              "plus-jakarta-sans": { subsets: ["latin", "latin-ext"], variants: ["wght-normal"] }
             };
             const spec = specs[font];
             if (!spec) throw new Error(`No font subset policy for ${font}`);
@@ -86,7 +91,7 @@ jobs:
             const selected = [];
             for (const block of blocks) {
               const label = block.match(/\/\*\s*([^*]+)\s*\*\//)?.[1]?.trim() || "";
-              const match = label.match(/-(arabic|latin-ext|latin)-(\d+)-(normal|italic)$/);
+              const match = label.match(/-(arabic|latin-ext|latin)-(wght|\d+)-(normal|italic)$/);
               if (!match) continue;
               const [, subset, weight, style] = match;
               if (!spec.subsets.includes(subset) || !spec.variants.includes(`${weight}-${style}`)) continue;
@@ -100,7 +105,7 @@ jobs:
             console.log(`Vendored ${font}: ${selected.length} WOFF2 faces`);
           NODE
             cp "$FONT_LICENSE" "$FONT_DEST/LICENSE"
-            echo "@fontsource/$FONT@$FONT_VERSION" >> /tmp/fontsource-versions.txt
+            echo "$FONT_PACKAGE@$FONT_VERSION" >> /tmp/fontsource-versions.txt
             rm -rf package "$FONT_TARBALL"
           done
           cat > "$GITHUB_WORKSPACE/public/assets/vendor/fonts/VENDOR.md" <<EOF
