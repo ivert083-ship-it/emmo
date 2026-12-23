@@ -3,114 +3,174 @@
   "notice": "No profile is makeup-ready until GLB inspection and screenshot evidence are committed.",
   "models": {
     "riggedAdventurer": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Adventurer_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "ed43d9f8d2dfb0d069eb93df749e9e1cce170842",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedCasual": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Casual_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "a67f4495d64d9d6f5e08d85ba024815d88a5b195",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedFormal": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Formad_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "139c03afede432acdd613ce44207dd23f1b63c4d",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedMedieval": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Medieval_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "24014629857e71a8f5f1c9e12f904150818844e4",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedPunk": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Punk_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "2f8be0a22a56ab69ff116a855a5cf11f4fd4da6d",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedScifi": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "SciFi_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "69c04735122f1d8c01f1d9ca269bf1bc37e5033a",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedSoldier": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Soldier_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "c4eb59f40d879af5286042cd80c4da9d18b7fa6b",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedSuit": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Suit_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "3e808f9b15f5957e42e36e1cce8bd226a1cd748d",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedWitch": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Witch_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "ca15370f97dfa7fddd9107dcb13954385455a848",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "riggedWorker": {
-      "status": "pending-inspection",
-      "method": null,
-      "headMesh": null,
-      "headBone": null,
-      "skinMaterials": [],
+      "status": "uv-present-islands-unverified",
+      "method": "head-only-uv-composite-after-material-isolation",
+      "headMesh": "Worker_Head",
+      "headBone": "Head",
+      "skinMaterials": [
+        "Skin"
+      ],
+      "uvChannel": 0,
+      "baseColorTexturePresent": false,
+      "sharedSkinMaterialAcrossBodyAndHead": true,
       "uvProfile": null,
       "decalTransform": null,
+      "glbBlobSha": "ce4590b0ab050494dcd0a24e9abf07bebaf70533",
       "evidence": [],
-      "reason": "GLB geometry, UV/head-bone data and visual evidence have not been inspected; do not guess."
+      "reason": "Binary inspection confirms a head mesh, Head joint, UV0 and an untextured Skin material. Face UV islands are not visually mapped yet; Skin is shared with body geometry and must be isolated to the head before face-only texturing."
     },
     "pakistani": {
       "status": "pending-inspection",
