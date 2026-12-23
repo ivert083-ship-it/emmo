@@ -143,7 +143,25 @@ for (const status of [200, 401, 403, 404, 429, 500, 503]) {
     await page.locator("#chatInput").fill("Please answer this release smoke test.");
     await page.locator("#sendBtn").click();
     await expect(page.locator("#chatMessages")).not.toBeEmpty({ timeout: 15_000 });
-    if (status === 200) await expect(page.locator("#chatMessages")).toContainText("PLAYWRIGHT MOCK RESPONSE");
+    if (status === 200) {
+      await expect(page.locator("#chatMessages")).toContainText("PLAYWRIGHT MOCK RESPONSE");
+    } else {
+      const expectedTitle = ({
+        401: "Key rejected",
+        403: "Key rejected",
+        404: "Model unavailable",
+        429: "Quota reached",
+        500: "AI service error",
+        503: "AI service error"
+      })[status];
+      const error = page.locator("#chatMessages .ai-error-chip");
+      await expect(error).toBeVisible();
+      await expect(error).toContainText(expectedTitle);
+      await expect(error).toContainText(`Mock AI failure ${status}`);
+      await expect(page.locator("#chatMessages .ai-error-actions button").nth(0)).toHaveText("Retry");
+      await expect(page.locator("#chatMessages .ai-error-actions button").nth(1)).toHaveText("Use offline reply instead");
+      await expect(page.locator("#chatMessages")).not.toContainText("Local prepared response");
+    }
     expect(watched.consoleErrors).toEqual([]);
     expect(watched.pageErrors).toEqual([]);
     expect(watched.failedRequests).toEqual([]);
