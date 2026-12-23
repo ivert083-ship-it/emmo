@@ -65,9 +65,40 @@ jobs:
             FONT_LICENSE="$(find package -maxdepth 2 -type f \( -iname 'LICENSE*' -o -iname 'OFL.txt' \) | head -n 1)"
             test -n "$FONT_LICENSE"
             FONT_DEST="$GITHUB_WORKSPACE/public/assets/vendor/fonts/$FONT"
-            mkdir -p "$FONT_DEST"
-            cp -R package/files "$FONT_DEST/files"
-            cp package/index.css "$FONT_DEST/index.css"
+            rm -rf "$FONT_DEST"
+            mkdir -p "$FONT_DEST/files"
+            FONT_NAME="$FONT" FONT_PACKAGE_DIR="$WORK/package" FONT_DEST="$FONT_DEST" node --input-type=module <<'NODE'
+            import { copyFile, readFile, writeFile } from "node:fs/promises";
+            import path from "node:path";
+            const font = process.env.FONT_NAME;
+            const pkg = process.env.FONT_PACKAGE_DIR;
+            const dest = process.env.FONT_DEST;
+            const specs = {
+              amiri: { subsets: ["arabic", "latin", "latin-ext"], variants: ["400-normal", "700-normal", "400-italic"] },
+              fredoka: { subsets: ["latin", "latin-ext"], variants: ["500-normal", "600-normal", "700-normal"] },
+              outfit: { subsets: ["latin", "latin-ext"], variants: ["400-normal", "500-normal", "600-normal", "700-normal", "800-normal"] },
+              "plus-jakarta-sans": { subsets: ["latin", "latin-ext"], variants: ["400-normal", "500-normal", "600-normal", "700-normal"] }
+            };
+            const spec = specs[font];
+            if (!spec) throw new Error(`No font subset policy for ${font}`);
+            const css = await readFile(path.join(pkg, "index.css"), "utf8");
+            const blocks = css.match(/\/\*[^*]*\*\/\s*@font-face\s*\{[^}]*\}/g) || [];
+            const selected = [];
+            for (const block of blocks) {
+              const label = block.match(/\/\*\s*([^*]+)\s*\*\//)?.[1]?.trim() || "";
+              const match = label.match(/-(arabic|latin-ext|latin)-(\d+)-(normal|italic)$/);
+              if (!match) continue;
+              const [, subset, weight, style] = match;
+              if (!spec.subsets.includes(subset) || !spec.variants.includes(`${weight}-${style}`)) continue;
+              const file = block.match(/url\(\.\/files\/([^)]+\.woff2)\)/)?.[1];
+              if (!file) continue;
+              await copyFile(path.join(pkg, "files", file), path.join(dest, "files", file));
+              selected.push(block.replace(/src:\s*[^;]+;/, `src: url(./files/${file}) format('woff2');`));
+            }
+            if (!selected.length) throw new Error(`No matching WOFF2 faces found for ${font}`);
+            await writeFile(path.join(dest, "index.css"), selected.join("\\n\\n") + "\\n");
+            console.log(`Vendored ${font}: ${selected.length} WOFF2 faces`);
+            NODE
             cp "$FONT_LICENSE" "$FONT_DEST/LICENSE"
             echo "@fontsource/$FONT@$FONT_VERSION" >> /tmp/fontsource-versions.txt
             rm -rf package "$FONT_TARBALL"
