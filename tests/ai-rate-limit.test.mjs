@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { enforceAiRequest } from "../netlify/functions/_shared/rate-limit.mjs";
 import { HttpError, errorResponse } from "../netlify/functions/_shared/http.mjs";
 
@@ -92,4 +93,17 @@ test("HTTP error response includes Retry-After for rate-limited requests", async
   assert.equal(response.headers.get("Retry-After"), "75");
   const payload = await response.json();
   assert.equal(payload.details.code, "RATE_LIMITED");
+});
+
+
+test("Vercel and Render route chat/image through the same protected Netlify handlers", async () => {
+  const [apiChat, apiImage, server] = await Promise.all([
+    readFile(new URL("../api/chat.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../api/image.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../server.mjs", import.meta.url), "utf8")
+  ]);
+  assert.match(apiChat, /\.\.\/netlify\/functions\/chat\.mjs/);
+  assert.match(apiImage, /\.\.\/netlify\/functions\/image\.mjs/);
+  assert.match(server, /\.\/netlify\/functions\/chat\.mjs/);
+  assert.match(server, /\.\/netlify\/functions\/image\.mjs/);
 });
