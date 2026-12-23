@@ -1,8 +1,21 @@
-const CACHE_NAME = "emmo-family-world-v65-local-paint-layers-cache";
+const CACHE_NAME = "emmo-family-world-v66-local-font-assets";
 const SHELL = [
   "/",
   "/index.html",
   "/assets/styles.css",
+  "/assets/vendor/fonts/amiri/index.css",
+  "/assets/vendor/fonts/amiri/files/amiri-arabic-400-normal.woff2",
+  "/assets/vendor/fonts/amiri/files/amiri-latin-400-normal.woff2",
+  "/assets/vendor/fonts/amiri/files/amiri-latin-ext-400-normal.woff2",
+  "/assets/vendor/fonts/fredoka/index.css",
+  "/assets/vendor/fonts/fredoka/files/fredoka-latin-wght-normal.woff2",
+  "/assets/vendor/fonts/fredoka/files/fredoka-latin-ext-wght-normal.woff2",
+  "/assets/vendor/fonts/outfit/index.css",
+  "/assets/vendor/fonts/outfit/files/outfit-latin-wght-normal.woff2",
+  "/assets/vendor/fonts/outfit/files/outfit-latin-ext-wght-normal.woff2",
+  "/assets/vendor/fonts/plus-jakarta-sans/index.css",
+  "/assets/vendor/fonts/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+  "/assets/vendor/fonts/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-wght-normal.woff2",
   "/assets/gallery-data.js",
   "/assets/skills.js",
   "/assets/response-library.js",
