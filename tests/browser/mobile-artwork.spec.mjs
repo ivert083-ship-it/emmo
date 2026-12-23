@@ -69,7 +69,7 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
   const downloadPromise = page.waitForEvent("download");
   await page.locator("#paintSave").click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/Emmo-Painting-.*\\.png$/);
+  expect(download.suggestedFilename()).toMatch(/^Emmo-Painting-\\d+\\.png$/);
   await page.screenshot({ path: "artifacts/mobile-painting-390x844.png", fullPage: true });
 });
 
@@ -124,8 +124,9 @@ test("Guriya local outfit retry loads a model and camera targets the full body o
   );
   await localModel.click();
   await glbResponse;
-  await page.locator("#guriyaLookRetry").click();
   const viewer = page.locator("#guriyaLookViewer");
+  await viewer.scrollIntoViewIfNeeded();
+  await page.locator("#guriyaLookRetry").click();
   await page.waitForFunction(() => {
     const el = document.querySelector("#guriyaLookViewer");
     return !!el && el.modelIsVisible === true && typeof el.getDimensions === "function";
