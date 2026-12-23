@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import { mkdir } from "node:fs/promises";
+test.beforeEach(async () => { await mkdir("artifacts", { recursive: true }); });
 
 test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 
@@ -63,8 +65,9 @@ test("390x844 navigation and Painting Studio drawing survive reload with real PN
   await page.reload();
   await openSection(page, "paintingStudioTab");
   await expect.poll(readPixels).toEqual(beforeReload);
+  const downloadPromise = page.waitForEvent("download");
   await page.locator("#paintSave").click();
-  const download = await page.waitForEvent("download");
+  const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/Emmo-Painting-.*\.png$/);
   await page.screenshot({ path: "artifacts/mobile-painting-390x844.png", fullPage: true });
 });
