@@ -1,0 +1,72 @@
+{
+  "scope": "Guriya wardrobe only",
+  "updated": "2026-12-23",
+  "policy": "No external candidate may replace the original Guriya avatar or become a production garment target without source/derivative permission, real-face/body approval, garment-intersection visual review, animation screenshots, and device QA.",
+  "canonicalGuriyaRig": {
+    "status": "NOT VERIFIED",
+    "required": "Original Guriya body-only mesh with its exact armature hierarchy and verified derivative-use permission.",
+    "releaseWearables": 0
+  },
+  "candidates": [
+    {
+      "id": "grab3d-woman-base-rigged",
+      "name": "Grab3D Woman Base Mesh — rigged variant",
+      "sourceUrl": "https://grab3d.com/models/characters/woman-base-character/",
+      "downloadUrl": "https://grab3d.com/dl/woman-base-character-rigged/woman-base-character-rigged.glb",
+      "publisherDeclaredLicense": "CC0-1.0 (verify the downloaded package's own LICENSE.txt before redistribution)",
+      "role": "noncanonical-reference",
+      "status": "historical-branch-acquisition-and-structural-QA-recorded; binary-not-in-testing",
+      "historicalMeasurements": {
+        "bytes": 12902608,
+        "gitBlobSha": "ac71d9525a2e81ef9a37734a33d501dd0b63d202",
+        "skins": 1,
+        "joints": 24,
+        "animations": [
+          "run",
+          "walk"
+        ],
+        "triangles": 300000,
+        "textures": 3
+      },
+      "evidenceBoundary": "Measurements above are transcribed from the inspected source-branch QA record; they were not re-run against a binary in this testing commit.",
+      "productionAvatar": false,
+      "productionGarmentTarget": false,
+      "productionGarment": false,
+      "fittedWearables": 0
+    },
+    {
+      "id": "mint-womens-blouse",
+      "name": "Mint Women's Blouse",
+      "sourceUrl": "https://mint.gg/free-3d-models/womens-blouse",
+      "license": "source-page claim only; recheck before reuse",
+      "role": "static-garment-reference",
+      "status": "source-page-reference-only; binary-not-in-testing",
+      "productionGarment": false,
+      "productionAvatar": false
+    },
+    {
+      "id": "mint-white-wedding-dress",
+      "name": "Mint White Wedding Dress",
+      "sourceUrl": "https://mint.gg/free-3d-models/collection/shirts-pants-and-dresses/realistic",
+      "license": "source-page claim only; recheck before reuse",
+      "role": "static-garment-reference",
+      "status": "collection-listing-only; binary-not-in-testing",
+      "productionGarment": false,
+      "productionAvatar": false
+    },
+    {
+      "id": "mint-pakistani-shalwar-kameez",
+      "name": "Mint Pakistani Woman in Shalwar Kameez",
+      "sourceUrl": "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
+      "license": "source-page claim only; recheck before reuse",
+      "role": "static-cultural-silhouette-reference",
+      "status": "known-static-combined-character; not an independent wearable",
+      "skins": 0,
+      "productionGarment": false,
+      "productionAvatar": false
+    }
+  ],
+  "releaseCounts": {
+    "independentPakistaniWearablesVisuallyVerified": 0
+  }
+}
