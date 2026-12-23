@@ -477,7 +477,7 @@
     <span class="pill-tag">EMMO · GURIYA COUTURE HOUSE</span>
     <h2>Guriya ka 3D Fashion Studio</h2>
     <p class="section-intro">Explore real 3D looks with pro camera, studio-light presets, stage moods and mobile-friendly controls. Asset type aur licence har model ke saath clear hai.</p>
-    <div class="guriya-hd-launch"><a class="btn-luxury" href="/guriya-hd-studio.html">💄 Open HD Makeup &amp; Dress Studio</a><span>22 Pakistani looks · full makeup kit · jewellery · hijab · PNG export</span></div>
+    <div class="guriya-hd-launch"><a class="btn-luxury" href="/guriya-hd-studio.html">💄 Open HD Makeup &amp; Dress Studio</a><span>22 3D assets · model-specific labels · camera framing controls</span></div>
     <div class="guriya-couture-stats">
       <div><strong>15</strong><span>3D assets</span></div>
       <div><strong>25</strong><span>Couture briefs</span></div>
@@ -507,7 +507,7 @@
           <span id="guriyaLookPosterText">3D outfit download ho raha hai…</span>
         </div>
       </model-viewer>
-      <div class="guriya-camera-toolbar">
+      <div class="guriya-camera-toolbar">\n        <div class="guriya-camera-presets" role="group" aria-label="Character framing">\n          <button type="button" data-guriya-framing="full" class="active" aria-pressed="true">Full body</button>\n          <button type="button" data-guriya-framing="upper" aria-pressed="false">Upper body</button>\n          <button type="button" data-guriya-framing="face" aria-pressed="false">Face close-up</button>\n        </div>
         <div class="guriya-camera-presets" aria-label="Camera angle">
           <button type="button" data-guriya-camera="front">Front</button>
           <button type="button" data-guriya-camera="threeQuarter" class="active">3/4 View</button>
@@ -539,8 +539,8 @@
         <label class="guriya-spin-toggle"><input id="guriyaAutoRotate" type="checkbox"> Auto rotate</label>
       </div>
       <section class="guriya-look-builder" aria-label="Single avatar outfit and beauty customizer">
-        <div class="guriya-material-heading"><div><strong>👗 One Guriya · Mix & Match Wardrobe</strong><small>Ek hi loaded character par available 3D materials ko customize karo</small></div><span>SAME AVATAR</span></div>
-        <p class="guriya-builder-note">Neeche kisi category par click karo, phir colour/preset chuno. Changes isi viewer ke current character par apply hongi. Sirf GLB mein maujood aur naam se pehchani ja sakne wali material surfaces edit hoti hain; missing garment meshes ko fake fitted outfit nahi dikhaya jayega.</p>
+        <div class="guriya-material-heading"><div><strong>👗 Current Model · Material Controls</strong><small>Controls apply only to editable materials in the selected GLB</small></div><span>SELECTED MODEL</span></div>
+        <p class="guriya-builder-note">Neeche kisi category par click karo, phir colour/preset chuno. Changes sirf selected GLB ke editable materials par apply hongi. Models alag characters ya garment studies ho sakte hain; yeh controls unhein ek shared avatar mein convert nahi karte.</p>
         <div class="guriya-builder-slots" role="group" aria-label="Wardrobe categories">
           <button type="button" data-guriya-slot="dress" aria-pressed="true">👗 Suit / Kameez</button>
           <button type="button" data-guriya-slot="lower">👖 Shalwar / Trouser</button>
