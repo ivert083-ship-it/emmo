@@ -966,7 +966,7 @@
         <div>
           <label style="font-size:0.8rem;font-weight:700;color:var(--accent);display:block;margin-bottom:5px;">🔐 Secure AI Connection</label>
           <div class="status-line" id="apiStatus">Checking secure server connection…</div>
-          <p class="small-muted" style="margin-top:6px;">API keys are server-only. Add GEMINI_API_KEY and GEMINI_API_KEY_BACKUP in Vercel for Production AND Preview, then Redeploy. Never paste an API key into this screen or chat.</p><label for="aiDiagnosticsSecret" style="font-size:0.78rem;font-weight:700;display:block;margin:10px 0 5px;">Protected diagnostics secret (AI_DIAGNOSTICS_SECRET)</label><input id="aiDiagnosticsSecret" class="styled-input" type="password" autocomplete="off" placeholder="Enter diagnostics secret — not your Gemini API key" /><div id="aiDiagnosticsChecklist" class="small-muted" aria-live="polite" style="margin-top:9px;white-space:normal;">Connection test will check key presence, model availability, text and image generation.</div><p class="small-muted" style="margin-top:6px;display:none;">API key browser mein kabhi mat likho. Google AI Studio se fresh Gemini API key banao, phir Vercel → Project Settings → Environment Variables mein GEMINI_API_KEY add/update karo (Production + Preview) aur Redeploy karo. Purani unrestricted keys reject ho sakti hain; backup key alag Google project se rakho.</p>
+          <p class="small-muted" style="margin-top:6px;">API keys are server-only. Add GEMINI_API_KEY and GEMINI_API_KEY_BACKUP in Vercel for Production AND Preview, then Redeploy. Never paste an API key into this screen or chat.</p><label for="aiDiagnosticsSecret" style="font-size:0.78rem;font-weight:700;display:block;margin:10px 0 5px;">Protected diagnostics secret (AI_DIAGNOSTICS_SECRET)</label><input id="aiDiagnosticsSecret" class="styled-input" type="password" autocomplete="off" placeholder="Enter diagnostics secret — not your Gemini API key" /><div id="aiDiagnosticsChecklist" class="small-muted" aria-live="polite" style="margin-top:9px;white-space:normal;">Connection test will check key presence, model availability, text and image generation.</div>
         </div>
 
         <div class="model-select-box">
@@ -986,7 +986,7 @@
           <p class="small-muted" style="margin-top:5px;">Image requests may have no free-tier quota on some Google Emmo ki Duniya projects. The app will show the actual provider error instead of fabricating an image.</p>
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
-          <button class="btn-glass" onclick="testAIConnection()">Test Google Connection</button>
+          <button class="btn-glass" onclick="testAIConnection()">Connection test</button>
           <button class="btn-luxury" onclick="saveSettings()">Save Settings ✅</button>
         </div>
       </div>
