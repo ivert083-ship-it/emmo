@@ -4,8 +4,9 @@ import { readFile } from "node:fs/promises";
 
 const workflow = await readFile(new URL("../.github/workflows/guriya-blender-inspection.yml", import.meta.url), "utf8");
 
-test("Blender source inspection runs for main and testing changes", () => {
-  assert.match(workflow, /branches:\s*\[main, testing\]/);
+test("Blender source inspection runs on main pushes and pull requests targeting main", () => {
+  assert.match(workflow, /push:\s*\n\s*branches:\s*\[main\]/);
+  assert.match(workflow, /pull_request:\s*\n\s*branches:\s*\[main\]/);
   assert.match(workflow, /workflow_dispatch:/);
   assert.match(workflow, /source-assets\/guriya\/\*\*/);
 });
