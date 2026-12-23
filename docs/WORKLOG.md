@@ -80,3 +80,10 @@
 - Change: both Guriya studios now load model-viewer from the same-origin vendor path; external jsDelivr/unpkg model-viewer fallbacks removed. Google Fonts link/preconnect removed and replaced with local font CSS.
 - Change: service-worker cache bumped to `emmo-family-world-v63-local-model-viewer-fonts-r1`; local model-viewer JS and font CSS added to the shell precache. Font files are same-origin and runtime-cached on first online load.
 - NOT VERIFIED: exact-head Playwright/offline run until PR CI completes. CSP Report-Only/enforcement and shared Upstash rate limits remain separate Phase 3 tasks.
+
+## Phase 3 — Same-origin model-viewer and offline fonts
+- VERIFIED: GitHub Actions vendor workflow completed successfully on commit `237171517450b00b1f9db06d5070288ac81beac5`.
+- VERIFIED: `@google/model-viewer@4.4.0` bundle is 1,069,272 bytes, SHA-256 `18b2e711035aa4705ee281530a55dc2338ff05eed3d70ae16d54105282a75ed5`; upstream license is present.
+- VERIFIED: Amiri (static) and variable Fredoka, Outfit, Plus Jakarta Sans are vendored at Fontsource 5.3.1. Selected WOFF2 faces: Amiri 3, Fredoka 2, Outfit 2, Plus Jakarta Sans 2. Each family includes its upstream license.
+- Change: Guriya studios load the local model-viewer bundle; Google Fonts and jsDelivr/unpkg model-viewer runtime links are removed. PWA shell precaches local model-viewer JS and local font CSS; CACHE_NAME is v63.
+- NOT VERIFIED: full browser/offline release gate until the vendor PR is merged into integration and tested with the Playwright suite. CSP and Upstash rate limiting remain outstanding.
