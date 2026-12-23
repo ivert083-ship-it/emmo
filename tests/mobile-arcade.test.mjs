@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { CACHE_NAME } from "./helpers/cache-name.mjs";
 import { readFile, stat } from "node:fs/promises";
 
 const read=(path)=>readFile(new URL(path,import.meta.url),"utf8");
@@ -55,7 +56,7 @@ test("each local game content pack stays below the 2MB per-game budget",async()=
 
 test("all game packs are included in the PWA cache and syntax checks",()=>{
   for(const path of ["/assets/game-packs/snake-pack.js","/assets/game-packs/ttt-pack.js","/assets/game-packs/ball-pack.js","/assets/game-packs/memory-pack.js","/assets/memory-game.js"])assert.ok(sw.includes(path));
-  assert.match(sw,/emmo-family-world-v61/);
+  assert.ok(sw.includes(CACHE_NAME));
   for(const path of ["snake-pack","ttt-pack","ball-pack","memory-pack"])assert.ok(pkg.includes(path+".js"));
 });
 
@@ -113,6 +114,6 @@ test("HD Arcade ships four original canvas games with touch controls and offline
  assert.match(css,/\.hd-arcade-overlay\.is-open/);
  assert.match(css,/safe-area-inset-bottom/);
  assert.match(sw,/\/assets\/hd-arcade\.js/);
- assert.match(sw,/emmo-family-world-v61/);
+ assert.ok(sw.includes(CACHE_NAME));
  assert.match(pkg,/node --check public\/assets\/hd-arcade\.js/);
 });
