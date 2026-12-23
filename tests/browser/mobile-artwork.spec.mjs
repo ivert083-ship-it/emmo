@@ -69,7 +69,7 @@ test("390x844 navigation and Painting Studio artwork survive reload", async ({ p
   const downloadPromise = page.waitForEvent("download");
   await page.locator("#paintSave").click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/^Emmo-Painting-\\d+\\.png$/);
+  expect(download.suggestedFilename()).toMatch(/^Emmo-Painting-\d+\.png$/);
   await page.screenshot({ path: "artifacts/mobile-painting-390x844.png", fullPage: true });
 });
 
