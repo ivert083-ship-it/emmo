@@ -1,14 +1,36 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
+
 export default defineConfig({
-  testDir: "./tests/browser",
-  timeout: 60000,
-  expect: { timeout: 10000 },
+  testDir: "./tests/e2e",
+  testMatch: "**/*.release.spec.mjs",
   fullyParallel: false,
-  retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [["line"], ["html", { outputFolder: "playwright-report", open: "never" }]] : "list",
+  forbidOnly: Boolean(process.env.CI),
+  retries: 0,
+  workers: process.env.CI ? 2 : undefined,
+  reporter: [["list"], ["html", { outputFolder: "playwright-report", open: "never" }]],
+  outputDir: "test-results",
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:4173",
+    baseURL: process.env.BASE_URL || "http://127.0.0.1:10000",
+    browserName: "chromium",
     trace: "retain-on-failure",
-    screenshot: "only-on-failure"
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
+    serviceWorkers: "allow"
+  },
+  projects: [
+    {
+      name: "desktop-1366x768",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 768 } }
+    },
+    {
+      name: "mobile-390x844",
+      use: { ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
+    }
+  ],
+  webServer: process.env.BASE_URL ? undefined : {
+    command: "node server.mjs",
+    url: "http://127.0.0.1:10000/healthz",
+    reuseExistingServer: !process.env.CI,
+    timeout: 60_000
   }
 });
