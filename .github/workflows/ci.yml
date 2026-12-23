@@ -54,10 +54,10 @@ jobs:
 
   browser-netlify-preview:
     needs: browser-release-gate
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 38
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 40
     runs-on: ubuntu-24.04
     env:
-      BASE_URL: https://deploy-preview-38--emmobabli.netlify.app
+      BASE_URL: https://deploy-preview-40--emmobabli.netlify.app
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
