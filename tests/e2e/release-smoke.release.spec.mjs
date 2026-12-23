@@ -1,0 +1,166 @@
+import { test, expect } from "@playwright/test";
+
+const sections = [
+  ["homeTab", "Ghar"],
+  ["chatTab", "Baat Cheet"],
+  ["skillsTab", "Seekho aur Karo"],
+  ["responsesTab", "Jawabat ki Library"],
+  ["galleryTab", "Yaadein aur Stickers"],
+  ["editorTab", "Tasveer ka Corner"],
+  ["islamicCompanionTab", "Islamic Companion"],
+  ["paintingStudioTab", "Painting Studio"],
+  ["openGamesTab", "Open-source Games"],
+  ["duaTab", "Duaen"],
+  ["tasbeehTab", "Tasbeeh Counter"],
+  ["calendarTab", "Calendar"],
+  ["dollTab", "Guriya ka Ghar"],
+  ["gamesTab", "Choti Games"],
+  ["loveNotesTab", "Ahmad ke Paigham"],
+  ["memoriesTab", "Yaadon ka Sandook"],
+  ["moodTab", "Aaj ka Mood"],
+  ["storiesTab", "Udaas Dil & Kahani Ghar"],
+  ["aboutTab", "Madad"]
+];
+
+function watchBrowser(page) {
+  const consoleErrors = [];
+  const pageErrors = [];
+  const failedRequests = [];
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("requestfailed", request => {
+    failedRequests.push({
+      url: request.url(),
+      error: request.failure()?.errorText || "request failed"
+    });
+  });
+  return { consoleErrors, pageErrors, failedRequests };
+}
+
+async function mockAi(page, status = 200) {
+  await page.route("**/api/chat", route => route.fulfill({
+    status,
+    contentType: "application/json",
+    body: JSON.stringify(status === 200
+      ? { text: "PLAYWRIGHT MOCK RESPONSE", provider: "mock", modelUsed: "mock-model" }
+      : { error: true, message: `Mock AI failure ${status}`, details: { code: "MOCK_FAILURE" } })
+  }));
+  await page.route("**/api/image", route => route.fulfill({
+    status,
+    contentType: "application/json",
+    body: JSON.stringify(status === 200
+      ? { image: { mimeType: "image/png", data: "aGVsbG8=" }, provider: "mock" }
+      : { error: true, message: `Mock image failure ${status}`, details: { code: "MOCK_FAILURE" } })
+  }));
+}
+
+async function openSection(page, id) {
+  const navButton = page.locator(`.nav-tabs button[data-tab="${id}"]`);
+  if (!(await navButton.isVisible())) {
+    const menuButton = page.locator(".mobile-menu-btn");
+    if (await menuButton.isVisible()) await menuButton.click();
+  }
+  await navButton.click();
+  await expect(page.locator(`#${id}`)).toBeVisible();
+}
+
+async function openAiSettings(page) {
+  const button = page.locator(".nav-tabs button").filter({ hasText: "AI Settings" });
+  if (!(await button.isVisible())) {
+    const menuButton = page.locator(".mobile-menu-btn");
+    if (await menuButton.isVisible()) await menuButton.click();
+  }
+  await button.click();
+  await expect(page.locator("#settingsModal")).toBeVisible();
+  await page.locator("#settingsModal button").first().click();
+  await expect(page.locator("#settingsModal")).toBeHidden();
+}
+
+test("all main-menu sections open, show content and remain keyboard reachable", async ({ page }) => {
+  const watched = watchBrowser(page);
+  await mockAi(page);
+  await page.goto("/");
+  await expect(page.locator("#homeTab")).toBeVisible();
+
+  for (const [id] of sections) await openSection(page, id);
+  await openAiSettings(page);
+
+  let focusedVisible = 0;
+  for (let index = 0; index < 16; index++) {
+    await page.keyboard.press("Tab");
+    const focused = page.locator(":focus");
+    if (await focused.count()) {
+      await expect(focused).toBeVisible();
+      focusedVisible++;
+    }
+  }
+  expect(focusedVisible).toBeGreaterThan(0);
+  expect(watched.consoleErrors, "browser console errors").toEqual([]);
+  expect(watched.pageErrors, "uncaught page errors").toEqual([]);
+  expect(watched.failedRequests, "failed network requests (AI endpoints are mocked)").toEqual([]);
+});
+
+test("Guriya HD Beauty Studio page loads its local interface", async ({ page }) => {
+  const watched = watchBrowser(page);
+  await mockAi(page);
+  await page.goto("/guriya-hd-studio.html");
+  await expect(page.locator("header h1")).toContainText("Guriya HD Beauty Studio");
+  await expect(page.locator(".stage svg")).toBeVisible();
+  await expect(page.locator(".panel")).toBeVisible();
+  expect(watched.consoleErrors).toEqual([]);
+  expect(watched.pageErrors).toEqual([]);
+  expect(watched.failedRequests).toEqual([]);
+});
+
+for (const status of [200, 401, 403, 404, 429, 500, 503]) {
+  test(`chat client handles mocked AI response status ${status}`, async ({ page }) => {
+    const watched = watchBrowser(page);
+    await mockAi(page, status);
+    await page.goto("/");
+    await openSection(page, "chatTab");
+    await page.locator("#chatInput").fill("Please answer this release smoke test.");
+    await page.locator("#sendBtn").click();
+    await expect(page.locator("#chatMessages")).not.toBeEmpty({ timeout: 15_000 });
+    if (status === 200) await expect(page.locator("#chatMessages")).toContainText("PLAYWRIGHT MOCK RESPONSE");
+    expect(watched.consoleErrors).toEqual([]);
+    expect(watched.pageErrors).toEqual([]);
+    expect(watched.failedRequests).toEqual([]);
+  });
+}
+
+test("offline reload keeps all sections, local games and Guriya Studio shell available", async ({ page, context }) => {
+  const watched = watchBrowser(page);
+  await mockAi(page);
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise(resolve => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
+    }
+  });
+  await page.reload();
+  await expect(page.locator("#homeTab")).toBeVisible();
+
+  // Visit each lazy section once while online so same-origin assets enter the runtime cache.
+  for (const [id] of sections) await openSection(page, id);
+  await page.goto("/guriya-hd-studio.html");
+  await expect(page.locator(".stage svg")).toBeVisible();
+
+  await context.setOffline(true);
+  await page.goto("/");
+  await expect(page.locator("#homeTab")).toBeVisible();
+  for (const [id] of sections) await openSection(page, id);
+
+  await page.goto("/free-games/extra/snake.html");
+  await expect(page.locator("body")).toBeVisible();
+  await page.goto("/free-games/2048/index.html");
+  await expect(page.locator("body")).toBeVisible();
+  await page.goto("/guriya-hd-studio.html");
+  await expect(page.locator(".stage svg")).toBeVisible();
+
+  expect(watched.consoleErrors, "offline console errors").toEqual([]);
+  expect(watched.pageErrors, "offline uncaught errors").toEqual([]);
+  expect(watched.failedRequests, "offline failed requests").toEqual([]);
+});
