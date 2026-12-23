@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { readCacheName } from "./helpers/cache-name.mjs";
+const activeCacheName = await readCacheName();
 const read=(path)=>readFile(new URL(path,import.meta.url),"utf8");
 const [html,games,studio,app,css,sw,pkg]=await Promise.all([
   read("../public/index.html"),
@@ -93,7 +94,7 @@ test("Guriya cache, camera, favourites and mobile model presentation are wired",
   assert.ok(sw.includes("/assets/guriya-studio.js"));
   assert.ok(sw.includes("emmo-guriya-models-v1"));
   assert.ok(sw.includes("emmo-guriya-models-v2"));
-  assert.ok(sw.includes(await readCacheName()), "service-worker cache assertions must follow the active cache version");
+  assert.ok(sw.includes(activeCacheName), "service-worker cache assertions must follow the active cache version");
   assert.match(pkg,/node --check public\/assets\/guriya-studio\.js/);
 });
 
