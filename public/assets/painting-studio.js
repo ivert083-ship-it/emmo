@@ -86,6 +86,6 @@ async function init(){canvas=$("emmoPaintCanvas");board=$("emmoPaintBoard");if(!
  const shortcuts={b:"brush",p:"pencil",m:"marker",h:"highlighter",e:"eraser",a:"airbrush",w:"watercolor",c:"calligraphy",l:"line",r:"rect",o:"ellipse",v:"pointer"};
  if(shortcuts[key]&&!mod&&!e.altKey){e.preventDefault();selectTool(shortcuts[key])}
  if(key==="escape"){drawing=false;panning=false;before=start=last=panOrigin=null;canvas.style.cursor="crosshair"}
-});zoom(100);selectTool("brush");buttons();window.emmoPaintSetColor=v=>{if(/^#[0-9a-f]{6}$/i.test(v))$("paintColor").value=v};window.emmoPaintSave=exportPng}
+});zoom(100);selectTool("brush");buttons();window.emmoPaintSetColor=v=>{if(/^#[0-9a-f]{6}$/i.test(v))$("paintColor").value=v};window.emmoPaintSave=exportPng;canvas.dataset.ready="true";window.dispatchEvent(new Event("emmo:painting-studio-ready"))}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
