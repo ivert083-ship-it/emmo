@@ -37,59 +37,53 @@ App ab **4 alag key slots + 1 list** support karti hai. Order mein try hoti hain
 
 ---
 
-## 4. Vercel mein keys add/update karne ke steps
+## 4. Current Vercel setup and protected diagnostics
 
-1. [Vercel dashboard](https://vercel.com) → project `emmobablii` kholo.
-2. **Settings → Environment Variables** par jao.
-3. Naam (`GEMINI_API_KEY`) aur value paste karo. **Production + Preview + Development** teeno scopes select karo.
-4. Save karo.
-5. **Redeploy zaroori hai!** Environment variables sirf nayi deployment par apply hote hain. Deployments tab mein kisi bhi latest deploy ke aage `⋯` → **Redeploy** karo (ya koi naya merge/push karo). Redeploy ke baghair purani deployment purani env ke saath chalti rehti hai — yeh sab se common wajah hai ke "keys add hain par kaam nahi kar rahi".
-6. Netlify par bhi same tareeqa hai (Site configuration → Environment variables → Functions scope → fresh deploy).
+**Current authoritative guide:** [AI Diagnostics and Gemini API Setup](AI_DIAGNOSTICS.md). It replaces older setup instructions below this heading.
 
----
+Vercel Dashboard → EMMO project → Settings → Environment Variables:
 
-## 5. Connection test karne ke 3 tareeqay
+- Add GEMINI_API_KEY for BOTH Production and Preview.
+- Add GEMINI_API_KEY_BACKUP for BOTH Production and Preview. This must come from a second Google Cloud project.
+- Add AI_DIAGNOSTICS_SECRET for BOTH Production and Preview.
+- Save, then redeploy Preview and Production. Environment variables are applied only to new deployments.
 
-1. **In-app button:** Settings dialog mein **Test Google Connection** button dabao. Successful par "Google Gemini se real API response receive ho gaya" message aata hai.
-2. **Health check:** `https://<your-domain>/api/health` kholo. `configured: true` aur `availableKeys: N` dikhega (kitni keys server ko mil rahi hain). Yeh kabhi key ki value nahi dikhata.
-3. **Test endpoint:** `/api/test` se bhi real Gemini call hoti hai.
+Never paste Gemini keys into chat, source code, frontend files, screenshots or GitHub. Do not use referrer/IP application restrictions that block server-side Vercel requests.
 
-Agar `availableKeys: 0` aaye to keys deploy ko nahi milin — step 4 ka redeploy yaad se karo.
+## 5. Protected diagnostics
 
----
+Normal endpoint: /api/health
 
-## 6. Error messages ka matlab aur hal
+Deep diagnostics (requires AI_DIAGNOSTICS_SECRET):
 
-| Google ka response | App ka message | Matlab aur hal |
-|---|---|---|
-| HTTP 400 | "API key not valid..." | Key ghalat/expired. AI Studio se nayi key banao |
-| HTTP 401 | "Google did not accept this Gemini API key..." | Key invalid ya delete ho chuki. Nayi key + redeploy |
-| HTTP 403 | "Google blocked this key or project permissions..." | Unrestricted key reject hui ya permissions missing. Nayi AI Studio key banao ya Cloud Console key ko Generative Language API par restrict karo |
-| HTTP 404 | "The selected Gemini model is unavailable..." | Yeh model is Google project ke liye available nahi. Model selector se doosra model chuno (app khud fallback karti hai) |
-| HTTP 429 | "quota or rate limit" | Is project ka free quota khatam. Backup/3rd key (alag project) add karo, ya thori der baad retry |
-| HTTP 5xx | **"Google Gemini is temporarily unavailable. Please retry shortly."** | Google ki service side par temporary masla — key ki galti nahi. Thori der baad retry karo |
+curl -H "x-emmo-diagnostics-secret: YOUR_AI_DIAGNOSTICS_SECRET" "https://YOUR-PREVIEW-DOMAIN/api/health?deep=1"
 
-**Aapka "temporarily unavailable" error:** iska matlab Google ne 5xx diya, key reject nahi hui. Keys valid hain lekin Google ki service us waqt overload/down thi. Do 3 keys (alag projects) rakho taake ek fail ho to doosri chale.
+The response shows only each key's presence, length and last two characters. It lists each key's live model catalog, runs a tiny text generation and a tiny image generation test, and reports status, latency and sanitized errors. The image test consumes image quota.
 
----
+## 6. Current API contracts and model discovery
 
-## 7. Offline mode ka system (jab AI available na ho)
+Google's current API reference recommends the Interactions API as the standard API for new Gemini applications. EMMO uses POST /v1beta/interactions for both text and image generation/editing.
 
-AI service down/quota par ho to app khud baat karne ke liye **Offline Reply Vault** use karti hai:
+Text requests use model, system_instruction, input and generation_config. Responses are parsed from output_text or steps[].content text blocks. Image requests use input content blocks (image first when editing, then text) and response_format: { type: "image" }; responses are parsed from output_image.data or steps[].content image blocks. Requests set store=false.
 
-- 7 topics: general, funny, emotion, study, tech, game, islamic — message se auto-detect hota hai.
-- **4 reply layouts**: guide, checklist, conversational, direct — har reply ka structure seed-based rotate hota hai, sab ek hi template mein nahi aate.
-- **No-repeat guard**: pichle 4 replies ka core text yaad rehta hai; agar wohi line dobara banne lage to next variant pick hota hai.
-- Quota/429 error par offline reply saaf batata hai ke "AI service ki request limit hit hai" — koi fake AI answer nahi.
-- Yeh replies prepared phrase banks hain, live AI nahi — current facts offline verify nahi ho sakte, aur replies khud yeh disclaimer dete hain.
+The models.list endpoint is still used per key to discover project-available models. For text, supportedGenerationMethods containing generateContent is used as a capability hint; the actual generation call is Interactions. Model names are ranking hints only, and every candidate must appear in that key's own models.list response. See AI_DIAGNOSTICS.md for the exact preference order and official Google documentation links.
 
----
+## 7. Error and offline behavior
 
-## 8. Security checklist
+Live errors are no longer silently replaced by local responses. When the browser is online, the chat shows the actual English category and offers Retry and Use offline reply instead. Offline Reply Vault is automatic only when the browser reports navigator.onLine = false, or when the visitor explicitly chooses the offline action. Offline replies are labelled as local prepared responses, not live AI.
 
-- [ ] Keys sirf Vercel/Netlify environment variables mein
-- [ ] Har key alag Google AI Studio project se
-- [ ] Chat/browser/repo mein kabhi paste nahi ki
-- [ ] Purani exposed keys AI Studio mein revoke kar din
-- [ ] Env change ke baad redeploy kar diya
-- [ ] `/api/health` par `availableKeys` check kar liya
+The backend tries the backup key for 401, 403, 429 and 5xx. For model-not-found errors, it tries the next listed model before switching keys for that same model.
+
+## 8. Tests
+
+Run npm run test:ai and npm run check for mocked-fetch unit tests and syntax checks. Playwright UI tests cover a mocked chat failure and mocked successful answer; see AI_DIAGNOSTICS.md for the install/run commands.
+
+## 9. Security checklist
+
+- [ ] Keys exist only in server-side environment variables.
+- [ ] Primary and backup keys belong to different Google projects.
+- [ ] Vercel scopes include Production and Preview.
+- [ ] AI_DIAGNOSTICS_SECRET is configured and private.
+- [ ] Old/exposed keys have been revoked and replaced.
+- [ ] Preview and Production were redeployed after environment changes.
+- [ ] Protected deep diagnostics confirm actual text and image access.
