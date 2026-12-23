@@ -67,11 +67,7 @@ async function openSection(page, id) {
 }
 
 async function openAiSettings(page) {
-  const button = page.locator(".nav-tabs button").filter({ hasText: "AI Settings" });
-  if (!(await button.isVisible())) {
-    const menuButton = page.locator(".mobile-menu-btn");
-    if (await menuButton.isVisible()) await menuButton.click();
-  }
+  const button = page.getByRole("button", { name: /AI Settings/ });
   await button.click();
   await expect(page.locator("#settingsModal")).toBeVisible();
   await page.locator("#settingsModal button").first().click();
