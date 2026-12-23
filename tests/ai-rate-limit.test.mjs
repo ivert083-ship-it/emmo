@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { enforceAiRequest } from "../netlify/functions/_shared/rate-limit.mjs";
+import { HttpError, errorResponse } from "../netlify/functions/_shared/http.mjs";
 
 const envKeys = [
   "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN", "NODE_ENV", "FAMILY_PIN",
@@ -83,4 +84,12 @@ test("429 responses expose a Retry-After header", async t => {
   globalThis.fetch = async () => new Response(JSON.stringify({ result: [0, 3, 90] }), { status: 200 });
   const request = new Request("https://app.example/api/image", { method: "POST", body: "{}" });
   await assert.rejects(() => enforceAiRequest(request, "image"), error => error.status === 429 && error.details.retryAfter === 90);
+});
+
+test("HTTP error response includes Retry-After for rate-limited requests", async () => {
+  const response = errorResponse(new HttpError(429, "AI request limit reached.", { retryAfter: 75, code: "RATE_LIMITED" }));
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("Retry-After"), "75");
+  const payload = await response.json();
+  assert.equal(payload.details.code, "RATE_LIMITED");
 });
