@@ -38,7 +38,7 @@ test("no game or audio starts automatically; recipes use an explicitly started t
 
 test("all new games and art module are included in the offline service-worker shell", () => {
   assert.ok(sw.includes('"/assets/games-art.js"'));
-  assert.ok(sw.includes("v75-offline-games-art"));
+  assert.ok(sw.includes("emmo-family-world-v78-guriya-wardrobe-controls"));
 });
 
 test("cooking game is an interactive ingredient-choice game, separate from recipes", () => {
