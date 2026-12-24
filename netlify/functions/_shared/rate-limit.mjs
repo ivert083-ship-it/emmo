@@ -124,3 +124,17 @@ export async function enforceAiRequest(request, kind) {
     });
   }
 }
+
+export function rateLimitHealth() {
+  const sharedStorageConfigured = Boolean(
+    process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+  );
+  const deploymentTarget = process.env.VERCEL_ENV
+    || process.env.CONTEXT
+    || (process.env.RENDER === "true" ? "production" : "local");
+  return {
+    deploymentTarget,
+    sharedStorageConfigured,
+    productionReady: deploymentTarget !== "production" || sharedStorageConfigured
+  };
+}
