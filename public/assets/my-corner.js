@@ -288,7 +288,7 @@
   }
   async function restoreBackup(event){
     const file=event.target.files?.[0];if(!file)return;
-    try{if(file.size>25*1024*1024)throw new Error("Backup file bohat bari hai.");const parsed=JSON.parse(await file.text());if(parsed.id!==RECORD_ID||parsed.version!==1||!parsed.cipher||!parsed.salt)throw new Error("Yeh EMMO backup file nahi lagti.");await dbPut(parsed);key=null;salt=null;state=stateDefault();showLocked("Backup restore ho gaya. Ab us waqt wala PIN likho.");}
+    try{if(file.size>25*1024*1024)throw new Error("Backup file bohat bari hai.");const parsed=JSON.parse(await file.text());if(parsed.id!==RECORD_ID||parsed.version!==1||!parsed.cipher||!parsed.salt)throw new Error("Yeh EMMO backup file nahi lagti.");const current=await dbGet();if(current)throw new Error("Is phone par pehle se My Corner data hai. Restore ne usay overwrite nahi kiya; pehle current encrypted backup download karo.");await dbPut(parsed);key=null;salt=null;state=stateDefault();showLocked("Backup restore ho gaya. Ab us waqt wala PIN likho.");}
     catch(error){toast(error.message||"Backup restore nahi hua.");}
     finally{event.target.value="";}
   }
