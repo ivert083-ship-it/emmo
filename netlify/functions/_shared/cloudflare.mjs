@@ -227,7 +227,9 @@ export async function generateCloudflareImage({ prompt, image: sourceImage = nul
       if (status === 429 || /quota|neurons|rate.?limit|out of capacity/i.test(String(error.message || ""))) {
         MODEL_COOLDOWN.set(model, Date.now() + 60_000);
       }
-      if (status === 401 || status === 403) break;
+      // FLUX.1 and FLUX.2 are separate model routes. Keep the configured
+      // credential error visible to logs, but still attempt Klein 4B as the
+      // specified next image provider/model before returning unavailable.
     }
   }
   throw last || new HttpError(504, "Cloudflare image fallback budget expired.");
