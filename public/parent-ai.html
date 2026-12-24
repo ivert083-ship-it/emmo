@@ -66,6 +66,7 @@ h1{margin:0 0 4px;font-size:1.55rem}h2{font-size:1rem;margin:0 0 12px}.muted{col
         metric("Gemini key valid",summary.keysValid?"Yes":"No",Boolean(summary.keysValid)),
         metric("Text models listed",summary.textModelsAvailable?"Yes":"No",Boolean(summary.textModelsAvailable)),
         metric("Cloudflare credentials",cf.configured?"Present":"Missing",Boolean(cf.configured)),
+        metric("Preview/production limiter",data.rateLimit?.sharedStorageConfigured?"Shared store ready":data.rateLimit?.productionReady?"Preview local limiter":"Production store missing",Boolean(data.rateLimit?.productionReady)),
         metric("Gemini image quota gate",data.geminiImageFreeQuotaEnabled?"Enabled":"Disabled",null),
         metric("Chat provider test",summary.textWorks?"Passed":"Not passed",Boolean(summary.textWorks))
       ].join("");
