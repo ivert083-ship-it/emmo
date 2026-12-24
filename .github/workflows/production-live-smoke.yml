@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: production-live-smoke-main
+  group: production-live-smoke-main-fast
   cancel-in-progress: true
 
 jobs:
