@@ -184,7 +184,7 @@
     $("emmoDiaryStickers").addEventListener("click",e=>{const b=e.target.closest("[data-sticker]");if(b){selectedSticker=b.dataset.sticker;$("emmoDiaryStickers").querySelectorAll("button").forEach(x=>x.style.outline=x===b?"3px solid var(--accent)":"none");}});
     $("emmoDiaryForm").addEventListener("submit",async e=>{
       e.preventDefault();const button=e.submitter;button.disabled=true;
-      try{const file=$("emmoDiaryPhoto").files[0];const photo=file?await photoData(file):"";state.diary.unshift({id:freshId(),text:$("emmoDiaryText").value.trim(),sticker:selectedSticker,photo,date:today()});await saveVault();selectedSticker="🌷";renderDiary();toast("Diary save ho gayi. 🔐");}
+      try{const file=$("emmoDiaryPhoto").files[0];const photo=file?await photoData(file):"";state.diary.unshift({id:freshId(),text:$("emmoDiaryText").value.trim(),sticker:selectedSticker,photo,date:today()});await saveVault();window.EMMO_REWARD?.("diary");selectedSticker="🌷";renderDiary();toast("Diary save ho gayi. 🔐");}
       catch(error){$("emmoDiaryStatus").textContent=error.message||"Save nahi ho saka.";}finally{button.disabled=false;}
     });
     renderDiaryList();
