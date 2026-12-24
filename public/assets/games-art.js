@@ -32,7 +32,7 @@
     panel.querySelector("[data-art-back]").addEventListener("click",showHub);
     panel.scrollIntoView({block:"start",behavior:"instant"});
   }
-  function showHub(){if(panel)panel.innerHTML=hubHTML;}
+  function showHub(){stopRecipeTimer();if(panel)panel.innerHTML=hubHTML;}
   function card(id,icon,title,sub){return '<button type="button" class="emmo-art-card" data-art-open="'+id+'"><span>'+icon+'</span><strong>'+title+'</strong><small>'+sub+'</small></button>';}
   function renderMiniGames(){
     setView("Choti Games",'<p class="section-intro">Har game apni marzi se kholo. Koi timer ya awaaz khud se shuru nahi hoti.</p><div class="emmo-art-list">'+
@@ -133,7 +133,7 @@
   }
   function drawWordGrid(){
     const root=$("emmoWordGrid");if(!root)return;root.replaceChildren();
-    $("emmoWordTargets").textContent="Lafz: "+wordTargets.filter(w=>!wordFound.includes(w)).join(" · ");
+    $("emmoWordTargets").textContent="Lafz: "+wordTargets.filter(w=>!wordFound.some(x=>x.word===w)).join(" · ");
     wordGrid.forEach((row,r)=>row.forEach((letter,c)=>{
       const key=r+":"+c,b=document.createElement("button");b.type="button";b.className="emmo-word-cell";b.textContent=letter;
       if(wordSequence.includes(key))b.classList.add("selected");
@@ -146,9 +146,9 @@
     if(wordSequence.includes(key)){wordSequence=[];drawWordGrid();return;}
     wordSequence.push(key);
     const text=wordSequence.map(pos=>{const p=pos.split(":").map(Number);return wordGrid[p[0]][p[1]];}).join("");
-    const target=wordTargets.find(w=>!wordFound.includes(w)&&w===text);
+    const target=wordTargets.find(w=>!wordFound.some(x=>x.word===w)&&w===text);
     if(target){wordFound.push({word:target,positions:wordSequence.slice()});$("emmoWordStatus").textContent=target+" mil gaya! 🌟";wordSequence=[];if(wordFound.length===wordTargets.length){$("emmoWordStatus").textContent="Saare lafz mil gaye! Shabash!";window.EMMO_REWARD?.("game");}}
-    else if(!wordTargets.some(w=>!wordFound.includes(w)&&w.startsWith(text))){$("emmoWordStatus").textContent="Yeh lafz nahi. Dobara try karo.";wordSequence=[];}
+    else if(!wordTargets.some(w=>!wordFound.some(x=>x.word===w)&&w.startsWith(text))){$("emmoWordStatus").textContent="Yeh lafz nahi. Dobara try karo.";wordSequence=[];}
     else $("emmoWordStatus").textContent="Ab agla letter chuno: "+text;
     drawWordGrid();
   }
