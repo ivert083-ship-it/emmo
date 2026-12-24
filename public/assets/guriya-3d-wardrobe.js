@@ -9,7 +9,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   // Load a reviewed local asset. Never fetch the Grab3D download endpoint from the client.
   const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
-  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyTorsoSurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], permanentBasewearStats:[], panelVisible:false, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, cameraTarget:0.85, loaded:false, generation:0 };
+  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyTorsoSurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], permanentBasewearStats:[], panelVisible:false, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:2.95, cameraTarget:0.86, loaded:false, generation:0 };
   const palettes = {
     ruby:{main:"#a51f42",trim:"#f4d18a"}, emerald:{main:"#176b55",trim:"#d9c79a"},
     cobalt:{main:"#244f91",trim:"#f1d18a"}, blush:{main:"#d98da4",trim:"#fff0e4"},
@@ -25,14 +25,14 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
      basewearOnly keeps only the permanent full-coverage base layer on the avatar. */
   const styles = {
     basewear:{name:"Basewear only (full-coverage innerwear)",basewearOnly:true},
-    shalwar:{name:"Pakistani Shalwar Kameez",length:0.48,flare:1.12,wide:1.05,dupatta:true},
-    peshwas:{name:"Anarkali / Peshwas",length:0.66,flare:1.65,wide:1.18,dupatta:true},
+    shalwar:{name:"Pakistani Shalwar Kameez",length:0.48,flare:1.12,wide:1.05,daman:{top:.43,bottom:.29,flare:.28},dupatta:true},
+    peshwas:{name:"Anarkali / Peshwas",tunic:[.70,.43],flare:1.65,wide:1.18,skirt:{top:.60,bottom:.045,flare:1.9},legs:"none",dupatta:true},
     gharara:{name:"Gharara Formal",length:0.46,flare:1.2,wide:1.55,dupatta:true},
     abaya:{name:"Full-length Abaya",length:0.83,flare:1.28,wide:1.16,dupatta:false},
     kurti:{name:"Long Kurti & Trousers",length:0.56,flare:0.98,wide:0.92,dupatta:false},
     winter:{name:"Winter Pheran Set",length:0.72,flare:1.25,wide:1.18,dupatta:true},
     sharara:{name:"Short Kurti & Sharara",length:0.30,flare:1.05,wide:1.75,dupatta:true,legs:"sharara"},
-    lehenga:{name:"Lehenga Choli",tunic:[.69,.55],flare:.9,skirt:{top:.56,bottom:.10,flare:2.1},legs:"none",sleeves:"short",dupatta:true},
+    lehenga:{name:"Lehenga Choli",tunic:[.72,.50],flare:.9,skirt:{top:.66,bottom:.045,flare:2.05},legs:"none",sleeves:"full",dupatta:true},
     maxi:{name:"Maxi Dress",tunic:[.69,.08],flare:1.55,legs:"none",sleeves:"short",dupatta:false},
     skirtblouse:{name:"Skirt & Blouse",tunic:[.69,.54],flare:.95,skirt:{top:.56,bottom:.27,flare:1.5},legs:"none",sleeves:"short",dupatta:false},
     jeans:{name:"Jeans & Casual Top",tunic:[.69,.50],flare:.92,legs:"tight",legWide:1.0,sleeves:"short",dupatta:false},
@@ -44,7 +44,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     node.textContent=message; node.dataset.state=kind;
   }
   function disposeGarments() {
-    state.garments.forEach(mesh=>{state.root?.remove(mesh);mesh.geometry?.dispose();const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];mats.forEach(m=>{if(m){m.map?.dispose();m.dispose();}});});
+    const materials=new Set(),textures=new Set();
+    state.garments.forEach(mesh=>{mesh.parent?.remove(mesh);mesh.geometry?.dispose();const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];mats.forEach(m=>{if(m)materials.add(m);});});
+    materials.forEach(m=>{if(m.map)textures.add(m.map);m.dispose();});textures.forEach(t=>t.dispose());
     state.garments=[];
   }
   function getBonePositions(root,skeleton) {
@@ -283,32 +285,109 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     return Math.min(fallback*1.32,Math.max(fallback*1.08,samplePercentile(values,.75)*1.04+.003));
   }
 
-  function makeTunic(name,bounds,bones,material,options={}) {
-    const height=bounds.max.y-bounds.min.y,width=bounds.max.x-bounds.min.x,depth=bounds.max.z-bounds.min.z;
-    const centerX=(bounds.min.x+bounds.max.x)/2,centerZ=(bounds.min.z+bounds.max.z)/2;
-    const top=bounds.min.y+height*(options.top??.68),bottom=bounds.min.y+height*(options.bottom??.34);
-    const flare=options.flare??1,topScale=options.topScale??1,layerOffset=Math.max(0,Number(options.layerOffset)||0);
-    const vertices=[],indices=[],uvs=[],segments=40,ringCount=14;
-    for(let ri=0;ri<ringCount;ri++){
-      const t=ri/(ringCount-1),y=top-(top-bottom)*t;
-      const profile=bodyProfileAtY(y,centerX,width,depth,height);
-      const fallbackX=width*(t<.16?.135:t<.68?.105:.19);
-      const fallbackZ=depth*(t<.16?.15:t<.68?.17:.20);
-      const flareFactor=1+(flare-1)*Math.pow(t,1.65);
-      const cx=profile?.cx??centerX,cz=profile?.cz??centerZ;
-      const rx=((profile?.rx??fallbackX)+layerOffset)*topScale*flareFactor;
-      const rz=((profile?.rz??fallbackZ)+layerOffset)*topScale*(1+(flare-1)*Math.pow(t,1.65)*.48);
-      for(let j=0;j<=segments;j++){
-        const angle=j/segments*Math.PI*2;
-        vertices.push(cx+Math.cos(angle)*rx,y,cz+Math.sin(angle)*rz);
-        uvs.push(j/segments,1-t);
-        if(ri>0&&j<segments){
-          const a=(ri-1)*(segments+1)+j,b=a+segments+1;
-          indices.push(a,b,a+1,b,b+1,a+1);
+  /* Copy the avatar's own skinned surface. The original position/skinIndex/skinWeight
+     attributes and bind matrices stay intact; only the surface position is eased outward. */
+  function makeBodySurfaceGarment(name,material,bounds,options={}) {
+    const rootInverse=state.root.matrixWorld.clone().invert();
+    const minY=bounds.min.y,height=Math.max(.001,bounds.max.y-minY);
+    const centerX=(bounds.min.x+bounds.max.x)*.5,centerZ=(bounds.min.z+bounds.max.z)*.5;
+    const torsoPattern=/hips|pelvis|spine|chest|torso/;
+    const armPattern=options.sleeves==="short"?/shoulder|upperarm|arm/:/shoulder|upperarm|arm|forearm|lowerarm/;
+    const legPattern=/hips|pelvis|upleg|upperleg|thigh|leg|knee|calf/;
+    let created=0;
+    for(const source of state.permanentBasewearMeshes||[]) {
+      const g=source.geometry,pos=g.attributes.position,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ix=g.index;
+      if(!pos||!si||!sw||!ix)continue;
+      source.updateMatrixWorld(true);
+      const sourceToRoot=rootInverse.clone().multiply(source.matrixWorld);
+      g.computeBoundingBox();
+      const localCenterX=(g.boundingBox.min.x+g.boundingBox.max.x)*.5;
+      const localCenterZ=(g.boundingBox.min.z+g.boundingBox.max.z)*.5;
+      const normalizedY=new Float32Array(pos.count),rootPositions=new Float32Array(pos.count*3),samplePoint=new THREE.Vector3();
+      for(let v=0;v<pos.count;v++){
+        source.getVertexPosition(v,samplePoint);samplePoint.applyMatrix4(sourceToRoot);
+        normalizedY[v]=(samplePoint.y-minY)/height;
+        rootPositions[v*3]=samplePoint.x;rootPositions[v*3+1]=samplePoint.y;rootPositions[v*3+2]=samplePoint.z;
+      }
+      const boneNames=(source.skeleton?.bones||state.skeleton.bones).map(b=>String(b.name||"").toLowerCase().replace(/[^a-z0-9]/g,""));
+      const influence=(v,re)=>{let sum=0;for(let k=0;k<4;k++){const bone=si.getComponent(v,k);if(re.test(boneNames[bone]||""))sum+=sw.getComponent(v,k);}return sum;};
+      const selected=[],raw=ix.array;
+      for(let i=0;i+2<raw.length;i+=3){
+        const tri=[raw[i],raw[i+1],raw[i+2]],y=(normalizedY[tri[0]]+normalizedY[tri[1]]+normalizedY[tri[2]])/3;
+        let keep=false;
+        if(options.region==="lower"){
+          const legs=tri.reduce((n,v)=>n+influence(v,legPattern),0)/3;
+          keep=legs>=.2&&y>=(options.bottomMin??.035)&&y<=(options.topMax??.64);
+        }else{
+          const torso=tri.reduce((n,v)=>n+influence(v,torsoPattern),0)/3;
+          const arms=tri.reduce((n,v)=>n+influence(v,armPattern),0)/3;
+          keep=(torso>=.18&&y>=(options.topMin??.34)&&y<=.985)||(arms>=.16&&y>=(options.armMin??.39)&&y<=.94);
         }
+        if(keep)selected.push(...tri);
+      }
+      if(selected.length<3)continue;
+      const geo=g.clone();geo.setIndex(selected);geo.clearGroups();geo.addGroup(0,selected.length,0);
+      const sourceArray=pos.array||pos.data.array,positionArray=new Float32Array(pos.count*3),used=new Set(selected);
+      for(let v=0;v<pos.count;v++){positionArray[v*3]=pos.getX(v);positionArray[v*3+1]=pos.getY(v);positionArray[v*3+2]=pos.getZ(v);}
+      for(const old of used){
+        const normalAttr=g.attributes.normal;
+        const normal=normalAttr?new THREE.Vector3(normalAttr.getX(old),normalAttr.getY(old),normalAttr.getZ(old)).normalize():new THREE.Vector3(0,1,0);
+        const y=normalizedY[old],radial=Number(options.radialScale)||1.035;
+        const scale=options.region==="lower"?1+(radial-1)*Math.min(1,Math.max(0,(.68-y)/.58)):radial;
+        const x=pos.getX(old),z=pos.getZ(old),offset=options.offset??.0015,base=old*3;
+        positionArray[base]=localCenterX+(x-localCenterX)*scale+normal.x*offset;
+        positionArray[base+1]=pos.getY(old)+normal.y*offset;
+        positionArray[base+2]=localCenterZ+(z-localCenterZ)*scale+normal.z*offset;
+      }
+      geo.setAttribute("position",new THREE.Float32BufferAttribute(positionArray,3));
+      const uvArray=new Float32Array(pos.count*2);
+      for(let v=0;v<pos.count;v++){
+        const x=rootPositions[v*3]-centerX,z=rootPositions[v*3+2]-centerZ;
+        uvArray[v*2]=(Math.atan2(z,x)/(Math.PI*2)+1.5)%1;
+        uvArray[v*2+1]=normalizedY[v];
+      }
+      geo.setAttribute("uv",new THREE.Float32BufferAttribute(uvArray,2));
+      geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
+      const surfaceMaterial=material.clone();surfaceMaterial.side=THREE.DoubleSide;
+      surfaceMaterial.polygonOffset=true;surfaceMaterial.polygonOffsetFactor=-4;surfaceMaterial.polygonOffsetUnits=-4;
+      const mesh=new THREE.SkinnedMesh(geo,surfaceMaterial);mesh.name=name;mesh.frustumCulled=false;mesh.renderOrder=4;
+      mesh.position.copy(source.position);mesh.quaternion.copy(source.quaternion);mesh.scale.copy(source.scale);
+      mesh.matrix.copy(source.matrix);mesh.matrixAutoUpdate=source.matrixAutoUpdate;
+      mesh.bind(source.skeleton,source.bindMatrix.clone());
+      (source.parent||state.root).add(mesh);state.garments.push(mesh);
+      mesh.userData={construction:"copied-body-surface",sourceMesh:source.name,sourceSkinWeights:true,vertices:used.size,triangles:selected.length/3};
+      created++;
+    }
+    return created;
+  }
+
+  /* A single hanging skirt/daman shell with a rounded waist, a soft flare and vertical folds. */
+  function makeFlaredSkirt(name,bounds,bones,material,options={}) {
+    const height=bounds.max.y-bounds.min.y,width=bounds.max.x-bounds.min.x;
+    const cx=(bounds.min.x+bounds.max.x)*.5,cz=(bounds.min.z+bounds.max.z)*.5;
+    const top=bounds.min.y+height*(options.top??.58),bottom=bounds.min.y+height*(options.bottom??.05);
+    const segments=72,rings=38,vertices=[],indices=[],uvs=[];
+    const envelope=y=>{
+      const band=Math.max(.025,height*.035);
+      let samples=(state.bodySurfaceSamples||[]).filter(p=>Math.abs(p.y-y)<=band);
+      if(samples.length<8)samples=(state.bodySurfaceSamples||[]).filter(p=>Math.abs(p.y-y)<=band*2.2);
+      if(samples.length<4)return{rx:width*.13,rz:width*.075};
+      return{rx:Math.max(width*.07,...samples.map(p=>Math.abs(p.x-cx)))*1.025,
+        rz:Math.max(width*.045,...samples.map(p=>Math.abs(p.z-cz)))*1.045};
+    };
+    const waist=envelope(top);
+    for(let r=0;r<=rings;r++){
+      const t=r/rings,e=t*t*(3-2*t),y=top-(top-bottom)*t,profile=envelope(y);
+      const rx=Math.max(profile.rx,waist.rx*(1+(options.flare??1.8)*.46*Math.pow(t,1.18)));
+      const rz=Math.max(profile.rz,waist.rz*(1+(options.flare??1.8)*.29*Math.pow(t,1.18)));
+      for(let c=0;c<=segments;c++){
+        const u=c/segments,a=u*Math.PI*2,pleat=1+(.018+.055*t)*Math.cos(a*18+t*2.8);
+        vertices.push(cx+Math.cos(a)*rx*pleat,y,cz+Math.sin(a)*rz*pleat+Math.sin(a*2+t*3)*height*.003);
+        uvs.push(u,1-t);
+        if(r>0&&c<segments){const i=(r-1)*(segments+1)+c,j=i+segments+1;indices.push(i,j,i+1,j,j+1,i+1);}
       }
     }
-    return skinnedMesh(name,vertices,indices,material,bones,options.pattern||/hips|spine|chest|neck|torso|shoulder/,undefined,uvs);
+    return skinnedMesh(name,vertices,indices,material,bones,/hips|pelvis|spine|upleg|thigh|leg|knee|calf/,undefined,uvs);
   }
   function boneBy(bones,side,patterns) {
     const sideNames=side==="left"?["left","l_","_l","mixamorigleft"]:["right","r_","_r","mixamorigr"];
@@ -357,12 +436,12 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   }
   function makeDupatta(bounds,bones,material) {
     const h=bounds.max.y-bounds.min.y,w=bounds.max.x-bounds.min.x,cx=(bounds.min.x+bounds.max.x)/2,depth=bounds.max.z-bounds.min.z;
-    const top=bounds.min.y+h*.81,bottom=bounds.min.y+h*.30;
+    const top=bounds.min.y+h*.79,bottom=bounds.min.y+h*.28;
     const verts=[],idx=[],uvs=[],rows=26,cols=16;
     for(let r=0;r<=rows;r++){
       const t=r/rows,y=top-(top-bottom)*t;
       const pathX=cx+leftSign*w*(.22-.48*t)+Math.sin(t*Math.PI*1.2)*w*.018;
-      const halfW=w*(.045-.012*t);
+      const halfW=w*(.15-.065*t);
       for(let c=0;c<=cols;c++){
         const u=c/cols,x=pathX+(u-.5)*halfW*2;
         const sampledFront=bodyFrontAt(x,y,w,h);
@@ -478,8 +557,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   }
   /* ---------- procedural fabric textures (canvas) ---------- */
   const textureCache=new Map();
-  function fabricTexture(kind,palette,withBorder){
-    const key=[kind,palette.main,palette.trim,withBorder?1:0].join("|");
+  function fabricTexture(kind,palette,withBorder,variant=""){
+    const key=[kind,palette.main,palette.trim,withBorder?1:0,variant].join("|");
     if(textureCache.has(key))return textureCache.get(key);
     const canvas=document.createElement("canvas");canvas.width=canvas.height=512;
     const ctx=canvas.getContext&&canvas.getContext("2d");if(!ctx)return null;
@@ -500,12 +579,19 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       ctx.fillStyle=main;ctx.fillRect(0,S-62,S,48);ctx.fillStyle=trim;
       for(let x=0;x<S;x+=32){ctx.beginPath();ctx.moveTo(x,S-60);ctx.lineTo(x+32,S-60);ctx.lineTo(x+16,S-22);ctx.closePath();ctx.fill();ctx.fillStyle=main;ctx.beginPath();ctx.arc(x+16,S-48,4,0,Math.PI*2);ctx.fill();ctx.fillStyle=trim;}
     }
+    if(variant==="bodice"){
+      ctx.save();ctx.globalAlpha=.98;ctx.strokeStyle=trim;ctx.fillStyle=trim;ctx.lineCap="round";ctx.lineJoin="round";
+      ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(S*.665,S*.075);ctx.quadraticCurveTo(S*.75,S*.235,S*.835,S*.075);ctx.stroke();
+      ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(S*.68,S*.082);ctx.quadraticCurveTo(S*.75,S*.218,S*.82,S*.082);ctx.stroke();
+      for(let i=0;i<9;i++){const x=S*(.685+i*.01625),y=S*(.095+Math.sin(i/8*Math.PI)*.095);ctx.beginPath();ctx.moveTo(x,y-7);ctx.lineTo(x+5,y);ctx.lineTo(x,y+7);ctx.lineTo(x-5,y);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fillStyle=main;ctx.fill();ctx.fillStyle=trim;}
+      ctx.restore();
+    }
     const texture=new THREE.CanvasTexture(canvas);texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
     textureCache.set(key,texture);return texture;
   }
-  function fabricMaterial(kind,palette,withBorder,repeatX,repeatY){
-    const mat=new THREE.MeshStandardMaterial({color:"#ffffff",roughness:.78,side:THREE.DoubleSide});
-    const tex=fabricTexture(kind||"plain",palette,withBorder);
+  function fabricMaterial(kind,palette,withBorder,repeatX,repeatY,variant=""){
+    const mat=new THREE.MeshStandardMaterial({color:"#ffffff",roughness:variant==="bodice"?.66:.78,side:THREE.DoubleSide});
+    const tex=fabricTexture(kind||"plain",palette,withBorder,variant);
     if(tex){const t=tex.clone();t.needsUpdate=true;t.repeat.set(repeatX,repeatY);t.wrapS=t.wrapT=THREE.RepeatWrapping;mat.map=t;}
     else mat.color.set(palette.main);
     return mat;
@@ -561,26 +647,25 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     const leftUpperArm=boneBy(bones,"left",[/upperarm|arm$/]),rightUpperArm=boneBy(bones,"right",[/upperarm|arm$/]);
     const leftElbow=boneBy(bones,"left",[/forearm|lowerarm/]),rightElbow=boneBy(bones,"right",[/forearm|lowerarm/]);
     const leftHand=boneBy(bones,"left",[/hand|wrist/]),rightHand=boneBy(bones,"right",[/hand|wrist/]);
-    const limbPattern=/hips|upleg|thigh|leg|knee|calf|foot|ankle/,armPattern=/shoulder|upperarm|arm|forearm|lowerarm|hand|wrist/;
     if(!style.basewearOnly){
-      const tunic=style.tunic?[Math.max(.78,style.tunic[0]),style.tunic[1]]:[.78,.69-style.length*.72],legsMode=style.legs||"shalwar",sleeves=style.sleeves||"full";
-      makeTunic("Guriya.Outfit.Top",bounds,bones,clothMat,{top:tunic[0],bottom:tunic[1],flare:style.flare,layerOffset:.012});
-      if(style.skirt)makeTunic("Guriya.Outfit.Skirt",bounds,bones,clothMat,{top:style.skirt.top,bottom:style.skirt.bottom,flare:style.skirt.flare,topScale:1.0,layerOffset:.018,pattern:/hips|upleg|thigh|spine/});
+      const tunicBottom=style.tunic?style.tunic[1]:.69-(style.length||.48)*.72;
+      const legsMode=style.legs||"shalwar",sleeves=style.sleeves||"full";
+      const bodyMat=fabricMaterial(patternKind,palette,false,1,1,"bodice");
+      makeBodySurfaceGarment("Guriya.Outfit.ContinuousBodiceAndSleeves",bodyMat,bounds,{
+        region:"upper",topMin:tunicBottom,armMin:.39,sleeves,radialScale:1.045,offset:.0015
+      });
+      if(style.daman)makeFlaredSkirt("Guriya.Outfit.KameezDaman",bounds,bones,clothMat,style.daman);
+      if(style.skirt)makeFlaredSkirt("Guriya.Outfit.FlaredSkirt",bounds,bones,clothMat,style.skirt);
       if(legsMode!=="none"){
-        const wide=legsMode==="sharara"?style.wide:(legsMode==="tight"?(style.legWide||1):style.wide),radius=width*(legsMode==="tight"?.035:.038)*wide,lowerScale=legsMode==="sharara"?1:.82;
-        if(leftLeg.length&&leftKnee.length)addLimb("Guriya.Legwear.Left",leftLeg[0],leftKnee[0],radius,limbMat,bones,limbPattern,"left",.012);
-        if(leftKnee.length&&leftFoot.length)addLimb("Guriya.Legwear.LeftLower",leftKnee[0],leftFoot[0],radius*lowerScale,limbMat,bones,limbPattern,"left",.006);
-        if(rightLeg.length&&rightKnee.length)addLimb("Guriya.Legwear.Right",rightLeg[0],rightKnee[0],radius,limbMat,bones,limbPattern,"right",.012);
-        if(rightKnee.length&&rightFoot.length)addLimb("Guriya.Legwear.RightLower",rightKnee[0],rightFoot[0],radius*lowerScale,limbMat,bones,limbPattern,"right",.006);
-      }
-      if(sleeves!=="none")for(const [side,upperArm,elbow,hand] of [["left",leftUpperArm,leftElbow,leftHand],["right",rightUpperArm,rightElbow,rightHand]]){
-        if(upperArm.length&&elbow.length)addLimb("Guriya.Outfit."+side+"Sleeve",upperArm[0],elbow[0],width*.032,limbMat,bones,armPattern,side,.006);
-        if(sleeves==="full"&&elbow.length&&hand.length){addLimb("Guriya.Outfit."+side+"ForeSleeve",elbow[0],hand[0],width*.028,limbMat,bones,armPattern,side,.006);addRing("Guriya.Outfit."+side+"WristCuff",hand[0].p.clone(),width*.032,width*.0035,Math.PI/2,trimMat,bones,/hand|wrist|forearm|lowerarm/,side);}
+        const wide=legsMode==="sharara"?Number(style.wide||1.5):(legsMode==="tight"?(style.legWide||1):Number(style.wide||1.05));
+        makeBodySurfaceGarment("Guriya.Outfit.ContinuousLegwear",limbMat,bounds,{
+          region:"lower",bottomMin:.035,topMax:.64,radialScale:legsMode==="tight"?1.035:1.12*Math.max(1,wide/1.05),offset:.0018
+        });
       }
       if($("guriya3DDupatta")?.checked&&style.dupatta)makeDupatta(bounds,bones,clothMat);
     }
     if($("guriya3DShoes")?.checked){
-      const shoeMat=new THREE.MeshStandardMaterial({color:"#40343a",roughness:.86,metalness:.03,side:THREE.DoubleSide}),shoeType=$("guriya3DShoeType")?.value||"flats";
+      const shoeMat=new THREE.MeshStandardMaterial({color:palette.trim,roughness:.54,metalness:.18,side:THREE.DoubleSide}),shoeType=$("guriya3DShoeType")?.value||"flats";
       if(leftFoot.length)addFoot("Guriya.Shoes.Left",leftFoot[0],bounds,shoeMat,bones,"left");
       if(rightFoot.length)addFoot("Guriya.Shoes.Right",rightFoot[0],bounds,shoeMat,bones,"right");
       if(shoeType==="boots"){addBoot("Guriya.Shoes.LeftBoot",leftKnee[0],leftFoot[0],width,shoeMat,bones,"left");addBoot("Guriya.Shoes.RightBoot",rightKnee[0],rightFoot[0],width,shoeMat,bones,"right");}
@@ -669,7 +754,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     const scale=1.72/Math.max(.1,size.y);state.root.scale.setScalar(scale);state.root.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
     state.root.updateMatrixWorld(true);
     state.scene.add(state.root);
-    state.camera.position.set(0,.85,3.2);state.camera.lookAt(0,.85,0);
+    state.camera.position.set(0,state.cameraTarget,state.distance);state.camera.lookAt(0,state.cameraTarget,0);
     state.clips=gltf.animations||[];
     if(state.clips.length){state.mixer=new THREE.AnimationMixer(state.root);const sel=$("guriya3DAnimation");if(sel){sel.replaceChildren();state.clips.forEach((clip,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=clip.name||("Chaal "+(i+1));sel.append(o);});const walkIndex=state.clips.findIndex(c=>/walk/i.test(c.name));sel.value=String(Math.max(0,walkIndex));}}
     state.loaded=true;capturePose();restoreGuriyaHouseLook();createOutfit();saveGuriyaHouseLook();
@@ -743,9 +828,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     state.mixer.stopAllAction();state.mixer.clipAction(clip).reset().play();
     setStatus("Guriya "+(clip.name.toLowerCase().includes("run")?"daur rahi hai.":"chal rahi hai."),"success");
   };
-  window.setGuriya3DZoom=value=>{state.distance=Math.max(2,Math.min(4.8,Number(value)||3.2));};
+  window.setGuriya3DZoom=value=>{state.distance=Math.max(1.8,Math.min(5,Number(value)||2.95));};
   window.setGuriya3DView=view=>{
-    const presets={full:{distance:3.2,target:.85,pitch:.05},threequarter:{distance:2.55,target:1.02,pitch:.08},portrait:{distance:1.95,target:1.42,pitch:.1}};
+    const presets={full:{distance:2.95,target:.86,pitch:.05},threequarter:{distance:2.55,target:1.02,pitch:.08},portrait:{distance:1.95,target:1.42,pitch:.1}};
     const preset=presets[view];if(!preset)return;
     state.distance=preset.distance;state.cameraTarget=preset.target;state.pitch=preset.pitch;
     const zoom=document.querySelector('#guriyaRiggedWardrobePanel input[type="range"][oninput*="setGuriya3DZoom"]');
