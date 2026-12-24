@@ -12,7 +12,7 @@ const originalEnv = {
 test("Cloudflare auth failures stop model fallback and preserve HTTP status", async () => {
   process.env.CLOUDFLARE_API_TOKEN = "test-token";
   process.env.CLOUDFLARE_ACCOUNT_ID = "test-account";
-  process.env.CLOUDFLARE_TEXT_MODEL = "@cf/meta/llama-3.2-3b-instruct";
+  process.env.CLOUDFLARE_TEXT_MODEL = "@cf/zai-org/glm-4.7-flash";
   let calls = 0;
   globalThis.fetch = async () => {
     calls += 1;
