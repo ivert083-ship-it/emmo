@@ -171,7 +171,7 @@
     if(view==="quran")return renderQuran();
     if(view==="daily")return renderDaily();
     if(view==="tasbeeh")return openExistingTab("tasbeehTab");
-    if(view==="calendar")return openExistingTab("calendarTab");
+    if(view==="calendar")return renderCalendarCountdown();
     if(view==="personal")return renderPersonalDua();
   }
   function openExistingTab(id) {
