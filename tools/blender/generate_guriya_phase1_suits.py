@@ -61,7 +61,7 @@ def shell(body,arm,name,filter_fn,material,offset=.72,scale=None):
         verts.append(tuple(co))
     polys=[tuple(remap[i] for i in p.vertices) for p in faces]
     me=bpy.data.meshes.new(name+"_Mesh");me.from_pydata(verts,[],polys);me.update()
-    obj=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(obj);obj.matrix_world=body.matrix_world.copy()
+    obj=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(obj);obj.parent=arm;obj.matrix_world=body.matrix_world.copy()
     for g in body.vertex_groups:obj.vertex_groups.new(name=g.name)
     for old,new in remap.items():
         for a in src.vertices[old].groups:
@@ -90,7 +90,7 @@ def skirt(body,arm,name,material,top,bottom,rx0,ry0,rx1,ry1,pleats,amp):
     for p in me.polygons:
         for li in p.loop_indices:uv.data[li].uv=uvs[me.loops[li].vertex_index]
         p.use_smooth=True
-    obj=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(obj);obj.matrix_world=body.matrix_world.copy()
+    obj=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(obj);obj.parent=arm;obj.matrix_world=body.matrix_world.copy()
     for g in body.vertex_groups:obj.vertex_groups.new(name=g.name)
     gs={g.name:g.index for g in obj.vertex_groups}
     for i in range(len(verts)):
@@ -121,7 +121,7 @@ def dupatta(body,arm,name,material):
     for p in me.polygons:
         for li in p.loop_indices:uv.data[li].uv=uvs[me.loops[li].vertex_index]
         p.use_smooth=True
-    obj=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(obj);obj.matrix_world=body.matrix_world.copy()
+    obj=bpy.data.objects.new(name,me);bpy.context.collection.objects.link(obj);obj.parent=arm;obj.matrix_world=body.matrix_world.copy()
     for g in body.vertex_groups:obj.vertex_groups.new(name=g.name)
     gs={g.name:g.index for g in obj.vertex_groups}
     for i,(x,y,z) in enumerate(verts):
