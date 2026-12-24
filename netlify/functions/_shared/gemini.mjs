@@ -538,8 +538,9 @@ async function diagnoseOneKey(key, index) {
       const response = await callInteractionStream(key, {
         model: model.id,
         system_instruction: "You are a diagnostics probe. Reply with exactly OK.",
-        input: [{ type: "text", text: "OK" }],
-        generation_config: { max_output_tokens: 4, temperature: 0 }
+        input: [{ type: "text", text: "Reply with the single word OK." }],
+        // Avoid a too-small output cap that can suppress the model's first text delta.
+        generation_config: { max_output_tokens: 128, temperature: 0.2 }
       }, DIAGNOSTIC_TIMEOUT, () => {});
       report.textTest = {
         ok: Boolean(response.text), status: 200,
