@@ -78,7 +78,7 @@
 73. Cat ne mirror dekha; usay laga, ghar mein ek aur superstar hai.
 74. Main ne pani peena yaad rakha; bottle ne standing ovation di.
 75. Raat ne kaha, dreams ka time hai, kal phir fresh start karna.
-`);
+`).map(line => line.replace(/^\d+\.\s*/, ""));
   const riddles = split(`
 Kis cheez ke daant hain magar woh kha nahi sakti?::Kanghi.
 Kis cheez ke haath hain magar woh taali nahi baja sakti?::Ghadi.
