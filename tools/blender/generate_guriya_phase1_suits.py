@@ -191,7 +191,7 @@ def main():
         sol=outfit.modifiers.new("Fabric_Thickness","SOLIDIFY");sol.thickness=.45;sol.offset=0
         out=os.path.join(a.out_dir,ident+".glb")
         bpy.ops.object.select_all(action="DESELECT");ea.select_set(True);outfit.select_set(True);bpy.context.view_layer.objects.active=outfit
-        bpy.ops.export_scene.gltf(filepath=out,export_format="GLB",use_selection=True,export_animations=False,export_skins=True,export_image_format="JPEG",export_materials="EXPORT")
+        bpy.ops.export_scene.gltf(filepath=out,export_format="GLB",use_selection=True,export_animations=False,export_skins=True,export_image_format="JPEG",export_materials="EXPORT",export_draco_mesh_compression_enable=False)
         size=os.path.getsize(out);report["items"].append({"id":ident,"file":out,"bytes":size,"bodiceFaces":n,"trouserFaces":tn,"partsJoined":len(parts)})
         print("EXPORTED",ident,size,"bytes")
         bpy.data.objects.remove(outfit,do_unlink=True);bpy.data.materials.remove(mat,do_unlink=True)
