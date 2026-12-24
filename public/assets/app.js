@@ -670,17 +670,30 @@
       return triggers.some(t => lower.includes(t));
     }
 
+    function needsImagePromptClarification(text) {
+      const value = String(text || "").trim();
+      return !value || value.length <= 3 ||
+        /^(?:bna|bana|banao|bana\s*do|bana\s*de|make|create|draw|generate|image|picture|photo|pic|tasveer)(?:\s+(?:please|plz|now|karo|kar\s*do|bna\s*do|bana\s*do))?[.!?\s]*$/i.test(value);
+    }
+
     async function handleSend() {
       if (chatRequestInFlight) return;
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text && !state.attachedImage) return;
 
+      const currentAttachment = state.attachedImage ? { ...state.attachedImage } : null;
+      const wantsImage = state.imageMode || isImageIntent(text);
+      if (wantsImage && !currentAttachment && needsImagePromptClarification(text)) {
+        appendMessage("user", formatMarkdown(text));
+        input.value = "";
+        appendMessage("ai", "What picture should I make?");
+        return;
+      }
+
       chatRequestInFlight = true;
       const sendButton = document.getElementById("sendBtn");
       if (sendButton) sendButton.disabled = true;
-      const currentAttachment = state.attachedImage ? { ...state.attachedImage } : null;
-      const wantsImage = state.imageMode || isImageIntent(text);
       appendMessage("user", formatMarkdown(text || "Is pic ko dekho / edit karo! ✨"),
         currentAttachment ? currentAttachment.dataUrl : null,
         currentAttachment ? currentAttachment.label : "");
@@ -907,6 +920,11 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         prompt: promptText || "Create a beautiful, polished, high-quality illustration.",
         image: attachment ? { mimeType: attachment.mimeType, base64: attachment.base64 } : null
       }, 22_000);
+      if (result.clarification) {
+        removeTyping();
+        appendMessage("ai", result.message || "What picture should I make?");
+        return;
+      }
       if (result.unavailable || !result.image || !result.image.data) {
         removeTyping();
         appendMessage("ai", "Picture is not ready now. Try again soon.");
