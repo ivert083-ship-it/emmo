@@ -5,6 +5,7 @@ const SHELL = [
   "/assets/styles.css",
   "/assets/guriya-house.css",
   "/assets/guriya-house-loader.js",
+  "/assets/guriya-3d-wardrobe.bundle.js",
   "/assets/vendor/fonts/amiri/index.css",
   "/assets/vendor/fonts/amiri/files/amiri-arabic-400-normal.woff2",
   "/assets/vendor/fonts/amiri/files/amiri-latin-400-normal.woff2",
