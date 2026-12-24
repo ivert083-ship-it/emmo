@@ -35,17 +35,17 @@ test("all local WOFF2 files are valid WOFF2 assets and included in the PWA shell
   for (const family of families) assert.ok(sw.includes(`/assets/vendor/fonts/${family}/index.css`));
 });
 
-test("all 15 remote Mint model sources are visibly marked online-only", async () => {
-  const studio = await read("public/assets/guriya-studio.js");
-  const entries = studio.split(/\n    [A-Za-z0-9_]+: \{/).slice(1);
-  const remote = entries.filter(entry => /src: "https:\/\/cdn\.mint\.gg\/owned-artifacts\//.test(entry));
-  assert.equal(remote.length, 15);
-  for (const entry of remote) assert.match(entry, /typeLabel: "Online-only · /);
-  const html = await read("public/index.html");
-  assert.match(html, /Online-only references: 15 Mint-hosted 3D models/);
-  assert.match(html, /not bundled or certified for offline use/);
-  assert.match(html, /ONLINE ONLY \(not wearable Guriya outfits\)/);
-  assert.equal((html.match(/data-guriya-ref-load=/g) || []).length, 3);
-  assert.match(html, /external preview downloads require internet/);
-  assert.doesNotMatch(html, /CC0 static design references|Source \+ CC0 licence/);
+
+test("Guriya doll, style and viewer are bundled locally after the first visit",async()=>{
+ const [html,sw,loader,rig]=await Promise.all([read("public/index.html"),read("public/sw.js"),read("public/assets/guriya-house-loader.js"),read("public/assets/guriya-3d-wardrobe.js")]);
+ assert.ok(html.includes("/assets/guriya-house.css"));
+ assert.ok(html.includes("/assets/guriya-house-loader.js"));
+ assert.ok(sw.includes("/assets/guriya-house.css"));
+ assert.ok(sw.includes("/assets/guriya-house-loader.js"));
+ assert.ok(loader.includes('import("./guriya-3d-wardrobe.bundle.js")'));
+ assert.ok(rig.includes('/assets/guriya/woman-base-character-rigged.glb'));
+ assert.doesNotMatch(html,/cdn\.mint\.gg|Online-only references: 15 Mint-hosted 3D models|guriya-hd-studio\.html/);
+ assert.doesNotMatch(rig,/cdn\.jsdelivr\.net|cdn\.threejs\.org/);
+ const model=await readFile(new URL("../public/assets/guriya/woman-base-character-rigged.glb",import.meta.url));
+ assert.equal(model.toString("ascii",0,4),"glTF");
 });
