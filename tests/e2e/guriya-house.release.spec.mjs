@@ -51,23 +51,26 @@ test("Guriya is one 24-joint moving doll with tappable clothes, hair and makeup"
   await page.locator('[data-guriya-colour="emerald"]').click();
   await page.locator('[data-guriya-pattern="floral"]').click();
   await page.locator('[data-guriya-hair="bun"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("emmo_guriya_house_look_v1") || "{}").hair)).toBe("bun");
   await page.locator('[data-guriya-makeup="glam"]').click();
 
   const beauty = await page.evaluate(() => {
     const s = window.__guriyaHouseState;
-    const lips = s.garments.find(mesh => mesh.name === "Guriya.Makeup.Lips");
+    const lips = s.garments.find(mesh => mesh.name === "Guriya.Makeup.Lipstick");
     const bun = s.garments.find(mesh => mesh.name === "Guriya.Hair.Bun");
     const head = s.skeleton.bones.find(bone => /head/i.test(bone.name));
     return {
       lips: Boolean(lips),
       bun: Boolean(bun),
       lipsFollowSameHead: Boolean(lips && head && lips.skeleton.bones.includes(head)),
+      headName: head?.name || null,
+      garmentNames: s.garments.map(mesh => mesh.name),
       skinnedClothes: s.garments.filter(mesh => mesh.isSkinnedMesh).length,
       saved: JSON.parse(localStorage.getItem("emmo_guriya_house_look_v1") || "{}")
     };
   });
   expect(beauty.lips).toBe(true);
-  expect(beauty.bun).toBe(true);
+  expect(beauty.bun, `hair=${beauty.saved.hair}; head=${beauty.headName}; meshes=${beauty.garmentNames.join(", ")}`).toBe(true);
   expect(beauty.lipsFollowSameHead).toBe(true);
   expect(beauty.skinnedClothes).toBeGreaterThan(0);
   expect(beauty.saved.palette).toBe("emerald");
