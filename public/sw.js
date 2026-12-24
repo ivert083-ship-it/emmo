@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v69-picture-prompt-clarification";
+const CACHE_NAME = "emmo-family-world-v70-vercel-api-streaming";
 const SHELL = [
   "/",
   "/index.html",
