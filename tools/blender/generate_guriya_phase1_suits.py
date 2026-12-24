@@ -43,7 +43,7 @@ def uv_smart(obj):
     bpy.ops.object.mode_set(mode="OBJECT");obj.select_set(False)
 
 def uv_tailor(obj,name):
-    uv=obj.data.uv_layers.new(name="UVMap")
+    while len(obj.data.uv_layers):obj.data.uv_layers.remove(obj.data.uv_layers[0])\n    uv=obj.data.uv_layers.new(name="UVMap");obj.data.uv_layers.active=uv
     for loop in obj.data.loops:
         co=obj.data.vertices[loop.vertex_index].co
         if name.startswith("Trouser"):
@@ -102,7 +102,7 @@ def skirt(body,arm,name,material,top,bottom,rx0,ry0,rx1,ry1,pleats,amp):
         for i in range(seg):
             q=j*(seg+1)+i;faces.append((q,q+seg+1,q+1));faces.append((q+1,q+seg+1,q+seg+2))
     me=bpy.data.meshes.new(name+"_Mesh");me.from_pydata(verts,[],faces);me.update()
-    uv=me.uv_layers.new(name="UVMap")
+    uv=me.uv_layers.new(name="UVMap");me.uv_layers.active=uv
     for p in me.polygons:
         for li in p.loop_indices:uv.data[li].uv=uvs[me.loops[li].vertex_index]
         p.use_smooth=True
