@@ -47,6 +47,31 @@ test.after(() => {
   }
 });
 
+test("Roman Urdu image prompt is translated with the fast Gemini model and safely falls back to original", async () => {
+  clearProviderEnv();
+  process.env.GEMINI_API_KEY = "gemini-prompt-translate";
+  let usedModel = "";
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("/models")) return catalogResponse();
+    if (target.includes("/interactions")) {
+      const body = JSON.parse(options.body);
+      usedModel = body.model;
+      assert.equal(body.stream, true);
+      assert.match(body.system_instruction, /short, clear English image-generation prompt/i);
+      return new Response(`event: step.delta
+data: {"event_type":"step.delta","delta":{"type":"text","text":"A colorful illustrated garden with tulips."}}
+
+`, { status: 200, headers: { "content-type": "text/event-stream" } });
+    }
+    throw new Error("Unexpected mocked URL: " + target);
+  };
+  const { translateGeminiImagePrompt } = await import("../netlify/functions/_shared/gemini.mjs");
+  const translated = await translateGeminiImagePrompt("Phoolon wala pyara garden banao", 1_500);
+  assert.equal(usedModel, "gemini-3.5-flash-lite");
+  assert.equal(translated, "A colorful illustrated garden with tulips.");
+});
+
 test("both Gemini keys failing silently falls through to Cloudflare text", async () => {
   clearProviderEnv();
   process.env.GEMINI_API_KEY = "gemini-primary-stream-test";
