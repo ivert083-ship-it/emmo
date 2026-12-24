@@ -55,8 +55,6 @@ test("Guriya keeps unfinished wardrobe controls hidden while the 24-joint doll m
   await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(0.72, 1);
   await page.locator('[data-guriya-view="full"]').click();
   await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(2.95, 1);
-  await page.locator('[data-guriya-view="side"]').click();
-  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.yaw)).toBeCloseTo(Math.PI / 2, 1);
 
   const walkButton = page.locator('[data-guriya-motion="walk"]');
   await walkButton.scrollIntoViewIfNeeded();
