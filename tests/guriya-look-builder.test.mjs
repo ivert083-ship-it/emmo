@@ -5,7 +5,7 @@ const read=path=>readFile(new URL(path,import.meta.url),"utf8");
 test("Guriya has one simple screen and loads a local moving doll only when opened",async()=>{
  const [html,js,css,sw,pkg,credits,loader,netlify]=await Promise.all([read("../public/index.html"),read("../public/assets/guriya-3d-wardrobe.js"),read("../public/assets/guriya-house.css"),read("../public/sw.js"),read("../package.json"),read("../CREDITS.md"),read("../public/assets/guriya-house-loader.js"),read("../netlify.toml")]);
  for(const id of ["guriya3DCanvas","guriya3DStage","guriya3DWardrobeStatus","guriya3DMakeup","guriya3DHairStyle"])assert.ok(html.includes('id="'+id+'"'));
- assert.ok(js.includes("function renderHouseControls"));assert.ok(js.includes('button.dataset[attribute]=value'));assert.ok(js.includes("Object.entries(styles)"));assert.ok(js.includes("window.chooseGuriyaOutfit=style=>{if(!styles[style])return;"));assert.ok(html.includes('data-guriya-motion="walk"'));
+  assert.ok(js.includes('window.chooseGuriyaOutfit=style=>{if(style!=="basewear")return;'));
  assert.doesNotMatch(html,/href="\/guriya-hd-studio\.html"|src="\/assets\/guriya-studio\.js"|src="\/assets\/guriya-look-builder\.js"|GURIYA COUTURE HOUSE|Material Colour Lab|Download TXT/);
  assert.ok(js.includes('import * as THREE from "three"'));assert.ok(js.includes('import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"'));
  assert.ok(js.includes('const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb"'));assert.doesNotMatch(js,/https?:\/\//);
