@@ -29,6 +29,9 @@ const originalDiagnosticsSecret = process.env.AI_DIAGNOSTICS_SECRET;
 const originalCloudflareToken = process.env.CLOUDFLARE_API_TOKEN;
 const originalCloudflareAccount = process.env.CLOUDFLARE_ACCOUNT_ID;
 const originalGeminiImageFlag = process.env.EMMO_GEMINI_IMAGE_FREE_QUOTA;
+const originalVercelEnv = process.env.VERCEL_ENV;
+// Unit tests must exercise the local limiter; production remains fail-closed.
+process.env.VERCEL_ENV = "preview";
 
 test.after(() => {
   global.fetch = originalFetch;
@@ -41,6 +44,7 @@ test.after(() => {
   if (originalCloudflareToken === undefined) delete process.env.CLOUDFLARE_API_TOKEN; else process.env.CLOUDFLARE_API_TOKEN = originalCloudflareToken;
   if (originalCloudflareAccount === undefined) delete process.env.CLOUDFLARE_ACCOUNT_ID; else process.env.CLOUDFLARE_ACCOUNT_ID = originalCloudflareAccount;
   if (originalGeminiImageFlag === undefined) delete process.env.EMMO_GEMINI_IMAGE_FREE_QUOTA; else process.env.EMMO_GEMINI_IMAGE_FREE_QUOTA = originalGeminiImageFlag;
+  if (originalVercelEnv === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = originalVercelEnv;
 });
 
 test("health endpoint does not reveal API keys", async () => {
