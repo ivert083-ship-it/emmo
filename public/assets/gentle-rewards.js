@@ -5,10 +5,28 @@
   const $=id=>document.getElementById(id);
   const activities={diary:"Diary",drawing:"Drawing",study:"Study",tasbeeh:"Tasbeeh"};
   const suits=[
-    {id:"rose-gulabo-anarkali",stars:3},{id:"seafoam-gharara",stars:6},
-    {id:"fuchsia-sharara-dance",stars:9},{id:"mustard-haldi-angarkha",stars:12},
-    {id:"ivory-nikah-gharara",stars:15},{id:"emerald-bridal-sharara",stars:18},
-    {id:"rani-zardozi-lehenga",stars:21}
+    {id:"teal-lawn-suit",stars:0},
+    {id:"rose-gulabo-anarkali",stars:3},
+    {id:"seafoam-gharara",stars:4},
+    {id:"fuchsia-sharara-dance",stars:5},
+    {id:"mustard-haldi-angarkha",stars:6},
+    {id:"indigo-frosted-frock",stars:7},
+    {id:"mint-kurti-pants",stars:8},
+    {id:"phulkari-cotton-kurti",stars:9},
+    {id:"chocolate-lawn-suit",stars:10},
+    {id:"peach-day-pishwas",stars:11},
+    {id:"champagne-tissue-anarkali",stars:12},
+    {id:"maroon-velvet-peshwas",stars:13},
+    {id:"plum-velvet-peshwas",stars:14},
+    {id:"emerald-bridal-sharara",stars:15},
+    {id:"rani-zardozi-lehenga",stars:16},
+    {id:"ivory-nikah-gharara",stars:17},
+    {id:"peach-nikhaar-pishwas",stars:18},
+    {id:"indigo-denim-kurti",stars:19},
+    {id:"black-tilla-abaya",stars:20},
+    {id:"charcoal-embroidered-abaya",stars:21},
+    {id:"sapphire-chikankari-abaya",stars:22},
+    {id:"pearl-nikah-abaya",stars:23}
   ];
   const stickers=[
     {id:"flower",stars:2,icon:"🌸",name:"Flower"},
@@ -57,7 +75,7 @@
   }
   function isSuitUnlocked(id){
     const entry=suits.find(x=>x.id===id);
-    return !entry||state.stars>=entry.stars;
+    return !!entry&&state.stars>=entry.stars;
   }
   function suitCost(id){return suits.find(x=>x.id===id)?.stars||0;}
   function copySticker(icon){
