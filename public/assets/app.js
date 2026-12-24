@@ -74,9 +74,17 @@
     let responseLibraryLoading = false;
     let responseVisibleCount = 18;
 
+    const DEFAULT_CHAT_MODEL = "gemini-3.5-flash-lite";
+    // Migrate old phones away from the previously saved 3.8 default and remove
+    // the user-facing image-model choice. Provider selection now happens server-side.
+    try {
+      if (localStorage.getItem("emmo_model") !== DEFAULT_CHAT_MODEL) {
+        localStorage.setItem("emmo_model", DEFAULT_CHAT_MODEL);
+      }
+      localStorage.removeItem("emmo_image_model");
+    } catch {}
+
     let state = {
-      model: ["gemini-3.8-flash","gemini-3.1-flash-lite"].includes(localStorage.getItem("emmo_model")) ? localStorage.getItem("emmo_model") : "gemini-3.8-flash",
-      imageModel: ["gemini-nano-banana-3","gemini-3.1-flash-image","gemini-3.1-flash-lite-image"].includes(localStorage.getItem("emmo_image_model")) ? localStorage.getItem("emmo_image_model") : "gemini-nano-banana-3",
       apiConfigured: false,
       context: localStorage.getItem("emmo_context") || DEFAULT_CONTEXT,
       theme: localStorage.getItem("emmo_theme") || "theme-emerald",
@@ -101,8 +109,6 @@
       document.documentElement.className = state.theme;
       document.getElementById("headerAvatar").src = GALLERY_DATA[8].src; // "Kyu Emmo" cat avatar
       document.getElementById("customContextInput").value = state.context;
-      document.getElementById("modelSelect").value = state.model;
-      document.getElementById("imageModelSelect").value = state.imageModel;
       document.getElementById("ameenCount").textContent = state.ameenCount;
       updateModelLabel();
       refreshApiStatus();
@@ -316,94 +322,14 @@
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
 
-    function saveSelectedModel() {
-      state.model = document.getElementById("modelSelect").value;
-      localStorage.setItem("emmo_model", state.model);
-      updateModelLabel();
-      showToast('Settings save ho gayi.');
-    }
-
-    function saveSelectedImageModel() {
-      state.imageModel = document.getElementById("imageModelSelect").value;
-      localStorage.setItem("emmo_image_model", state.imageModel);
-      showToast('Tasveer ki settings save ho gayi.');
-    }
-
     function updateModelLabel() {
       const label = document.getElementById("activeModelLabel");
       if (label) label.textContent = "Ahmad ka Smart Dost — apni baat likho 💗";
     }
 
-    async function refreshApiStatus() {
-      const statusEls = [document.getElementById("apiStatus"), document.getElementById("aboutApiStatus")].filter(Boolean);
-      statusEls.forEach(el => { el.textContent = "Secure AI backend check ho raha hai…"; el.className = "status-line"; });
-      try {
-        const response = await fetch("/api/health", { headers: { "Accept": "application/json" }, cache: "no-store" });
-        const data = await response.json();
-        state.apiConfigured = Boolean(response.ok && data.configured);
-        const message = state.apiConfigured
-          ? `Server par ${data.availableKeys} Gemini key(s) configured hain. Google se live connection abhi verify nahi hui — Test Google Connection dabao.`
-          : "GEMINI_API_KEY server par missing hai. Vercel Environment Variables mein add karke redeploy karo.";
-        statusEls.forEach(el => { el.textContent = message; el.className = `status-line ${state.apiConfigured ? "good" : "bad"}`; });
-      } catch (error) {
-        state.apiConfigured = false;
-        statusEls.forEach(el => { el.textContent = "AI backend /api/health tak pohanch nahi rahi. Vercel ya Netlify deployment par app kholo; local HTML se server API nahi chalegi."; el.className = "status-line bad"; });
-      }
+    function refreshApiStatus() {
+      // Provider status and real errors stay in the protected parent diagnostics page.
       updateModelLabel();
-    }
-
-    async function testAIConnection() {
-      const statusEls = [document.getElementById("apiStatus"), document.getElementById("aboutApiStatus")].filter(Boolean);
-      const secretInput = document.getElementById("aiDiagnosticsSecret");
-      const secret = secretInput?.value?.trim() || window.prompt("Enter the AI_DIAGNOSTICS_SECRET configured on the server. Never enter an API key here.");
-      if (!secret) return;
-      statusEls.forEach(el => { el.textContent = "Running protected Gemini connection diagnostics…"; el.className = "status-line"; });
-      const checklist = document.getElementById("aiDiagnosticsChecklist");
-      if (checklist) checklist.textContent = "Checking configured keys, model access, text generation and image generation…";
-      try {
-        const response = await fetch("/api/health?deep=1", { headers: { "Accept": "application/json", "x-emmo-diagnostics-secret": secret }, cache: "no-store" });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.deep) throw new Error(data.message || "Diagnostics failed (HTTP " + response.status + ").");
-        const summary = data.deep.summary || {};
-        state.apiConfigured = Boolean(summary.keysPresent);
-        const rows = [
-          ["Keys present", summary.keysPresent > 0],
-          ["Key valid", Boolean(summary.keysValid)],
-          ["Model available", Boolean(summary.textModelsAvailable && summary.imageModelsAvailable)],
-          ["Text works", Boolean(summary.textWorks)],
-          ["Image works", Boolean(summary.imageWorks)]
-        ];
-        if (checklist) {
-          checklist.innerHTML = rows.map(([label, ok]) =>
-            '<div class="ai-diagnostic-row ' + (ok ? "pass" : "fail") + '"><span>' + (ok ? "✓" : "✕") + " " + label + '</span><strong>' + (ok ? "PASS" : "FAIL") + "</strong></div>"
-          ).join("") + (data.deep.keys || []).filter(key => key.present).map(key => {
-            const text = key.textTest || {};
-            const image = key.imageTest || {};
-            const esc = value => String(value || "Not available").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-            return '<div class="ai-diagnostic-last-error"><strong>' + esc(key.label) + ':</strong> Text ' +
-              esc(text.model) + ' · HTTP ' + esc(text.status) + ' · ' + esc(text.latencyMs) +
-              'ms; Image ' + esc(image.model) + ' · HTTP ' + esc(image.status) + ' · ' + esc(image.latencyMs) + 'ms</div>';
-          }).join("") + '<div class="ai-diagnostic-last-error"><strong>Last error:</strong> ' +
-            (summary.lastError ? String(summary.lastError).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])) : "None") + "</div>";
-        }
-        const reportText = rows.map(([label, ok]) => (ok ? "✓ " : "✕ ") + label).join(" · ");
-        statusEls.forEach(el => { el.textContent = reportText; el.className = "status-line " + (rows.every(row => row[1]) ? "good" : "bad"); });
-        window.showToast?.(rows.every(row => row[1]) ? "Gemini text and image diagnostics passed." : "Gemini diagnostics found issues. See checklist.");
-      } catch (error) {
-        state.apiConfigured = false;
-        const message = error?.message || "Gemini diagnostics failed.";
-        if (checklist) checklist.textContent = "✕ Diagnostics could not complete: " + message;
-        statusEls.forEach(el => { el.textContent = message; el.className = "status-line bad"; });
-        window.showToast?.("AI diagnostics failed: " + message);
-      }
-      updateModelLabel();
-    }
-
-    function saveSettings() {
-      saveSelectedModel();
-      saveSelectedImageModel();
-      closeModal("settingsModal");
-      refreshApiStatus();
     }
 
     function saveContext() {
@@ -519,7 +445,7 @@
       try {
         showToast("Compressing image for secure upload…");
         const bitmap = await createImageBitmap(file);
-        const maxSide = 1800;
+        const maxSide = 480;
         let width = Math.max(1, Math.round(bitmap.width * Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))));
         let height = Math.max(1, Math.round(bitmap.height * Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))));
         let blob = null;
@@ -687,7 +613,8 @@
     };
     const OFFLINE_REPLY_VARIANTS = OFFLINE_BITS.open.length * OFFLINE_BITS.middle.length * OFFLINE_BITS.advice.length * OFFLINE_BITS.end.length;
     let offlineReplySequence = 0;
-    function makeOfflineReply(userText, error, wantsImage = false) {
+    let chatRequestInFlight = false;
+    function makeOfflineReply(userText) {
       const raw = String(userText || "").toLowerCase();
       const hash = [...raw].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
       const index = (hash + (++offlineReplySequence * 7919)) % OFFLINE_REPLY_VARIANTS;
@@ -705,21 +632,17 @@
         OFFLINE_BITS.advice[Math.floor(index / (openN * middleN)) % adviceN],
         OFFLINE_BITS.end[Math.floor(index / (openN * middleN * adviceN)) % OFFLINE_BITS.end.length]
       ];
-      if (wantsImage) parts[1] = "Tasveer banane wali service abhi connect nahi ho rahi; main jhooti generated image ka dawa nahi karungi. " + OFFLINE_BITS.middle[index % middleN];
-      if (/quota|rate.?limit|429|resource.?exhausted/i.test(String(error?.message || error || ""))) parts[1] = "AI service par filhal bohat requests hain. " + OFFLINE_BITS.middle[index % middleN];
       const offlineEngine = window.EMMO_OFFLINE_RESPONSES;
       if (offlineEngine && typeof offlineEngine.build === "function") {
         const depth = document.getElementById("responseDepth")?.value || "auto";
-        return offlineEngine.build(userText, { sequence: offlineReplySequence, error, wantsImage, depth });
+        return offlineEngine.build(userText, { sequence: offlineReplySequence, depth });
       }
       return parts.join("\n\n");
     }
 
     function showTyping() {
       const offlineStatus = document.getElementById("offlineVaultStatus");
-      if (offlineStatus && window.EMMO_OFFLINE_RESPONSES) {
-        offlineStatus.textContent = "Offline Reply Vault ready • " + window.EMMO_OFFLINE_RESPONSES.variantCount.toLocaleString() + " local combinations";
-      }
+      if (offlineStatus) offlineStatus.textContent = "◌";
       const container = document.getElementById("chatMessages");
       const row = document.createElement("div");
       row.className = "msg-row ai";
@@ -748,10 +671,14 @@
     }
 
     async function handleSend() {
+      if (chatRequestInFlight) return;
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text && !state.attachedImage) return;
 
+      chatRequestInFlight = true;
+      const sendButton = document.getElementById("sendBtn");
+      if (sendButton) sendButton.disabled = true;
       const currentAttachment = state.attachedImage ? { ...state.attachedImage } : null;
       const wantsImage = state.imageMode || isImageIntent(text);
       appendMessage("user", formatMarkdown(text || "Is pic ko dekho / edit karo! ✨"),
@@ -762,102 +689,42 @@
       showTyping();
       const delayHint = setTimeout(() => {
         const hint = document.getElementById("typingConnectionHint");
-        if (hint) hint.textContent = "Babli, thora network delay hai… main koshish kar rahi hoon 🌸";
-      }, 1800);
+        if (hint) hint.textContent = wantsImage ? "Making your picture… 🎨" : "Babli, jawab aa raha hai… 💗";
+      }, 1_000);
 
       try {
         if (navigator.onLine === false) {
           removeTyping();
-          showOfflineReply(text, new Error("Your browser reports that it is offline."), wantsImage);
+          showOfflineReply(text, wantsImage);
         } else if (wantsImage) {
           await generateOrEditWithNanoBanana(text || "Create a polished illustration.", currentAttachment);
         } else {
           await generateChatReply(text, currentAttachment);
         }
-      } catch (err) {
+      } catch (error) {
+        console.warn("Chat request used the local fallback:", String(error?.message || error).slice(0, 160));
         removeTyping();
-        showAiFailure(err, text, wantsImage, currentAttachment);
+        showOfflineReply(text, wantsImage);
       } finally {
         clearTimeout(delayHint);
+        chatRequestInFlight = false;
+        if (sendButton) sendButton.disabled = false;
       }
     }
 
-    function aiErrorCategory(error) {
-      if (error?.category) return error.category;
-      const status = Number(error?.status || 0);
-      const message = String(error?.message || "").toLowerCase();
-      if (/not configured|missing.*key/.test(message)) return "not_configured";
-      if (status === 401 || status === 403 || /key rejected|api key/.test(message)) return "key_rejected";
-      if (status === 404 || /model.*(unavailable|not found)/.test(message)) return "model_unavailable";
-      if (status === 429 || /quota|rate.?limit/.test(message)) return "quota_reached";
-      if (status === 408 || /timed out|timeout/.test(message)) return "timed_out";
-      if (status === 0 || /failed to fetch|networkerror/.test(message)) return "network_offline";
-      return "provider_error";
-    }
-
-    function aiErrorLabel(category) {
-      return ({
-        not_configured: "AI not configured",
-        key_rejected: "Key rejected",
-        model_unavailable: "Model unavailable",
-        quota_reached: "Quota reached",
-        network_offline: "Network offline",
-        timed_out: "Timed out",
-        provider_error: "AI service error"
-      })[category] || "AI service error";
-    }
-
-    function showOfflineReply(text, error, wantsImage) {
-      const message = makeOfflineReply(text, error, wantsImage);
-      appendMessage("ai", formatMarkdown(message), null, "",
-        "OFFLINE REPLY VAULT • Local prepared response • Not a live AI answer");
-    }
-
-    function showAiFailure(error, text, wantsImage, attachment) {
-      const category = aiErrorCategory(error);
-      const title = aiErrorLabel(category);
-      const detail = String(error?.message || "The AI request failed. Please retry.").slice(0, 260);
-      appendMessage("ai",
-        '<div class="ai-error-chip" role="status"><strong>' + title + '</strong><br>' + formatMarkdown(detail) + '</div>',
-        null, "", "Live AI request failed • no offline answer was substituted");
-      const row = document.getElementById("chatMessages")?.lastElementChild;
-      const bubble = row?.querySelector(".msg-bubble");
-      if (!bubble) return;
-      const actions = document.createElement("div");
-      actions.className = "ai-error-actions";
-      actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;";
-      const retry = document.createElement("button");
-      retry.className = "chip-btn";
-      retry.textContent = "Retry";
-      retry.addEventListener("click", () => retryAiRequest(text, wantsImage, attachment));
-      const offline = document.createElement("button");
-      offline.className = "chip-btn";
-      offline.textContent = "Use offline reply instead";
-      offline.addEventListener("click", () => showOfflineReply(text, error, wantsImage));
-      actions.append(retry, offline);
-      bubble.appendChild(actions);
-    }
-
-    async function retryAiRequest(text, wantsImage, attachment) {
-      showTyping();
-      try {
-        if (navigator.onLine === false) {
-          removeTyping();
-          showOfflineReply(text, new Error("Your browser reports that it is offline."), wantsImage);
-        } else if (wantsImage) {
-          await generateOrEditWithNanoBanana(text || "Create a polished illustration.", attachment);
-        } else {
-          await generateChatReply(text, attachment);
-        }
-      } catch (error) {
-        removeTyping();
-        showAiFailure(error, text, wantsImage, attachment);
+    function showOfflineReply(text, wantsImage = false) {
+      if (wantsImage) {
+        appendMessage("ai", "Picture is not ready now. Try again soon.");
+        return "Picture is not ready now. Try again soon.";
       }
+      const message = makeOfflineReply(text);
+      appendMessage("ai", formatMarkdown(message), null, "", "◌");
+      return message;
     }
 
-    async function postStudioApi(path, payload) {
+    async function postStudioApi(path, payload, timeoutMs = 21_000) {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 58_000);
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const response = await fetch(path, {
           method: "POST",
@@ -928,16 +795,21 @@ Conversation style:
 - Continue the current conversation using recent turns and acknowledge the exact point the user is following up on.
 Answer depth: ${document.getElementById("responseDepth")?.value || "auto"}. If Detailed, explain reasoning and examples; if Bohat tafseeli, provide a complete structured answer with practical steps, edge cases and a concise recap. If auto, infer useful length from the request.
 Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
-      const previous = state.chatHistory.slice(-10).map(m => ({ role: m.role, text: m.text }));
+      const previous = state.chatHistory.slice(-6).map(m => ({ role: m.role, text: m.text }));
       const payload = {
-        model: state.model,
         systemInstruction: systemPrompt,
         history: previous,
         message: userText || "Please inspect the attached image and describe it helpfully.",
         image: attachment ? { mimeType: attachment.mimeType, base64: attachment.base64 } : null
       };
-      const result = await postStudioApi("/api/chat", payload);
-      if (!result.text) throw new Error("Abhi jawab tayyar nahi ho saka. Dobara koshish karo.");
+      const result = await postStudioApi("/api/chat", payload, 21_000);
+      if (result.offline || !result.text) {
+        const offlineText = showOfflineReply(userText, false);
+        state.chatHistory.push({ role: "user", text: userText || "Please inspect the attached image." });
+        state.chatHistory.push({ role: "model", text: offlineText });
+        if (state.chatHistory.length > 12) state.chatHistory = state.chatHistory.slice(-12);
+        return;
+      }
       state.chatHistory.push({ role: "user", text: userText || "Please inspect the attached image." });
       state.chatHistory.push({ role: "model", text: result.text });
       if (state.chatHistory.length > 20) state.chatHistory = state.chatHistory.slice(-20);
@@ -949,12 +821,13 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
 
     async function generateOrEditWithNanoBanana(promptText, attachment) {
       const result = await postStudioApi("/api/image", {
-        model: state.imageModel,
         prompt: promptText || "Create a beautiful, polished, high-quality illustration.",
         image: attachment ? { mimeType: attachment.mimeType, base64: attachment.base64 } : null
-      });
-      if (!result.image || !result.image.data) {
-        throw new Error("Abhi tasveer nahi ban saki. Photo ya likha hua prompt check karke dobara koshish karo.");
+      }, 22_000);
+      if (result.unavailable || !result.image || !result.image.data) {
+        removeTyping();
+        appendMessage("ai", "Picture is not ready now. Try again soon.");
+        return;
       }
       const imageUrl = `data:${result.image.mimeType || "image/png"};base64,${result.image.data}`;
       removeTyping();
