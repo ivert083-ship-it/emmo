@@ -35,6 +35,30 @@ export default async function imageHandler(request) {
 
     const deadline = Date.now() + 20_000;
 
+    // Preview-only provider probe: invokes FLUX.1 Schnell exactly once, with no
+    // Gemini translation and no second-model fallback. Never enabled in production.
+    if (body.providerTest === "flux-schnell" && process.env.VERCEL_ENV === "preview") {
+      try {
+        const result = await generateCloudflareImage({
+          prompt: safePrompt,
+          image: null,
+          timeoutMs: 8_000,
+          deadline,
+          onlyModel: true
+        });
+        return jsonResponse(200, result);
+      } catch (error) {
+        console.warn(`Isolated FLUX Schnell test failed status=${error.providerStatus || error.status || 0}: ${String(error.message || error).slice(0, 180)}`);
+        return jsonResponse(502, {
+          error: true,
+          provider: "Cloudflare Workers AI",
+          model: "@cf/black-forest-labs/flux-1-schnell",
+          status: error.providerStatus || error.status || 0,
+          message: String(error.message || error).slice(0, 180)
+        });
+      }
+    }
+
     // Nano Banana is used only when its model appears in models.list and an
     // operator has explicitly confirmed remaining no-bill/free quota on the project.
     if (geminiImageFreeQuotaEnabled()) {
