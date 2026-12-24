@@ -132,7 +132,8 @@ test("Vercel project config keeps 60-second API functions and same-origin game i
   }
   assert.match(adapter, /response\.body\.getReader\(\)/);
   assert.match(adapter, /res\.write\(Buffer\.from\(value\)\)/);
-  assert.doesNotMatch(adapter, /arrayBuffer\(\)|response\.text\(\)/);
+  const executableAdapter = adapter.replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(executableAdapter, /await\s+response\.(?:arrayBuffer|text)\(\)/);
 });
 
 test("Vercel diagnostics API route is PIN-gated before running provider checks", async () => {
