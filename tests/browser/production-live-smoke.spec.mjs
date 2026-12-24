@@ -6,10 +6,13 @@ test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceW
 test.setTimeout(90_000);
 
 async function openSection(page, tabId) {
-  const tab = page.locator(`.nav-tab[data-tab="${tabId}"]`);
-  await expect(tab).toHaveCount(1, { timeout: 15_000 });
-  await tab.click({ force: true });
-  await expect(page.locator(`#${tabId}`)).toHaveClass(/active/, { timeout: 10_000 });
+  const cardName = tabId === "chatTab"
+    ? /Chat Baat karo|Baat Cheet Koi sawal/i
+    : /Games and Art Khelo|Choti Games Snake/i;
+  const card = page.getByRole("button", { name: cardName }).last();
+  await expect(card).toBeVisible({ timeout: 15_000 });
+  await card.scrollIntoViewIfNeeded();
+  await card.click();
 }
 
 let productionRelease = { matched: false, httpStatus: "not-checked", marker: "missing" };
@@ -17,7 +20,7 @@ let productionRelease = { matched: false, httpStatus: "not-checked", marker: "mi
 test.beforeEach(async ({ page }) => {
   await mkdir("artifacts", { recursive: true });
   const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
-  await expect(page.locator("#homeTab")).toHaveClass(/active/, { timeout: 15_000 });
+  await expect(page.getByRole("button", { name: /Chat Baat karo|Baat Cheet Koi sawal/i }).last()).toBeVisible({ timeout: 15_000 });
   const marker = response?.status() === 200
     ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
     : "missing";
