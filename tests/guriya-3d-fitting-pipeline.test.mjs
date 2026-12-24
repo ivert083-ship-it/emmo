@@ -7,7 +7,10 @@ test("face makeup and hair are overlays on the one moving doll, not a separate c
  const [html,rig]=await Promise.all([read("../public/index.html"),read("../public/assets/guriya-3d-wardrobe.js")]);
  assert.ok(html.includes('id="guriya3DCanvas"'));
  assert.ok(html.includes('data-guriya-makeup="soft"'));
+ assert.ok(html.includes('data-guriya-view="face"'));
  assert.ok(rig.includes("function addFaceMakeup"));
+ for (const detail of ["Guriya.Makeup.Eyeshadow","Guriya.Makeup.Eyeliner","Guriya.Makeup.Blush","Guriya.Makeup.Lipstick","Guriya.Makeup.NoseHighlight"]) assert.ok(rig.includes(detail), `missing face makeup detail: ${detail}`);
+ assert.ok(rig.includes("face:{distance:.95,target:1.72,pitch:.02}"));
  assert.ok(rig.includes("function attachHeadGeometry"));
  assert.ok(rig.includes("function addHair"));
  assert.ok(rig.includes("state.skeleton.bones.indexOf(headBone)"));
