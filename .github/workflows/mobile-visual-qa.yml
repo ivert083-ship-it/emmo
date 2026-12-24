@@ -37,15 +37,15 @@ jobs:
           cat /tmp/emmo-http.log
           exit 1
       - name: Run 390x844 mobile browser and pixel tests
-        run: npx playwright test --config=playwright.mobile.config.mjs tests/browser/mobile-artwork.spec.mjs --reporter=line
+        run: npx playwright test --config=playwright.mobile.config.mjs tests/browser/mobile-artwork.spec.mjs tests/browser/guriya-house.spec.mjs --reporter=line
         env:
           CI: true
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:4173
-      - name: Verify deployed Netlify preview and local assets
+      - name: Verify deployed Vercel preview and Guriya assets
         run: npx playwright test --config=playwright.mobile.config.mjs tests/browser/deployment-preview.spec.mjs --reporter=line
         env:
           CI: true
-          PLAYWRIGHT_BASE_URL: https://deploy-preview-55--emmobabli.netlify.app
+          PLAYWRIGHT_BASE_URL: https://emmobablii-git-testing-ahmad5-dbff.vercel.app
       - name: Upload mobile screenshots and traces
         if: always()
         uses: actions/upload-artifact@v4

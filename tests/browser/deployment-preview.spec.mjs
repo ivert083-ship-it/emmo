@@ -2,29 +2,36 @@ import { test, expect } from "@playwright/test";
 
 test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: "block" });
 
-test("deployed Netlify preview serves the latest mobile app and local Guriya/Paint assets", async ({ page }) => {
+test("deployed Vercel preview serves the one-doll Guriya and Painting assets", async ({ page }) => {
   const response = await page.goto("/", { waitUntil: "domcontentloaded" });
   if (response?.status() === 401) {
-    test.skip(true, "Netlify Deploy Preview is access-protected (HTTP 401); GitHub deploy status is READY.");
+    test.skip(true, "Vercel preview is access-protected (HTTP 401); GitHub deploy status is READY.");
     return;
   }
   expect(response?.status()).toBe(200);
   await expect(page.locator("#emmoPaintCanvas")).toHaveCount(1);
-  await expect(page.locator("#guriyaLookViewer")).toHaveCount(1);
-  await expect(page.locator(".mobile-menu-btn")).toBeVisible();
+  await expect(page.locator("#guriya3DCanvas")).toHaveCount(1);
+  await expect(page.locator('.mobile-menu-btn')).toBeVisible();
+  await page.locator('.mobile-menu-btn').click();
+  await page.locator('.nav-tab[data-tab="dollTab"]').click();
+  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState?.loaded === true), { timeout: 60_000 }).toBe(true);
 
   const criticalAssets = [
     "/assets/painting-layer-engine.mjs",
     "/assets/painting-studio.js",
-    "/assets/vendor/model-viewer/model-viewer.min.js",
-    "/assets/guriya/wardrobe/adventurer.glb",
+    "/assets/guriya-house.css",
+    "/assets/guriya-house-loader.js",
+    "/assets/guriya-3d-wardrobe.bundle.js",
+    "/assets/guriya/woman-base-character-rigged.glb",
     "/sw.js"
   ];
   for (const path of criticalAssets) {
     const asset = await page.request.get(path);
     expect(asset.status(), path + " should be deployed").toBe(200);
     if (path.endsWith(".glb")) {
-      expect(Number(asset.headers()["content-length"])).toBeGreaterThan(1000000);
+      const bytes = new Uint8Array(await asset.body());
+      expect(bytes.length).toBeGreaterThan(12_000_000);
+      expect(String.fromCharCode(...bytes.slice(0, 4))).toBe("glTF");
     }
   }
 });

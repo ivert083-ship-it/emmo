@@ -44,7 +44,7 @@ test("Guriya doll, style and viewer are bundled locally after the first visit",a
  assert.ok(sw.includes("/assets/guriya-house-loader.js"));
  assert.ok(loader.includes('import("./guriya-3d-wardrobe.bundle.js")'));
  assert.ok(rig.includes('/assets/guriya/woman-base-character-rigged.glb'));
- assert.doesNotMatch(html,/cdn\.mint\.gg|Online-only references: 15 Mint-hosted 3D models|guriya-hd-studio\.html/);
+ assert.doesNotMatch(html,/cdn\.mint\.gg|Online-only references: 15 Mint-hosted 3D models|guriya-hd-studio\.html|guriya-studio\.js/);
  assert.doesNotMatch(rig,/cdn\.jsdelivr\.net|cdn\.threejs\.org/);
  const model=await readFile(new URL("../public/assets/guriya/woman-base-character-rigged.glb",import.meta.url));
  assert.equal(model.toString("ascii",0,4),"glTF");
