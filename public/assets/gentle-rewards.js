@@ -1,7 +1,7 @@
 /* EMMO gentle stars — local, non-expiring rewards with no streaks or daily pressure. */
 (() => {
   "use strict";
-  const KEY="emmo_gentle_rewards_v1";
+  const STORAGE_KEY="emmo_gentle_rewards_v1";
   const $=id=>document.getElementById(id);
   const activities={diary:"Diary",drawing:"Drawing",study:"Study",tasbeeh:"Tasbeeh"};
   const suits=[
@@ -40,11 +40,11 @@
     {id:"mint-garden",stars:13,name:"Mint Garden",css:"linear-gradient(135deg,#ecfdf5,#d1fae5 52%,#f0fdfa)"}
   ];
   function read(){
-    try{const value=JSON.parse(localStorage.getItem(KEY)||"null");return value&&typeof value==="object"?Object.assign({stars:0,earned:{diary:0,drawing:0,study:0,tasbeeh:0},updatedAt:""},value):{stars:0,earned:{diary:0,drawing:0,study:0,tasbeeh:0},updatedAt:""};}
+    try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");return value&&typeof value==="object"?Object.assign({stars:0,earned:{diary:0,drawing:0,study:0,tasbeeh:0},updatedAt:""},value):{stars:0,earned:{diary:0,drawing:0,study:0,tasbeeh:0},updatedAt:""};}
     catch(_){return{stars:0,earned:{diary:0,drawing:0,study:0,tasbeeh:0},updatedAt:""};}
   }
   let state=read();
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(_){return false;}};
+  const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true;}catch(_){return false;}};
   function notify(message){
     const node=$("toast");if(node){node.textContent=message;node.classList.add("show");setTimeout(()=>node.classList.remove("show"),2500);}
     window.dispatchEvent(new CustomEvent("emmo:stars-updated",{detail:getSnapshot()}));
