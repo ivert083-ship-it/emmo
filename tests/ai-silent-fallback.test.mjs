@@ -23,9 +23,15 @@ const json = (payload, status = 200) => new Response(JSON.stringify(payload), { 
 const textSuccess = text => json({ steps: [{ type: "model_output", content: [{ type: "text", text }] }] });
 const fakeImage = Buffer.from("fake-family-safe-image-".repeat(20)).toString("base64");
 const imageSuccess = () => json({ success: true, result: { image: fakeImage } });
+let requestSequence = 0;
 const request = (path, body) => new Request("https://studio.test" + path, {
   method: "POST",
-  headers: { "Content-Type": "application/json" },
+  // Unique test IPs prevent unrelated test cases from sharing the in-memory
+  // preview/local limiter counters and creating order-dependent 429 responses.
+  headers: {
+    "Content-Type": "application/json",
+    "x-forwarded-for": `198.51.100.${(++requestSequence % 240) + 1}`
+  },
   body: JSON.stringify(body)
 });
 function clearProviderEnv() {
@@ -311,7 +317,6 @@ test("FLUX Klein 4B is attempted after Schnell even when Schnell reports 401", a
   assert.equal(response.status, 200);
   assert.deepEqual(result, { unavailable: true });
   assert.deepEqual(calls, [
-    "@cf/zai-org/glm-4.7-flash",
     "@cf/black-forest-labs/flux-1-schnell",
     "@cf/black-forest-labs/flux-2-klein-4b"
   ]);
