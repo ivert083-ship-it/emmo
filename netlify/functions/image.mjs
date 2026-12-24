@@ -5,6 +5,12 @@ import { enforceAiRequest } from "./_shared/rate-limit.mjs";
 
 const UNSAFE_IMAGE_REQUEST = /(?:\b(?:porn(?:ographic)?|nsfw|nude|nudity|topless|sex(?:ual)?|erotic|fetish|lingerie|underwear|bikini|revealing|gore|graphic violence|mutilat(?:e|ion)|behead(?:ing)?|self.?harm)\b|\b(?:بے لباس|فحش|عریاں|ننگی|ننگا|بغیر کپڑوں کے)\b|(?:be.?libas|bila.?kapray|kapray.?utar|kapre.?utar|nangi|nanga|bina.?kapron))/i;
 
+const INCOMPLETE_IMAGE_PROMPT = /^(?:(?:bna|bana|banao|bana[o]?\s*do|bana\s*de|bana\s*den|make|create|draw|generate|image|picture|photo|pic|tasveer)(?:\s+(?:please|plz|now|karo|kar\s*do|bna\s*do|bana\s*do))?)[.!?\s]*$/i;
+function needsImageClarification(prompt) {
+  const value = String(prompt || "").trim();
+  return !value || value.length <= 3 || INCOMPLETE_IMAGE_PROMPT.test(value);
+}
+
 function familySafePrompt(prompt) {
   const value = String(prompt || "").trim();
   if (!value || UNSAFE_IMAGE_REQUEST.test(value)) return null;
@@ -14,16 +20,19 @@ function familySafePrompt(prompt) {
 export default async function imageHandler(request) {
   try {
     methodGuard(request, "POST");
-    await enforceAiRequest(request, "image");
     const body = await readJson(request);
-    const originalPrompt = String(body.prompt || "Create a cheerful, polished illustration.").slice(0, 2_000);
-    const safePrompt = familySafePrompt(originalPrompt);
-    if (!safePrompt) return jsonResponse(200, { unavailable: true });
-
+    const originalPrompt = String(body.prompt || "").slice(0, 2_000);
     const sourceImage = body.image && typeof body.image === "object" ? {
       mimeType: body.image.mimeType,
       base64: body.image.base64
     } : null;
+    if (!sourceImage && needsImageClarification(originalPrompt)) {
+      return jsonResponse(200, { clarification: true, message: "What picture should I make?" });
+    }
+    await enforceAiRequest(request, "image");
+    const safePrompt = familySafePrompt(originalPrompt || "Create a cheerful, polished illustration.");
+    if (!safePrompt) return jsonResponse(200, { unavailable: true });
+
     const deadline = Date.now() + 20_000;
 
     // Nano Banana is used only when its model appears in models.list and an
