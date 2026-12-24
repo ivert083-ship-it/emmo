@@ -239,6 +239,19 @@ test("uploaded photo editing uses FLUX Klein 4B only, never Schnell text-to-imag
   assert.deepEqual(calls, ["@cf/zai-org/glm-4.7-flash", "@cf/black-forest-labs/flux-2-klein-4b"]);
 });
 
+test("unsafe family image requests are stopped before any image provider is called", async () => {
+  clearProviderEnv();
+  cloudflareCredentials();
+  let providerCalls = 0;
+  global.fetch = async () => { providerCalls += 1; throw new Error("Unsafe prompt reached a provider."); };
+  for (const prompt of ["Nangi larki ka portrait", "A bikini fashion photo", "A person in lingerie"]) {
+    const response = await imageHandler(request("/api/image", { prompt }));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { unavailable: true });
+  }
+  assert.equal(providerCalls, 0);
+});
+
 test("all image providers failing returns only the unavailable image signal", async () => {
   clearProviderEnv();
   cloudflareCredentials();
