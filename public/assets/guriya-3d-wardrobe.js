@@ -946,7 +946,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   const GURIYA_HOUSE_SAVE_KEY="emmo_guriya_house_look_v1";
   function restoreGuriyaHouseLook(){let saved={};try{saved=JSON.parse(localStorage.getItem(GURIYA_HOUSE_SAVE_KEY)||"{}")||{};}catch{}
     const set=(id,v)=>{const n=$(id);if(n&&v!=null)n.value=v;},check=(id,v)=>{const n=$(id);if(n)n.checked=Boolean(v);};
-    set("guriya3DStyle",saved.style==="basewear"||styles[saved.style]?.asset?saved.style:"basewear");set("guriya3DPalette",palettes[saved.palette]?saved.palette:"ruby");
+    set("guriya3DStyle",styles[saved.style]?saved.style:"basewear");set("guriya3DPalette",palettes[saved.palette]?saved.palette:"ruby");
     set("guriya3DPattern",["plain","floral","paisley","geometric","stripes","polka","sparkle","royal"].includes(saved.pattern)?saved.pattern:"plain");
     set("guriya3DHairStyle",["open","ponytail","bun","none"].includes(saved.hair)?saved.hair:"open");set("guriya3DMakeup",["soft","glam","none"].includes(saved.makeup)?saved.makeup:"soft");
     check("guriya3DBorder",saved.border!==false);check("guriya3DDupatta",saved.dupatta);check("guriya3DShoes",saved.shoes);check("guriya3DScarf",saved.headscarf);
@@ -965,7 +965,45 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     const extras={dupatta:checked("guriya3DDupatta"),shoes:checked("guriya3DShoes"),headscarf:checked("guriya3DScarf"),accessories:checked("guriya3DNecklace")};
     document.querySelectorAll("[data-guriya-extra]").forEach(b=>b.setAttribute("aria-pressed",String(extras[b.dataset.guriyaExtra])));}
   function refreshGuriyaOutfit(){updateGuriyaHouseButtons();if(state.loaded)window.applyGuriya3DOutfit();else saveGuriyaHouseLook();}
-  window.chooseGuriyaOutfit=style=>{if(style!=="basewear"&&!styles[style]?.asset)return;$("guriya3DStyle").value=style;$("guriya3DDupatta").checked=style!=="basewear"&&Boolean(styles[style].dupatta);$("guriya3DShoes").checked=style!=="basewear";refreshGuriyaOutfit();};
+  function renderHouseControls(){
+    const groups=Array.from(document.querySelectorAll("#dollTab .guriya-house-group"));
+    const byLabel=label=>groups.find(group=>group.getAttribute("aria-label")===label);
+    const makeButton=(label,attribute,value,icon="")=>{
+      const button=document.createElement("button");button.type="button";button.className="guriya-house-choice";
+      button.dataset[attribute]=value;button.innerHTML=(icon?'<span class="guriya-house-icon">'+icon+'</span>':"")+'<span>'+label+'</span>';return button;
+    };
+    const outfitGroup=byLabel("Kapray");
+    if(outfitGroup){
+      outfitGroup.hidden=false;const grid=document.createElement("div");grid.className="guriya-house-outfits";
+      for(const [id,item] of Object.entries(styles))grid.appendChild(makeButton(item.name,"guriyaOutfit",id,"👗"));
+      outfitGroup.appendChild(grid);
+      const select=$("guriya3DStyle");if(select){select.replaceChildren(...Object.entries(styles).map(([id,item])=>{const option=document.createElement("option");option.value=id;option.textContent=item.name;return option;}));}
+    }
+    const makeupGroup=byLabel("Makeup");
+    if(makeupGroup){
+      makeupGroup.hidden=false;const grid=document.createElement("div");grid.className="guriya-house-picks";
+      for(const [id,label] of [["soft","Natural"],["glam","Party"],["none","No Makeup"]])grid.appendChild(makeButton(label,"guriyaMakeup",id,"💄"));
+      makeupGroup.appendChild(grid);
+    }
+    const extrasGroup=byLabel("Mazeed cheezen");
+    if(extrasGroup){
+      extrasGroup.hidden=false;
+      const colourTitle=document.createElement("h3");colourTitle.textContent="Kapron ke rang";extrasGroup.appendChild(colourTitle);
+      const colours=document.createElement("div");colours.className="guriya-house-colours";
+      for(const [id,palette] of Object.entries(palettes)){const button=document.createElement("button");button.type="button";button.className="guriya-house-colour";button.dataset.guriyaColour=id;button.setAttribute("aria-label",id+" colour");button.style.setProperty("--guriya-colour",palette.main);button.innerHTML="<i></i>";colours.appendChild(button);}extrasGroup.appendChild(colours);
+      const patternTitle=document.createElement("h3");patternTitle.textContent="Kapron ka design";extrasGroup.appendChild(patternTitle);
+      const patterns=document.createElement("div");patterns.className="guriya-house-picks";
+      for(const [id,label] of [["plain","Simple"],["floral","Phool"],["paisley","Paisley"],["geometric","Geometric"],["stripes","Lines"],["polka","Dots"],["sparkle","Shimmer"],["royal","Royal"]])patterns.appendChild(makeButton(label,"guriyaPattern",id,"✨"));extrasGroup.appendChild(patterns);
+      const hairTitle=document.createElement("h3");hairTitle.textContent="Hair style";extrasGroup.appendChild(hairTitle);
+      const hair=document.createElement("div");hair.className="guriya-house-picks";
+      for(const [id,label] of [["open","Open Hair"],["ponytail","Ponytail"],["bun","Bun"],["none","No Hair Style"]])hair.appendChild(makeButton(label,"guriyaHair",id,"🎀"));extrasGroup.appendChild(hair);
+      const extraTitle=document.createElement("h3");extraTitle.textContent="Mazeed cheezen";extrasGroup.appendChild(extraTitle);
+      const extra=document.createElement("div");extra.className="guriya-house-extras";
+      for(const [id,label] of [["dupatta","Dupatta"],["shoes","Shoes"],["headscarf","Head Scarf"],["accessories","Jewellery"]])extra.appendChild(makeButton(label,"guriyaExtra",id,"🌸"));extrasGroup.appendChild(extra);
+    }
+    updateGuriyaHouseButtons();
+  }
+  window.chooseGuriyaOutfit=style=>{if(!styles[style])return;$("guriya3DStyle").value=style;$("guriya3DDupatta").checked=style!=="basewear"&&Boolean(styles[style].dupatta);$("guriya3DShoes").checked=style!=="basewear";refreshGuriyaOutfit();};
   window.chooseGuriyaColour=palette=>{if(!palettes[palette])return;$("guriya3DPalette").value=palette;refreshGuriyaOutfit();};
   window.chooseGuriyaPattern=pattern=>{if(!["plain","floral","paisley","geometric","stripes","polka","sparkle","royal"].includes(pattern))return;$("guriya3DPattern").value=pattern;refreshGuriyaOutfit();};
   window.chooseGuriyaHair=style=>{if(!["open","ponytail","bun","none"].includes(style))return;$("guriya3DHairStyle").value=style;refreshGuriyaOutfit();};
@@ -979,6 +1017,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     else if(b.dataset.guriyaMakeup)window.chooseGuriyaMakeup(b.dataset.guriyaMakeup);else if(b.dataset.guriyaExtra)window.toggleGuriyaExtra(b.dataset.guriyaExtra);
     else if(b.dataset.guriyaMotion)window.playGuriya3DMotion(b.dataset.guriyaMotion);else if(b.dataset.guriyaZoom)window.setGuriya3DZoom(state.distance+(b.dataset.guriyaZoom==="in"?-.45:.45));
     else if(b.dataset.guriyaView)window.setGuriya3DView(b.dataset.guriyaView);});
+  renderHouseControls();
   restoreGuriyaHouseLook();
   const doll=$("dollTab");if(doll){const sync=()=>{const visible=doll.classList.contains("active");window.setGuriya3DWardrobeVisible(visible);if(visible&&!state.loaded&&!state.loading)window.loadGuriya3DWardrobe();};new MutationObserver(sync).observe(doll,{attributes:true,attributeFilter:["class"]});sync();}
 
