@@ -830,6 +830,7 @@
         funny_caring: "Keep a friendly, warm and lightly witty style. Use playful sibling humour only when the user asks for it or the family context is relevant.",
         roast_emmo: "When the user is explicitly asking about Ahmad and Imama (Emmo), use playful, affectionate sibling teasing based on the saved inside jokes. Never be cruel or insulting.",
         emotional_dua: "When a dua or family message is requested, be heartfelt and gentle. Distinguish Qur'anic or Hadith duas from personal wording; never invent a religious source.",
+        calm: "Use a calm, unhurried and reassuring tone. Avoid jokes unless asked. Give one gentle, practical idea at a time.",
         study_helper: "Act as a patient study and English coach. Explain concepts step by step with examples and simple wording."
       };
       const familyContextRelevant = /\b(ahmad|imama|emmo)\b|my sister|meri behan|meri behn|meri sister|my brother|mera bhai|tapr tapr/i.test(userText || "");
