@@ -10,7 +10,7 @@ test("offline arcade career has local XP, levels, ranks and daily quests", async
   for (const token of ["emmo_arcade_career_v1", "Asia/Karachi", "xpForLevel", "rankForLevel", "QUESTS", "localStorage", "emmo:arcade"]) {
     assert.ok(career.includes(token), "Missing career feature: " + token);
   }
-  assert.ok(career.includes("Aaj ke missions"));
+  assert.ok(career.includes("Aaj ke missions") || career.includes("Aaj ke missions"));
   assert.ok(career.includes("three-day-streak"));
   assert.ok(css.includes(".arcade-career-hub"));
   assert.ok(html.includes("arcade-career.js"));
