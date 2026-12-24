@@ -178,8 +178,8 @@ def main():
         parts=[];bodice,n= shell(body,ea,"Bodice_"+ident,lambda p:torso(p) or arms(p),mat)
         parts.append(bodice)
         if kind=="daily":
-            parts.append(skirt(body,ea,"Straight_Kameez_Daman",mat,102,66,17,15,21,19,12,1.1))
-            trouser,tn=shell(body,ea,"Trouser_"+ident,legs,mat,.7,(10,95,1.035,1.08));parts.append(trouser)
+            parts.append(skirt(body,ea,"Straight_Kameez_Daman",mat,108,55,17,15,24,22,10,1.6))
+            trouser,tn=shell(body,ea,"Trouser_"+ident,legs,mat,.7,(10,95,1.2,1.14));parts.append(trouser)
         else:
             parts.append(skirt(body,ea,"Flared_Skirt_"+ident,mat,top,bot,rx,ry,hx,hy,pleats,amp));tn=0
         parts.append(dupatta(body,ea,"Dupatta_"+ident,mat))
