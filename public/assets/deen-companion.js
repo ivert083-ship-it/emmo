@@ -169,7 +169,7 @@
   async function openView(view) {
     if(view==="prayer")return renderPrayer();
     if(view==="quran")return renderQuran();
-    if(view==="daily")return renderDaily();
+    if(view==="daily"){renderDaily();return loadDailyContent();}
     if(view==="tasbeeh")return openExistingTab("tasbeehTab");
     if(view==="calendar")return renderCalendarCountdown();
     if(view==="personal")return renderPersonalDua();
@@ -546,7 +546,12 @@
     if(!("indexedDB" in window)){const note=document.createElement("p");note.textContent="Is browser mein offline saving available nahi. Internet se Deen section phir bhi khul sakta hai.";panel.insertBefore(note,panel.firstChild);}
     else await openDb().catch(()=>{});
     renderHub();
-    window.EMMO_DEEN={version:1,verifiedSources:true,localCache:true};
+    window.EMMO_DEEN={version:1,verifiedSources:true,localCache:true,open(view){
+      const nav=document.querySelector('.nav-tab[data-tab="islamicCompanionTab"]');
+      if(nav)nav.click();
+      else if(typeof window.goToStudioTab==="function")window.goToStudioTab("islamicCompanionTab");
+      return openView(view||"daily");
+    }};
   }
   window.addEventListener("DOMContentLoaded",init,{once:true});
   if(document.readyState!=="loading")init();
