@@ -71,7 +71,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       }
       const gltf=await promise;
       if(generation!==approvedOutfitGeneration||!state.root)return;
-      gltf.scene.updateMatrixWorld(true);state.root.updateMatrixWorld(true);
+      gltf.scene.scale.setScalar(1);gltf.scene.updateMatrixWorld(true);state.root.updateMatrixWorld(true);
       const inverseRoot=state.root.matrixWorld.clone().invert();
       const targetSkeleton=state.garmentSkeleton||state.skeleton;
       let added=0;
