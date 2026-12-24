@@ -18,8 +18,7 @@ let productionRelease = { matched: false, httpStatus: "not-checked", marker: "mi
 test.beforeEach(async ({ page }) => {
   await mkdir("artifacts", { recursive: true });
   const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
-  await expect(page.locator("#chatInput")).toBeVisible({ timeout: 15_000 });
-  await expect(page.locator("#sendBtn")).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator(".mobile-menu-btn")).toBeVisible({ timeout: 15_000 });
   const marker = response?.status() === 200
     ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
     : "missing";
@@ -29,6 +28,8 @@ test.beforeEach(async ({ page }) => {
 
 test("production: real chat returns a live reply", async ({ page }, testInfo) => {
   await openSection(page, "chatTab");
+  await expect(page.locator("#chatInput")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator("#sendBtn")).toBeVisible({ timeout: 10_000 });
   const before = await page.locator("#chatMessages .msg-row.ai").count();
   const started = Date.now();
   const responsePromise = page.waitForResponse(response =>
@@ -52,6 +53,8 @@ test("production: real chat returns a live reply", async ({ page }, testInfo) =>
 
 test("production: picture mode returns and renders a real image", async ({ page }, testInfo) => {
   await openSection(page, "chatTab");
+  await expect(page.locator("#chatInput")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator("#sendBtn")).toBeVisible({ timeout: 10_000 });
   await page.locator("#nanoModePill").click();
   await expect(page.locator("#nanoModePill")).toHaveAttribute("aria-pressed", "true");
   const started = Date.now();
@@ -84,6 +87,8 @@ test("production: picture mode returns and renders a real image", async ({ page 
 
 test("production: offline reply appears without a provider request", async ({ page, context }, testInfo) => {
   await openSection(page, "chatTab");
+  await expect(page.locator("#chatInput")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator("#sendBtn")).toBeVisible({ timeout: 10_000 });
   await context.setOffline(true);
   const started = Date.now();
   try {
