@@ -124,10 +124,10 @@ def dupatta(body,arm,name,material):
     for v in body.data.vertices:tree.insert(v.co,v.index)
     tree.balance();nu,nv=14,38;verts=[];uvs=[];faces=[]
     for j in range(nv+1):
-        t=j/nv;cx=-18-4*t;cz=140-70*t;width=13+8*t
+        t=j/nv;cx=-17-2*t;cz=140-85*t;width=22+8*t
         for i in range(nu+1):
-            u=i/nu;x=cx+(u-.5)*width;z=cz-2.4*math.sin(math.pi*u)+1.2*math.sin(t*math.pi*3)*(u-.5)
-            co,near,_=tree.find(Vector((x,-14,z)));y=co.y-1.1-1.0*math.sin(math.pi*t)*(1-abs(u-.5)*2)
+            u=i/nu;x=cx+(u-.5)*width;z=cz-2.8*math.sin(math.pi*u)+1.6*math.sin(t*math.pi*4)*(u-.5)
+            co,near,_=tree.find(Vector((x,-14,z)));y=co.y-1.2-1.5*math.sin(math.pi*t)*(1-abs(u-.5)*2)-.8*math.sin(u*math.pi*6+t*2)
             verts.append((x,y,z));uvs.append((u,1-t))
     for j in range(nv):
         for i in range(nu):
