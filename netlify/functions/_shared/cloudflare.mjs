@@ -186,11 +186,11 @@ function toBase64(value) {
   return "";
 }
 
-export async function generateCloudflareImage({ prompt, image: sourceImage = null, timeoutMs = 8_000, deadline }) {
+export async function generateCloudflareImage({ prompt, image: sourceImage = null, timeoutMs = 8_000, deadline, onlyModel = false }) {
   const safePrompt = String(prompt || "").trim().slice(0, 2_048);
   if (!safePrompt) throw new HttpError(400, "An image prompt is required.");
   const endAt = Number(deadline) || Date.now() + Math.max(1, timeoutMs);
-  const candidates = sourceImage ? [IMAGE_EDIT_MODEL] : [IMAGE_MODEL, IMAGE_EDIT_MODEL];
+  const candidates = sourceImage ? [IMAGE_EDIT_MODEL] : onlyModel ? [IMAGE_MODEL] : [IMAGE_MODEL, IMAGE_EDIT_MODEL];
   let last;
   for (const model of candidates) {
     if (Date.now() >= endAt) break;
