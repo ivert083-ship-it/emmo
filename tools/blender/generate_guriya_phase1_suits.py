@@ -86,7 +86,7 @@ def skirt(body,arm,name,material,top,bottom,rx0,ry0,rx1,ry1,pleats,amp):
         for i in range(seg):
             q=j*(seg+1)+i;faces.append((q,q+seg+1,q+1));faces.append((q+1,q+seg+1,q+seg+2))
     me=bpy.data.meshes.new(name+"_Mesh");me.from_pydata(verts,[],faces);me.update()
-    uv=me.uv_layers.new(name="FabricUV")
+    uv=me.uv_layers.new(name="UVMap")
     for p in me.polygons:
         for li in p.loop_indices:uv.data[li].uv=uvs[me.loops[li].vertex_index]
         p.use_smooth=True
@@ -141,11 +141,11 @@ def main():
     arm=next((m.object for m in body.modifiers if m.type=="ARMATURE" and m.object),None)
     if not arm:raise RuntimeError("Body has no armature")
     ea=arm.copy();ea.data=arm.data.copy();ea.name="Guriya_24_Bone_Armature";bpy.context.collection.objects.link(ea);ea.matrix_world=arm.matrix_world.copy()
-    w=group_weights(body,{"torso":["Spine","Spine01","Spine02","neck"],"arms":["LeftArm","LeftForeArm","RightArm","RightForeArm","LeftShoulder","RightShoulder"],"legs":["LeftUpLeg","LeftLeg","RightUpLeg","RightLeg"]})
+    w=group_weights(body,{"torso":["Spine","Spine01","Spine02"],"arms":["LeftArm","LeftForeArm","RightArm","RightForeArm","LeftShoulder","RightShoulder"],"legs":["LeftUpLeg","LeftLeg","RightUpLeg","RightLeg"]})
     c=[v.co for v in body.data.vertices]
     def torso(p):
         ids=p.vertices;z=sum(c[i].z for i in ids)/len(ids);x=sum(c[i].x for i in ids)/len(ids)
-        return 102<z<143 and abs(x)<19 and sum(w["torso"][i] for i in ids)/len(ids)>.25
+        return 102<z<135 and abs(x)<19 and sum(w["torso"][i] for i in ids)/len(ids)>.25
     def arms(p):
         ids=p.vertices;z=sum(c[i].z for i in ids)/len(ids);x=sum(c[i].x for i in ids)/len(ids)
         return 87<z<137 and abs(x)>14 and sum(w["arms"][i] for i in ids)/len(ids)>.25
