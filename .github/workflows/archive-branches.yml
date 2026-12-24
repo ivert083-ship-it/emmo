@@ -1,8 +1,6 @@
 name: Create verified all-branches backup
 
 on:
-  push:
-    branches: [testing]
   workflow_dispatch:
 
 permissions:
