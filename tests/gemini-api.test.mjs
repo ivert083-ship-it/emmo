@@ -47,7 +47,10 @@ test("parent diagnostics confirms the listed models and probes real streamed tex
     assert.equal(body.stream, true);
     streamRequests += 1;
     return new Response(
-      'event: step.delta\\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"OK"}}\\n\\n',
+      `event: step.delta
+data: {"event_type":"step.delta","delta":{"type":"text","text":"OK"}}
+
+`,
       { status: 200, headers: { "content-type": "text/event-stream" } }
     );
   });
