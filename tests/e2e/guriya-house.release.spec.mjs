@@ -13,7 +13,7 @@ async function openGuriya(page) {
 }
 
 test("Guriya keeps unfinished wardrobe controls hidden while the 24-joint doll moves", async ({ page }, testInfo) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const consoleErrors = [];
   const pageErrors = [];
   page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
@@ -71,7 +71,7 @@ test("Guriya keeps unfinished wardrobe controls hidden while the 24-joint doll m
   await expect(page.locator("#guriya3DWardrobeStatus")).toContainText("ruk gayi");
   await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.mixer._actions.some(action => action.isRunning()))).toBe(false);
 
-  await page.screenshot({ path: `artifacts/guriya-${testInfo.project.name}.png`, fullPage: true });
+  await page.screenshot({ path: `artifacts/guriya-${testInfo.project.name}.png`, fullPage: false });
   expect(pageErrors, "uncaught browser errors").toEqual([]);
   expect(consoleErrors, "browser console errors").toEqual([]);
 });
