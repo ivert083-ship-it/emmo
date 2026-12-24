@@ -25,6 +25,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
      basewearOnly keeps only the permanent full-coverage base layer on the avatar. */
   const styles = {
     basewear:{name:"Basewear only (full-coverage innerwear)",basewearOnly:true},
+    "bridal-red-zardozi":{name:"Red & Gold Zardozi Lehenga",asset:"/assets/guriya/wardrobe/phase1/bridal-red-zardozi.glb",dupatta:true},
+    "nikkah-ivory-mukesh":{name:"Ivory Nikkah Peshwas",asset:"/assets/guriya/wardrobe/phase1/nikkah-ivory-mukesh.glb",dupatta:true},
+    "daily-blue-floral":{name:"Blue Floral Lawn Suit",asset:"/assets/guriya/wardrobe/phase1/daily-blue-floral.glb",dupatta:true},
     shalwar:{name:"Pakistani Shalwar Kameez",length:0.48,flare:1.12,wide:1.05,daman:{top:.43,bottom:.29,flare:.28},dupatta:true},
     peshwas:{name:"Anarkali / Peshwas",tunic:[.70,.43],flare:1.65,wide:1.18,skirt:{top:.60,bottom:.045,flare:1.9},legs:"none",dupatta:true},
     gharara:{name:"Gharara Formal",length:0.46,flare:1.2,wide:1.55,dupatta:true},
@@ -48,6 +51,63 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     state.garments.forEach(mesh=>{mesh.parent?.remove(mesh);mesh.geometry?.dispose();const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];mats.forEach(m=>{if(m)materials.add(m);});});
     materials.forEach(m=>{if(m.map)textures.add(m.map);m.dispose();});textures.forEach(t=>t.dispose());
     state.garments=[];
+  }
+  let approvedOutfitGeneration=0;
+  const approvedOutfitCache=new Map();
+  function cloneApprovedMaterial(material){
+    const copy=material.clone();
+    for(const key of ["map","normalMap","roughnessMap","metalnessMap","emissiveMap","aoMap","alphaMap","bumpMap","displacementMap"]){
+      if(material[key])copy[key]=material[key].clone();
+    }
+    return copy;
+  }
+  async function loadApprovedOutfit(styleKey,style,bones,bounds,generation){
+    try{
+      setStatus("Kapray aa rahe hain…");
+      let promise=approvedOutfitCache.get(style.asset);
+      if(!promise){
+        const loader=new GLTFLoader();loader.setCrossOrigin("anonymous");
+        promise=loader.loadAsync(style.asset);approvedOutfitCache.set(style.asset,promise);
+      }
+      const gltf=await promise;
+      if(generation!==approvedOutfitGeneration||!state.root)return;
+      gltf.scene.updateMatrixWorld(true);state.root.updateMatrixWorld(true);
+      const inverseRoot=state.root.matrixWorld.clone().invert();
+      const targetSkeleton=state.garmentSkeleton||state.skeleton;
+      let added=0;
+      gltf.scene.traverse(source=>{
+        if(!source.isSkinnedMesh)return;
+        const sourceBones=source.skeleton?.bones||[];
+        const targetIndex=new Map(targetSkeleton.bones.map((bone,index)=>[bone.name,index]));
+        const remap=sourceBones.map(bone=>targetIndex.get(bone.name));
+        if(!remap.length||remap.some(index=>index==null))throw new Error("Suit skeleton does not match Guriya.");
+        const geometry=source.geometry.clone();
+        const transform=inverseRoot.clone().multiply(source.matrixWorld);
+        geometry.applyMatrix4(transform);
+        const skinIndex=geometry.attributes.skinIndex;
+        if(!skinIndex)throw new Error("Suit skin weights are missing.");
+        const values=skinIndex.array;
+        for(let i=0;i<values.length;i++)values[i]=remap[values[i]]??0;
+        skinIndex.needsUpdate=true;geometry.computeBoundingBox();geometry.computeBoundingSphere();
+        const material=Array.isArray(source.material)?source.material.map(cloneApprovedMaterial):cloneApprovedMaterial(source.material);
+        const garment=new THREE.SkinnedMesh(geometry,material);
+        garment.name="Guriya.Approved."+styleKey;garment.frustumCulled=false;garment.castShadow=true;garment.receiveShadow=true;
+        garment.bind(targetSkeleton,state.root.matrixWorld);
+        state.root.add(garment);state.garments.push(garment);added++;
+      });
+      if(generation!==approvedOutfitGeneration)return;
+      if(!added)throw new Error("Suit file contains no skinned garment.");
+      state.root.updateMatrixWorld(true);
+      const headBone=pickBone(bones,null,[/^(?!.*(end|top)).*head/,/head/]);
+      addHair(headBone,bounds,bones,$("guriya3DHairStyle")?.value||"open");
+      addFaceMakeup(headBone,bounds,$("guriya3DMakeup")?.value||"soft");
+      setStatus("Aap ka suit tayyar hai!","success");
+    }catch(error){
+      if(generation===approvedOutfitGeneration){
+        console.error("Guriya outfit load failed:",error);
+        setStatus("Yeh suit abhi load nahi hua. Dobara koshish karein.","warning");
+      }
+    }
   }
   function getBonePositions(root,skeleton) {
     root.updateMatrixWorld(true);
@@ -654,6 +714,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   };
   function createOutfit() {
     if(!state.root||!state.skeleton)return;
+    const outfitGeneration=++approvedOutfitGeneration;
     disposeGarments();
     /* Garments are modelled around the CURRENT bone pose, but a glTF's inverse-bind matrices describe its original bind pose
        (often a T-pose while the nodes load in a different pose). So: return to the rest pose captured at load, then give the
@@ -672,7 +733,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])corners.push(new THREE.Vector3(x,y,z).applyMatrix4(inv));
     const bounds=new THREE.Box3().setFromPoints(corners),width=bounds.max.x-bounds.min.x,height=bounds.max.y-bounds.min.y;
     if(width<=0||height<=0)throw new Error("Avatar bounds could not be detected.");
-    const palette=palettes[$("guriya3DPalette")?.value]||palettes.ruby,style=styles[$("guriya3DStyle")?.value]||styles.shalwar;
+    const styleKey=$("guriya3DStyle")?.value||"basewear",style=styles[styleKey]||styles.basewear;
+    const palette=palettes[$("guriya3DPalette")?.value]||palettes.ruby;
+    if(style.asset){void loadApprovedOutfit(styleKey,style,bones,bounds,outfitGeneration);return;}
 
     const patternKind=$("guriya3DPattern")?.value||"plain",withBorder=!!$("guriya3DBorder")?.checked;
     const clothMat=fabricMaterial(patternKind,palette,withBorder,4,1),limbMat=fabricMaterial(patternKind,palette,false,3,3);
@@ -895,7 +958,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   const GURIYA_HOUSE_SAVE_KEY="emmo_guriya_house_look_v1";
   function restoreGuriyaHouseLook(){let saved={};try{saved=JSON.parse(localStorage.getItem(GURIYA_HOUSE_SAVE_KEY)||"{}")||{};}catch{}
     const set=(id,v)=>{const n=$(id);if(n&&v!=null)n.value=v;},check=(id,v)=>{const n=$(id);if(n)n.checked=Boolean(v);};
-    set("guriya3DStyle",styles[saved.style]?saved.style:"basewear");set("guriya3DPalette",palettes[saved.palette]?saved.palette:"ruby");
+    set("guriya3DStyle",saved.style==="basewear"||styles[saved.style]?.asset?saved.style:"basewear");set("guriya3DPalette",palettes[saved.palette]?saved.palette:"ruby");
     set("guriya3DPattern",["plain","floral","paisley","geometric","stripes","polka","sparkle","royal"].includes(saved.pattern)?saved.pattern:"plain");
     set("guriya3DHairStyle",["open","ponytail","bun","none"].includes(saved.hair)?saved.hair:"open");set("guriya3DMakeup",["soft","glam","none"].includes(saved.makeup)?saved.makeup:"soft");
     check("guriya3DBorder",saved.border!==false);check("guriya3DDupatta",saved.dupatta);check("guriya3DShoes",saved.shoes);check("guriya3DScarf",saved.headscarf);
@@ -914,7 +977,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     const extras={dupatta:checked("guriya3DDupatta"),shoes:checked("guriya3DShoes"),headscarf:checked("guriya3DScarf"),accessories:checked("guriya3DNecklace")};
     document.querySelectorAll("[data-guriya-extra]").forEach(b=>b.setAttribute("aria-pressed",String(extras[b.dataset.guriyaExtra])));}
   function refreshGuriyaOutfit(){updateGuriyaHouseButtons();if(state.loaded)window.applyGuriya3DOutfit();else saveGuriyaHouseLook();}
-  window.chooseGuriyaOutfit=style=>{if(!styles[style])return;$("guriya3DStyle").value=style;$("guriya3DDupatta").checked=style!=="basewear"&&Boolean(styles[style].dupatta);$("guriya3DShoes").checked=style!=="basewear";refreshGuriyaOutfit();};
+  window.chooseGuriyaOutfit=style=>{if(style!=="basewear"&&!styles[style]?.asset)return;$("guriya3DStyle").value=style;$("guriya3DDupatta").checked=style!=="basewear"&&Boolean(styles[style].dupatta);$("guriya3DShoes").checked=style!=="basewear";refreshGuriyaOutfit();};
   window.chooseGuriyaColour=palette=>{if(!palettes[palette])return;$("guriya3DPalette").value=palette;refreshGuriyaOutfit();};
   window.chooseGuriyaPattern=pattern=>{if(!["plain","floral","paisley","geometric","stripes","polka","sparkle","royal"].includes(pattern))return;$("guriya3DPattern").value=pattern;refreshGuriyaOutfit();};
   window.chooseGuriyaHair=style=>{if(!["open","ponytail","bun","none"].includes(style))return;$("guriya3DHairStyle").value=style;refreshGuriyaOutfit();};
