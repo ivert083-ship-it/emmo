@@ -754,6 +754,63 @@
       }
     }
 
+    async function postStudioChatStream(payload, onEvent) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 21_000);
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+          body: JSON.stringify({ ...payload, stream: true }),
+          signal: controller.signal,
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error(`Chat stream returned HTTP ${response.status}.`);
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("text/event-stream")) {
+          const result = await response.json().catch(() => ({}));
+          if (result.offline) onEvent({ type: "offline" });
+          else if (result.text) onEvent({ type: "delta", text: result.text });
+          return result;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        const dispatch = block => {
+          const data = block.split(/\r?\n/)
+            .filter(line => line.startsWith("data:"))
+            .map(line => line.slice(5).trimStart()).join("\n");
+          if (!data || data === "[DONE]") return;
+          try { onEvent(JSON.parse(data)); }
+          catch { /* Ignore malformed intermediary chunks; next event can still complete. */ }
+        };
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+            let boundary;
+            while ((boundary = buffer.search(/\r?\n\r?\n/)) >= 0) {
+              const block = buffer.slice(0, boundary);
+              const separator = buffer.slice(boundary).match(/^\r?\n\r?\n/)[0];
+              buffer = buffer.slice(boundary + separator.length);
+              dispatch(block);
+            }
+            if (done) break;
+          }
+          if (buffer.trim()) dispatch(buffer);
+        } finally {
+          reader.releaseLock();
+        }
+        return { streamed: true };
+      } catch (error) {
+        onEvent({ type: "reset" });
+        throw error;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
     async function generateChatReply(userText, attachment) {
       const mood = document.getElementById("personaMood").value;
       const moodMap = {
@@ -802,8 +859,34 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         message: userText || "Please inspect the attached image and describe it helpfully.",
         image: attachment ? { mimeType: attachment.mimeType, base64: attachment.base64 } : null
       };
-      const result = await postStudioApi("/api/chat", payload, 21_000);
-      if (result.offline || !result.text) {
+      let streamedText = "";
+      let streamRow = null;
+      let streamContent = null;
+      const result = await postStudioChatStream(payload, event => {
+        if (event.type === "reset") {
+          streamRow?.remove();
+          streamRow = null;
+          streamContent = null;
+          streamedText = "";
+          return;
+        }
+        if (event.type === "offline") return;
+        if (event.type === "delta" && typeof event.text === "string") {
+          streamedText += event.text;
+          if (!streamRow) {
+            removeTyping();
+            appendMessage("ai", "");
+            streamRow = document.getElementById("chatMessages")?.lastElementChild || null;
+            streamContent = streamRow?.querySelector(".msg-bubble > div") || null;
+          }
+          if (streamContent) streamContent.innerHTML = formatMarkdown(streamedText);
+          const container = document.getElementById("chatMessages");
+          if (container) container.scrollTop = container.scrollHeight;
+        }
+      });
+      const offline = Boolean(result?.offline) || !streamedText.trim();
+      if (offline) {
+        streamRow?.remove();
         removeTyping();
         const offlineText = showOfflineReply(userText, false);
         state.chatHistory.push({ role: "user", text: userText || "Please inspect the attached image." });
@@ -812,12 +895,11 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
         return;
       }
       state.chatHistory.push({ role: "user", text: userText || "Please inspect the attached image." });
-      state.chatHistory.push({ role: "model", text: result.text });
-      if (state.chatHistory.length > 20) state.chatHistory = state.chatHistory.slice(-20);
+      state.chatHistory.push({ role: "model", text: streamedText });
+      if (state.chatHistory.length > 12) state.chatHistory = state.chatHistory.slice(-12);
       removeTyping();
       const activeLabel = document.getElementById("activeModelLabel");
       if (activeLabel) activeLabel.textContent = 'Jawab mil gaya 💗';
-      appendMessage("ai", formatMarkdown(result.text));
     }
 
     async function generateOrEditWithNanoBanana(promptText, attachment) {
