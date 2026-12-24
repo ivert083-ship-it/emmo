@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Build the local Guriya viewer
+        run: npm run build:guriya-wardrobe
       - name: Run project syntax checks
         run: npm run check
       - name: Run unit and mocked fallback tests
