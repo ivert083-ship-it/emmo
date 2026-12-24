@@ -20,8 +20,9 @@ test.beforeEach(async ({ page }) => {
   const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
   await expect(page.locator("#chatInput")).toBeVisible({ timeout: 15_000 });
   await expect(page.locator("#sendBtn")).toBeVisible({ timeout: 10_000 });
-  const marker = response?.status() === 200
-    ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
+  const markerLocator = page.locator('meta[name="emmo-release-smoke"]');
+  const marker = response?.status() === 200 && await markerLocator.count() > 0
+    ? await markerLocator.getAttribute("content") || "missing"
     : "missing";
   productionRelease = { matched: response?.status() === 200 && marker === RELEASE_MARKER, httpStatus: response?.status() ?? "network error", marker };
   console.log("PRODUCTION_RELEASE_MATCH " + JSON.stringify(productionRelease));
