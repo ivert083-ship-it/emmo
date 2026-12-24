@@ -44,6 +44,9 @@ test("painting studio has pointer-first mobile tools and local export", async ()
   assert.match(js, /pressure/);
   for (const id of ["paintBrushType","paintFlow","paintSmoothing","paintZoom","paintTransparentExport"]) assert.match(html, new RegExp('id="'+id+'"'));
   assert.match(css, /touch-action:none/);
-  assert.match(html, /id="imageModelSelect"/);
+  assert.doesNotMatch(html, /id="imageModelSelect"|id="modelSelect"|settingsModal/);
   assert.doesNotMatch(html, /vendor\/paint-engine\.js/);
+  const parent = await read("public/parent-ai.html");
+  assert.match(parent, /Parent AI Diagnostics/);
+  assert.match(parent, /x-emmo-diagnostics-secret/);
 });
