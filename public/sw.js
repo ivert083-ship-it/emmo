@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v77-daily-card";
+const CACHE_NAME = "emmo-family-world-v78-guriya-wardrobe-controls";
 const SHELL = [
   "/",
   "/index.html",
