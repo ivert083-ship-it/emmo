@@ -672,7 +672,7 @@
 
     function needsImagePromptClarification(text) {
       const value = String(text || "").trim();
-      return !value || value.length <= 3 ||
+      return !value ||
         /^(?:bna|bana|banao|bana\s*do|bana\s*de|make|create|draw|generate|image|picture|photo|pic|tasveer)(?:\s+(?:please|plz|now|karo|kar\s*do|bna\s*do|bana\s*do))?[.!?\s]*$/i.test(value);
     }
 
