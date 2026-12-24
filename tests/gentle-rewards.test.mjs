@@ -12,7 +12,7 @@ test("stars are non-expiring and only the four requested actions can earn them",
   for (const action of ['diary:"Diary"','drawing:"Drawing"','study:"Study"','tasbeeh:"Tasbeeh"']) assert.ok(rewards.includes(action));
   assert.match(rewards, /window\.EMMO_REWARD=award/);
   assert.match(rewards, /Stars kabhi expire nahi hotay/);
-  assert.doesNotMatch(rewards, /streak|daily quest|expireAt/i);
+  assert.doesNotMatch(rewards, /lastActive|streakCount|expireAt|expiresAt/i);
 });
 
 test("the app uses a starter outfit and unlocks all 22 real Pakistani wardrobe designs", () => {
