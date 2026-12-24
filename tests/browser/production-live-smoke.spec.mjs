@@ -7,9 +7,9 @@ test.setTimeout(90_000);
 
 async function openSection(page, tabId) {
   const cardName = tabId === "chatTab"
-    ? /Baat Cheet Koi sawal/
-    : /Choti Games Snake/;
-  const card = page.getByRole("button", { name: cardName });
+    ? /Chat|Baat Cheet/i
+    : /Games and Art|Choti Games/i;
+  const card = page.getByRole("button", { name: cardName }).last();
   await expect(card).toBeVisible({ timeout: 15_000 });
   await card.click();
 }
@@ -19,7 +19,7 @@ let productionRelease = { matched: false, httpStatus: "not-checked", marker: "mi
 test.beforeEach(async ({ page }) => {
   await mkdir("artifacts", { recursive: true });
   const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
-  await expect(page.getByRole("button", { name: /Baat Cheet Koi sawal/ })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole("button", { name: /Chat|Baat Cheet/i }).last()).toBeVisible({ timeout: 15_000 });
   const marker = response?.status() === 200
     ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
     : "missing";
