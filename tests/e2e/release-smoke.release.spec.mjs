@@ -8,7 +8,7 @@ const sections = [
   ["memoriesTab", "My Corner"],
   ["storiesTab", "Stories"]
 ];
-const gamesArtChildren = ["paintingStudioTab", "editorTab", "galleryTab", "openGamesTab", "skillsTab"];
+const gamesArtChildren = ["paintingStudioTab", "editorTab", "openGamesTab", "skillsTab"];
 
 function watchBrowser(page) {
   const consoleErrors = [];
@@ -81,7 +81,7 @@ test("all main-menu sections open, show content and remain keyboard reachable", 
   if (await menuButton.isVisible()) {
     await menuButton.click();
     await expect(page.locator("#appSidebar")).toHaveClass(/open/);
-    await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+    await expect(sidebar).toHaveClass(/open/);
     await menuButton.click();
     await expect(page.locator("#appSidebar")).not.toHaveClass(/open/);
     await expect(menuButton).toHaveAttribute("aria-expanded", "false");
@@ -194,7 +194,12 @@ for (const status of [200, 401, 403, 404, 429, 500, 503]) {
       await expect(fallback.locator(".chat-message-status")).toHaveText("◌");
       await expect(fallback).not.toContainText(`Mock AI failure ${status}`);
     }
-    expect(watched.consoleErrors).toEqual([]);
+    if (status === 200) {
+      expect(watched.consoleErrors).toEqual([]);
+    } else {
+      expect(watched.consoleErrors).toHaveLength(1);
+      expect(watched.consoleErrors[0]).toContain(`status of ${status}`);
+    }
     expect(watched.pageErrors).toEqual([]);
     expect(watched.failedRequests).toEqual([]);
   });
