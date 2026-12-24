@@ -9,7 +9,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   // Load a reviewed local asset. Never fetch the Grab3D download endpoint from the client.
   const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb";
   const $ = id => document.getElementById(id);
-  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyTorsoSurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], permanentBasewearStats:[], panelVisible:false, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:2.95, cameraTarget:0.86, loaded:false, generation:0 };
+  const state = { renderer:null, scene:null, camera:null, root:null, skeleton:null, mixer:null, clock:new THREE.Clock(), raf:0, bodySurfaceSamples:[], bodyTorsoSurfaceSamples:[], bodyWeightGrid:null, basewearPrepared:false, permanentBasewearMeshes:[], permanentBasewearStats:[], panelVisible:false, garments:[], clips:[], dragging:false, pointers:new Map(), pinchDistance:0, lastX:0, lastY:0, yaw:0, pitch:0.05, distance:3.2, cameraTarget:0.86, loaded:false, generation:0 };
   const palettes = {
     ruby:{main:"#a51f42",trim:"#f4d18a"}, emerald:{main:"#176b55",trim:"#d9c79a"},
     cobalt:{main:"#244f91",trim:"#f1d18a"}, blush:{main:"#d98da4",trim:"#fff0e4"},
@@ -912,9 +912,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     state.mixer.stopAllAction();state.mixer.clipAction(clip).reset().play();
     setStatus("Guriya "+(clip.name.toLowerCase().includes("run")?"daur rahi hai.":"chal rahi hai."),"success");
   };
-  window.setGuriya3DZoom=value=>{state.distance=Math.max(1.8,Math.min(5,Number(value)||2.95));};
+  window.setGuriya3DZoom=value=>{state.distance=Math.max(1.8,Math.min(5,Number(value)||3.2));};
   window.setGuriya3DView=view=>{
-    const presets={full:{distance:2.95,target:.86,pitch:.05,yaw:0},threequarter:{distance:2.55,target:1.02,pitch:.08,yaw:.48},portrait:{distance:1.95,target:1.42,pitch:.1,yaw:0},face:{distance:.72,target:1.65,pitch:.02,yaw:0},side:{distance:2.95,target:.86,pitch:.05,yaw:Math.PI/2}};
+    const presets={full:{distance:3.2,target:.86,pitch:.05,yaw:0},threequarter:{distance:2.55,target:1.02,pitch:.08,yaw:.48},portrait:{distance:1.95,target:1.42,pitch:.1,yaw:0},face:{distance:.72,target:1.65,pitch:.02,yaw:0},side:{distance:3.2,target:.86,pitch:.05,yaw:Math.PI/2}};
     const preset=presets[view];if(!preset)return;
     state.distance=preset.distance;state.cameraTarget=preset.target;state.pitch=preset.pitch;state.yaw=preset.yaw??0;
     const zoom=document.querySelector('#guriyaRiggedWardrobePanel input[type="range"][oninput*="setGuriya3DZoom"]');
