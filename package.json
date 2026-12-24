@@ -20,10 +20,10 @@
     "build:guriya-wardrobe": "node tools/build-guriya-wardrobe.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1",
-    "esbuild": "0.28.2"
+    "@playwright/test": "1.56.1"
   },
   "dependencies": {
-    "three": "0.188.0"
+    "three": "0.188.0",
+    "esbuild": "0.28.2"
   }
 }
