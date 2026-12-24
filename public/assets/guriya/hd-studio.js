@@ -32,6 +32,21 @@ let state = Object.assign({}, DEFAULT_STATE);
 let root = null;
 let activeTab = "makeup";
 
+function suitRewardApi() { return window.EMMO_GENTLE_REWARDS || null; }
+function isSuitAvailable(item) {
+  const api=suitRewardApi();
+  return !api || item.id===state.suit || api.isSuitUnlocked(item.id);
+}
+function suitStarCost(id) {
+  const api=suitRewardApi();
+  return api ? api.suitCost(id) : 0;
+}
+function showSuitUnlockHint(body,message) {
+  let hint=body.querySelector(".wardrobe-unlock-hint");
+  if(!hint){hint=document.createElement("p");hint.className="stage-note wardrobe-unlock-hint";hint.setAttribute("role","status");body.prepend(hint);}
+  hint.textContent=message;
+}
+function unlockedSuits(list) { return list.filter(isSuitAvailable); }
 function skin() { return byId[state.skin]; }
 function suit() {
   const base = byId[state.suit];
@@ -360,8 +375,8 @@ function paintWardrobe(body) {
   surprise.type = "button"; surprise.className = "sbtn";
   surprise.textContent = "🎲 Surprise Outfit";
   surprise.addEventListener("click", () => {
-    const pool = suits.length ? suits : D.suits;
-    state.suit = pick(pool).id;
+    const pool = unlockedSuits(suits.length ? suits : D.suits);
+    state.suit = pick(unlockedSuits(pool)).id;
     state.suitQuery = "";
     state.suitCategory = "All";
     setFaceZoom(false); refreshAll(); paintTabs();
@@ -386,9 +401,9 @@ function paintWardrobe(body) {
     const details = document.createElement("div"); details.className = "suit-card-details";
     const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = s.category + " · " + s.fabric; details.appendChild(tag);
     const strong = document.createElement("strong"); strong.textContent = s.name; details.appendChild(strong);
-    const small = document.createElement("small"); small.textContent = s.note; details.appendChild(small); card.appendChild(details);
+    const small = document.createElement("small"); const available=isSuitAvailable(s); small.textContent = available ? s.note : ("🔒 " + suitStarCost(s.id) + " stars chahiye — " + s.note); details.appendChild(small); card.appendChild(details); if(!available)card.classList.add("suit-locked");
     card.setAttribute("role","button"); card.setAttribute("tabindex","0"); card.setAttribute("aria-pressed",s.id===state.suit?"true":"false");
-    const applySuit=()=>{state.suit=s.id;setFaceZoom(false);refreshAll();paintTabs();};
+    const applySuit=()=>{if(!isSuitAvailable(s)){showSuitUnlockHint(body,"🔒 Is suit ko kholne ke liye "+suitStarCost(s.id)+" stars chahiye. Apni raftaar se drawing, study, tasbeeh ya diary use karo. ⭐");return;}state.suit=s.id;setFaceZoom(false);refreshAll();paintTabs();};
     card.addEventListener("click",applySuit);
     card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();applySuit();}});
     body.appendChild(card);
@@ -510,7 +525,7 @@ function paintWardrobeComposer(body) {
   const shuffle = document.createElement("button");
   shuffle.type = "button"; shuffle.className = "sbtn on"; shuffle.textContent = "🎲 Random Couture Mix";
   shuffle.addEventListener("click", () => {
-    state.suit = pick(D.suits).id;
+    state.suit = pick(unlockedSuits(D.suits)).id;
     state.suitCustom = {
       top: pick(["kameez","kurta","anarkali","pishwas","frock","angarkha"]),
       bottom: pick(["shalwar","pants","churidar","gharara","sharara","lehenga"]),
