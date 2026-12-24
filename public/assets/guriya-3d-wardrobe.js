@@ -602,48 +602,46 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   function addFaceMakeup(head,bounds,preset){
     if(!head||preset==="none")return;
     const width=bounds.max.x-bounds.min.x,cx=head.p.x;
-    /* Head bone origin sits at the neck joint. Place makeup against the actual
-       face region, not at the neck: eye/cheek/lip rows follow the head UV atlas. */
-    const eyesY=head.p.y+width*.14,cheeksY=head.p.y+width*.09,lipsY=head.p.y+width*.035;
-    const front=head.p.z+width*.078,glam=preset==="glam";
-    const make=(colour,opacity)=>new THREE.MeshBasicMaterial({color:colour,transparent:true,opacity,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-2});
-    const shadow=make(glam?"#73509a":"#a98cbd",glam?.48:.26);
-    const liner=make(glam?"#241b2a":"#49313b",glam?.96:.78);
-    const blush=make(glam?"#df718d":"#e9a0ad",glam?.34:.2);
-    const lipstick=make(glam?"#a80038":"#a64e62",glam?.82:.58);
-    const highlight=make("#fff0d8",glam?.62:.38);
+    const eyesY=head.p.y+width*.19,cheeksY=head.p.y+width*.11,lipsY=head.p.y+width*.05;
+    const front=head.p.z+width*.085,glam=preset==="glam";
+    const make=(colour,opacity)=>new THREE.MeshBasicMaterial({color:colour,transparent:true,opacity,depthTest:false,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-2});
+    const shadow=make(glam?"#76509a":"#b49bc5",glam?.62:.38);
+    const liner=make(glam?"#1b1520":"#49313b",glam?.99:.84);
+    const blush=make(glam?"#d95779":"#e78f9f",glam?.44:.3);
+    const lipstick=make(glam?"#a60035":"#b34f67",glam?.94:.72);
+    const highlight=make("#ffe7c5",glam?.5:.34);
     const circle=(name,x,y,rx,ry,z,material)=>{
-      const g=new THREE.CircleGeometry(1,32);g.scale(rx,ry,1);g.translate(x,y,z);
+      const g=new THREE.CircleGeometry(1,40);g.scale(rx,ry,1);g.translate(x,y,z);
       attachHeadGeometry(name,g,material,head.bone);
     };
     for(const side of [-1,1]){
       const eyeX=cx+side*width*.027;
-      circle("Guriya.Makeup.Eyeshadow"+side,eyeX,eyesY,width*.022,width*.008,front+width*.002,shadow);
+      circle("Guriya.Makeup.Eyeshadow"+side,eyeX,eyesY,width*.025,width*.011,front+width*.004,shadow);
       const eyePoints=[
-        new THREE.Vector3(cx+side*width*.012,eyesY+width*.001,front+width*.008),
-        new THREE.Vector3(cx+side*width*.027,eyesY+width*.004,front+width*.009),
-        new THREE.Vector3(cx+side*width*.042,eyesY+width*.001,front+width*.008)
+        new THREE.Vector3(cx+side*width*.011,eyesY+width*.001,front+width*.014),
+        new THREE.Vector3(cx+side*width*.027,eyesY+width*.004,front+width*.015),
+        new THREE.Vector3(cx+side*width*.043,eyesY+width*.001,front+width*.014)
       ];
       const eyeCurve=new THREE.CatmullRomCurve3(eyePoints);
-      const eyeLine=new THREE.TubeGeometry(eyeCurve,12,width*.0015,5,false);
+      const eyeLine=new THREE.TubeGeometry(eyeCurve,16,width*.0023,6,false);
       attachHeadGeometry("Guriya.Makeup.Eyeliner"+side,eyeLine,liner,head.bone);
-      circle("Guriya.Makeup.Blush"+side,cx+side*width*.052,cheeksY,width*.018,width*.011,front+width*.003,blush);
-      circle("Guriya.Makeup.Highlighter"+side,cx+side*width*.048,cheeksY+width*.016,width*.008,width*.003,front+width*.009,highlight);
+      circle("Guriya.Makeup.Blush"+side,cx+side*width*.052,cheeksY,width*.022,width*.014,front+width*.012,blush);
+      circle("Guriya.Makeup.Highlighter"+side,cx+side*width*.047,cheeksY+width*.015,width*.009,width*.004,front+width*.016,highlight);
     }
     const lipShape=new THREE.Shape();
-    lipShape.moveTo(cx-width*.026,lipsY);
-    lipShape.bezierCurveTo(cx-width*.018,lipsY+width*.008,cx-width*.008,lipsY+width*.008,cx,lipsY+width*.003);
-    lipShape.bezierCurveTo(cx+width*.008,lipsY+width*.008,cx+width*.018,lipsY+width*.008,cx+width*.026,lipsY);
-    lipShape.bezierCurveTo(cx+width*.018,lipsY-width*.007,cx+width*.008,lipsY-width*.008,cx,lipsY-width*.006);
-    lipShape.bezierCurveTo(cx-width*.008,lipsY-width*.008,cx-width*.018,lipsY-width*.007,cx-width*.026,lipsY);
-    const lips=new THREE.ShapeGeometry(lipShape,24);lips.translate(0,0,front+width*.006);
+    lipShape.moveTo(cx-width*.032,lipsY);
+    lipShape.bezierCurveTo(cx-width*.022,lipsY+width*.009,cx-width*.009,lipsY+width*.009,cx,lipsY+width*.003);
+    lipShape.bezierCurveTo(cx+width*.009,lipsY+width*.009,cx+width*.022,lipsY+width*.009,cx+width*.032,lipsY);
+    lipShape.bezierCurveTo(cx+width*.022,lipsY-width*.009,cx+width*.009,lipsY-width*.01,cx,lipsY-width*.007);
+    lipShape.bezierCurveTo(cx-width*.009,lipsY-width*.01,cx-width*.022,lipsY-width*.009,cx-width*.032,lipsY);
+    const lips=new THREE.ShapeGeometry(lipShape,28);lips.translate(0,0,front+width*.016);
     attachHeadGeometry("Guriya.Makeup.Lipstick",lips,lipstick,head.bone);
     const noseCurve=new THREE.CatmullRomCurve3([
-      new THREE.Vector3(cx,cheeksY+width*.018,front+width*.01),
-      new THREE.Vector3(cx,cheeksY+width*.004,front+width*.012),
-      new THREE.Vector3(cx,lipsY+width*.035,front+width*.01)
+      new THREE.Vector3(cx,cheeksY+width*.018,front+width*.016),
+      new THREE.Vector3(cx,cheeksY+width*.004,front+width*.018),
+      new THREE.Vector3(cx,lipsY+width*.035,front+width*.016)
     ]);
-    const noseLine=new THREE.TubeGeometry(noseCurve,10,width*.0014,5,false);
+    const noseLine=new THREE.TubeGeometry(noseCurve,12,width*.0018,6,false);
     attachHeadGeometry("Guriya.Makeup.NoseHighlight",noseLine,highlight,head.bone);
   }
   function addBoot(name,knee,foot,width,material,bones,side){
