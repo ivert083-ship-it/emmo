@@ -115,7 +115,7 @@
     if(selectedTube<0){if(!tubes[index].length)return;selectedTube=index;drawSort();return;}
     if(selectedTube===index){selectedTube=-1;drawSort();return;}
     const from=tubes[selectedTube],to=tubes[index],colour=from[from.length-1];
-    if(from.length&&to.length<3&&(!to.length||to[to.length-1]===colour)){to.push(from.pop());selectedTube=-1;drawSort();if(tubes.filter(t=>t.length).every(t=>t.length===3&&t.every(x=>x===t[0]))&&tubes.filter(t=>!t.length).length===1){$("emmoSortStatus").textContent="Sab rang apni jagah aa gaye! Wah! 🌟";window.EMMO_REWARD?.("game");}}
+    if(from.length&&to.length<3&&(!to.length||to[to.length-1]===colour)){to.push(from.pop());selectedTube=-1;drawSort();if(tubes.filter(t=>t.length).every(t=>t.length===3&&t.every(x=>x===t[0]))&&tubes.filter(t=>!t.length).length===1){$("emmoSortStatus").textContent="Sab rang apni jagah aa gaye! Wah! 🌟";}}
     else {$("emmoSortStatus").textContent="Is tube mein doosra rang nahi rakh sakti. Khaali ya same rang wali tube chuno.";selectedTube=-1;drawSort();}
   }
   function makeWordGrid(){
@@ -207,7 +207,7 @@
     $("emmoRecipeNext").addEventListener("click",()=>{recipeStep=Math.min(recipe.steps.length-1,recipeStep+1);drawRecipe();});
     $("emmoRecipeStart").addEventListener("click",startRecipeTimer);
     $("emmoRecipeStop").addEventListener("click",stopRecipeTimer);
-    $("emmoRecipeDone").addEventListener("click",()=>{window.EMMO_REWARD?.("study");toast("Shabash! Recipe complete. 💗");});
+    $("emmoRecipeDone").addEventListener("click",()=>{toast("Shabash! Recipe complete. 💗");});
   }
   function startRecipeTimer(){
     stopRecipeTimer();const minutes=Math.max(1,Math.min(60,Number($("emmoRecipeMinutes").value)||1));recipeSeconds=minutes*60;
