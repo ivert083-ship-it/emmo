@@ -1,0 +1,42 @@
+name: One-time branch cleanup
+
+on:
+  push:
+    branches: [testing]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: emmo-branch-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: startsWith(github.event.head_commit.message, 'chore: cleanup branches after production ready')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Delete every branch except main and testing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set +e
+          failed=0
+          while IFS= read -r branch; do
+            case "$branch" in
+              main|testing)
+                echo "KEEP $branch"
+                continue
+                ;;
+            esac
+            encoded="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$branch")"
+            if gh api --method DELETE "repos/${REPOSITORY}/git/refs/heads/${encoded}"; then
+              echo "DELETED $branch"
+            else
+              echo "FAILED $branch"
+              failed=1
+            fi
+          done < <(gh api --paginate "repos/${REPOSITORY}/branches?per_page=100" --jq '.[].name')
+          exit "$failed"
