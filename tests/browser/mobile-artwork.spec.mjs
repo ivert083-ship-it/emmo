@@ -150,13 +150,12 @@ test("Guriya wardrobe and camera controls work on a 390x844 phone", async ({ pag
   test.setTimeout(90_000);
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await openSection(page, "dollTab");
-  await page.waitForFunction(() => window.__guriyaHouseState?.loaded === true, null, { timeout: 60000 });
   const stage = page.locator("#guriya3DStage");
   await expect(stage).toBeVisible();
   const gharara = page.locator('[data-guriya-outfit="gharara"]');
   await expect(gharara).toBeVisible();
+  // Let the child choose a look while the doll downloads; this avoids blocking the controls on the 3D asset.
   await gharara.click();
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("emmo_guriya_house_look_v1") || "{}").style)).toBe("gharara");
   await page.locator('[data-guriya-colour="emerald"]').click();
   await page.locator('[data-guriya-pattern="royal"]').click();
   await page.locator('[data-guriya-makeup="glam"]').click();
@@ -168,6 +167,7 @@ test("Guriya wardrobe and camera controls work on a 390x844 phone", async ({ pag
     style: "gharara", palette: "emerald", pattern: "royal", makeup: "glam", hair: "bun",
     dupatta: false, shoes: false, accessories: true
   });
+  await page.waitForFunction(() => window.__guriyaHouseState?.loaded === true, null, { timeout: 60000 });
   await page.locator('[data-guriya-view="face"]').click();
   await page.locator('[data-guriya-view="full"]').click();
   await page.locator('[data-guriya-zoom="in"]').click();
