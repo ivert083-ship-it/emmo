@@ -293,6 +293,30 @@ test("unsafe family image requests are stopped before any image provider is call
   assert.equal(providerCalls, 0);
 });
 
+test("FLUX Klein 4B is attempted after Schnell even when Schnell reports 401", async () => {
+  clearProviderEnv();
+  cloudflareCredentials();
+  const calls = [];
+  global.fetch = async url => {
+    const target = String(url);
+    if (target.includes("/ai/run/")) {
+      const model = decodeURIComponent(target.split("/ai/run/")[1]);
+      calls.push(model);
+      return json({ success: false, errors: [{ message: "Authentication error" }] }, 401);
+    }
+    throw new Error("Unexpected mocked URL: " + target);
+  };
+  const response = await imageHandler(request("/api/image", { prompt: "A cheerful family-safe garden" }));
+  const result = await response.json();
+  assert.equal(response.status, 200);
+  assert.deepEqual(result, { unavailable: true });
+  assert.deepEqual(calls, [
+    "@cf/zai-org/glm-4.7-flash",
+    "@cf/black-forest-labs/flux-1-schnell",
+    "@cf/black-forest-labs/flux-2-klein-4b"
+  ]);
+});
+
 test("all image providers failing returns only the unavailable image signal", async () => {
   clearProviderEnv();
   cloudflareCredentials();
