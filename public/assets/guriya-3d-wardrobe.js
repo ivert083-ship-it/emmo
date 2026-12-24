@@ -25,9 +25,6 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
      basewearOnly keeps only the permanent full-coverage base layer on the avatar. */
   const styles = {
     basewear:{name:"Basewear only (full-coverage innerwear)",basewearOnly:true},
-    "bridal-red-zardozi":{name:"Red & Gold Zardozi Lehenga",asset:"/assets/guriya/wardrobe/phase1/bridal-red-zardozi.glb",dupatta:true},
-    "nikkah-ivory-mukesh":{name:"Ivory Nikkah Peshwas",asset:"/assets/guriya/wardrobe/phase1/nikkah-ivory-mukesh.glb",dupatta:true},
-    "daily-blue-floral":{name:"Blue Floral Lawn Suit",asset:"/assets/guriya/wardrobe/phase1/daily-blue-floral.glb",dupatta:true},
     shalwar:{name:"Pakistani Shalwar Kameez",length:0.48,flare:1.12,wide:1.05,daman:{top:.43,bottom:.29,flare:.28},dupatta:true},
     peshwas:{name:"Anarkali / Peshwas",tunic:[.70,.43],flare:1.65,wide:1.18,skirt:{top:.60,bottom:.045,flare:1.9},legs:"none",dupatta:true},
     gharara:{name:"Gharara Formal",length:0.46,flare:1.2,wide:1.55,dupatta:true},
