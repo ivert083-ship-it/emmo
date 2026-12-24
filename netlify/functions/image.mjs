@@ -1,15 +1,65 @@
 import { jsonResponse, readJson, methodGuard, errorResponse } from "./_shared/http.mjs";
-import { generateImage } from "./_shared/gemini.mjs";
+import { generateImage, geminiImageFreeQuotaEnabled } from "./_shared/gemini.mjs";
+import { generateCloudflareImage, translateImagePrompt } from "./_shared/cloudflare.mjs";
 import { enforceAiRequest } from "./_shared/rate-limit.mjs";
 
-export default async function chatHandler(request) {
+const UNSAFE_IMAGE_REQUEST = /(?:\\b(?:porn(?:ographic)?|nsfw|nude|nudity|topless|sex(?:ual)?|erotic|fetish|gore|graphic violence|mutilat(?:e|ion)|behead(?:ing)?|self.?harm)\\b|\\b(?:بے لباس|فحش|عریاں)\\b)/i;
+
+function familySafePrompt(prompt) {
+  const value = String(prompt || "").trim();
+  if (!value || UNSAFE_IMAGE_REQUEST.test(value)) return null;
+  return `${value}. Family-friendly, age-appropriate, non-sexual and non-violent; no nudity, no graphic content.`.slice(0, 2_048);
+}
+
+export default async function imageHandler(request) {
   try {
     methodGuard(request, "POST");
     await enforceAiRequest(request, "image");
     const body = await readJson(request);
-    const result = await generateImage(body);
-    return jsonResponse(200, result);
+    const originalPrompt = String(body.prompt || "Create a cheerful, polished illustration.").slice(0, 2_000);
+    const safePrompt = familySafePrompt(originalPrompt);
+    if (!safePrompt) return jsonResponse(200, { unavailable: true });
+
+    const sourceImage = body.image && typeof body.image === "object" ? {
+      mimeType: body.image.mimeType,
+      base64: body.image.base64
+    } : null;
+    const deadline = Date.now() + 20_000;
+
+    // Nano Banana is used only when its model appears in models.list and an
+    // operator has explicitly confirmed remaining no-bill/free quota on the project.
+    if (geminiImageFreeQuotaEnabled()) {
+      try {
+        const geminiResult = await generateImage({
+          prompt: safePrompt,
+          image: sourceImage
+        }, {
+          deadline: Math.min(deadline - 8_000, Date.now() + 10_000),
+          attemptTimeoutMs: 4_500,
+          catalogTimeoutMs: 1_000
+        });
+        return jsonResponse(200, geminiResult);
+      } catch (geminiError) {
+        console.warn("Gemini image quota/model path skipped; switching to Cloudflare FLUX:", String(geminiError?.message || geminiError).slice(0, 220));
+      }
+    }
+
+    const translatedPrompt = await translateImagePrompt(originalPrompt, 1_500);
+    const finalPrompt = familySafePrompt(translatedPrompt) || safePrompt;
+    try {
+      const result = await generateCloudflareImage({
+        prompt: finalPrompt,
+        image: sourceImage,
+        timeoutMs: 8_000,
+        deadline
+      });
+      return jsonResponse(200, result);
+    } catch (providerError) {
+      console.error("All image providers failed; returning generic unavailable response:", String(providerError?.message || providerError).slice(0, 240));
+      return jsonResponse(200, { unavailable: true });
+    }
   } catch (error) {
+    console.error("Image request rejected before provider fallback:", String(error?.message || error).slice(0, 240));
     return errorResponse(error);
   }
 }
