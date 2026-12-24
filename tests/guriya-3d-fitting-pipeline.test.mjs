@@ -13,7 +13,7 @@ test("face makeup and hair are overlays on the one moving doll, not a separate c
  assert.ok(rig.includes("face:{distance:.72,target:1.65,pitch:.02,yaw:0}"));
  assert.ok(rig.includes("side:{distance:2.95,target:.86,pitch:.05,yaw:Math.PI/2}"));
  assert.ok(rig.includes("state.root.rotation.y=state.yaw"));
- assert.ok(rig.includes("state.camera.position.set(0,state.cameraTarget+state.pitch,state.distance)"));
+ assert.ok(rig.includes("state.camera.position.set(Math.sin(state.yaw)*state.distance,state.cameraTarget+state.pitch,Math.cos(state.yaw)*state.distance)"));
  assert.ok(rig.includes("function attachHeadGeometry"));
  assert.ok(rig.includes("function addHair"));
  assert.ok(rig.includes("state.skeleton.bones.indexOf(headBone)"));
