@@ -30,14 +30,15 @@ test("PWA service worker parses and every precache asset exists", async () => {
   }
 });
 
-test("HTML script references resolve and no escaped newline text remains", async () => {
+test("HTML script references resolve and child view stays free of AI model settings", async () => {
   const html = await read("public/index.html");
-  assert.match(html, /onclick="openModal\('settingsModal'\)"/);
-  assert.match(html, /AI Settings/);
-  assert.doesNotMatch(html, /#settingsModal\{display:none!important\}/);
-  const settings = html.slice(html.indexOf('id="settingsModal"'), html.indexOf('id="contextModal"'));
-  assert.match(settings, /id="modelSelect"/);
-  assert.match(settings, /id="imageModelSelect"/);
+  const app = await read("public/assets/app.js");
+  const parent = await read("public/parent-ai.html");
+  assert.doesNotMatch(html, /onclick="openModal\('settingsModal'\)"/);
+  assert.doesNotMatch(html, /AI Settings|id="settingsModal"|id="modelSelect"|id="imageModelSelect"/);
+  assert.match(parent, /Parent AI Diagnostics/);
+  assert.match(parent, /x-emmo-diagnostics-secret/);
+  assert.match(app, /DEFAULT_CHAT_MODEL = "gemini-3.5-flash-lite"/);
   assert.equal(html.includes("\\n"), false, "HTML must not contain literal escaped newline text");
   const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]);
   assert.ok(scripts.length >= 15);
