@@ -40,3 +40,11 @@ test("all new games and art module are included in the offline service-worker sh
   assert.ok(sw.includes('"/assets/games-art.js"'));
   assert.ok(sw.includes("v75-offline-games-art"));
 });
+
+test("cooking game is an interactive ingredient-choice game, separate from recipes", () => {
+  assert.match(gameArt, /function renderCookingGame\(\)/);
+  assert.match(gameArt, /data-cook-ingredient/);
+  assert.match(gameArt, /emmoCookCheck/);
+  assert.match(gameArt, /function renderRecipes\(\)/);
+  assert.match(gameArt, /if\(target==="cooking"\)return renderCookingGame\(\)/);
+});
