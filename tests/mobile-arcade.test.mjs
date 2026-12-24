@@ -118,3 +118,13 @@ test("HD Arcade ships four original canvas games with touch controls and offline
  assert.ok(sw.includes(activeCacheName));
  assert.match(pkg,/node --check public\/assets\/hd-arcade\.js/);
 });
+
+test("no game opens or gets selected when the page first loads",()=>{
+  const start = games.indexOf('document.addEventListener("DOMContentLoaded"');
+  assert.notEqual(start,-1,"arcade startup handler must exist");
+  const end = games.indexOf('\n  });',start);
+  assert.notEqual(end,-1,"arcade startup handler must close");
+  const startup = games.slice(start,end);
+  assert.doesNotMatch(startup,/selectArcadeGame|openArcadePlay/);
+  assert.doesNotMatch(startup,/startSnake|startBallPaddle|startMemoryGame/);
+});
