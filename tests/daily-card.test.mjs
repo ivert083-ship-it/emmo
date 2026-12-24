@@ -9,7 +9,7 @@ const index = readFileSync(new URL("../public/index.html", import.meta.url), "ut
 const sw = readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
 
 test("daily card greeting and researched facts work without a network request", () => {
-    assert.match(daily, /const greeting = \\(\\) =>/);
+      assert.ok(daily.includes("const greeting = () =>"));
   assert.match(daily, /function fact\(\)/);
   assert.match(daily, /NASA Space Place/);
   assert.match(daily, /NOAA/);
