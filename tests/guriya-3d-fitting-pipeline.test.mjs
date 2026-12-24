@@ -6,7 +6,7 @@ const read=path=>readFile(new URL(path,import.meta.url),"utf8");
 test("face makeup and hair are overlays on the one moving doll, not a separate cartoon",async()=>{
  const [html,rig]=await Promise.all([read("../public/index.html"),read("../public/assets/guriya-3d-wardrobe.js")]);
  assert.ok(html.includes('id="guriya3DCanvas"'));
- assert.ok(html.includes('data-guriya-makeup="soft"'));
+ assert.ok(rig.includes("function renderHouseControls"));assert.ok(rig.includes("guriyaMakeup"));
  assert.ok(html.includes('data-guriya-view="face"'));
  assert.ok(rig.includes("function addFaceMakeup"));
  for (const detail of ["Guriya.Makeup.Eyeshadow","Guriya.Makeup.Eyeliner","Guriya.Makeup.Blush","Guriya.Makeup.Lipstick","Guriya.Makeup.NoseHighlight"]) assert.ok(rig.includes(detail), `missing face makeup detail: ${detail}`);
