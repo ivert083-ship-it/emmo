@@ -27,7 +27,7 @@ jobs:
       - name: Check production smoke test syntax
         run: node --check tests/browser/production-live-smoke.spec.mjs
       - name: Test real production chat, picture, offline reply and Snake
-        run: npx playwright test --config=playwright.mobile.config.mjs tests/browser/production-live-smoke.spec.mjs --reporter=line --workers=4 --retries=0
+        run: npx playwright test --config=playwright.mobile.config.mjs tests/browser/production-live-smoke.spec.mjs --reporter=line --workers=4 --retries=0 --fully-parallel
         env:
           CI: true
           PLAYWRIGHT_BASE_URL: https://emmobablii.vercel.app
