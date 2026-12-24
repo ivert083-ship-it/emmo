@@ -13,15 +13,19 @@ concurrency:
 
 jobs:
   cleanup:
-    if: "\${{ startsWith(github.event.head_commit.message, 'chore: cleanup branches after production ready') }}"
     runs-on: ubuntu-24.04
     steps:
       - name: Delete every branch except main and testing
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPOSITORY: ${{ github.repository }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         shell: bash
         run: |
+          if [[ "$COMMIT_MESSAGE" != "chore: cleanup branches after production ready"* ]]; then
+            echo "Guarded cleanup skipped for commit: $COMMIT_MESSAGE"
+            exit 0
+          fi
           set +e
           failed=0
           while IFS= read -r branch; do
