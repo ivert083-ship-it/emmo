@@ -171,7 +171,7 @@ test("Guriya camera and motion remain usable while unfinished wardrobe controls 
   await page.locator('[data-guriya-view="full"]').click();
   await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(3.2, 1);
   await page.locator('[data-guriya-zoom="in"]').click();
-  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(2.5, 1);
+  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(2.75, 1);
   await page.locator('[data-guriya-motion="walk"]').click();
   await expect(page.locator("#guriya3DWardrobeStatus")).toContainText("chal rahi hai");
   await page.locator('[data-guriya-motion="stop"]').click();
