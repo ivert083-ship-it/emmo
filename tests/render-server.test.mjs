@@ -2,6 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { resolvePublicPath } from "../server.mjs";
 
+const originalVercelEnv = process.env.VERCEL_ENV;
+// Server integration tests use the local limiter, never production Redis.
+process.env.VERCEL_ENV = "preview";
+test.after(() => {
+  if (originalVercelEnv === undefined) delete process.env.VERCEL_ENV;
+  else process.env.VERCEL_ENV = originalVercelEnv;
+});
+
 test("public paths stay inside public directory", () => {
   assert.match(resolvePublicPath("/index.html"), /public[\\/]index\.html$/);
   assert.equal(resolvePublicPath("/../../server.mjs"), null);
