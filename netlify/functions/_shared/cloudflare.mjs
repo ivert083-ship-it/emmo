@@ -1,5 +1,6 @@
 import { createHash, createHmac, randomUUID } from "node:crypto";
 import { HttpError } from "./http.mjs";
+import { consumeEventStream } from "./sse.mjs";
 
 const CF_API = "https://api.cloudflare.com/client/v4";
 const DEFAULT_TEXT_MODEL = "@cf/zai-org/glm-4.7-flash";
@@ -94,6 +95,71 @@ export async function generateCloudflareChat({ message, systemInstruction, histo
     }
   }
   throw last || new HttpError(504, "Cloudflare chat fallback budget expired.");
+}
+
+function cloudflareDeltaText(event) {
+  const choice = event?.choices?.[0];
+  if (typeof choice?.delta?.content === "string") return choice.delta.content;
+  if (typeof event?.response === "string") return event.response;
+  if (typeof event?.delta?.content === "string") return event.delta.content;
+  if (typeof event?.delta?.text === "string") return event.delta.text;
+  return "";
+}
+
+export async function streamCloudflareChat({ message, systemInstruction, history = [], timeoutMs = 3_500, deadline }, onEvent) {
+  const { token, accountId } = config();
+  if (!token || !accountId) throw new HttpError(503, "Cloudflare Workers AI credentials are missing.");
+  const messages = [
+    { role: "system", content: String(systemInstruction || "You are EMMO, a helpful and accurate assistant. Reply in the user's language and style. Be concise, warm and accurate.").slice(0, 8_000) },
+    ...(Array.isArray(history) ? history.slice(-6) : []).map(item => ({
+      role: item?.role === "model" || item?.role === "assistant" ? "assistant" : "user",
+      content: String(item?.text || "").slice(0, 1_200)
+    })).filter(item => item.content),
+    { role: "user", content: String(message || "").slice(0, 7_000) }
+  ];
+  const endAt = Number(deadline) || Date.now() + timeoutMs;
+  let last;
+  for (const model of [process.env.CLOUDFLARE_TEXT_MODEL || DEFAULT_TEXT_MODEL, TEXT_FALLBACK_MODEL]) {
+    if (Date.now() >= endAt) break;
+    if ((MODEL_COOLDOWN.get(model) || 0) > Date.now()) continue;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Math.min(8_000, timeoutMs, endAt - Date.now()));
+    let emitted = false;
+    const started = Date.now();
+    try {
+      const url = `${CF_API}/accounts/${encodeURIComponent(accountId)}/ai/run/${encodeURIComponent(model).replace(/%2F/gi, "/").replace(/%40/gi, "@")}`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ messages, max_tokens: 900, temperature: 0.68, top_p: 0.9, stream: true }),
+        signal: controller.signal
+      });
+      let text = "";
+      await consumeEventStream(response, async event => {
+        const chunk = cloudflareDeltaText(event);
+        if (chunk) {
+          emitted = true;
+          text += chunk;
+          onEvent({ type: "delta", text: chunk });
+        }
+      });
+      if (!text.trim()) throw new Error("Cloudflare stream returned an empty response.");
+      console.info(`Cloudflare stream succeeded: model=${model} latencyMs=${Date.now() - started}`);
+      return { text: text.trim(), modelUsed: model };
+    } catch (error) {
+      last = error;
+      const status = error.providerStatus || error.status || 0;
+      console.warn(`Cloudflare stream fallback model=${model} status=${status}: ${String(error.message || error).slice(0, 180)}`);
+      if (emitted) onEvent({ type: "reset" });
+      if (status === 429 || /quota|neurons|rate.?limit|out of capacity/i.test(String(error.message || ""))) {
+        MODEL_COOLDOWN.set(model, Date.now() + 60_000);
+      }
+      if (status === 401 || status === 403) break;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw last || new HttpError(504, "Cloudflare stream budget expired.");
 }
 
 export async function translateImagePrompt(prompt, timeoutMs = 1_800) {
