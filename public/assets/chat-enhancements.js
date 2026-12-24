@@ -102,7 +102,7 @@
     panel.hidden=false;root.replaceChildren();
     const saved=read(KEY,[]);
     if(!saved.length){const empty=document.createElement("p");empty.textContent="Abhi koi jawab save nahi hua. Kisi jawab par ♡ Save dabao.";root.appendChild(empty);return;}
-    saved.forEach((item,index)=>{const card=document.createElement("article");card.className="emmo-fav-card";const p=document.createElement("p");p.textContent=item.text;const copy=document.createElement("button");copy.type="button";copy.textContent="Copy";copy.addEventListener("click",()=>navigator.clipboard?.writeText(item.text).then(()=>toast("Copied." )).catch(()=>toast("Copy unavailable.")));const remove=document.createElement("button");remove.type="button";remove.textContent="Hatao";remove.addEventListener("click",()=>{const next=read(KEY,[]);next.splice(index,1);write(KEY,next);showFavourites();});card.append(p,copy,remove);root.appendChild(card);});
+    saved.forEach((item,index)=>{const card=document.createElement("article");card.className="emmo-fav-card";const p=document.createElement("p");p.textContent=item.text;const copy=document.createElement("button");copy.type="button";copy.textContent="Copy";copy.addEventListener("click",async()=>{try{if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");await navigator.clipboard.writeText(item.text);toast("Copied.");}catch(_){toast("Copy unavailable.");}});const remove=document.createElement("button");remove.type="button";remove.textContent="Hatao";remove.addEventListener("click",()=>{const next=read(KEY,[]);next.splice(index,1);write(KEY,next);showFavourites();});card.append(p,copy,remove);root.appendChild(card);});
   }
   const OBJECTS=[
     ["apple",["food","small","round","plant","canhold","nature"]],
