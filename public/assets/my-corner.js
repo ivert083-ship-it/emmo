@@ -81,7 +81,7 @@
   }
   function hideLegacyMemoryUI(){
     const tab=$("memoriesTab");if(!tab)return;
-    [tab.querySelector(".memory-compose"),tab.querySelector(".memory-heading"),$("memoryList")].filter(Boolean).forEach(node=>{node.hidden=true;});
+    [tab.querySelector(".love-hero"),tab.querySelector(".memory-compose"),tab.querySelector(".memory-heading"),$("memoryList")].filter(Boolean).forEach(node=>{node.hidden=true;});
   }
   async function migrateLegacyMemories(){
     if(state.legacyImported)return;
@@ -294,9 +294,9 @@
   }
   async function init(){
     if(!$("memoriesTab")||$("emmoMyCorner"))return;
-    style();hideLegacyMemoryUI();
+    style();
     if(!("indexedDB"in window)||!crypto?.subtle){const shell=root();shell.innerHTML='<h2>My Corner</h2><p>Is phone ke browser mein secure private storage available nahi. HTTPS par modern browser se kholo.</p>';return;}
-    try{await openDb();showLocked();}
+    try{await openDb();hideLegacyMemoryUI();showLocked();}
     catch(_){const shell=root();shell.innerHTML='<h2>My Corner</h2><p>Phone ki private storage abhi nahi khul saki. Browser storage permission check karo.</p>';return;}
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDueTasks().catch(()=>{});});
     setInterval(()=>checkDueTasks().catch(()=>{}),60000);
