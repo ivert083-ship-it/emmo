@@ -5,21 +5,14 @@ const BASE = "https://generativelanguage.googleapis.com/v1beta";
 const API_REVISION = "v1beta";
 const INTERACTIONS_URL = BASE + "/interactions";
 const CACHE_TTL = 10 * 60 * 1000;
-const REQUEST_TIMEOUT = 24_000;
-const IMAGE_REQUEST_TIMEOUT = 48_000;
-const DIAGNOSTIC_TIMEOUT = 12_000;
-const DIAGNOSTIC_IMAGE_TIMEOUT = 20_000;
+const REQUEST_TIMEOUT = 8_000;
+const IMAGE_REQUEST_TIMEOUT = 10_000;
+const DIAGNOSTIC_TIMEOUT = 8_000;
+const DIAGNOSTIC_IMAGE_TIMEOUT = 10_000;
 const MODEL_CACHE = new Map();
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
-const TEXT_PREFERENCE = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
-const IMAGE_PREFERENCE = [
-  "gemini-nano-banana-3",
-  "gemini-nano-banana-2.1",
-  "gemini-3.1-flash-image",
-  "gemini-3.1-flash-lite-image",
-  "gemini-3-pro-image",
-  "gemini-2.5-flash-image"
-];
+const TEXT_PREFERENCE = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
+const IMAGE_PREFERENCE = ["gemini-nano-banana-3"];
 export const DEFAULT_TEXT_MODEL = TEXT_PREFERENCE[0];
 export const DEFAULT_IMAGE_MODEL = IMAGE_PREFERENCE[0];
 
@@ -280,72 +273,70 @@ async function callInteraction(key, body, timeoutMs = REQUEST_TIMEOUT) {
 }
 
 async function executeWithFallback(type, bodyBuilder, options = {}) {
-  const entries = apiKeyEntries();
-  const keys = entries.map(item => item.key);
-  if (!keys.length) throw new HttpError(503, "Gemini is not configured. Add GEMINI_API_KEY and redeploy.", { category: "not_configured" });
-  const catalogs = await catalogsForKeys(keys);
-  const models = modelOrder(catalogs, type, options.preferredModel || "");
-  if (!models.length) {
-    const firstError = catalogs.find(item => item.error)?.error;
-    if (firstError) throw firstError;
-    throw new HttpError(503, type === "image"
-      ? "No image-generation model is available to the configured Google projects."
-      : "No model supporting generateContent is available to the configured Google projects.",
-    { category: "model_unavailable" });
+  const entries = apiKeyEntries().slice(0, 2);
+  if (!entries.length) {
+    throw new HttpError(503, "Gemini is not configured.", { category: "not_configured" });
   }
 
+  const deadline = Number(options.deadline) || Date.now() + (options.totalTimeoutMs || (type === "image" ? 10_000 : 20_000));
+  const catalogTimeoutMs = Math.max(1, Math.min(options.catalogTimeoutMs || 1_500, deadline - Date.now()));
+  const catalogs = await catalogsForKeys(entries.map(item => item.key), { timeoutMs: catalogTimeoutMs });
   let lastError = null;
-  // Try the full model fallback chain on the primary project first. If every
-  // listed model is missing, only then retry that chain on the backup project.
+
+  // Required order: exhaust the listed model chain on key 1 before moving to key 2.
   for (const catalog of catalogs) {
-    const keyIndex = catalog.keyIndex;
-    const keyEntry = entries[keyIndex];
+    const keyEntry = entries[catalog.keyIndex];
     const key = keyEntry.key;
-    let attemptedModel = false;
-    let moveToNextKey = false;
+    if (Date.now() >= deadline) break;
+
+    if (catalog.error) {
+      lastError = catalog.error;
+      const status = catalog.error?.details?.providerStatus || catalog.error?.status || 0;
+      console.warn(`Gemini ${type} models.list failed for key=${keyLabel(keyEntry.index)} status=${status}: ${sanitize(catalog.error.message, [key])}`);
+      // Invalid/forbidden credentials are skipped; transient catalog failures move to the next key/provider.
+      continue;
+    }
+
+    const preference = type === "image" ? IMAGE_PREFERENCE : TEXT_PREFERENCE;
+    const models = preference
+      .map(id => catalog.models.find(model => model.id === id))
+      .filter(Boolean)
+      .filter(model => type !== "text" || model.methods.includes("generateContent"));
 
     for (const model of models) {
-      const keyModel = catalog.models.find(item => item.id === model.id);
-      if (!keyModel) continue;
-      if (type === "text" && !keyModel.methods.includes("generateContent")) continue;
-      attemptedModel = true;
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) break;
+      const timeoutMs = Math.max(1, Math.min(options.attemptTimeoutMs || options.timeoutMs || 8_000, 8_000, remainingMs));
       try {
-        const response = await callInteraction(key, bodyBuilder(model), options.timeoutMs);
-        console.info(`Gemini ${type} succeeded: key=${keyLabel(keyEntry.index)} model=${model.id} status=${response.status} latencyMs=${response.latencyMs}`);
+        const response = await callInteraction(key, bodyBuilder(model), timeoutMs);
+        const text = type === "text" ? contentText(response.data) : "";
+        const image = type === "image" ? imageFromInteraction(response.data) : null;
+        if ((type === "text" && !text) || (type === "image" && !image)) {
+          throw new HttpError(502, `Gemini ${type} returned an empty result for ${model.id}.`, { category: "provider_error", providerStatus: 502 });
+        }
+        console.info(`Gemini ${type} succeeded: key=${keyLabel(keyEntry.index)} model=${model.id} latencyMs=${response.latencyMs}`);
         return { data: response.data, modelUsed: model.id, keyUsed: keyLabel(keyEntry.index), latencyMs: response.latencyMs };
       } catch (error) {
         lastError = error;
-        const status = error?.details?.providerStatus || error?.status;
-        if (isModelMissing(error)) {
-          console.warn(`Gemini ${type} model=${model.id} unavailable for key=${keyLabel(keyEntry.index)}; trying the next listed model.`);
-          continue;
-        }
-        if (canFailoverKey(error) && keyIndex < keys.length - 1) {
-          console.warn(`Gemini ${type} key=${keyLabel(keyEntry.index)} model=${model.id} status=${status}; trying next configured key.`);
-          moveToNextKey = true;
-          break;
-        }
-        throw error;
+        const status = error?.details?.providerStatus || error?.status || 0;
+        const isAuthFailure = status === 401 || status === 403 || error?.details?.category === "key_rejected";
+        console.warn(`Gemini ${type} fallback key=${keyLabel(keyEntry.index)} model=${model.id} status=${status}: ${sanitize(error.message, [key])}`);
+        if (isAuthFailure) break; // skip this key completely
+        // 404/model-not-found, quota, server errors, timeout and transient network failures
+        // all move directly to the next listed model.
       }
     }
-
-    if (moveToNextKey) continue;
-    // A 404/model-not-found chain is exhausted for this project. Now test the
-    // backup project's catalog rather than abandoning failover on model errors.
-    if (attemptedModel && lastError && isModelMissing(lastError) && keyIndex < keys.length - 1) {
-      console.warn(`Gemini ${type} exhausted listed models for key=${keyLabel(keyEntry.index)}; trying the next configured key.`);
-      continue;
-    }
   }
-  throw lastError || new HttpError(502, "No available Gemini model completed the request.");
+
+  throw lastError || new HttpError(504, `Gemini ${type} fallback budget expired.`, { category: "timed_out", providerStatus: 504 });
 }
 
-export async function generateChat(body) {
+export async function generateChat(body, options = {}) {
   const message = safeText(body.message, 7000, "Message");
   const systemInstruction = typeof body.systemInstruction === "string"
     ? body.systemInstruction.slice(0, 14_000)
     : "You are a helpful, accurate, general-purpose AI assistant.";
-  const history = Array.isArray(body.history) ? body.history.slice(-10).map(entry => {
+  const history = Array.isArray(body.history) ? body.history.slice(-6).map(entry => {
     const role = entry?.role === "model" ? "Assistant" : "User";
     const text = typeof entry?.text === "string" ? entry.text.slice(0, 2500) : "";
     return text ? `${role}: ${text}` : "";
@@ -364,7 +355,11 @@ export async function generateChat(body) {
     system_instruction: systemInstruction,
     input,
     generation_config: { max_output_tokens: 4096, temperature: 0.7 }
-  }), { preferredModel: typeof body.model === "string" ? body.model : "" });
+  }), {
+    deadline: options.deadline,
+    attemptTimeoutMs: options.attemptTimeoutMs || 2_500,
+    catalogTimeoutMs: options.catalogTimeoutMs || 1_200
+  });
   const text = contentText(result.data);
   if (!text) {
     const reason = result.data?.errors?.[0]?.message || result.data?.status || "empty response";
@@ -373,7 +368,11 @@ export async function generateChat(body) {
   return { text, modelUsed: result.modelUsed, keyUsed: result.keyUsed };
 }
 
-export async function generateImage(body) {
+export function geminiImageFreeQuotaEnabled() {
+  return String(process.env.EMMO_GEMINI_IMAGE_FREE_QUOTA || "").toLowerCase() === "true";
+}
+
+export async function generateImage(body, options = {}) {
   const prompt = safeText(body.prompt, 5000, "Image prompt");
   const image = cleanImage(body.image);
   const input = [];
@@ -383,7 +382,11 @@ export async function generateImage(body) {
     model: model.id,
     input,
     response_format: { type: "image" }
-  }), { preferredModel: typeof body.model === "string" ? body.model : "", timeoutMs: IMAGE_REQUEST_TIMEOUT });
+  }), {
+    deadline: options.deadline || Date.now() + IMAGE_REQUEST_TIMEOUT,
+    attemptTimeoutMs: Math.min(IMAGE_REQUEST_TIMEOUT, options.attemptTimeoutMs || IMAGE_REQUEST_TIMEOUT),
+    catalogTimeoutMs: options.catalogTimeoutMs || 1_000
+  });
   const generated = imageFromInteraction(result.data);
   if (!generated) {
     throw new HttpError(502, "Google accepted the image request but returned no image data. Try a different prompt or image model.", {
