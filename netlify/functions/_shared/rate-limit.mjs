@@ -19,10 +19,14 @@ return { 1, 0, 0 }
 
 const localCounters = new Map();
 const hash = value => createHash("sha256").update(value).digest("hex");
-const isProduction = () => process.env.NODE_ENV === "production"
-  || (process.env.VERCEL === "1" && process.env.VERCEL_ENV === "production")
-  || (process.env.NETLIFY === "true" && process.env.CONTEXT === "production")
-  || process.env.RENDER === "true";
+const isProduction = () => {
+  // Vercel preview builds run with NODE_ENV=production; prefer the platform's
+  // deployment target so Preview can use its isolated in-memory test limiter.
+  if (process.env.VERCEL === "1") return process.env.VERCEL_ENV === "production";
+  if (process.env.NETLIFY === "true") return process.env.CONTEXT === "production";
+  if (process.env.RENDER === "true") return true;
+  return process.env.NODE_ENV === "production";
+};
 
 function positiveLimit(name, fallback) {
   const parsed = Number.parseInt(process.env[name] || "", 10);
