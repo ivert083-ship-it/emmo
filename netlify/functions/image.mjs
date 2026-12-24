@@ -1,6 +1,6 @@
 import { jsonResponse, readJson, methodGuard, errorResponse } from "./_shared/http.mjs";
-import { generateImage, geminiImageFreeQuotaEnabled } from "./_shared/gemini.mjs";
-import { generateCloudflareImage, translateImagePrompt } from "./_shared/cloudflare.mjs";
+import { generateImage, geminiImageFreeQuotaEnabled, translateGeminiImagePrompt } from "./_shared/gemini.mjs";
+import { generateCloudflareImage } from "./_shared/cloudflare.mjs";
 import { enforceAiRequest } from "./_shared/rate-limit.mjs";
 
 const UNSAFE_IMAGE_REQUEST = /(?:\b(?:porn(?:ographic)?|nsfw|nude|nudity|topless|sex(?:ual)?|erotic|fetish|gore|graphic violence|mutilat(?:e|ion)|behead(?:ing)?|self.?harm)\b|\b(?:بے لباس|فحش|عریاں)\b)/i;
@@ -44,7 +44,9 @@ export default async function imageHandler(request) {
       }
     }
 
-    const translatedPrompt = await translateImagePrompt(originalPrompt, 1_500);
+    // The fast Gemini text model translates Roman Urdu first; if it cannot,
+    // the original request is used unchanged after the family-safety check.
+    const translatedPrompt = await translateGeminiImagePrompt(originalPrompt, 1_500);
     const finalPrompt = familySafePrompt(translatedPrompt) || safePrompt;
     try {
       const result = await generateCloudflareImage({
