@@ -157,11 +157,11 @@ def main():
     arm=next((m.object for m in body.modifiers if m.type=="ARMATURE" and m.object),None)
     if not arm:raise RuntimeError("Body has no armature")
     ea=arm.copy();ea.data=arm.data.copy();ea.name="Guriya_24_Bone_Armature";bpy.context.collection.objects.link(ea);ea.matrix_world=arm.matrix_world.copy()
-    w=group_weights(body,{"torso":["Spine","Spine01","Spine02","neck"],"arms":["LeftArm","LeftForeArm","RightArm","RightForeArm","LeftShoulder","RightShoulder"],"legs":["LeftUpLeg","LeftLeg","RightUpLeg","RightLeg"]})
+    w=group_weights(body,{"torso":["Spine","Spine01","Spine02","neck"],"arms":["LeftArm","LeftForeArm","RightArm","RightForeArm","LeftShoulder","RightShoulder"],"legs":["LeftUpLeg","LeftLeg","RightUpLeg","RightLeg"],"head":["Head"]})
     c=[v.co for v in body.data.vertices]
     def torso(p):
         ids=p.vertices;z=sum(c[i].z for i in ids)/len(ids);x=sum(c[i].x for i in ids)/len(ids)
-        return 102<z<140 and abs(x)<19 and sum(w["torso"][i] for i in ids)/len(ids)>.25
+        return 102<z<155 and abs(x)<19 and sum(w["torso"][i] for i in ids)/len(ids)>.15 and sum(w["head"][i] for i in ids)/len(ids)<.1
     def arms(p):
         ids=p.vertices;z=sum(c[i].z for i in ids)/len(ids);x=sum(c[i].x for i in ids)/len(ids)
         return 87<z<137 and abs(x)>14 and sum(w["arms"][i] for i in ids)/len(ids)>.25
