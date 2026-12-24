@@ -30,7 +30,7 @@ test("recipes, mehndi, colouring and greeting cards use original local content",
 });
 
 test("no game or audio starts automatically; recipes use an explicitly started timer", () => {
-  assert.match(gameArt, /emmoRecipeStart").addEventListener\("click",startRecipeTimer/);
+  assert.ok(gameArt.includes('emmoRecipeStart").addEventListener("click",startRecipeTimer'));
   assert.doesNotMatch(gameArt, /autoplay|speechSynthesis|\.play\(\)/);
   assert.match(gameArt, /addEventListener\("click",\(\)=>tapTube/);
   assert.match(gameArt, /addEventListener\("click",\(\)=>tapWordLetter/);
