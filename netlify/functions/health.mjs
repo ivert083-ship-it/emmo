@@ -1,5 +1,5 @@
 import { jsonResponse, methodGuard, errorResponse, HttpError } from "./_shared/http.mjs";
-import { authorizeDiagnostics, geminiHealth, runGeminiDiagnostics } from "./_shared/gemini.mjs";
+import { authorizeDiagnostics, geminiHealth, geminiImageFreeQuotaEnabled, runGeminiDiagnostics } from "./_shared/gemini.mjs";
 import { cloudflareHealth } from "./_shared/cloudflare.mjs";
 
 export default async function healthHandler(request) {
@@ -9,7 +9,12 @@ export default async function healthHandler(request) {
     if (url.searchParams.get("deep") === "1") {
       const access = authorizeDiagnostics(request);
       if (!access.ok) throw new HttpError(access.status, access.message, { category: "diagnostics_locked" });
-      return jsonResponse(200, { ...geminiHealth(), deep: await runGeminiDiagnostics(), cloudflare: cloudflareHealth() });
+      return jsonResponse(200, {
+        ...geminiHealth(),
+        geminiImageFreeQuotaEnabled: geminiImageFreeQuotaEnabled(),
+        deep: await runGeminiDiagnostics(),
+        cloudflare: cloudflareHealth()
+      });
     }
     return jsonResponse(200, geminiHealth());
   } catch (error) {
