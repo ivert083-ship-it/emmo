@@ -544,7 +544,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     const width=bounds.max.x-bounds.min.x,cx=head.p.x;
     /* Head bone origin sits at the neck joint. Place makeup against the actual
        face region, not at the neck: eye/cheek/lip rows follow the head UV atlas. */
-    const eyesY=head.p.y+width*.25,cheeksY=head.p.y+width*.17,lipsY=head.p.y+width*.09;
+    const eyesY=head.p.y+width*.14,cheeksY=head.p.y+width*.09,lipsY=head.p.y+width*.035;
     const front=head.p.z+width*.078,glam=preset==="glam";
     const make=(colour,opacity)=>new THREE.MeshBasicMaterial({color:colour,transparent:true,opacity,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-2});
     const shadow=make(glam?"#73509a":"#a98cbd",glam?.48:.26);
