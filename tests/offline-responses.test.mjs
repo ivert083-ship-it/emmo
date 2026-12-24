@@ -31,10 +31,11 @@ test("offline long replies are category-aware and substantial", () => {
   assert.match(tech, /error|API|server|browser|debug/i);
 });
 
-test("offline image mode does not pretend to generate an image", () => {
+test("offline picture failure uses only the simple child-facing message", async () => {
+  const app = await readFile(new URL("../public/assets/app.js", import.meta.url), "utf8");
+  assert.match(app, /Picture is not ready now\\. Try again soon\\./);
   const reply = vault.build("Meri picture banao", { sequence: 4, wantsImage: true, depth: "long" });
-  assert.match(reply, /Offline mode/i);
-  assert.match(reply, /actual image/i);
+  assert.doesNotMatch(reply, /provider failed|AI service|quota|request failed|retry|model name/i);
 });
 
 test("offline Islamic guidance labels personal dua wording and avoids fake attribution", () => {
