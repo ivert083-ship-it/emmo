@@ -177,7 +177,7 @@
   function renderBubble(){
     const bubbles=Array.from({length:12},(_,i)=>i);
     setView("Bubble Pop",'<p>Har bubble par tap karo. Koi timer nahi — apni raftaar se khelo.</p><p class="emmo-art-note" id="emmoBubbleStatus">12 bubbles baqi.</p><div class="emmo-bubble-grid" id="emmoBubbleGrid"></div><div class="emmo-art-actions"><button type="button" class="emmo-art-button" id="emmoBubbleAgain">Dobara khelo</button></div>');
-    const draw=()=>{const root=$("emmoBubbleGrid");root.replaceChildren();bubbles.forEach(id=>{const b=document.createElement("button");b.type="button";b.className="emmo-bubble";b.textContent="✦";b.setAttribute("aria-label","Bubble pop");b.addEventListener("click",()=>{b.remove();const left=root.children.length;$("emmoBubbleStatus").textContent=left?left+" bubbles baqi.":"Saare bubbles pop ho gaye! 🎉";if(!left)});root.appendChild(b);});};
+    const draw=()=>{const root=$("emmoBubbleGrid");root.replaceChildren();bubbles.forEach(id=>{const b=document.createElement("button");b.type="button";b.className="emmo-bubble";b.textContent="✦";b.setAttribute("aria-label","Bubble pop");b.addEventListener("click",()=>{b.remove();const left=root.children.length;$("emmoBubbleStatus").textContent=left?left+" bubbles baqi.":"Saare bubbles pop ho gaye! 🎉";});root.appendChild(b);});};
     draw();$("emmoBubbleAgain").addEventListener("click",draw);
   }
   function readPet(){try{return Object.assign({},PET_DEFAULT,JSON.parse(localStorage.getItem(PET_KEY)||"{}"));}catch(_){return Object.assign({},PET_DEFAULT);}}
