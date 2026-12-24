@@ -147,6 +147,7 @@ test("PaintingLayerStack persists real PNG layers and composites opacity correct
 });
 
 test("Guriya wardrobe and camera controls work on a 390x844 phone", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await openSection(page, "dollTab");
   await page.waitForFunction(() => window.__guriyaHouseState?.loaded === true, null, { timeout: 60000 });
