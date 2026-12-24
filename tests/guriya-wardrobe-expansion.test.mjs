@@ -30,10 +30,10 @@ test("movement is only started by the tap controls",async()=>{
 
 test("every GLB asset path referenced by the Guriya 3D wardrobe exists in the repository",async()=>{
  const js=await read("../public/assets/guriya-3d-wardrobe.js");
- const paths=[...js.matchAll(/["'](\\/assets\\/[^"']+\\.glb)["']/g)].map(match=>match[1]);
+ const paths=[...js.matchAll(/["'](\/assets\/[^"']+\.glb)["']/g)].map(match=>match[1]);
  assert.ok(paths.length>0,"Guriya wardrobe must reference its canonical GLB model");
  for(const assetPath of paths){
-  assert.match(assetPath,/^\\/assets\\/[A-Za-z0-9_./-]+$/);
+  assert.match(assetPath,/^\/assets\/[A-Za-z0-9_./-]+$/);
   await stat(new URL("../public"+assetPath,import.meta.url));
  }
 });
