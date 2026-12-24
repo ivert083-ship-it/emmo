@@ -230,7 +230,7 @@
     const now=Date.now(),due=state.tasks.filter(t=>!t.done&&t.when&&!t.notified&&new Date(t.when).getTime()<=now);
     for(const task of due){
       task.notified=true;
-      if("Notification"in window&&Notification.permission==="granted"){try{new Notification("EMMO reminder",{body:task.title,tag:"emmo-"+task.id});}catch(_){toast("Yaad: "+task.title);}}
+      if("Notification"in window&&Notification.permission==="granted"){try{new Notification("EMMO reminder",{body:task.title,tag:"emmo-"+task.id,silent:true});}catch(_){toast("Yaad: "+task.title);}}
       else toast("Yaad: "+task.title);
     }
     if(due.length)await saveVault();
