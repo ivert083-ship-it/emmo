@@ -535,15 +535,16 @@ async function diagnoseOneKey(key, index) {
     const model = models.find(item => item.id === textModels[0]);
     const started = Date.now();
     try {
-      const response = await callInteraction(key, {
+      const response = await callInteractionStream(key, {
         model: model.id,
-        input: "Reply with exactly OK.",
+        system_instruction: "You are a diagnostics probe. Reply with exactly OK.",
+        input: [{ type: "text", text: "OK" }],
         generation_config: { max_output_tokens: 4, temperature: 0 }
-      }, DIAGNOSTIC_TIMEOUT);
+      }, DIAGNOSTIC_TIMEOUT, () => {});
       report.textTest = {
-        ok: Boolean(contentText(response.data)), status: response.status,
+        ok: Boolean(response.text), status: 200,
         latencyMs: Date.now() - started, model: model.id,
-        error: contentText(response.data) ? null : "HTTP 200 but response contained no text."
+        error: response.text ? null : "HTTP 200 stream completed without text."
       };
     } catch (error) {
       report.textTest = { ...report.textTest, status: error?.details?.providerStatus || error?.status || 0, latencyMs: Date.now() - started, error: sanitize(error.message, [key]) };
