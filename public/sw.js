@@ -1,8 +1,10 @@
-const CACHE_NAME = "emmo-family-world-v66-local-font-assets";
+const CACHE_NAME = "emmo-family-world-v67-guriya-house";
 const SHELL = [
   "/",
   "/index.html",
   "/assets/styles.css",
+  "/assets/guriya-house.css",
+  "/assets/guriya-house-loader.js",
   "/assets/vendor/fonts/amiri/index.css",
   "/assets/vendor/fonts/amiri/files/amiri-arabic-400-normal.woff2",
   "/assets/vendor/fonts/amiri/files/amiri-latin-400-normal.woff2",

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/assets/vendor/fonts/outfit/index.css">
   <link rel="stylesheet" href="/assets/vendor/fonts/plus-jakarta-sans/index.css">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/guriya-house.css">
 </head>
 <body>
   <div class="app-shell">
@@ -464,270 +465,65 @@
     </section>
 
     <section id="dollTab" class="tab-panel">
-  <div class="love-hero doll-hero guriya-couture-hero">
-    <span class="pill-tag">EMMO · GURIYA COUTURE HOUSE</span>
-    <h2>Guriya ka 3D Fashion Studio</h2>
-    <p class="section-intro">Explore real 3D looks with pro camera, studio-light presets, stage moods and mobile-friendly controls. Asset type aur source notes har model ke saath clear hain.</p>
-    <p class="guriya-online-only-note" role="note">Online-only references: 15 Mint-hosted 3D models and their poster previews are externally hosted and are not included in the offline app bundle. First load needs internet; do not rely on browser cache as an offline guarantee. Bundled local Quaternius GLBs are listed separately.</p>
-    <div class="guriya-hd-launch"><a class="btn-luxury" href="/guriya-hd-studio.html">💄 Open HD Makeup &amp; Dress Studio</a><span>22 Pakistani looks · full makeup kit · jewellery · hijab · PNG export</span></div>
-    <div class="guriya-couture-stats">
-      <div><strong>15</strong><span>3D assets</span></div>
-      <div><strong>25</strong><span>Couture briefs</span></div>
-      <div><strong>15</strong><span>Online-only references</span></div>
-      <div><strong>360°</strong><span>Rotate &amp; zoom</span></div>
-    </div>
-  </div>
-
-  <section class="guriya-studio-shell" aria-label="3D outfit viewer">
-    <div class="guriya-gallery-viewer">
-      <div class="guriya-gallery-viewer-head">
-        <div>
-          <span class="model-status-pill">LIVE 3D VIEWER</span>
-          <strong id="guriyaLookTitle">Burgundy Pakistani Shalwar Kameez</strong>
-          <small id="guriyaLookType">Complete 3D character</small>
-        </div>
-        <span class="guriya-gallery-hint">Drag to rotate · pinch / zoom controls · 360° view</span>
-      </div>
-      <model-viewer id="guriyaLookViewer"
-        alt="Real 3D Pakistani shalwar kameez model"
-        camera-controls interaction-prompt="auto" loading="lazy" reveal="auto"
-        touch-action="pan-y" shadow-intensity="0.9" exposure="1.05"
-        camera-orbit="35deg 75deg auto" field-of-view="30deg"
-        style="width:100%;height:560px;display:block;background:#f4f0ee;border-radius:18px;">
-        <div slot="poster" id="guriyaLookPoster" class="guriya-look-poster">
-          <img id="guriyaLookPosterImage" src="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez.webp" alt="3D outfit preview" loading="lazy" decoding="async">
-          <span id="guriyaLookPosterText">3D outfit download ho raha hai…</span>
-        </div>
-      </model-viewer>
-      <div class="guriya-camera-toolbar">
-        <div class="guriya-camera-presets" aria-label="Camera angle">
-          <button type="button" data-guriya-camera="front">Front</button>
-          <button type="button" data-guriya-camera="threeQuarter" class="active">3/4 View</button>
-          <button type="button" data-guriya-camera="side">Side</button>
-          <button type="button" data-guriya-camera="back">Back</button>
-        </div>
-        <div class="guriya-pro-controls" aria-label="Premium 3D studio controls">
-          <div class="guriya-zoom-tools" role="group" aria-label="Zoom controls">
-            <button type="button" data-guriya-zoom="out" aria-label="Zoom out">−</button>
-            <button type="button" data-guriya-zoom="reset" aria-label="Reset zoom">100%</button>
-            <button type="button" data-guriya-zoom="in" aria-label="Zoom in">+</button>
-          </div>
-          <label class="guriya-light-select">Studio light
-            <select id="guriyaLighting">
-              <option value="soft">Soft studio</option>
-              <option value="editorial">Editorial</option>
-              <option value="bright">Bright showroom</option>
-              <option value="cinema">Cinematic</option>
-            </select>
-          </label>
-          <div class="guriya-stage-tools" role="group" aria-label="Stage background">
-            <button type="button" data-guriya-stage="pearl" aria-label="Pearl background" class="active">Pearl</button>
-            <button type="button" data-guriya-stage="midnight" aria-label="Midnight background">Night</button>
-            <button type="button" data-guriya-stage="warm" aria-label="Warm background">Warm</button>
-          </div>
-          <button type="button" class="guriya-fullscreen" id="guriyaFaceCameraToggle" aria-pressed="false">🔍 Face close-up</button>
-          <button type="button" class="guriya-fullscreen" id="guriyaFullscreen">⛶ Full screen</button>
-        </div>
-        <label class="guriya-spin-toggle"><input id="guriyaAutoRotate" type="checkbox"> Auto rotate</label>
-      </div>
-      <section class="guriya-look-builder" aria-label="Single avatar outfit and beauty customizer">
-        <div class="guriya-material-heading"><div><strong>👗 One Guriya · Mix & Match Wardrobe</strong><small>Ek hi loaded character par available 3D materials ko customize karo</small></div><span>SAME AVATAR</span></div>
-        <p class="guriya-builder-note">Neeche kisi category par click karo, phir colour/preset chuno. Changes isi viewer ke current character par apply hongi. Sirf GLB mein maujood aur naam se pehchani ja sakne wali material surfaces edit hoti hain; missing garment meshes ko fake fitted outfit nahi dikhaya jayega.</p>
-        <div class="guriya-builder-slots" role="group" aria-label="Wardrobe categories">
-          <button type="button" data-guriya-slot="dress" aria-pressed="true">👗 Suit / Kameez</button>
-          <button type="button" data-guriya-slot="lower">👖 Shalwar / Trouser</button>
-          <button type="button" data-guriya-slot="dupatta">🧣 Dupatta</button>
-          <button type="button" data-guriya-slot="base">🩱 Modest base layer</button>
-          <button type="button" data-guriya-slot="accessory">💎 Jewellery / Accessories</button>
-          <button type="button" data-guriya-slot="shoes">👠 Shoes</button>
-          <button type="button" data-guriya-slot="hair">💇 Hair</button>
-          <button type="button" data-guriya-slot="makeup">💄 Makeup / Face</button>
-        </div>
-        <div class="guriya-builder-tools">
-          <label>Selected surface <select id="guriyaSlotMaterial" disabled><option>Load the same avatar first…</option></select></label>
-          <label>Custom colour <input id="guriyaSlotColor" type="color" value="#9b2454" disabled></label>
-          <button type="button" class="btn-glass" id="guriyaSlotApply" disabled>Apply to this model</button>
-          <button type="button" class="btn-glass" id="guriyaSlotReset" disabled>Reset surface</button>
-        </div>
-        <div class="guriya-builder-swatches" aria-label="Outfit colour presets">
-          <button type="button" data-guriya-slot-color="#9b2454" style="--swatch:#9b2454" aria-label="Rani pink"></button>
-          <button type="button" data-guriya-slot-color="#0f766e" style="--swatch:#0f766e" aria-label="Teal"></button>
-          <button type="button" data-guriya-slot-color="#14532d" style="--swatch:#14532d" aria-label="Emerald"></button>
-          <button type="button" data-guriya-slot-color="#d6b56d" style="--swatch:#d6b56d" aria-label="Champagne"></button>
-          <button type="button" data-guriya-slot-color="#eee0cf" style="--swatch:#eee0cf" aria-label="Ivory"></button>
-          <button type="button" data-guriya-slot-color="#6d4aa1" style="--swatch:#6d4aa1" aria-label="Royal purple"></button>
-          <button type="button" data-guriya-slot-color="#172554" style="--swatch:#172554" aria-label="Navy"></button>
-          <button type="button" data-guriya-slot-color="#d97791" style="--swatch:#d97791" aria-label="Rose"></button>
-        </div>
-        <div class="guriya-face-tools">
-          <button type="button" id="guriyaFaceZoom">🔎 Face / Makeup close-up</button>
-          <button type="button" id="guriyaFullBodyView">↕ Full body view</button>
-          <label>Face / makeup material tint <input id="guriyaMakeupTint" type="color" value="#d8899e" disabled></label>
-          <button type="button" id="guriyaMakeupApply" disabled>Apply face tint</button>
-        </div>
-        <p id="guriyaLookBuilderStatus" role="status" aria-live="polite">Pehle upar “Load 24-clip character” dabao. Same model load hone ke baad material slots detect honge. Agar GLB mein separate base-layer ya accessory mesh/material nahi hai to app usay missing batayegi — geometry invent nahi karegi.</p>
-      </section>
-
-      <details class="guriya-reference-details"><summary>Optional external Pakistani design references · ONLINE ONLY (not wearable Guriya outfits)</summary>
-      <section class="guriya-reference-gallery" aria-label="Pakistani 3D outfit reference gallery" style="margin:24px 0;padding:20px;border:1px solid rgba(148,163,184,.28);border-radius:20px;background:linear-gradient(145deg,#fffaf6,#f4f7fb);">
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
-          <div><strong style="font-size:1.15rem;">🇵🇰 Pakistani Outfit Reference Gallery</strong><p style="margin:5px 0 0;color:#64748b;">Online-only static model references · external preview downloads require internet. Check each source page’s current licence before reuse.</p></div>
-          <span style="font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#0f766e;">REFERENCE ASSETS · ONLINE ONLY</span>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;">
-          <article style="min-width:0;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;">
-            <model-viewer src="https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd" id="guriyaRefPakistaniWoman" alt="Pakistani woman in burgundy shalwar kameez and cream dupatta" loading="lazy" reveal="interaction" camera-controls touch-action="pan-y" shadow-intensity=".7" exposure="1" style="width:100%;height:250px;background:#f7f4f1;border-radius:12px;"></model-viewer>
-            <button type="button" data-guriya-ref-load="guriyaRefPakistaniWoman" style="margin:9px 0;padding:9px 13px;border:0;border-radius:10px;background:#164e63;color:#fff;font-weight:700;">Load online 3D preview</button><p data-guriya-ref-status role="status" aria-live="polite" style="min-height:2.5em;margin:0 0 8px;color:#64748b;font-size:.8rem;">Preview abhi load nahi hua. Internet required; button se external model download hoga.</p><br>
-            <strong>Pakistani Woman — Shalwar Kameez</strong>
-            <p style="margin:5px 0;color:#64748b;font-size:.84rem;">1.4 MB · 19,636 triangles · static, single mesh</p>
-            <a href="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez" target="_blank" rel="noopener noreferrer">Source + licence details ↗</a>
-          </article>
-          <article style="min-width:0;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;">
-            <model-viewer src="https://cdn.mint.gg/owned-artifacts/9bdaace0375da6cd4414280316fad42e66b739cdda1024ac5d5bbdcbb4651439" id="guriyaRefWomensSalwar" alt="Women's teal salwar kameez with gold trim and dupatta" loading="lazy" reveal="interaction" camera-controls touch-action="pan-y" shadow-intensity=".7" exposure="1" style="width:100%;height:250px;background:#f7f4f1;border-radius:12px;"></model-viewer>
-            <button type="button" data-guriya-ref-load="guriyaRefWomensSalwar" style="margin:9px 0;padding:9px 13px;border:0;border-radius:10px;background:#164e63;color:#fff;font-weight:700;">Load online 3D preview</button><p data-guriya-ref-status role="status" aria-live="polite" style="min-height:2.5em;margin:0 0 8px;color:#64748b;font-size:.8rem;">Preview abhi load nahi hua. Internet required; button se external model download hoga.</p><br>
-            <strong>Women's Salwar Kameez</strong>
-            <p style="margin:5px 0;color:#64748b;font-size:.84rem;">1.6 MB · 19,320 triangles · static, single mesh</p>
-            <a href="https://mint.gg/free-3d-models/womens-salwar-kameez" target="_blank" rel="noopener noreferrer">Source + licence details ↗</a>
-          </article>
-          <article style="min-width:0;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;">
-            <model-viewer src="https://cdn.mint.gg/owned-artifacts/6d3bcf0030aa9750aa69aa43702ebab44f71fbbd802b8de8804cf97baf3109de" id="guriyaRefMensShalwar" alt="Men's navy shalwar kameez reference" loading="lazy" reveal="interaction" camera-controls touch-action="pan-y" shadow-intensity=".7" exposure="1" style="width:100%;height:250px;background:#f7f4f1;border-radius:12px;"></model-viewer>
-            <button type="button" data-guriya-ref-load="guriyaRefMensShalwar" style="margin:9px 0;padding:9px 13px;border:0;border-radius:10px;background:#164e63;color:#fff;font-weight:700;">Load online 3D preview</button><p data-guriya-ref-status role="status" aria-live="polite" style="min-height:2.5em;margin:0 0 8px;color:#64748b;font-size:.8rem;">Preview abhi load nahi hua. Internet required; button se external model download hoga.</p><br>
-            <strong>Men's Shalwar Kameez</strong>
-            <p style="margin:5px 0;color:#64748b;font-size:.84rem;">1.0 MB · 18,944 triangles · static, single mesh</p>
-            <a href="https://mint.gg/free-3d-models/mens-shalwar-kameez" target="_blank" rel="noopener noreferrer">Source + licence details ↗</a>
-          </article>
-        </div>
-        <p style="margin:14px 0 0;color:#64748b;font-size:.82rem;">Online-only note: ye complete dressed reference models hain, separate wearable clothing meshes nahi. Inhein Guriya ke original 24-bone rig par fitted ya animated claim nahi kiya ja raha. 3D preview Mint source CDN se load hota hai; app boot par bundle mein include nahi hota aur offline availability guarantee nahi hai. Reuse se pehle source page par current licence verify karein.</p>
-      </section>
-      </details>
-      <section class="guriya-animation-lab" aria-label="Rigged character animation test">
-        <div class="guriya-material-heading"><div><strong>🦴 Rig &amp; Motion Test</strong><small>Local 62-bone character rig · 24 embedded motion clips</small></div><span>CC0 DEMO</span></div>
-        <div class="guriya-animation-controls">
-          <button type="button" class="btn-glass" id="guriyaRiggedDemoLoad">Load 24-clip character</button>
-          <label>Animation clip<select id="guriyaAnimationSelect" disabled><option>Load rig demo first…</option></select></label>
-          <button type="button" class="btn-glass" id="guriyaAnimationPlay" disabled>▶ Play</button>
-          <button type="button" class="btn-glass" id="guriyaAnimationPause" disabled>Ⅱ Pause</button>
-          <div class="guriya-motion-presets" role="group" aria-label="Quick rig motion tests">
-            <button type="button" class="btn-glass" data-guriya-motion="idle">Idle</button>
-            <button type="button" class="btn-glass" data-guriya-motion="walk">Walk</button>
-            <button type="button" class="btn-glass" data-guriya-motion="run">Run</button>
-            <button type="button" class="btn-glass" data-guriya-motion="dance">Dance</button>
-          </div>
-        </div>
-        <div class="guriya-animation-timeline" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0;padding:12px;border:1px solid rgba(148,163,184,.28);border-radius:14px;background:#f8fafc;">
-          <label>Playback speed
-            <select id="guriyaAnimationSpeed" disabled style="display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #cbd5e1;border-radius:9px;">
-              <option value="0.5">0.5× · Slow</option><option value="0.75">0.75×</option><option value="1" selected>1× · Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2× · Fast</option>
-            </select>
-          </label>
-          <label>Playback mode
-            <select id="guriyaAnimationMode" disabled style="display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #cbd5e1;border-radius:9px;">
-              <option value="loop">Loop</option><option value="once">Play once</option><option value="pingpong">Ping-pong</option>
-            </select>
-          </label>
-          <label style="grid-column:span 2;">Animation timeline <output id="guriyaAnimationSeekOutput" for="guriyaAnimationSeek">0%</output>
-            <input id="guriyaAnimationSeek" type="range" min="0" max="1000" step="1" value="0" disabled style="display:block;width:100%;margin-top:7px;">
-          </label>
-          <button type="button" class="btn-glass" id="guriyaAnimationRestart" disabled>↺ Restart clip</button>
-        </div>
-        <p id="guriyaAnimationStatus" role="status" aria-live="polite">Quaternius CC0 collection: 10 full-body variants share a 62-bone rig and 24 clips. Load the local Suit model to test animation playback. These are complete character variants, not yet separate Pakistani garments fitted to the original Guriya body.</p>
-        <a href="https://quaternius.com/packs/ultimatemodularwomen.html" target="_blank" rel="noopener noreferrer">Open Quaternius collection + CC0 licence ↗</a>
-      </section>
-      <section class="guriya-material-lab" aria-label="3D material colour lab">
-        <div class="guriya-material-heading"><div><strong>🎨 Material Colour Lab</strong><small>Selected GLB surface ka live colour preview</small></div><span>LIVE MATERIAL</span></div>
-        <div class="guriya-material-controls">
-          <label>Surface / material<select id="guriyaMaterialSelect" disabled><option>3D model load hone ka intezar…</option></select></label>
-          <label>Custom colour<input id="guriyaMaterialColor" type="color" value="#8b2852" disabled></label>
-          <button class="btn-glass" type="button" id="guriyaMaterialReset">Reset surface</button>
-        </div>
-        <div class="guriya-material-swatches" aria-label="Quick fabric colour choices">
-          <button type="button" data-guriya-material-color="#8b2852" style="--swatch:#8b2852" aria-label="Burgundy"></button>
-          <button type="button" data-guriya-material-color="#0f766e" style="--swatch:#0f766e" aria-label="Teal"></button>
-          <button type="button" data-guriya-material-color="#14532d" style="--swatch:#14532d" aria-label="Emerald"></button>
-          <button type="button" data-guriya-material-color="#d6b56d" style="--swatch:#d6b56d" aria-label="Champagne gold"></button>
-          <button type="button" data-guriya-material-color="#e9d8c5" style="--swatch:#e9d8c5" aria-label="Ivory"></button>
-          <button type="button" data-guriya-material-color="#6d4aa1" style="--swatch:#6d4aa1" aria-label="Royal purple"></button>
-          <button type="button" data-guriya-material-color="#d97791" style="--swatch:#d97791" aria-label="Rose pink"></button>
-          <button type="button" data-guriya-material-color="#172554" style="--swatch:#172554" aria-label="Navy"></button>
-        </div>
-        <p id="guriyaMaterialStatus" role="status" aria-live="polite">3D model load hone par editable material surfaces yahan appear hongi. Yeh colour preview hai, stitched/fitted garment replacement nahi.</p>
-      </section>
-      <div class="guriya-gallery-viewer-foot">
-        <span id="guriyaLookStatus" role="status" aria-live="polite">First outfit warm-up ho raha hai…</span>
-        <div class="guriya-viewer-actions">
-          <button class="btn-glass" type="button" id="guriyaCurrentFavorite" aria-pressed="false">♡ Save look</button>
-          <button class="btn-glass" type="button" id="guriyaLookRetry">↻ Retry</button>
-        </div>
-      </div>
-    </div>
-
-    <aside class="guriya-look-details">
-      <div class="guriya-detail-eyebrow">SELECTED LOOK · PRODUCT NOTES</div>
-      <h3 id="guriyaLookDescription">Long burgundy kameez with matching loose trousers, cream dupatta and traditional flats.</h3>
-      <div class="guriya-detail-facts">
-        <div><span>Silhouette</span><strong id="guriyaLookSilhouette">Long kameez + loose shalwar</strong></div>
-        <div><span>Fabric / finish</span><strong id="guriyaLookFabric">Matte woven suit with a soft dupatta</strong></div>
-        <div><span>Craft detail</span><strong id="guriyaLookCraft">Clean neckline and coordinated dupatta drape</strong></div>
-        <div><span>Best for</span><strong id="guriyaLookOccasion">Everyday / cultural look</strong></div>
-      </div>
-      <div class="guriya-look-license">
-        <strong id="guriyaLookFacts">1.4 MB · 19,636 triangles · 3 textures · CC0 1.0</strong>
-        <p>Official GLB render aur source link. Character, mannequin garment aur accessory bust ko alag identify kiya gaya hai.</p>
-        <a id="guriyaLookSource" href="https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez" target="_blank" rel="noopener noreferrer">Original model + CC0 licence ↗</a>
-      </div>
-    </aside>
-  </section>
-
-  <section class="guriya-catalog-section guriya-optional-model-library"><details><summary>Optional 3D asset library (sirf ek Guriya character active rahega)</summary>
-    <div class="guriya-section-heading">
-      <div><span class="guriya-section-kicker">THE 3D COLLECTION</span><h3>Outfit &amp; Garment Library</h3><p>Thumbnails original GLB renders hain — illustration ya fake dress previews nahi.</p></div>
-      <strong id="guriyaModelCount">15 real 3D assets</strong>
-    </div>
-    <div class="guriya-catalog-tools">
-      <label class="guriya-search"><span>⌕</span><input id="guriyaModelSearch" type="search" placeholder="Suit, lehenga, kurti, abaya search karo…" autocomplete="off"></label>
-      <div class="guriya-filter-tabs" role="group" aria-label="Filter 3D models">
-        <button type="button" data-guriya-filter="all" class="active" aria-pressed="true">All looks</button>
-        <button type="button" data-guriya-filter="character" aria-pressed="false">Full characters</button>
-        <button type="button" data-guriya-filter="garment" aria-pressed="false">Garment studies</button>
-        <button type="button" data-guriya-filter="accessory" aria-pressed="false">Accessories</button>
-        <button type="button" data-guriya-filter="rigged" aria-pressed="false">Rigged &amp; animated</button>
-        <button type="button" data-guriya-filter="favorites" aria-pressed="false">♥ Favourites</button>
-      </div>
-    </div>
-    <div id="guriyaModelGrid" class="guriya-model-grid" aria-live="polite"></div>
-    <p class="guriya-asset-note">Full character = complete dressed figure. Rigged variants = locally hosted full-body models sharing a 62-bone skeleton and 24 walk/run/action clips. Garment study = separate outfit reference on a display form; accessory = standalone headwear reference. The 10 new variants are complete characters, not individual Pakistani garments fitted to the original Guriya body. They carry their own skin weights; those weights have not been transferred to the original Guriya body.</p>
-  </details></section>
-
-  <section class="guriya-design-house">
-    <div class="guriya-section-heading">
-      <div><span class="guriya-section-kicker">PAKISTANI SILHOUETTES · FABRIC · HANDWORK</span><h3>Pakistani Couture Design Book</h3><p>25 detailed outfit concepts: fabric, cutting, embroidery placement, dupatta aur lower-garment notes.</p></div>
-      <span class="guriya-design-book-stamp">DESIGN<br>BOOK · 01</span>
-    </div>
-    <div class="guriya-design-layout">
-      <div id="guriyaDesignGrid" class="guriya-design-grid"></div>
-      <article id="guriyaDesignDetail" class="guriya-design-detail">
-        <span class="guriya-detail-eyebrow" id="guriyaDesignCategory">Festive · design brief</span>
-        <h4 id="guriyaDesignTitle">Mehndi Emerald Peshwas</h4>
-        <div id="guriyaDesignPalette" class="guriya-design-palette"></div>
-        <div class="guriya-design-spec"><span>Fabric</span><p id="guriyaDesignFabric"></p></div>
-        <div class="guriya-design-spec"><span>Cut &amp; silhouette</span><p id="guriyaDesignSilhouette"></p></div>
-        <div class="guriya-design-spec"><span>Embroidery / handwork</span><p id="guriyaDesignEmbroidery"></p></div>
-        <div class="guriya-design-spec"><span>Dupatta</span><p id="guriyaDesignDupatta"></p></div>
-        <div class="guriya-design-spec"><span>Shalwar / trouser</span><p id="guriyaDesignTrouser"></p></div>
-        <div class="guriya-design-spec"><span>Colour finish</span><p id="guriyaDesignFinish"></p></div>
-        <div class="guriya-design-note" id="guriyaDesignNote"></div>
-        <div class="guriya-design-actions">
-          <button type="button" class="btn-luxury" id="guriyaCopyDesign">Copy design brief</button>
-          <button type="button" class="btn-glass" id="guriyaDownloadDesign">Download TXT</button>
-        </div>
-        <small>Design book = construction/inspiration brief. Yeh selected GLB ko automatically redye ya stitch nahi karta.</small>
-      </article>
-    </div>
-  </section>
-
-  <p class="guriya-gallery-note">The 15 Mint-hosted GLB references are online-only and are not bundled or certified for offline use. Check each linked source page for its current licence before reuse. The locally bundled Quaternius GLB characters remain separate from these reference models.</p>
+  <main class="guriya-house">
+    <header class="guriya-house-head"><h2>Guriya ka Ghar</h2><p>Guriya ko apne pasand ke kapray pehnao.</p></header>
+    <div id="guriya3DStage" class="guriya-house-stage"><canvas id="guriya3DCanvas" role="img" aria-label="Guriya"></canvas></div>
+    <p id="guriya3DWardrobeStatus" class="guriya-house-status" role="status" aria-live="polite">Guriya aa rahi hai…</p>
+    <section class="guriya-house-group" aria-label="Kapray"><h3>Kapray</h3><div class="guriya-house-outfits">
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="basewear" aria-pressed="true"><span class="guriya-house-icon">🩱</span><span>Andar ka libaas</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="shalwar" aria-pressed="false"><span class="guriya-house-icon">👗</span><span>Shalwar Kameez</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="gharara" aria-pressed="false"><span class="guriya-house-icon">🌸</span><span>Gharara</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="sharara" aria-pressed="false"><span class="guriya-house-icon">💃</span><span>Sharara</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="peshwas" aria-pressed="false"><span class="guriya-house-icon">✨</span><span>Peshwas</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="lehenga" aria-pressed="false"><span class="guriya-house-icon">👑</span><span>Lehenga</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="abaya" aria-pressed="false"><span class="guriya-house-icon">🧕</span><span>Abaya</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="kurti" aria-pressed="false"><span class="guriya-house-icon">🌷</span><span>Kurti</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="maxi" aria-pressed="false"><span class="guriya-house-icon">💖</span><span>Maxi</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="winter" aria-pressed="false"><span class="guriya-house-icon">🧥</span><span>Winter suit</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="jeans" aria-pressed="false"><span class="guriya-house-icon">👖</span><span>Jeans</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="hoodie" aria-pressed="false"><span class="guriya-house-icon">🧶</span><span>Hoodie</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="nightwear" aria-pressed="false"><span class="guriya-house-icon">🌙</span><span>Night suit</span></button>
+      <button class="guriya-house-choice" type="button" data-guriya-outfit="skirtblouse" aria-pressed="false"><span class="guriya-house-icon">💐</span><span>Skirt suit</span></button>
+    </div></section>
+    <section class="guriya-house-group" aria-label="Rang"><h3>Rang</h3><div class="guriya-house-colours">
+      <button class="guriya-house-colour" type="button" data-guriya-colour="ruby" aria-label="Laal" aria-pressed="true" style="--guriya-colour:#a51f42"><i></i></button>
+      <button class="guriya-house-colour" type="button" data-guriya-colour="emerald" aria-label="Hara" aria-pressed="false" style="--guriya-colour:#176b55"><i></i></button>
+      <button class="guriya-house-colour" type="button" data-guriya-colour="cobalt" aria-label="Neela" aria-pressed="false" style="--guriya-colour:#244f91"><i></i></button>
+      <button class="guriya-house-colour" type="button" data-guriya-colour="blush" aria-label="Gulabi" aria-pressed="false" style="--guriya-colour:#d98da4"><i></i></button>
+      <button class="guriya-house-colour" type="button" data-guriya-colour="pearl" aria-label="Cream" aria-pressed="false" style="--guriya-colour:#e8dfd2"><i></i></button>
+      <button class="guriya-house-colour" type="button" data-guriya-colour="teal" aria-label="Ferozi" aria-pressed="false" style="--guriya-colour:#187d83"><i></i></button>
+      <button class="guriya-house-colour" type="button" data-guriya-colour="lavender" aria-label="Jamni" aria-pressed="false" style="--guriya-colour:#7a68b8"><i></i></button>
+      <button class="guriya-house-colour" type="button" data-guriya-colour="maroon" aria-label="Maroon" aria-pressed="false" style="--guriya-colour:#6d1b2c"><i></i></button>
+    </div></section>
+    <section class="guriya-house-group" aria-label="Kapray ka naqsh"><h3>Kapray ka naqsh</h3><div class="guriya-house-picks">
+      <button type="button" data-guriya-pattern="plain" aria-pressed="true">Saada</button><button type="button" data-guriya-pattern="floral" aria-pressed="false">Phool</button><button type="button" data-guriya-pattern="paisley" aria-pressed="false">Kairi</button><button type="button" data-guriya-pattern="royal" aria-pressed="false">Zari</button>
+    </div></section>
+    <section class="guriya-house-group" aria-label="Baal"><h3>Baal</h3><div class="guriya-house-picks">
+      <button type="button" data-guriya-hair="open" aria-pressed="true">Khulay baal</button><button type="button" data-guriya-hair="ponytail" aria-pressed="false">Choti</button><button type="button" data-guriya-hair="bun" aria-pressed="false">Jooda</button><button type="button" data-guriya-hair="none" aria-pressed="false">Baal band</button>
+    </div></section>
+    <section class="guriya-house-group" aria-label="Makeup"><h3>Makeup</h3><div class="guriya-house-picks">
+      <button type="button" data-guriya-makeup="none" aria-pressed="false">Saada</button><button type="button" data-guriya-makeup="soft" aria-pressed="true">Halka</button><button type="button" data-guriya-makeup="glam" aria-pressed="false">Shaadi</button>
+    </div></section>
+    <section class="guriya-house-group" aria-label="Mazeed cheezen"><h3>Mazeed cheezen</h3><div class="guriya-house-extras">
+      <button type="button" data-guriya-extra="dupatta" aria-pressed="false">🧣 Dupatta</button><button type="button" data-guriya-extra="shoes" aria-pressed="false">👠 Jootay</button><button type="button" data-guriya-extra="accessories" aria-pressed="false">💎 Gehnay</button><button type="button" data-guriya-extra="headscarf" aria-pressed="false">🌺 Sar ka dupatta</button>
+    </div></section>
+    <section class="guriya-house-group" aria-label="Guriya ki chaal"><h3>Guriya ki chaal</h3><div class="guriya-house-motion">
+      <button type="button" data-guriya-motion="walk">🚶 Chalna</button><button type="button" data-guriya-motion="run">🏃 Daurna</button><button type="button" data-guriya-motion="stop">⏸ Rukna</button><button type="button" data-guriya-view="full">👧 Poori Guriya</button>
+    </div></section>
+    <section class="guriya-house-group" aria-label="Nazara"><div class="guriya-house-camera">
+      <button type="button" data-guriya-zoom="in">🔍 Qareeb</button><button type="button" data-guriya-zoom="out">↔ Door</button>
+    </div></section>
+    <select id="guriya3DStyle" hidden><option value="basewear" selected>basewear</option><option value="shalwar">shalwar</option><option value="peshwas">peshwas</option><option value="gharara">gharara</option><option value="abaya">abaya</option><option value="kurti">kurti</option><option value="winter">winter</option><option value="sharara">sharara</option><option value="lehenga">lehenga</option><option value="maxi">maxi</option><option value="skirtblouse">skirtblouse</option><option value="jeans">jeans</option><option value="hoodie">hoodie</option><option value="nightwear">nightwear</option></select>
+    <select id="guriya3DPalette" hidden><option value="ruby">ruby</option><option value="emerald">emerald</option><option value="cobalt">cobalt</option><option value="blush">blush</option><option value="aubergine">aubergine</option><option value="pearl">pearl</option><option value="teal">teal</option><option value="blackgold">blackgold</option><option value="lavender">lavender</option><option value="mustard">mustard</option><option value="maroon">maroon</option><option value="sky">sky</option><option value="mint">mint</option><option value="peach">peach</option><option value="denim">denim</option><option value="olive">olive</option><option value="white">white</option></select>
+    <select id="guriya3DPattern" hidden><option value="plain">plain</option><option value="floral">floral</option><option value="paisley">paisley</option><option value="geometric">geometric</option><option value="stripes">stripes</option><option value="polka">polka</option><option value="sparkle">sparkle</option><option value="royal">royal</option></select>
+    <select id="guriya3DShoeType" hidden><option value="flats">flats</option><option value="boots">boots</option></select>
+    <select id="guriya3DAnimation" hidden><option value="0">Walk</option><option value="1">Run</option></select>
+    <select id="guriya3DHairStyle" hidden><option value="open">open</option><option value="ponytail">ponytail</option><option value="bun">bun</option><option value="none">none</option></select>
+    <select id="guriya3DMakeup" hidden><option value="none">none</option><option value="soft" selected>soft</option><option value="glam">glam</option></select>
+    <input id="guriya3DBorder" type="checkbox" checked hidden><input id="guriya3DDupatta" type="checkbox" hidden><input id="guriya3DShoes" type="checkbox" hidden><input id="guriya3DScarf" type="checkbox" hidden><input id="guriya3DNecklace" type="checkbox" hidden><input id="guriya3DBelt" type="checkbox" hidden><input id="guriya3DBangles" type="checkbox" hidden><input id="guriya3DEarrings" type="checkbox" hidden>
+    <p class="guriya-house-note">Aap ke chune huay kapray, baal aur makeup yahin yaad rahenge.</p>
+  </main>
 </section>
-
 
 <section id="gamesTab" class="tab-panel">
       <div class="love-hero game-hero">
@@ -1068,8 +864,8 @@
   <script src="/assets/challenge-arcade.js" defer></script>
   <script src="/assets/arcade-career.js" defer></script>
   <script src="/assets/secret-arcade.js" defer></script>
-  <script src="/assets/guriya-studio.js" defer></script>
-  <script src="/assets/guriya-look-builder.js" defer></script>
+  
+  
   <script src="/assets/islamic-companion.js" defer></script>
   <script type="module" src="/assets/painting-studio.js"></script>
   <script src="/assets/open-games.js" defer></script>
@@ -1079,5 +875,6 @@
   <script src="/assets/mobile-touch.js" defer></script>
 <!-- Guriya model-viewer is loaded on demand by guriya-studio.js. -->
 
+  <script type="module" src="/assets/guriya-house-loader.js"></script>
 </body>
 </html>

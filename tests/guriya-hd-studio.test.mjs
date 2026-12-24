@@ -1,101 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { readCacheName } from "./helpers/cache-name.mjs";
-const activeCacheName = await readCacheName();
-const read = path => readFile(new URL(path, import.meta.url), "utf8");
-
-test("Guriya HD Beauty Studio is integrated into the app and cached offline", async () => {
-  const [data, svg, wardrobe, studio, motion, page, html, sw, pkg] = await Promise.all([
-    read("../public/assets/guriya/hd-data.js"),
-    read("../public/assets/guriya/hd-svg.js"),
-    read("../public/assets/guriya/hd-wardrobe.js"),
-    read("../public/assets/guriya/hd-studio.js"),
-    read("../public/assets/guriya/hd-motion.js"),
-    read("../public/guriya-hd-studio.html"),
-    read("../public/index.html"),
-    read("../public/sw.js"),
-    read("../package.json")
-  ]);
-  assert.equal((data.match(/category: "(?:Bridal|Festive|Casual|Modest)"/g)||[]).length,22);
-  assert.equal((data.match(/finish: "(?:matte|gloss|satin|velvet)"/g)||[]).length,24);
-  assert.ok((data.match(/\{ id: "/g)||[]).length>=140);
-  for(const marker of ["zardozi","tilla","gota","phulkari","mirror","chikankari","bandhani","ajrak"]) assert.ok(data.includes('embroidery: "'+marker+'"'));
-  assert.ok(svg.includes("renderFaceMakeup") && svg.includes("hd-lid"));
-  assert.ok(wardrobe.includes("renderOutfit") && wardrobe.includes("renderJewellery"));
-  assert.ok(studio.includes("emmo_hd_looks_v3") && studio.includes("exportPng"));
-  assert.ok(motion.includes("hd-blink") && motion.includes("hd-breath"));
-  assert.ok(page.includes("Guriya HD Beauty Studio"));
-  assert.ok(html.includes("/guriya-hd-studio.html"));
-  assert.ok(sw.includes("/guriya-hd-studio.html"));
-  for(const file of ["hd-data.js","hd-svg.js","hd-wardrobe.js","hd-motion.js","hd-studio.js"]) assert.ok(sw.includes("/assets/guriya/"+file));
-  assert.ok(pkg.includes("node --check public/assets/guriya/hd-studio.js"));
+import { readFile, stat } from "node:fs/promises";
+const read=path=>readFile(new URL(path,import.meta.url),"utf8");
+test("Guriya has one simple screen and loads a local moving doll only when opened",async()=>{
+ const [html,js,css,sw,pkg,credits,loader]=await Promise.all([read("../public/index.html"),read("../public/assets/guriya-3d-wardrobe.js"),read("../public/assets/guriya-house.css"),read("../public/sw.js"),read("../package.json"),read("../CREDITS.md"),read("../public/assets/guriya-house-loader.js")]);
+ for(const id of ["guriya3DCanvas","guriya3DStage","guriya3DWardrobeStatus","guriya3DMakeup","guriya3DHairStyle"])assert.ok(html.includes('id="'+id+'"'));
+ for(const marker of ['data-guriya-outfit="basewear"','data-guriya-outfit="shalwar"','data-guriya-outfit="gharara"','data-guriya-outfit="sharara"','data-guriya-outfit="lehenga"','data-guriya-motion="walk"','data-guriya-motion="run"','data-guriya-makeup="soft"','data-guriya-hair="ponytail"'])assert.ok(html.includes(marker));
+ assert.doesNotMatch(html,/href="\/guriya-hd-studio\.html"|src="\/assets\/guriya-studio\.js"|src="\/assets\/guriya-look-builder\.js"|GURIYA COUTURE HOUSE|Material Colour Lab|Download TXT/);
+ assert.ok(js.includes('import * as THREE from "three"'));assert.ok(js.includes('import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"'));
+ assert.ok(js.includes('const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb"'));assert.doesNotMatch(js,/https?:\/\//);
+ assert.ok(js.includes("function ensurePermanentBasewear"));assert.ok(js.includes("function addFaceMakeup"));assert.ok(js.includes("function addHair"));
+ assert.ok(js.includes("panelVisible:false"));assert.doesNotMatch(js,/clipAction\(preferred\)\.reset\(\)\.play\(\)/);
+ assert.ok(loader.includes('import("./guriya-3d-wardrobe.bundle.js")'));
+ assert.ok(css.includes(".guriya-house-stage canvas"));assert.ok(css.includes("@media(max-width:760px)"));
+ assert.ok(sw.includes("/assets/guriya-house.css"));assert.ok(sw.includes("/assets/guriya-house-loader.js"));
+ assert.ok(pkg.includes('"three": "0.188.0"'));assert.ok(pkg.includes('"esbuild": "0.28.2"'));
+ assert.ok(credits.includes("CC0 1.0"));assert.ok(credits.includes("Three.js 0.188.0"));
 });
-
-test("HD beauty studio contains full makeup, Pakistani wardrobe, jewellery, motion and PNG export controls", async () => {
-  const [data,studio,page]=await Promise.all([
-    read("../public/assets/guriya/hd-data.js"),
-    read("../public/assets/guriya/hd-studio.js"),
-    read("../public/guriya-hd-studio.html")
-  ]);
-  for(const token of ["lipsticks","eyeLooks","blushes","highlighters","mascaras","eyeliners","brows","bindis","nailPolishes","skinTones"]) assert.ok(data.includes(token));
-  for(const token of ["paintMakeup","paintWardrobe","paintJewellery","paintHair","paintPhotoshoot","exportPng","saveBtn"]) assert.ok(studio.includes(token));
-  for(const token of ["hdStage","hdTabs","hdBody","hdRandom","viewport-fit=cover"]) assert.ok(page.includes(token));
+test("the doll asset contains one 24-joint skin and real Walk/Run clips",async()=>{
+ const asset=await readFile(new URL("../public/assets/guriya/woman-base-character-rigged.glb",import.meta.url));
+ assert.equal(asset.toString("ascii",0,4),"glTF");assert.equal(asset.readUInt32LE(4),2);assert.equal(asset.readUInt32LE(8),asset.length);
+ const size=asset.readUInt32LE(12),gltf=JSON.parse(asset.toString("utf8",20,20+size).trim());
+ assert.equal(gltf.skins.length,1);assert.equal(gltf.skins[0].joints.length,24);assert.deepEqual(gltf.animations.map(x=>x.name).sort(),["run","walk"]);
+ assert.ok((await stat(new URL("../public/assets/guriya/woman-base-character-rigged.glb",import.meta.url))).size<14*1024*1024);
 });
-
-test("Guriya wardrobe has independent tailoring controls and makeup tool motion actions", async () => {
-  const [studio, svg, motion, html] = await Promise.all([
-    read("../public/assets/guriya/hd-studio.js"),
-    read("../public/assets/guriya/hd-svg.js"),
-    read("../public/assets/guriya/hd-motion.js"),
-    read("../public/guriya-hd-studio.html")
-  ]);
-  assert.ok(studio.includes("function paintWardrobeComposer(body)"));
-  assert.ok(studio.includes("suitCustom"));
-  for (const kind of ["gharara", "sharara", "anarkali", "angarkha", "abaya"]) assert.ok(studio.includes(kind));
-  for (const part of ["topColour", "bottomColour", "dupattaColour", "accent"]) assert.ok(studio.includes(part));
-  assert.ok(studio.includes("Random Couture Mix"));
-  assert.ok(studio.includes("Outfit Inspirations"));
-  for (const preset of ["Bridal Gharara","Mehndi Sharara","Velvet Pishwas","Everyday Lawn","Classic Anarkali","Modest Abaya"]) assert.ok(studio.includes(preset));
-  assert.ok(studio.includes("M.playTool"));
-  assert.ok(studio.includes("Apply Lipstick") && studio.includes("Blend Blush") && studio.includes("Brush Eye Shadow"));
-  assert.ok(svg.includes('"layerTools"'));
-  assert.ok(motion.includes("function playTool(kind, colour, skinColour)"));
-  assert.ok(motion.includes("hd-tool-reach"));
-  assert.ok(html.includes(".wardrobe-composer") && html.includes(".composer-swatch"));
-});
-
-test("Guriya research inventory adds CC0 rigged base and licensed standalone cloth candidates without runtime claims", async () => {
-  const manifest = JSON.parse(await read("../public/assets/guriya/wardrobe/manifest.json"));
-  const items = manifest.wardrobePipeline.externalResearchCandidates;
-  const base = items.find(x => x.id === "grab3d-woman-base-rigged-cc0");
-  const cloth = items.find(x => x.id === "sketchfab-female-cloth-ccby");
-  assert.ok(base && cloth);
-  assert.equal(base.license, "CC0-1.0");
-  assert.equal(base.status, "not-downloaded-not-verified");
-  assert.equal(cloth.status, "not-downloaded-not-verified");
-  assert.ok(cloth.license.includes("CC-BY"));
-});
-
-test("Guriya studio cache version is bumped so updated wardrobe and animation modules refresh on clients", async () => {
-  const [sw, rig] = await Promise.all([
-    read("../public/sw.js"),
-    read("../public/assets/guriya-studio.js")
-  ]);
-  assert.ok(sw.includes(activeCacheName), "service-worker cache assertions must follow the active cache version");
-  assert.ok(sw.includes('/assets/guriya-studio.js'));
-  for (const file of ["hd-data.js", "hd-svg.js", "hd-wardrobe.js", "hd-motion.js", "hd-studio.js"]) {
-    assert.ok(sw.includes('/assets/guriya/' + file));
-  }
-  assert.ok(rig.includes("startAnimationTimelineSync"));
-});
-
-test("Guriya tailoring composer exposes visible neckline, expanded sleeves and fabric finish controls", async () => {
-  const [studio, wardrobe] = await Promise.all([
-    read("../public/assets/guriya/hd-studio.js"),
-    read("../public/assets/guriya/hd-wardrobe.js")
-  ]);
-  for (const term of ["neckline", "Fabric Finish", "Bell Sleeves", "Bishop Sleeves", "Keyhole"]) assert.ok(studio.includes(term));
-  for (const term of ['sleeve === "bell"', 'sleeve === "bishop"', 'necks = {', 'suit.neckline']) assert.ok(wardrobe.includes(term));
-  assert.ok(studio.includes('fabric: pick(["cotton","silk","velvet","organza","chiffon"])'));
+test("movement is only started by the tap controls",async()=>{
+ const js=await read("../public/assets/guriya-3d-wardrobe.js");assert.ok(js.includes("window.playGuriya3DMotion"));assert.ok(js.includes("state.mixer.clipAction(clip).reset().play()"));assert.doesNotMatch(js,/clipAction\(preferred\)\.reset\(\)\.play\(\)/);
 });

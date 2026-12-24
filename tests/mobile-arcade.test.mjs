@@ -84,17 +84,17 @@ test("snake and ball use captured pointer events for mobile touch input",()=>{
 });
 
 test("game guides and the searchable Guriya couture library are included",async()=>{
-  const studio=await read("../public/assets/guriya-studio.js");
+  const studio=await read("../public/assets/guriya-3d-wardrobe.js");
   assert.ok(html.includes("game-guides.js"));
   assert.equal((hidden.match(/name:"/g)||[]).length,10);
   assert.ok(html.includes("guriya-studio.js"));
-  assert.ok(html.includes('id="guriyaLookViewer"'));
-  assert.ok(html.includes('id="guriyaModelGrid"'));
-  assert.ok(html.includes('id="guriyaDesignGrid"'));
-  assert.ok(studio.includes("pakistani:"));
-  assert.ok(studio.includes("hijabForm:"));
-  assert.ok(studio.includes("models: Object.keys(MODELS).length"));
-  assert.ok(studio.includes("designBriefs: DESIGNS.length"));
+  assert.ok(html.includes('id="guriya3DCanvas"'));
+  assert.ok(html.includes('data-guriya-outfit="shalwar"'));
+  assert.ok(html.includes('data-guriya-motion="walk"'));
+  assert.ok(studio.includes('const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb"'));
+  assert.ok(studio.includes("function addFaceMakeup"));
+  assert.ok(studio.includes("function addHair"));
+  assert.ok(studio.includes("AnimationMixer"));
 });
 
 
