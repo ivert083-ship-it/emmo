@@ -15,13 +15,14 @@ export async function consumeEventStream(response, onEvent) {
   const decoder = new TextDecoder();
   let buffer = "";
   const dispatch = async block => {
-    const data = block.split(/\r?\n/)
-      .filter(line => line.startsWith("data:"))
-      .map(line => line.slice(5).trimStart())
-      .join("\n");
+    const lines = block.split(/\r?\n/);
+    const eventName = lines.find(line => line.startsWith("event:"))?.slice(6).trim();
+    const data = lines.filter(line => line.startsWith("data:"))
+      .map(line => line.slice(5).trimStart()).join("\n");
     if (!data || data === "[DONE]") return;
     let event;
     try { event = JSON.parse(data); } catch { event = { response: data }; }
+    if (eventName && !event.event_type) event.event_type = eventName;
     if (event?.error || event?.event_type === "error" || event?.type === "error") {
       const message = event?.error?.message || event?.message || "Provider stream reported an error.";
       const error = new Error(String(message).slice(0, 500));
