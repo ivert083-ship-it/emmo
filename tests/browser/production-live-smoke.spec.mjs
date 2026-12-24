@@ -15,32 +15,15 @@ async function openSection(page, tabId) {
 
 let productionRelease = { matched: false, httpStatus: "not-checked", marker: "missing" };
 
-async function readProductionReleaseMarker(page) {
-  const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 }).catch(() => null);
-  const httpStatus = response?.status() ?? "network error";
+test.beforeEach(async ({ page }) => {
+  await mkdir("artifacts", { recursive: true });
+  const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
+  await page.waitForFunction(() => window.__EMMO_APP_READY__ === true, null, { timeout: 20_000 });
   const marker = response?.status() === 200
     ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
     : "missing";
-  return { matched: response?.status() === 200 && marker === RELEASE_MARKER, httpStatus, marker };
-}
-
-test.beforeAll(async ({ browser }, testInfo) => {
-  testInfo.setTimeout(60_000);
-  const page = await browser.newPage();
-  try {
-    productionRelease = await readProductionReleaseMarker(page);
-  } catch (error) {
-    productionRelease = { matched: false, error: String(error?.message || error) };
-  } finally {
-    await page.close().catch(() => {});
-  }
+  productionRelease = { matched: response?.status() === 200 && marker === RELEASE_MARKER, httpStatus: response?.status() ?? "network error", marker };
   console.log("PRODUCTION_RELEASE_MATCH " + JSON.stringify(productionRelease));
-});
-
-test.beforeEach(async ({ page }) => {
-  await mkdir("artifacts", { recursive: true });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => window.__EMMO_APP_READY__ === true, null, { timeout: 20_000 });
 });
 
 test("production: real chat returns a live reply", async ({ page }, testInfo) => {
