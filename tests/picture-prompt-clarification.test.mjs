@@ -26,11 +26,10 @@ test("generic image verbs ask for a subject before provider fallback", async () 
   }
 });
 
-test("a real subject is not treated as an incomplete image prompt", async () => {
-  const source = await (await import("node:fs/promises")).readFile(new URL("../netlify/functions/image.mjs", import.meta.url), "utf8");
-  assert.match(source, /needsImageClarification\(originalPrompt\)/);
-  assert.match(source, /generateCloudflareImage\(/);
-  assert.ok(!/INCOMPLETE_IMAGE_PROMPT[\s\S]*?cat/.test(source));
+test("a real subject is not treated as an incomplete image prompt", () => {
+  assert.equal(needsImageClarification("a cat sitting in a garden"), false);
+  assert.equal(needsImageClarification("cat"), false);
+  assert.equal(needsImageClarification("pink flowers"), false);
 });
 
 test("an attached image can be edited without a new text prompt", async () => {
