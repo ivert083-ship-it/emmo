@@ -79,12 +79,21 @@ test("Guriya is one 24-joint moving doll with tappable clothes, hair and makeup"
   expect(beauty.saved.makeup).toBe("glam");
 
   await page.locator('[data-guriya-extra="accessories"]').click();
-  await page.locator('[data-guriya-motion="walk"]').click();
+  const walkButton = page.locator('[data-guriya-motion="walk"]');
+  await walkButton.scrollIntoViewIfNeeded();
+  await expect(walkButton).toBeVisible();
+  await walkButton.click();
   await expect(page.locator("#guriya3DWardrobeStatus")).toContainText("chal rahi hai");
   await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.mixer._actions.some(action => action.isRunning()))).toBe(true);
-  await page.locator('[data-guriya-motion="run"]').click();
+  const runButton = page.locator('[data-guriya-motion="run"]');
+  await runButton.scrollIntoViewIfNeeded();
+  await expect(runButton).toBeVisible();
+  await runButton.click();
   await expect(page.locator("#guriya3DWardrobeStatus")).toContainText("daur rahi hai");
-  await page.locator('[data-guriya-motion="stop"]').click();
+  const stopButton = page.locator('[data-guriya-motion="stop"]');
+  await stopButton.scrollIntoViewIfNeeded();
+  await expect(stopButton).toBeVisible();
+  await stopButton.click();
   await expect(page.locator("#guriya3DWardrobeStatus")).toContainText("ruk gayi");
   await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.mixer._actions.some(action => action.isRunning()))).toBe(false);
 
