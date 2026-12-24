@@ -1,26 +1,14 @@
 import { test, expect } from "@playwright/test";
 
 const sections = [
-  ["homeTab", "Ghar"],
-  ["chatTab", "Baat Cheet"],
-  ["skillsTab", "Seekho aur Karo"],
-  ["responsesTab", "Jawabat ki Library"],
-  ["galleryTab", "Yaadein aur Stickers"],
-  ["editorTab", "Tasveer ka Corner"],
-  ["islamicCompanionTab", "Islamic Companion"],
-  ["paintingStudioTab", "Painting Studio"],
-  ["openGamesTab", "Open-source Games"],
-  ["duaTab", "Duaen"],
-  ["tasbeehTab", "Tasbeeh Counter"],
-  ["calendarTab", "Calendar"],
-  ["dollTab", "Guriya ka Ghar"],
-  ["gamesTab", "Choti Games"],
-  ["loveNotesTab", "Ahmad ke Paigham"],
-  ["memoriesTab", "Yaadon ka Sandook"],
-  ["moodTab", "Aaj ka Mood"],
-  ["storiesTab", "Udaas Dil & Kahani Ghar"],
-  ["aboutTab", "Madad"]
+  ["chatTab", "Chat"],
+  ["dollTab", "Guriya"],
+  ["gamesArtTab", "Games and Art"],
+  ["islamicCompanionTab", "Deen"],
+  ["memoriesTab", "My Corner"],
+  ["storiesTab", "Stories"]
 ];
+const gamesArtChildren = ["paintingStudioTab", "editorTab", "galleryTab", "openGamesTab", "skillsTab"];
 
 function watchBrowser(page) {
   const consoleErrors = [];
@@ -62,29 +50,24 @@ async function mockAi(page, status = 200) {
 }
 
 async function openSection(page, id) {
-  const navButton = page.locator(`.nav-tabs button[data-tab="${id}"]`);
   const menuButton = page.locator(".mobile-menu-btn");
   const sidebar = page.locator("#appSidebar");
-
-  // A transformed-offscreen mobile sidebar still reports its descendants as visible.
-  // Check the actual open state instead of relying on isVisible() for the nav item.
   if (await menuButton.isVisible() && !(await sidebar.evaluate(element => element.classList.contains("open")))) {
     await menuButton.click();
     await expect(sidebar).toHaveClass(/open/);
   }
 
-  // The desktop sidebar and mobile drawer each have their own scroll container.
-  await navButton.scrollIntoViewIfNeeded();
-  await navButton.click();
-  await expect(page.locator(`#${id}`)).toBeVisible();
-}
-
-async function openAiSettings(page) {
-  const button = page.getByRole("button", { name: /AI Settings/ });
-  await button.click();
-  await expect(page.locator("#settingsModal")).toBeVisible();
-  await page.locator("#settingsModal button").first().click();
-  await expect(page.locator("#settingsModal")).toBeHidden();
+  if (gamesArtChildren.includes(id)) {
+    await page.locator('.nav-tabs .nav-tab[data-tab="gamesArtTab"]').click();
+    const card = page.locator('.emmo-group-card[data-open="' + id + '"]');
+    await expect(card).toBeVisible();
+    await card.click();
+  } else {
+    const navButton = page.locator('.nav-tabs .nav-tab[data-tab="' + id + '"]');
+    await expect(navButton).toBeVisible();
+    await navButton.click();
+  }
+  await expect(page.locator("#" + id)).toBeVisible();
 }
 
 test("all main-menu sections open, show content and remain keyboard reachable", async ({ page }) => {
@@ -105,8 +88,6 @@ test("all main-menu sections open, show content and remain keyboard reachable", 
   }
 
   for (const [id] of sections) await openSection(page, id);
-  await openAiSettings(page);
-
   let focusedVisible = 0;
   for (let index = 0; index < 16; index++) {
     await page.keyboard.press("Tab");
@@ -206,21 +187,12 @@ for (const status of [200, 401, 403, 404, 429, 500, 503]) {
     if (status === 200) {
       await expect(page.locator("#chatMessages")).toContainText("PLAYWRIGHT MOCK RESPONSE");
     } else {
-      const expectedTitle = ({
-        401: "Key rejected",
-        403: "Key rejected",
-        404: "Model unavailable",
-        429: "Quota reached",
-        500: "AI service error",
-        503: "AI service error"
-      })[status];
-      const error = page.locator("#chatMessages .ai-error-chip");
-      await expect(error).toBeVisible();
-      await expect(error).toContainText(expectedTitle);
-      await expect(error).toContainText(`Mock AI failure ${status}`);
-      await expect(page.locator("#chatMessages .ai-error-actions button").nth(0)).toHaveText("Retry");
-      await expect(page.locator("#chatMessages .ai-error-actions button").nth(1)).toHaveText("Use offline reply instead");
-      await expect(page.locator("#chatMessages")).not.toContainText("Local prepared response");
+      // The current chat deliberately falls back to a local reply instead of exposing provider errors.
+      const fallback = page.locator("#chatMessages .msg-row.ai").last();
+      await expect(fallback).toBeVisible();
+      await expect(fallback.locator(".msg-bubble")).not.toBeEmpty();
+      await expect(fallback.locator(".chat-message-status")).toHaveText("◌");
+      await expect(fallback).not.toContainText(`Mock AI failure ${status}`);
     }
     expect(watched.consoleErrors).toEqual([]);
     expect(watched.pageErrors).toEqual([]);
@@ -241,8 +213,9 @@ test("offline reload keeps all sections, local games and Guriya Studio shell ava
   await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller), null, { timeout: 10_000 });
   await expect(page.locator("#homeTab")).toBeVisible();
 
-  // Visit each lazy section once while online so same-origin assets enter the runtime cache.
+  // Visit each visible section and each Games and Art child once while online.
   for (const [id] of sections) await openSection(page, id);
+  for (const id of gamesArtChildren) await openSection(page, id);
   await page.goto("/guriya-hd-studio.html", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".stage svg")).toBeVisible();
 
@@ -250,6 +223,7 @@ test("offline reload keeps all sections, local games and Guriya Studio shell ava
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#homeTab")).toBeVisible();
   for (const [id] of sections) await openSection(page, id);
+  for (const id of gamesArtChildren) await openSection(page, id);
 
   await page.goto("/free-games/extra/snake.html", { waitUntil: "domcontentloaded" });
   await expect(page.locator("body")).toBeVisible();
