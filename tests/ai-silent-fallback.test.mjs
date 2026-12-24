@@ -72,6 +72,42 @@ data: {"event_type":"step.delta","delta":{"type":"text","text":"A colorful illus
   assert.equal(translated, "A colorful illustrated garden with tulips.");
 });
 
+test("a Gemini model that returns quota is skipped for the next message", async () => {
+  clearProviderEnv();
+  process.env.GEMINI_API_KEY = "gemini-quota-cooldown-primary";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-quota-cooldown-backup";
+  const attempts = [];
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("/models")) return catalogResponse();
+    if (target.includes("/interactions")) {
+      const body = JSON.parse(options.body);
+      attempts.push({ key: options.headers["x-goog-api-key"], model: body.model });
+      if (body.model === "gemini-3.5-flash-lite") {
+        return json({ error: { message: "Resource exhausted" } }, 429);
+      }
+      return new Response(`event: step.delta
+data: {"event_type":"step.delta","delta":{"type":"text","text":"OK"}}
+
+`, { status: 200, headers: { "content-type": "text/event-stream" } });
+    }
+    throw new Error("Unexpected mocked URL: " + target);
+  };
+  const { streamGeminiChat } = await import("../netlify/functions/_shared/gemini.mjs");
+  const requestBody = { message: "Reply OK", history: [], systemInstruction: "Reply briefly." };
+  const first = await streamGeminiChat(requestBody, () => {}, {
+    deadline: Date.now() + 5_000, attemptTimeoutMs: 500, catalogTimeoutMs: 500
+  });
+  const second = await streamGeminiChat(requestBody, () => {}, {
+    deadline: Date.now() + 5_000, attemptTimeoutMs: 500, catalogTimeoutMs: 500
+  });
+  assert.equal(first.modelUsed, "gemini-3.1-flash-lite");
+  assert.equal(second.modelUsed, "gemini-3.1-flash-lite");
+  assert.deepEqual(attempts.map(x => x.model), [
+    "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite"
+  ]);
+});
+
 test("both Gemini keys failing silently falls through to Cloudflare text", async () => {
   clearProviderEnv();
   process.env.GEMINI_API_KEY = "gemini-primary-stream-test";
