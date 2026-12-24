@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateChat, generateImage, imageFromInteraction } from "../netlify/functions/_shared/gemini.mjs";
+import { generateChat, generateImage, imageFromInteraction, runGeminiDiagnostics } from "../netlify/functions/_shared/gemini.mjs";
 
 const MODEL_LIST = {
   models: [
@@ -37,6 +37,35 @@ function installFetch(handler) {
     return handler(parsed, options);
   };
 }
+
+test("parent diagnostics confirms the listed models and probes real streamed text", async () => {
+  setKeys("diagnostic-primary-unique", "diagnostic-backup-unique");
+  process.env.EMMO_GEMINI_IMAGE_FREE_QUOTA = "false";
+  let streamRequests = 0;
+  installFetch((_url, options) => {
+    const body = JSON.parse(options.body);
+    assert.equal(body.stream, true);
+    streamRequests += 1;
+    return new Response(
+      'event: step.delta\\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"OK"}}\\n\\n',
+      { status: 200, headers: { "content-type": "text/event-stream" } }
+    );
+  });
+  const report = await runGeminiDiagnostics();
+  assert.equal(report.summary.keysPresent, 2);
+  assert.equal(report.summary.keysValid, true);
+  assert.equal(report.summary.textModelsAvailable, true);
+  assert.equal(report.summary.textWorks, true);
+  assert.equal(report.summary.imageModelsAvailable, true);
+  assert.equal(report.summary.imageWorks, false);
+  assert.equal(streamRequests, 2);
+  for (const key of report.keys.filter(item => item.present)) {
+    assert.equal(key.textModels[0], "gemini-3.5-flash-lite");
+    assert.equal(key.textTest.ok, true);
+    assert.equal(key.imageModels[0], "gemini-nano-banana-3");
+    assert.match(key.imageTest.error, /free quota/i);
+  }
+});
 
 test("text requests use the documented stateless Interactions contract", async () => {
   setKeys("interaction-contract-primary");
