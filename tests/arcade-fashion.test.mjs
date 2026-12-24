@@ -33,8 +33,8 @@ test("Guriya uses one local doll, a full-coverage start and big tap choices",asy
   assert.ok(html.includes('id="dollTab"'));
   assert.ok(html.includes('id="guriya3DCanvas"'));
   assert.ok(html.includes('<option value="basewear" selected>basewear</option>'));
-  for(const choice of ["basewear","shalwar","gharara","sharara","peshwas","lehenga","abaya","kurti","winter","maxi","jeans","hoodie","nightwear"])assert.ok(html.includes('data-guriya-outfit="'+choice+'"'));
-  for(const control of ['data-guriya-colour="ruby"','data-guriya-pattern="floral"','data-guriya-hair="ponytail"','data-guriya-makeup="soft"','data-guriya-extra="dupatta"','data-guriya-extra="shoes"','data-guriya-extra="accessories"','data-guriya-motion="walk"','data-guriya-motion="run"'])assert.ok(html.includes(control));
+  assert.ok(rig.includes("function renderHouseControls"));assert.ok(rig.includes("Object.entries(styles)"));assert.ok(rig.includes("window.chooseGuriyaOutfit=style=>{if(!styles[style])return;"));
+  for(const control of ["guriyaColour","guriyaPattern","guriyaHair","guriyaMakeup","guriyaExtra"])assert.ok(rig.includes(control));assert.ok(html.includes('data-guriya-motion="walk"'));assert.ok(html.includes('data-guriya-motion="run"'));
   assert.doesNotMatch(html,/guriyaLookViewer|guriyaModelGrid|guriyaDesignGrid|guriyaReferenceGallery|guriya-hd-studio|guriya-studio|guriya-look-builder/);
   assert.ok(rig.includes('const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb"'));
   assert.ok(rig.includes("ensurePermanentBasewear"));
