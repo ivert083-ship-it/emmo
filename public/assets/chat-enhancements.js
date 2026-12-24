@@ -124,7 +124,8 @@
     ["tree",["living","plant","large","outdoors","nature"]],
     ["boat",["transport","large","water","metal","object"]],
     ["star",["sky","night","small","nature"]],
-    ["watch",["electronic","small","indoors","metal","canhold","object"]]
+    ["watch",["electronic","small","indoors","metal","canhold","object"]],
+    ["scarf",["clothing","wearable","small","fabric","canhold","indoors"]]
   ];
   const QUESTIONS=[
     ["Kya yeh zinda cheez hai?","living"],["Kya yeh khanay ki cheez hai?","food"],
@@ -146,7 +147,21 @@
     if(type==="twenty"){drawTwenty();return;}
     if(type==="chain"){gameState.last="phool";gameState.words=["phool"];drawChain();return;}
     if(type==="emoji"){gameState.step=0;drawEmoji();return;}
-    if(type==="roast"){addLocalReply(pick("jokes")||"Tum itni pyari ho ke mirror bhi tumhari tareef karta hoga. 😄","Sirf pyaar wala roast");panel.hidden=true;}
+    if(type==="roast"){
+      const roasts=[
+        "Tumhara 'bas ek minute' itna lamba hota hai ke ghari bhi chai break le leti hai. 😂",
+        "Tumhari planning dekh kar calendar bhi kehta hai: mujhe pehle bata diya karo. 😄",
+        "Tum drama itna cute karti ho ke TV serial wale bhi notes lete honge. 🎭",
+        "Tum jab kehti ho 'main ready hoon', tabhi sab ko pata chalta hai tayyari ab shuru hui hai. 😜",
+        "Tumhari smile ka brightness full hai, bas kabhi kabhi mood ka Wi-Fi reconnect karna parta hai. 💗",
+        "Tumhara favourite jawab 'abhi aayi' hai — aur waqt kehta hai, main bhi intezar kar raha hoon. 😂",
+        "Tum itni creative ho ke simple kaam ko bhi special episode bana deti ho. 🌷",
+        "Tumhari shopping list chhoti hoti hai, lekin us ke ideas ka season 2 zaroor aata hai. 🎀",
+        "Tum jab sochti ho 'kya pehnoon?', wardrobe bhi meeting bula leta hai. 👗",
+        "Tumhari hansi itni contagious hai ke serious log bhi smile chhupa nahi pate. 💗"
+      ];
+      addLocalReply(roasts[Math.floor(Math.random()*roasts.length)],"Sirf pyaar wala roast");panel.hidden=true;
+    }
   }
   function drawWould(){
     const raw=pick("would")||"Barish mein chai ya sardi mein chocolate?";
