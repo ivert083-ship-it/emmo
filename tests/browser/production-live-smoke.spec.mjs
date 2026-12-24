@@ -6,9 +6,12 @@ test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceW
 test.setTimeout(90_000);
 
 async function openSection(page, tabId) {
-  const tab = page.locator(`.nav-tab[data-tab="${tabId}"]`);
-  await expect(tab).toHaveCount(1, { timeout: 15_000 });
-  await tab.click({ force: true });
+  const activated = await page.locator(`.nav-tab[data-tab="${tabId}"]`).evaluateAll(nodes => {
+    if (!nodes.length) return false;
+    nodes[0].click();
+    return true;
+  });
+  expect(activated, `missing navigation tab: ${tabId}`).toBe(true);
   await expect(page.locator(`#${tabId}`)).toHaveClass(/active/, { timeout: 10_000 });
 }
 
