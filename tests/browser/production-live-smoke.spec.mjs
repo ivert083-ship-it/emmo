@@ -6,8 +6,16 @@ test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceW
 test.setTimeout(90_000);
 
 async function openSection(page, tabId) {
-  const menu = page.locator(".mobile-menu-btn");
-  if (await menu.isVisible()) await menu.click();
+  const homeCard = tabId === "chatTab"
+    ? page.locator(".home-feature-card.feature-chat")
+    : tabId === "gamesTab"
+      ? page.locator(".home-feature-card.feature-games")
+      : null;
+  if (homeCard) {
+    await expect(homeCard).toBeVisible({ timeout: 15_000 });
+    await homeCard.click();
+    return;
+  }
   const tab = page.locator(`.nav-tab[data-tab="${tabId}"]`);
   await tab.scrollIntoViewIfNeeded();
   await tab.click();
