@@ -95,10 +95,10 @@ def skirt(body,arm,name,material,top,bottom,rx0,ry0,rx1,ry1,pleats,amp):
     gs={g.name:g.index for g in obj.vertex_groups}
     for i in range(len(verts)):
         t=(i//(seg+1))/rings;h=.82-.18*t;leg=(1-h)*.5
-        if "Hips" in gs:obj.vertex_groups[gs["Hips"]].add([i],[h],"REPLACE")
-        if "Spine01" in gs and t<.12:obj.vertex_groups[gs["Spine01"]].add([i],[.18*(1-t/.12)],"ADD")
+        if "Hips" in gs:obj.vertex_groups[gs["Hips"]].add([i],h,"REPLACE")
+        if "Spine01" in gs and t<.12:obj.vertex_groups[gs["Spine01"]].add([i],.18*(1-t/.12),"ADD")
         for n in ("LeftUpLeg","RightUpLeg"):
-            if n in gs:obj.vertex_groups[gs[n]].add([i],[leg],"ADD")
+            if n in gs:obj.vertex_groups[gs[n]].add([i],leg,"ADD")
     mod=obj.modifiers.new("Guriya_Armature","ARMATURE");mod.object=arm;mod.use_deform_preserve_volume=True
     obj.data.materials.append(material)
     return obj
