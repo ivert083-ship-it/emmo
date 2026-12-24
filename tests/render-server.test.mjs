@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolvePublicPath, isRateLimited } from "../server.mjs";
+import { resolvePublicPath } from "../server.mjs";
 
 test("public paths stay inside public directory", () => {
   assert.match(resolvePublicPath("/index.html"), /public[\\/]index\.html$/);
@@ -9,13 +9,12 @@ test("public paths stay inside public directory", () => {
   assert.equal(resolvePublicPath("/%5c..%5cserver.mjs"), null);
 });
 
-test("per-IP limiter allows configured requests then blocks", () => {
-  const key = "render-server-test-ip";
-  const start = 1_000_000;
-  assert.equal(isRateLimited(key,2,start),false);
-  assert.equal(isRateLimited(key,2,start+1),false);
-  assert.equal(isRateLimited(key,2,start+2),true);
-  assert.equal(isRateLimited(key,2,start+60_001),false);
+test("Render server contains no per-process AI limiter", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../server.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /isRateLimited|const limits = new Map/);
+  assert.match(source, /chatHandler/);
+  assert.match(source, /imageHandler/);
 });
 
 test("Render HTTP server exposes health, API status and static frontend", async () => {
@@ -31,6 +30,13 @@ test("Render HTTP server exposes health, API status and static frontend", async 
     const api = await fetch(base + "/api/health");
     assert.equal(api.status,200);
     assert.match(api.headers.get("cache-control"),/no-store/);
+    const malformedChat = await fetch(base + "/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-real-ip": "192.0.2.80" },
+      body: "{"
+    });
+    assert.equal(malformedChat.status, 400);
+    assert.match((await malformedChat.json()).message, /valid JSON/i);
     const page = await fetch(base + "/");
     assert.equal(page.status,200);
     assert.match(page.headers.get("content-type"),/text\/html/);

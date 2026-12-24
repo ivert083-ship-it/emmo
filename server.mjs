@@ -10,8 +10,6 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(ROOT, "public");
 const PORT = Number(process.env.PORT || 10000);
 const MAX_BODY_BYTES = 5_900_000;
-const WINDOW_MS = 60_000;
-const limits = new Map();
 const MIME = {
   ".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",
   ".mjs":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".webmanifest":"application/manifest+json",
@@ -27,16 +25,6 @@ export function resolvePublicPath(urlPath) {
   const relative = decoded.replace(/^\/+/, "") || "index.html";
   const resolved = path.resolve(PUBLIC_DIR, relative);
   return resolved === PUBLIC_DIR || resolved.startsWith(PUBLIC_DIR + path.sep) ? resolved : null;
-}
-
-export function isRateLimited(key, max, now = Date.now()) {
-  const current = limits.get(key);
-  if (!current || now - current.start >= WINDOW_MS) {
-    limits.set(key, { start: now, count: 1 });
-    return false;
-  }
-  current.count += 1;
-  return current.count > max;
 }
 
 function securityHeaders(extra = {}) {
@@ -57,11 +45,6 @@ function send(res, status, body, headers = {}) {
 }
 
 async function handleApi(req, res, pathname) {
-  const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown").split(",")[0].trim();
-  const max = pathname === "/api/image" ? 5 : pathname === "/api/chat" ? 20 : Infinity;
-  if (Number.isFinite(max) && isRateLimited(pathname + ":" + ip, max)) {
-    return send(res, 429, JSON.stringify({ error:true, message:"Too many requests. Please wait a minute and try again." }), {"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","Retry-After":"60"});
-  }
   let raw = [];
   let size = 0;
   try {

@@ -1,36 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-const read = path => readFile(new URL(path, import.meta.url), "utf8");
-
-test("Guriya opens a real searchable couture gallery without the retired cartoon mannequin", async () => {
-  const [html, studio, app, sw] = await Promise.all([
-    read("../public/index.html"),
-    read("../public/assets/guriya-studio.js"),
-    read("../public/assets/app.js"),
-    read("../public/sw.js")
-  ]);
-  for (const id of ["guriyaLookViewer", "guriyaModelGrid", "guriyaDesignGrid", "guriyaModelSearch", "guriyaLookSource"]) {
-    assert.ok(html.includes('id="' + id + '"'), "Missing " + id);
-  }
-  for (const filter of ["character", "garment", "accessory", "favorites"]) {
-    assert.ok(html.includes('data-guriya-filter="' + filter + '"'), "Missing filter " + filter);
-  }
-  for (const key of ["pakistani", "teal", "bridal", "embroidered", "abaya", "hijabWoman", "indianSalwar", "lehengaForm", "anarkali", "cottonKurti", "abayaForm", "hijabForm"]) {
-    assert.ok(studio.includes(key + ":"), "Missing catalogue entry " + key);
-  }
-  assert.doesNotMatch(html, /fashionDollSvg|dollOutfitGrid|guriya3DCanvas|dollLimbStudio/);
-  assert.ok(app.includes("loadGuriyaLookGallery"));
-  assert.ok(studio.includes("window.loadGuriyaLookGallery"));
-  assert.ok(sw.includes("/assets/guriya-studio.js"));
+import { readFile, stat } from "node:fs/promises";
+const read=path=>readFile(new URL(path,import.meta.url),"utf8");
+test("Guriya has one simple screen and loads a local moving doll only when opened",async()=>{
+ const [html,js,css,sw,pkg,credits,loader]=await Promise.all([read("../public/index.html"),read("../public/assets/guriya-3d-wardrobe.js"),read("../public/assets/guriya-house.css"),read("../public/sw.js"),read("../package.json"),read("../CREDITS.md"),read("../public/assets/guriya-house-loader.js")]);
+ for(const id of ["guriya3DCanvas","guriya3DStage","guriya3DWardrobeStatus","guriya3DMakeup","guriya3DHairStyle"])assert.ok(html.includes('id="'+id+'"'));
+  assert.ok(js.includes('window.chooseGuriyaOutfit=style=>{if(style!=="basewear")return;'));
+ assert.doesNotMatch(html,/href="\/guriya-hd-studio\.html"|src="\/assets\/guriya-studio\.js"|src="\/assets\/guriya-look-builder\.js"|GURIYA COUTURE HOUSE|Material Colour Lab|Download TXT/);
+ assert.ok(js.includes('import * as THREE from "three"'));assert.ok(js.includes('import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"'));
+ assert.ok(js.includes('const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb"'));assert.doesNotMatch(js,/https?:\/\//);
+ assert.ok(js.includes("function ensurePermanentBasewear"));assert.ok(js.includes("function addFaceMakeup"));assert.ok(js.includes("function addHair"));
+ assert.ok(js.includes("panelVisible:false"));assert.doesNotMatch(js,/clipAction\(preferred\)\.reset\(\)\.play\(\)/);
+ assert.ok(loader.includes('import("./guriya-3d-wardrobe.bundle.js")'));
+ assert.ok(css.includes(".guriya-house-stage canvas"));assert.ok(css.includes("@media(max-width:760px)"));
+ assert.ok(sw.includes("/assets/guriya-house.css"));assert.ok(sw.includes("/assets/guriya-house-loader.js"));
+ assert.ok(pkg.includes('"three": "0.188.0"'));assert.ok(pkg.includes('"esbuild": "0.28.2"'));
+ assert.ok(credits.includes("CC0 1.0"));assert.ok(credits.includes("Three.js 0.188.0"));
 });
-
-test("Guriya distinguishes complete characters from garment-only and accessory references", async () => {
-  const studio = await read("../public/assets/guriya-studio.js");
-  assert.ok(studio.includes('type: "character"'));
-  assert.ok(studio.includes('type: "garment"'));
-  assert.ok(studio.includes('type: "accessory"'));
-  assert.ok(studio.includes("Complete 3D character"));
-  assert.ok(studio.includes("Garment on display form"));
-  assert.ok(studio.includes("Garment only · no body"));
+test("the doll asset contains one 24-joint skin and real Walk/Run clips",async()=>{
+ const asset=await readFile(new URL("../public/assets/guriya/woman-base-character-rigged.glb",import.meta.url));
+ assert.equal(asset.toString("ascii",0,4),"glTF");assert.equal(asset.readUInt32LE(4),2);assert.equal(asset.readUInt32LE(8),asset.length);
+ const size=asset.readUInt32LE(12),gltf=JSON.parse(asset.toString("utf8",20,20+size).trim());
+ assert.equal(gltf.skins.length,1);assert.equal(gltf.skins[0].joints.length,24);assert.deepEqual(gltf.animations.map(x=>x.name).sort(),["run","walk"]);
+ assert.ok((await stat(new URL("../public/assets/guriya/woman-base-character-rigged.glb",import.meta.url))).size<14*1024*1024);
+});
+test("movement is only started by the tap controls",async()=>{
+ const js=await read("../public/assets/guriya-3d-wardrobe.js");assert.ok(js.includes("window.playGuriya3DMotion"));assert.ok(js.includes("state.mixer.clipAction(clip).reset().play()"));assert.doesNotMatch(js,/clipAction\(preferred\)\.reset\(\)\.play\(\)/);
 });

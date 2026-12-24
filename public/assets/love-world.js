@@ -379,6 +379,8 @@
     const old = loadJSON("emmo_tasbeeh", { phrase:"SubhanAllah", count:0, target:33 });
     old.count = Number(old.count || 0) + 1;
     saveJSON("emmo_tasbeeh", old);
+    const goal = Math.max(1, Number(old.target) || 33);
+    if (old.count % goal === 0) window.EMMO_REWARD?.("tasbeeh");
     renderTasbeeh();
   };
   window.resetTasbeeh = function () {

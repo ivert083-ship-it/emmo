@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateChat, generateImage, imageFromInteraction } from "../netlify/functions/_shared/gemini.mjs";
+import { generateChat, generateImage, imageFromInteraction, runGeminiDiagnostics } from "../netlify/functions/_shared/gemini.mjs";
 
 const MODEL_LIST = {
   models: [
-    { name: "models/gemini-3.8-flash", baseModelId: "gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
     { name: "models/gemini-3.5-flash-lite", baseModelId: "gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.1-flash-lite", baseModelId: "gemini-3.1-flash-lite", supportedGenerationMethods: ["generateContent"] },
+    { name: "models/gemini-3.8-flash", baseModelId: "gemini-3.8-flash", supportedGenerationMethods: ["generateContent"] },
     { name: "models/gemini-nano-banana-3", baseModelId: "gemini-nano-banana-3", supportedGenerationMethods: ["generateContent"] }
   ]
 };
@@ -37,6 +38,38 @@ function installFetch(handler) {
   };
 }
 
+test("parent diagnostics confirms the listed models and probes real streamed text", async () => {
+  setKeys("diagnostic-primary-unique", "diagnostic-backup-unique");
+  process.env.EMMO_GEMINI_IMAGE_FREE_QUOTA = "false";
+  let streamRequests = 0;
+  installFetch((_url, options) => {
+    const body = JSON.parse(options.body);
+    assert.equal(body.stream, true);
+    streamRequests += 1;
+    return new Response(
+      `event: step.delta
+data: {"event_type":"step.delta","delta":{"type":"text","text":"OK"}}
+
+`,
+      { status: 200, headers: { "content-type": "text/event-stream" } }
+    );
+  });
+  const report = await runGeminiDiagnostics();
+  assert.equal(report.summary.keysPresent, 2);
+  assert.equal(report.summary.keysValid, true);
+  assert.equal(report.summary.textModelsAvailable, true);
+  assert.equal(report.summary.textWorks, true);
+  assert.equal(report.summary.imageModelsAvailable, true);
+  assert.equal(report.summary.imageWorks, false);
+  assert.equal(streamRequests, 2);
+  for (const key of report.keys.filter(item => item.present)) {
+    assert.equal(key.textModels[0], "gemini-3.5-flash-lite");
+    assert.equal(key.textTest.ok, true);
+    assert.equal(key.imageModels[0], "gemini-nano-banana-3");
+    assert.match(key.imageTest.error, /free quota/i);
+  }
+});
+
 test("text requests use the documented stateless Interactions contract", async () => {
   setKeys("interaction-contract-primary");
   let captured;
@@ -48,7 +81,7 @@ test("text requests use the documented stateless Interactions contract", async (
   assert.equal(result.text, "Interactions contract works.");
   assert.equal(captured.url.pathname, "/v1beta/interactions");
   assert.equal(captured.headers["Api-Revision"], undefined);
-  assert.equal(captured.body.model, "gemini-3.8-flash");
+  assert.equal(captured.body.model, "gemini-3.5-flash-lite");
   assert.equal(captured.body.store, false);
   assert.equal(captured.body.system_instruction, "Be helpful.");
   assert.equal(captured.body.generation_config.max_output_tokens, 4096);
@@ -62,15 +95,15 @@ test("404 model falls through to the next listed generateContent model", async (
   installFetch((_url, options) => {
     const model = JSON.parse(options.body).model;
     calls.push(model);
-    if (model === "gemini-3.8-flash") {
+    if (model === "gemini-3.5-flash-lite") {
       return new Response(JSON.stringify({ error: { code: 404, message: "Model not found" } }), { status: 404 });
     }
     return okText("Fallback model answered.");
   });
   const result = await generateChat(requestBody());
-  assert.equal(result.modelUsed, "gemini-3.5-flash-lite");
+  assert.equal(result.modelUsed, "gemini-3.1-flash-lite");
   assert.equal(result.text, "Fallback model answered.");
-  assert.deepEqual(calls, ["gemini-3.8-flash", "gemini-3.5-flash-lite"]);
+  assert.deepEqual(calls, ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]);
 });
 
 test("backup key is tried only after the primary key's model fallback chain is exhausted", async () => {
@@ -87,11 +120,12 @@ test("backup key is tried only after the primary key's model fallback chain is e
   });
   const result = await generateChat(requestBody());
   assert.equal(result.keyUsed, "backup");
-  assert.equal(result.modelUsed, "gemini-3.8-flash");
+  assert.equal(result.modelUsed, "gemini-3.5-flash-lite");
   assert.deepEqual(calls.map(call => [call.key, call.model]), [
-    ["model-chain-primary-unique", "gemini-3.8-flash"],
     ["model-chain-primary-unique", "gemini-3.5-flash-lite"],
-    ["model-chain-backup-unique", "gemini-3.8-flash"]
+    ["model-chain-primary-unique", "gemini-3.1-flash-lite"],
+    ["model-chain-primary-unique", "gemini-3.8-flash"],
+    ["model-chain-backup-unique", "gemini-3.5-flash-lite"]
   ]);
 });
 

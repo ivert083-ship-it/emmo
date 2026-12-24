@@ -1,0 +1,29 @@
+name: Verify Gemini model catalog
+
+on:
+  push:
+    branches: [main, testing]
+    paths:
+      - "netlify/functions/_shared/gemini.mjs"
+      - "tools/verify-gemini-model-catalog.mjs"
+      - ".github/workflows/gemini-model-catalog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  models-list:
+    name: Real Google models.list verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Query the configured Google model catalogs without printing credentials
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_BACKUP: ${{ secrets.GEMINI_API_KEY_BACKUP }}
+        run: node tools/verify-gemini-model-catalog.mjs

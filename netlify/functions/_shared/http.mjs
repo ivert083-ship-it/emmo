@@ -7,7 +7,7 @@ export class HttpError extends Error {
   }
 }
 
-export function jsonResponse(status, payload) {
+export function jsonResponse(status, payload, extraHeaders = {}) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
@@ -15,7 +15,8 @@ export function jsonResponse(status, payload) {
       "Cache-Control": "no-store, max-age=0",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Cross-Origin-Resource-Policy": "same-origin"
+      "Cross-Origin-Resource-Policy": "same-origin",
+      ...extraHeaders
     }
   });
 }
@@ -42,7 +43,8 @@ export function methodGuard(request, expected = "POST") {
 
 export function errorResponse(error) {
   if (error instanceof HttpError) {
-    return jsonResponse(error.status, { error: true, message: error.message, ...(error.details ? { details: error.details } : {}) });
+    const retryAfter = Number(error.details?.retryAfter || 0);
+    return jsonResponse(error.status, { error: true, message: error.message, ...(error.details ? { details: error.details } : {}) }, retryAfter > 0 ? { "Retry-After": String(retryAfter) } : {});
   }
   console.error("Emmo Studio function error:", error?.message || error);
   return jsonResponse(500, { error: true, message: "Unexpected server error. Please try again." });

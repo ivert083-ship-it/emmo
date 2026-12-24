@@ -12,7 +12,7 @@ function rejectLargeRequest(res) {
   res.end(JSON.stringify({ error: true, message: TOO_LARGE }));
 }
 
-export async function runNetlifyHandler(req, res, handler) {
+export async function runVercelHandler(req, res, handler) {
   try {
     const headers = new Headers();
     for (const [name, value] of Object.entries(req.headers || {})) {
@@ -59,9 +59,30 @@ export async function runNetlifyHandler(req, res, handler) {
     for (const [name, value] of response.headers.entries()) {
       if (!["transfer-encoding", "content-length"].includes(name.toLowerCase())) res.setHeader(name, value);
     }
-    const payload = Buffer.from(await response.arrayBuffer());
-    res.setHeader("Content-Length", String(payload.length));
-    res.end(method === "HEAD" ? undefined : payload);
+    if (method === "HEAD") {
+      res.end();
+      return;
+    }
+
+    // Pipe Web Response chunks as they arrive. Buffering arrayBuffer() here
+    // prevented both Gemini Interactions and Workers AI SSE from reaching chat.
+    if (response.body) {
+      const reader = response.body.getReader();
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value?.length && !res.write(Buffer.from(value))) {
+            await new Promise(resolve => res.once("drain", resolve));
+          }
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      res.end();
+      return;
+    }
+    res.end();
   } catch (error) {
     console.error("Vercel API adapter error:", error?.message || error);
     if (!res.headersSent) {
@@ -69,6 +90,8 @@ export async function runNetlifyHandler(req, res, handler) {
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       res.setHeader("Cache-Control", "no-store");
       res.end(JSON.stringify({ error: true, message: "Server error. Please try again." }));
+    } else {
+      res.end();
     }
   }
 }

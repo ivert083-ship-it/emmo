@@ -2,17 +2,22 @@ name: Inspect Guriya Blender source
 
 on:
   push:
-    branches:
-      - 'feat/guriya-rigged-wardrobe-qa'
+    branches: [main]
     paths:
       - 'source-assets/guriya/**'
       - 'tools/blender/**'
       - 'public/assets/guriya/wardrobe/manifest.json'
       - 'docs/GURIYA_UPLOADED_ASSET_INVENTORY.md'
       - 'docs/GURIYA_EXTERNAL_ASSET_RESEARCH_2.md'
+      - 'docs/GURIYA_RIG_INSPECTION.md'
+      - 'docs/GURIYA_RIG_PIPELINE.md'
+      - 'source-assets/guriya/candidates/manifest.json'
+      - 'tests/guriya-blender-workflow.test.mjs'
+      - 'tests/guriya-external-candidate-ledger.test.mjs'
       - 'tests/guriya-rigged-outfit-workflow.test.mjs'
       - '.github/workflows/guriya-blender-inspection.yml'
   pull_request:
+    branches: [main]
     paths:
       - 'source-assets/guriya/**'
       - 'tools/blender/inspect_guriya_blend_scene.py'

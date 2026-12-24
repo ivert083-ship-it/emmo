@@ -2,15 +2,20 @@ name: Validate Emmo AI Studio
 
 on:
   push:
-    branches: [main, release/integration]
+    branches: [main]
   pull_request:
     branches: [main]
+
+concurrency:
+  group: emmo-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   test-and-check:
+    name: Unit tests and release checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,9 +24,45 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install declared development dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build the local Guriya viewer
+        run: npm run build:guriya-wardrobe
       - name: Check JavaScript syntax
         run: npm run check
       - name: Run automated tests
         run: npm test
       - name: Run Guriya structural release audit
         run: npm run guriya:audit
+      - name: Measure offline reply vault
+        run: npm run offline:audit
+
+  browser-release-gate:
+    name: Browser release gate (desktop, 390x844 mobile, offline)
+    needs: test-and-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install declared development dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build the local Guriya viewer
+        run: npm run build:guriya-wardrobe
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser release suite
+        run: npm run test:e2e
+      - name: Upload browser traces, screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emmo-playwright-release-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
