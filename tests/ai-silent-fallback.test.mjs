@@ -168,8 +168,14 @@ test("Gemini Nano Banana quota failure then FLUX Schnell failure uses FLUX Klein
     if (target.includes("/models")) return catalogResponse();
     if (target.includes("/interactions")) {
       const body = JSON.parse(options.body);
-      calls.push({ provider: "gemini", key: options.headers["x-goog-api-key"], model: body.model });
-      return json({ error: { message: "image quota reached" } }, 429);
+      if (body.model === "gemini-nano-banana-3") {
+        calls.push({ provider: "gemini-image", key: options.headers["x-goog-api-key"], model: body.model });
+        return json({ error: { message: "image quota reached" } }, 429);
+      }
+      return new Response(`event: step.delta
+data: {"event_type":"step.delta","delta":{"type":"text","text":"A friendly moonlit garden illustration"}}
+
+`, { status: 200, headers: { "content-type": "text/event-stream" } });
     }
     if (target.includes("/ai/run/")) {
       const model = decodeURIComponent(target.split("/ai/run/")[1]);
@@ -195,11 +201,10 @@ test("Gemini Nano Banana quota failure then FLUX Schnell failure uses FLUX Klein
   const result = await response.json();
   assert.equal(response.status, 200);
   assert.equal(result.image.data, fakeImage);
-  assert.deepEqual(calls.filter(item => item.provider === "gemini").map(item => item.key), [
+  assert.deepEqual(calls.filter(item => item.provider === "gemini-image").map(item => item.key), [
     "gemini-primary-image-test", "gemini-backup-image-test"
   ]);
   assert.deepEqual(calls.filter(item => item.provider === "cloudflare").map(item => item.model), [
-    "@cf/zai-org/glm-4.7-flash",
     "@cf/black-forest-labs/flux-1-schnell",
     "@cf/black-forest-labs/flux-2-klein-4b"
   ]);
@@ -236,7 +241,7 @@ test("uploaded photo editing uses FLUX Klein 4B only, never Schnell text-to-imag
   const result = await response.json();
   assert.equal(response.status, 200);
   assert.equal(result.image.data, fakeImage);
-  assert.deepEqual(calls, ["@cf/zai-org/glm-4.7-flash", "@cf/black-forest-labs/flux-2-klein-4b"]);
+  assert.deepEqual(calls, ["@cf/black-forest-labs/flux-2-klein-4b"]);
 });
 
 test("unsafe family image requests are stopped before any image provider is called", async () => {
@@ -270,8 +275,6 @@ test("all image providers failing returns only the unavailable image signal", as
   assert.equal(response.status, 200);
   assert.deepEqual(result, { unavailable: true });
   assert.deepEqual(calls, [
-    "@cf/zai-org/glm-4.7-flash",
-    "@cf/google/gemma-4-26b-a4b-it",
     "@cf/black-forest-labs/flux-1-schnell",
     "@cf/black-forest-labs/flux-2-klein-4b"
   ]);
