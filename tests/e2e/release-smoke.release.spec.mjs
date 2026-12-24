@@ -80,7 +80,9 @@ test("all main-menu sections open, show content and remain keyboard reachable", 
   if (await menuButton.isVisible()) {
     await menuButton.click();
     await expect(page.locator("#appSidebar")).toHaveClass(/open/);
-    await menuButton.click();
+    const scrim = page.locator("#sidebarScrim");
+    await expect(scrim).toBeVisible();
+    await scrim.click({ position: { x: 8, y: 8 } });
     await expect(page.locator("#appSidebar")).not.toHaveClass(/open/);
   }
 
