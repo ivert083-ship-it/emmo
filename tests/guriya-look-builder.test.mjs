@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 const read=path=>readFile(new URL(path,import.meta.url),"utf8");
 test("Guriya has one simple screen and loads a local moving doll only when opened",async()=>{
- const [html,js,css,sw,pkg,credits,loader]=await Promise.all([read("../public/index.html"),read("../public/assets/guriya-3d-wardrobe.js"),read("../public/assets/guriya-house.css"),read("../public/sw.js"),read("../package.json"),read("../CREDITS.md"),read("../public/assets/guriya-house-loader.js")]);
+ const [html,js,css,sw,pkg,credits,loader,netlify]=await Promise.all([read("../public/index.html"),read("../public/assets/guriya-3d-wardrobe.js"),read("../public/assets/guriya-house.css"),read("../public/sw.js"),read("../package.json"),read("../CREDITS.md"),read("../public/assets/guriya-house-loader.js"),read("../netlify.toml")]);
  for(const id of ["guriya3DCanvas","guriya3DStage","guriya3DWardrobeStatus","guriya3DMakeup","guriya3DHairStyle"])assert.ok(html.includes('id="'+id+'"'));
  assert.ok(js.includes("function renderHouseControls"));assert.ok(js.includes('button.dataset[attribute]=value'));assert.ok(js.includes("Object.entries(styles)"));assert.ok(js.includes("window.chooseGuriyaOutfit=style=>{if(!styles[style])return;"));assert.ok(html.includes('data-guriya-motion="walk"'));
  assert.doesNotMatch(html,/href="\/guriya-hd-studio\.html"|src="\/assets\/guriya-studio\.js"|src="\/assets\/guriya-look-builder\.js"|GURIYA COUTURE HOUSE|Material Colour Lab|Download TXT/);
@@ -13,7 +13,7 @@ test("Guriya has one simple screen and loads a local moving doll only when opene
  assert.ok(js.includes("panelVisible:false"));assert.doesNotMatch(js,/clipAction\(preferred\)\.reset\(\)\.play\(\)/);
  assert.ok(loader.includes('import("./guriya-3d-wardrobe.bundle.js")'));
  assert.ok(css.includes(".guriya-house-stage canvas"));assert.ok(css.includes("@media(max-width:760px)"));
- assert.ok(sw.includes("/assets/guriya-house.css"));assert.ok(sw.includes("/assets/guriya-house-loader.js"));
+ assert.ok(sw.includes("/assets/guriya-house.css"));assert.ok(sw.includes("/assets/guriya-house-loader.js"));assert.ok(sw.includes("/assets/guriya-3d-wardrobe.bundle.js"));assert.ok(netlify.includes('command = "npm run build:guriya-wardrobe"'));
  assert.ok(pkg.includes('"three": "0.188.0"'));assert.ok(pkg.includes('"esbuild": "0.28.2"'));
  assert.ok(credits.includes("CC0 1.0"));assert.ok(credits.includes("Three.js 0.188.0"));
 });
