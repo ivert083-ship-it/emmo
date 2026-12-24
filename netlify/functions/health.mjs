@@ -1,6 +1,7 @@
 import { jsonResponse, methodGuard, errorResponse, HttpError } from "./_shared/http.mjs";
 import { authorizeDiagnostics, geminiHealth, geminiImageFreeQuotaEnabled, runGeminiDiagnostics } from "./_shared/gemini.mjs";
 import { cloudflareHealth } from "./_shared/cloudflare.mjs";
+import { rateLimitHealth } from "./_shared/rate-limit.mjs";
 
 export default async function healthHandler(request) {
   try {
@@ -13,7 +14,8 @@ export default async function healthHandler(request) {
         ...geminiHealth(),
         geminiImageFreeQuotaEnabled: geminiImageFreeQuotaEnabled(),
         deep: await runGeminiDiagnostics(),
-        cloudflare: cloudflareHealth()
+        cloudflare: cloudflareHealth(),
+        rateLimit: rateLimitHealth()
       });
     }
     return jsonResponse(200, geminiHealth());
