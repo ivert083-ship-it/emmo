@@ -9,7 +9,7 @@ permissions:
 
 concurrency:
   group: production-live-smoke-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   production-live-smoke:
