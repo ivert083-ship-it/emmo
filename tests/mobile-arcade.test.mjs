@@ -89,7 +89,7 @@ test("game guides and the one-screen Guriya wardrobe are included",async()=>{
   assert.equal((hidden.match(/name:"/g)||[]).length,10);
   assert.ok(html.includes("guriya-house-loader.js"));
   assert.ok(html.includes('id="guriya3DCanvas"'));
-  assert.ok(html.includes('data-guriya-outfit="shalwar"'));
+  assert.ok(studio.includes("function renderHouseControls"));assert.ok(studio.includes("Object.entries(styles)"));
   assert.ok(html.includes('data-guriya-motion="walk"'));
   assert.ok(studio.includes('const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb"'));
   assert.ok(studio.includes("function addFaceMakeup"));
