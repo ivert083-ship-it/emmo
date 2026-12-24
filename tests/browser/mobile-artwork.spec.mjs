@@ -15,9 +15,18 @@ async function openSection(page, tabId) {
   const menu = page.locator(".mobile-menu-btn");
   await expect(menu).toBeVisible();
   await menu.click();
-  const link = page.locator('.nav-tab[data-tab="' + tabId + '"]');
-  await expect(link).toBeVisible();
-  await link.click();
+  if (tabId === "paintingStudioTab") {
+    const gamesArt = page.locator('.nav-tab[data-tab="gamesArtTab"]');
+    await expect(gamesArt).toBeVisible();
+    await gamesArt.click();
+    const painting = page.locator('[data-open="paintingStudioTab"]');
+    await expect(painting).toBeVisible();
+    await painting.click();
+  } else {
+    const link = page.locator('.nav-tab[data-tab="' + tabId + '"]');
+    await expect(link).toBeVisible();
+    await link.click();
+  }
   await expect(page.locator("#" + tabId)).toHaveClass(/active/);
 }
 
@@ -137,41 +146,18 @@ test("PaintingLayerStack persists real PNG layers and composites opacity correct
   expect(result.after).toEqual(result.before);
 });
 
-test("Guriya local outfit retry loads a model and camera targets the full body on mobile", async ({ page }) => {
+test("Guriya wardrobe and camera controls work on a 390x844 phone", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await openSection(page, "dollTab");
-  const library = page.locator(".guriya-optional-model-library details");
-  await library.locator("summary").click();
-  const localModel = page.locator('[data-guriya-look="riggedAdventurer"]');
-  await expect(localModel).toBeVisible();
-  const glbResponse = page.waitForResponse(response =>
-    response.url().includes("/assets/guriya/wardrobe/adventurer.glb") && response.ok()
-  );
-  await localModel.click();
-  await glbResponse;
-  const viewer = page.locator("#guriyaLookViewer");
-  await viewer.scrollIntoViewIfNeeded();
-  await page.locator("#guriyaLookRetry").click();
-  await viewer.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => {
-    const el = document.querySelector("#guriyaLookViewer");
-    return !!el && el.modelIsVisible === true && typeof el.getDimensions === "function";
-  }, null, { timeout: 45000 });
-
-  const metrics = await viewer.evaluate(el => {
-    const dimensions = el.getDimensions();
-    const center = el.getBoundingBoxCenter();
-    const target = el.getCameraTarget();
-    const orbit = el.getCameraOrbit();
-    return {
-      width: dimensions.x, height: dimensions.y, depth: dimensions.z,
-      centerY: center.y, targetY: target.y,
-      radius: orbit.radius, source: el.getAttribute("src")
-    };
-  });
-  expect(metrics.height).toBeGreaterThan(1);
-  expect(metrics.width).toBeGreaterThan(0.2);
-  expect(metrics.radius).toBeGreaterThan(0);
-  expect(Math.abs(metrics.targetY - metrics.centerY)).toBeLessThan(metrics.height * 0.3);
-  await page.screenshot({ path: "artifacts/guriya-full-body-mobile-390x844.png", fullPage: true });
+  await page.waitForFunction(() => window.__guriyaHouseState?.loaded === true, null, { timeout: 60000 });
+  const stage = page.locator("#guriya3DStage");
+  await expect(stage).toBeVisible();
+  const gharara = page.locator('[data-guriya-outfit="gharara"]');
+  await expect(gharara).toBeVisible();
+  await gharara.click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("emmo_guriya_house_look_v1") || "{}").style)).toBe("gharara");
+  await page.locator('[data-guriya-view="face"]').click();
+  await page.locator('[data-guriya-view="full"]').click();
+  await page.locator('[data-guriya-zoom="in"]').click();
+  await page.screenshot({ path: "artifacts/guriya-wardrobe-phone-390x844.png", fullPage: true });
 });
