@@ -12,7 +12,7 @@ function rejectLargeRequest(res) {
   res.end(JSON.stringify({ error: true, message: TOO_LARGE }));
 }
 
-export async function runNetlifyHandler(req, res, handler) {
+export async function runVercelHandler(req, res, handler) {
   try {
     const headers = new Headers();
     for (const [name, value] of Object.entries(req.headers || {})) {
