@@ -929,9 +929,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   };
   window.setGuriya3DZoom=value=>{state.distance=Math.max(1.8,Math.min(5,Number(value)||2.95));};
   window.setGuriya3DView=view=>{
-    const presets={full:{distance:2.95,target:.86,pitch:.05},threequarter:{distance:2.55,target:1.02,pitch:.08},portrait:{distance:1.95,target:1.42,pitch:.1},face:{distance:.95,target:1.72,pitch:.02}};
+    const presets={full:{distance:2.95,target:.86,pitch:.05,yaw:0},threequarter:{distance:2.55,target:1.02,pitch:.08,yaw:.48},portrait:{distance:1.95,target:1.42,pitch:.1,yaw:0},face:{distance:.95,target:1.72,pitch:.02,yaw:0},side:{distance:2.95,target:.86,pitch:.05,yaw:Math.PI/2}};
     const preset=presets[view];if(!preset)return;
-    state.distance=preset.distance;state.cameraTarget=preset.target;state.pitch=preset.pitch;
+    state.distance=preset.distance;state.cameraTarget=preset.target;state.pitch=preset.pitch;state.yaw=preset.yaw??state.yaw;
     const zoom=document.querySelector('#guriyaRiggedWardrobePanel input[type="range"][oninput*="setGuriya3DZoom"]');
     if(zoom)zoom.value=String(preset.distance);
     document.querySelectorAll('[data-guriya-camera-view]').forEach(button=>{
