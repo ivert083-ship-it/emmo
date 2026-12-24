@@ -84,7 +84,7 @@ def skirt(body,arm,name,material,top,bottom,rx0,ry0,rx1,ry1,pleats,amp):
             uvs.append((u,1-t))
     for j in range(rings):
         for i in range(seg):
-            q=j*(seg+1)+i;faces.append((q,q+seg+1,q+1,q+1,q+seg+1,q+seg+2))
+            q=j*(seg+1)+i;faces.append((q,q+seg+1,q+1));faces.append((q+1,q+seg+1,q+seg+2))
     me=bpy.data.meshes.new(name+"_Mesh");me.from_pydata(verts,[],faces);me.update()
     uv=me.uv_layers.new(name="FabricUV")
     for p in me.polygons:
@@ -115,7 +115,7 @@ def dupatta(body,arm,name,material):
             verts.append((x,y,z));uvs.append((u,1-t))
     for j in range(nv):
         for i in range(nu):
-            q=j*(nu+1)+i;faces.append((q,q+nu+1,q+1,q+1,q+nu+1,q+nu+2))
+            q=j*(nu+1)+i;faces.append((q,q+nu+1,q+1));faces.append((q+1,q+nu+1,q+nu+2))
     me=bpy.data.meshes.new(name+"_Mesh");me.from_pydata(verts,[],faces);me.update()
     uv=me.uv_layers.new(name="FabricUV")
     for p in me.polygons:
