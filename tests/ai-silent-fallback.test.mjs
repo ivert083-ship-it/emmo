@@ -10,6 +10,8 @@ const ENV_KEYS = [
   "EMMO_GEMINI_IMAGE_FREE_QUOTA", "AI_DIAGNOSTICS_SECRET"
 ];
 const originalEnv = Object.fromEntries(ENV_KEYS.map(key => [key, process.env[key]]));
+const originalFetch = global.fetch;
+const originalNodeEnv = process.env.NODE_ENV;
 const catalog = { models: [
   { name: "models/gemini-3.5-flash-lite", baseModelId: "gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
   { name: "models/gemini-3.1-flash-lite", baseModelId: "gemini-3.1-flash-lite", supportedGenerationMethods: ["generateContent"] },
@@ -36,6 +38,9 @@ function cloudflareCredentials() {
 }
 
 test.after(() => {
+  global.fetch = originalFetch;
+  if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
+  else process.env.NODE_ENV = originalNodeEnv;
   for (const key of ENV_KEYS) {
     if (originalEnv[key] === undefined) delete process.env[key];
     else process.env[key] = originalEnv[key];
