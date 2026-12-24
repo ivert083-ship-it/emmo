@@ -409,13 +409,6 @@
     recentCores.push(coreText);
     if (recentCores.length > 4) recentCores.shift();
 
-    if (options.wantsImage) {
-      coreText = "Offline mode mein main actual image render ya edit nahi kar sakti. Lekin tumhara idea text mein prepare kar sakti hoon: subject, style, background, colors aur composition likh kar rakh lo; image service reconnect ho to isi brief ko use karo.";
-      exampleText = "Example brief: “High-quality, detailed illustration; clean composition; natural lighting; balanced colors; subject clearly visible; no unwanted text or watermark.” Isay apni required style ke mutabiq edit karna.";
-    } else if (/429|quota|rate.?limit|resource.?exhausted/i.test(String(options.error?.message || options.error || ""))) {
-      coreText = "AI service ki request limit ya quota abhi hit ho sakti hai. Yeh local response hai; main server ki live quota ya reset time nahi dekh sakti.";
-    }
-
     const layout = LAYOUTS[(seed >>> 4) % LAYOUTS.length];
     let blocks;
     if (depth === "short") {
