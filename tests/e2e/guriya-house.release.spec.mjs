@@ -46,7 +46,7 @@ test("Guriya is one 24-joint moving doll with tappable clothes, hair and makeup"
   await page.locator('[data-guriya-outfit="shalwar"]').click();
   await expect(page.locator('[data-guriya-outfit="shalwar"]')).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("emmo_guriya_house_look_v1") || "{}").style)).toBe("shalwar");
-  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.garments.some(mesh => mesh.name === "Guriya.Outfit.Top"))).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.garments.some(mesh => mesh.name === "Guriya.Outfit.ContinuousBodiceAndSleeves"))).toBe(true);
 
   await page.locator('[data-guriya-colour="emerald"]').click();
   await page.locator('[data-guriya-pattern="floral"]').click();
