@@ -18,7 +18,8 @@ let productionRelease = { matched: false, httpStatus: "not-checked", marker: "mi
 test.beforeEach(async ({ page }) => {
   await mkdir("artifacts", { recursive: true });
   const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
-  await page.waitForFunction(() => window.__EMMO_APP_READY__ === true, null, { timeout: 20_000 });
+  await expect(page.locator("#chatInput")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator("#sendBtn")).toBeVisible({ timeout: 10_000 });
   const marker = response?.status() === 200
     ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
     : "missing";
