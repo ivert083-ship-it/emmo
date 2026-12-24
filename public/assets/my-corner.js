@@ -85,8 +85,9 @@
   }
   async function migrateLegacyMemories(){
     if(state.legacyImported)return;
-    const oldMemories=JSON.parse(localStorage.getItem("emmo_memories")||"null");
-    const oldMood=JSON.parse(localStorage.getItem("emmo_mood_entries")||"null");
+    let oldMemories=null,oldMood=null;
+    try{oldMemories=JSON.parse(localStorage.getItem("emmo_memories")||"null");oldMood=JSON.parse(localStorage.getItem("emmo_mood_entries")||"null");}
+    catch(error){console.warn("Legacy local memory access is unavailable; the original data is left untouched.",error);return;}
     const seen=new Set(state.diary.map(item=>item.legacyId).filter(Boolean));
     for(const item of Array.isArray(oldMemories?.items)?oldMemories.items:[]){
       if(!item||!item.id||seen.has(String(item.id)))continue;
@@ -99,6 +100,7 @@
     }
     state.legacyImported=true;
     await saveVault();
+    try{localStorage.removeItem("emmo_memories");localStorage.removeItem("emmo_mood_entries");}catch(error){console.warn("Encrypted memories saved; old local copies could not be cleared.",error);}
   }
 
   function showLocked(message){
