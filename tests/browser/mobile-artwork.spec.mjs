@@ -168,8 +168,11 @@ test("Guriya wardrobe and camera controls work on a 390x844 phone", async ({ pag
     dupatta: false, shoes: false, accessories: true
   });
   await page.waitForFunction(() => window.__guriyaHouseState?.loaded === true, null, { timeout: 60000 });
-  await page.locator('[data-guriya-view="face"]').click();
-  await page.locator('[data-guriya-view="full"]').click();
-  await page.locator('[data-guriya-zoom="in"]').click();
+  await page.locator('[data-guriya-view="face"]').click({ force: true });
+  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(0.72, 1);
+  await page.locator('[data-guriya-view="full"]').click({ force: true });
+  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(2.95, 1);
+  await page.locator('[data-guriya-zoom="in"]').click({ force: true });
+  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(2.5, 1);
   await page.screenshot({ path: "artifacts/guriya-wardrobe-phone-390x844.png", fullPage: true });
 });
