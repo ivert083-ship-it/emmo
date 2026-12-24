@@ -118,9 +118,13 @@ test("production: Snake game opens and starts", async ({ page }) => {
   const moreGames = page.getByRole("button", { name: /More Games/i }).last();
   await expect(moreGames).toBeVisible({ timeout: 15_000 });
   await moreGames.click();
-  const play = page.locator("#snakeGameCard .game-actions button.btn-luxury");
+  const snakeSelect = page.locator('[data-game-select="snake"]');
+  await expect(snakeSelect).toBeVisible({ timeout: 15_000 });
+  await snakeSelect.click();
+  await expect(page.locator("#arcadePlayOverlay")).toHaveClass(/is-open/);
+  await expect(page.locator("#snakeCanvas")).toBeVisible();
+  const play = page.locator("#arcadeOverlayDock button.btn-luxury").first();
   await expect(play).toBeVisible({ timeout: 15_000 });
-  await play.scrollIntoViewIfNeeded();
   await play.click();
   await expect(page.locator("#arcadePlayOverlay")).toHaveClass(/is-open/);
   await expect(page.locator("#snakeCanvas")).toBeVisible();
