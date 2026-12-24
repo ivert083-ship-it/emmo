@@ -59,7 +59,7 @@
     if(target==="word")return renderWordSearch();
     if(target==="sudoku")return renderSudoku();
     if(target==="bubble")return renderBubble();
-    if(target==="cooking")return renderRecipes();
+    if(target==="cooking")return renderCookingGame();
     if(target==="pet")return renderPet();
   }
   function renderJigsaw(){
@@ -147,7 +147,7 @@
     wordSequence.push(key);
     const text=wordSequence.map(pos=>{const p=pos.split(":").map(Number);return wordGrid[p[0]][p[1]];}).join("");
     const target=wordTargets.find(w=>!wordFound.some(x=>x.word===w)&&w===text);
-    if(target){wordFound.push({word:target,positions:wordSequence.slice()});$("emmoWordStatus").textContent=target+" mil gaya! 🌟";wordSequence=[];if(wordFound.length===wordTargets.length){$("emmoWordStatus").textContent="Saare lafz mil gaye! Shabash!";window.EMMO_REWARD?.("game");}}
+    if(target){wordFound.push({word:target,positions:wordSequence.slice()});$("emmoWordStatus").textContent=target+" mil gaya! 🌟";wordSequence=[];if(wordFound.length===wordTargets.length){$("emmoWordStatus").textContent="Saare lafz mil gaye! Shabash!";}}
     else if(!wordTargets.some(w=>!wordFound.some(x=>x.word===w)&&w.startsWith(text))){$("emmoWordStatus").textContent="Yeh lafz nahi. Dobara try karo.";wordSequence=[];}
     else $("emmoWordStatus").textContent="Ab agla letter chuno: "+text;
     drawWordGrid();
@@ -171,13 +171,13 @@
       for(let br=0;br<4;br+=2)for(let bc=0;bc<4;bc+=2){const vals=[grid[br][bc],grid[br][bc+1],grid[br+1][bc],grid[br+1][bc+1]];if(new Set(vals).size!==4)return false;}
       return true;
     };
-    if(valid(sudoku)){$("emmoSudokuStatus").textContent="Bilkul sahi! Tum ne puzzle solve kar liya. 🌟";window.EMMO_REWARD?.("game");}
+    if(valid(sudoku)){$("emmoSudokuStatus").textContent="Bilkul sahi! Tum ne puzzle solve kar liya. 🌟";}
     else $("emmoSudokuStatus").textContent="Kuch numbers abhi theek jagah par nahi. Aaram se dobara dekho.";
   }
   function renderBubble(){
     const bubbles=Array.from({length:12},(_,i)=>i);
     setView("Bubble Pop",'<p>Har bubble par tap karo. Koi timer nahi — apni raftaar se khelo.</p><p class="emmo-art-note" id="emmoBubbleStatus">12 bubbles baqi.</p><div class="emmo-bubble-grid" id="emmoBubbleGrid"></div><div class="emmo-art-actions"><button type="button" class="emmo-art-button" id="emmoBubbleAgain">Dobara khelo</button></div>');
-    const draw=()=>{const root=$("emmoBubbleGrid");root.replaceChildren();bubbles.forEach(id=>{const b=document.createElement("button");b.type="button";b.className="emmo-bubble";b.textContent="✦";b.setAttribute("aria-label","Bubble pop");b.addEventListener("click",()=>{b.remove();const left=root.children.length;$("emmoBubbleStatus").textContent=left?left+" bubbles baqi.":"Saare bubbles pop ho gaye! 🎉";if(!left)window.EMMO_REWARD?.("game");});root.appendChild(b);});};
+    const draw=()=>{const root=$("emmoBubbleGrid");root.replaceChildren();bubbles.forEach(id=>{const b=document.createElement("button");b.type="button";b.className="emmo-bubble";b.textContent="✦";b.setAttribute("aria-label","Bubble pop");b.addEventListener("click",()=>{b.remove();const left=root.children.length;$("emmoBubbleStatus").textContent=left?left+" bubbles baqi.":"Saare bubbles pop ho gaye! 🎉";if(!left)});root.appendChild(b);});};
     draw();$("emmoBubbleAgain").addEventListener("click",draw);
   }
   function readPet(){try{return Object.assign({},PET_DEFAULT,JSON.parse(localStorage.getItem(PET_KEY)||"{}"));}catch(_){return Object.assign({},PET_DEFAULT);}}
@@ -192,6 +192,26 @@
     if(action==="brush"){pet.brushes++;pet.lastAction="Ab fur kitna saaf aur soft lag raha hai! ✨";}
     try{localStorage.setItem(PET_KEY,JSON.stringify(pet));}catch(_){toast("Phone storage full hai; pet ka naya action save nahi hua.");}
     renderPet();
+  }
+  function renderCookingGame(){
+    const rounds=[
+      {name:"Fruit Chaat",icon:"🥗",needed:["Apple","Banana","Lemon","Chaat masala"],choices:["Apple","Banana","Lemon","Chaat masala","Soap","Onion"]},
+      {name:"Veg Sandwich",icon:"🥪",needed:["Bread","Cucumber","Tomato"],choices:["Bread","Cucumber","Tomato","Shampoo","Chocolate","Pepper"]},
+      {name:"Banana Smoothie",icon:"🥤",needed:["Banana","Milk","Ice"],choices:["Banana","Milk","Ice","Onion","Salt","Soap"]}
+    ];
+    const round=rounds[random(rounds.length)],picked=new Set();
+    setView("Cooking Game",'<p>Recipe ke liye sahi cheezein chuno. Jab tayyar ho, check dabao.</p><div class="emmo-art-stage"><div class="emmo-recipe-picture">'+round.icon+'</div><h3>'+round.name+'</h3><p class="emmo-art-note">Sahi ingredients par tap karo:</p><div class="emmo-art-list">'+round.choices.map(item=>'<button type="button" class="emmo-art-card emmo-cook-ingredient" data-cook-ingredient="'+esc(item)+'"><span>🥣</span><strong>'+esc(item)+'</strong></button>').join("")+'</div><div class="emmo-art-actions"><button type="button" class="emmo-art-button" id="emmoCookCheck">Check karo</button><button type="button" class="emmo-art-button" id="emmoCookReset">Dobara chuno</button></div><p class="emmo-art-note" id="emmoCookStatus">Aaram se chuno. Koi timer nahi. 💗</p></div>');
+    panel.querySelectorAll("[data-cook-ingredient]").forEach(button=>button.addEventListener("click",()=>{
+      const item=button.dataset.cookIngredient;
+      if(picked.has(item)){picked.delete(item);button.classList.remove("selected");}
+      else{picked.add(item);button.classList.add("selected");}
+      $("emmoCookStatus").textContent=picked.size+" cheezein chuni hain.";
+    }));
+    $("emmoCookCheck").addEventListener("click",()=>{
+      const correct=picked.size===round.needed.length&&round.needed.every(item=>picked.has(item));
+      $("emmoCookStatus").textContent=correct?"Bilkul sahi! Tumhari "+round.name+" ready hai. 🎉":"Kuch ingredients abhi ghalat hain. Dobara aaram se try karo.";
+    });
+    $("emmoCookReset").addEventListener("click",()=>{picked.clear();panel.querySelectorAll("[data-cook-ingredient]").forEach(button=>button.classList.remove("selected"));$("emmoCookStatus").textContent="Selection saaf ho gayi. Dobara chuno.";});
   }
   function renderRecipes(){
     recipeIndex=0;recipeStep=0;stopRecipeTimer();
