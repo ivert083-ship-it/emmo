@@ -8,7 +8,7 @@ const UNSAFE_IMAGE_REQUEST = /(?:\b(?:porn(?:ographic)?|nsfw|nude|nudity|topless
 const INCOMPLETE_IMAGE_PROMPT = /^(?:(?:bna|bana|banao|bana[o]?\s*do|bana\s*de|bana\s*den|make|create|draw|generate|image|picture|photo|pic|tasveer)(?:\s+(?:please|plz|now|karo|kar\s*do|bna\s*do|bana\s*do))?)[.!?\s]*$/i;
 export function needsImageClarification(prompt) {
   const value = String(prompt || "").trim();
-  return !value || value.length <= 3 || INCOMPLETE_IMAGE_PROMPT.test(value);
+  return !value || INCOMPLETE_IMAGE_PROMPT.test(value);
 }
 
 function familySafePrompt(prompt) {
