@@ -55,12 +55,8 @@ function keyFingerprint(key) {
 }
 
 function keySummary(key, index) {
-  return {
-    label: keyLabel(index),
-    present: Boolean(key),
-    length: key.length,
-    last2: key.length >= 2 ? key.slice(-2) : key
-  };
+  // Keep key material entirely server-side, including even a short suffix.
+  return { label: keyLabel(index), present: Boolean(key) };
 }
 
 function sanitize(value, keys = []) {
@@ -462,7 +458,9 @@ async function diagnoseOneKey(key, index) {
     report.textTest.error = "No model advertising generateContent was listed.";
   }
 
-  if (imageModels[0]) {
+  if (!geminiImageFreeQuotaEnabled()) {
+    report.imageTest.error = "Image test skipped: set EMMO_GEMINI_IMAGE_FREE_QUOTA=true only after confirming free quota.";
+  } else if (imageModels[0]) {
     const model = models.find(item => item.id === imageModels[0]);
     const started = Date.now();
     try {
@@ -500,7 +498,7 @@ export async function runGeminiDiagnostics() {
   const reports = await Promise.all(jobs.map(job => diagnoseOneKey(job.key, job.index)));
   const configured = reports.filter(item => item.present);
   const textWorks = configured.some(item => item.textTest.ok);
-  const imageWorks = configured.some(item => item.imageTest.ok);
+  const imageWorks = geminiImageFreeQuotaEnabled() && configured.some(item => item.imageTest.ok);
   const lastError = configured.length
     ? ([...configured].reverse().flatMap(item => [item.imageTest.error, item.textTest.error, item.modelsList.error]).find(Boolean) || null)
     : "No Gemini API keys configured.";
