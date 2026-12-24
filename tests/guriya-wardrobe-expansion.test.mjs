@@ -27,3 +27,14 @@ test("the doll asset contains one 24-joint skin and real Walk/Run clips",async()
 test("movement is only started by the tap controls",async()=>{
  const js=await read("../public/assets/guriya-3d-wardrobe.js");assert.ok(js.includes("window.playGuriya3DMotion"));assert.ok(js.includes("state.mixer.clipAction(clip).reset().play()"));assert.doesNotMatch(js,/clipAction\(preferred\)\.reset\(\)\.play\(\)/);
 });
+
+test("every GLB asset referenced by a Guriya 3D style exists in the repository",async()=>{
+ const js=await read("../public/assets/guriya-3d-wardrobe.js");
+ const block=js.match(/const styles\\s*=\\s*\\{([\\s\\S]*?)\\n  \\};/);
+ assert.ok(block,"Guriya 3D style catalogue must exist");
+ const paths=[...block[1].matchAll(/\\basset\\s*:\\s*["']([^"']+)["']/g)].map(match=>match[1]);
+ for(const assetPath of paths){
+  assert.match(assetPath,/^\\/assets\\/[A-Za-z0-9_./-]+$/);
+  await stat(new URL("../public"+assetPath,import.meta.url));
+ }
+});
