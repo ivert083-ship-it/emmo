@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: production-live-smoke-main-fast
+  group: production-live-smoke-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
