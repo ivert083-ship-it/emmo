@@ -14,7 +14,7 @@ test("Guriya has one simple screen and loads a local moving doll only when opene
  assert.ok(loader.includes('import("./guriya-3d-wardrobe.bundle.js")'));
  assert.ok(css.includes(".guriya-house-stage canvas"));assert.ok(css.includes("@media(max-width:760px)"));
  assert.ok(sw.includes("/assets/guriya-house.css"));assert.ok(sw.includes("/assets/guriya-house-loader.js"));assert.ok(sw.includes("/assets/guriya-3d-wardrobe.bundle.js"));assert.ok(netlify.includes('command = "npm run build:guriya-wardrobe"'));
- assert.ok(pkg.includes('"three": "0.188.0"'));assert.ok(pkg.includes('"esbuild": "0.28.2"'));
+ assert.ok(pkg.includes('"pretest": "npm run build:guriya-wardrobe"'));assert.ok(pkg.includes('"three": "0.188.0"'));assert.ok(pkg.includes('"esbuild": "0.28.2"'));
  assert.ok(credits.includes("CC0 1.0"));assert.ok(credits.includes("Three.js 0.188.0"));
 });
 test("the doll asset contains one 24-joint skin and real Walk/Run clips",async()=>{
