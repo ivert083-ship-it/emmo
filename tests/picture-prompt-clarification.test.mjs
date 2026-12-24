@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import imageHandler from "../netlify/functions/image.mjs";
+import imageHandler, { needsImageClarification } from "../netlify/functions/image.mjs";
 
 async function request(prompt, image = null) {
   const response = await imageHandler(new Request("https://emmo.test/api/image", {
