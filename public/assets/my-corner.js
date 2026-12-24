@@ -79,6 +79,28 @@
     if(!shell){shell=document.createElement("section");shell.id="emmoMyCorner";shell.className="emmo-corner-shell";tab.insertBefore(shell,tab.firstElementChild);}
     return shell;
   }
+  function hideLegacyMemoryUI(){
+    const tab=$("memoriesTab");if(!tab)return;
+    [tab.querySelector(".memory-compose"),tab.querySelector(".memory-heading"),$("memoryList")].filter(Boolean).forEach(node=>{node.hidden=true;});
+  }
+  async function migrateLegacyMemories(){
+    if(state.legacyImported)return;
+    const oldMemories=JSON.parse(localStorage.getItem("emmo_memories")||"null");
+    const oldMood=JSON.parse(localStorage.getItem("emmo_mood_entries")||"null");
+    const seen=new Set(state.diary.map(item=>item.legacyId).filter(Boolean));
+    for(const item of Array.isArray(oldMemories?.items)?oldMemories.items:[]){
+      if(!item||!item.id||seen.has(String(item.id)))continue;
+      state.diary.push({id:"legacy-"+String(item.id),legacyId:String(item.id),text:String(item.title||"Purani yaad")+"\n"+String(item.body||""),sticker:"📔",photo:"",date:String(item.date||today())});
+    }
+    const moodSeen=new Set(state.moods.map(item=>item.legacyId).filter(Boolean));
+    for(const item of Array.isArray(oldMood?.items)?oldMood.items:[]){
+      if(!item||!item.id||moodSeen.has(String(item.id)))continue;
+      state.moods.push({id:"legacy-"+String(item.id),legacyId:String(item.id),mood:String(item.mood||"Mood"),note:String(item.note||""),date:String(item.date||today())});
+    }
+    state.legacyImported=true;
+    await saveVault();
+  }
+
   function showLocked(message){
     const shell=root();if(!shell)return;
     dbGet().then(record=>{
@@ -97,7 +119,7 @@
       $("emmoCornerUnlock").addEventListener("submit",async e=>{
         e.preventDefault();const pin=$("emmoCornerPin").value;
         if(setup&&pin!==$("emmoCornerPinConfirm").value){$("emmoCornerLockStatus").textContent="Dono PIN bilkul same likho.";return;}
-        try{await unlock(pin);await renderMenu();toast(setup?"My Corner ban gaya. PIN apne paas mehfooz rakhna.":"Welcome back. 💗");}
+        try{await unlock(pin);await migrateLegacyMemories();hideLegacyMemoryUI();await renderMenu();toast(setup?"My Corner ban gaya. PIN apne paas mehfooz rakhna.":"Welcome back. 💗");}
         catch(error){$("emmoCornerLockStatus").textContent=error.message||"Abhi unlock nahi hua.";}
       });
       $("emmoCornerRestore").addEventListener("click",()=>$("emmoCornerRestoreFile").click());
@@ -270,7 +292,7 @@
   }
   async function init(){
     if(!$("memoriesTab")||$("emmoMyCorner"))return;
-    style();
+    style();hideLegacyMemoryUI();
     if(!("indexedDB"in window)||!crypto?.subtle){const shell=root();shell.innerHTML='<h2>My Corner</h2><p>Is phone ke browser mein secure private storage available nahi. HTTPS par modern browser se kholo.</p>';return;}
     try{await openDb();showLocked();}
     catch(_){const shell=root();shell.innerHTML='<h2>My Corner</h2><p>Phone ki private storage abhi nahi khul saki. Browser storage permission check karo.</p>';return;}
