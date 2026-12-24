@@ -11,6 +11,8 @@ const IMAGE_REQUEST_TIMEOUT = 10_000;
 const DIAGNOSTIC_TIMEOUT = 8_000;
 const DIAGNOSTIC_IMAGE_TIMEOUT = 10_000;
 const MODEL_CACHE = new Map();
+const GEMINI_MODEL_COOLDOWN = new Map();
+const GEMINI_QUOTA_COOLDOWN_MS = 60_000;
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const TEXT_PREFERENCE = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
 const IMAGE_PREFERENCE = ["gemini-nano-banana-3"];
@@ -53,6 +55,27 @@ function keyLabel(index) {
 
 function keyFingerprint(key) {
   return createHash("sha256").update(key).digest("hex");
+}
+
+function geminiCooldownKey(key, modelId) {
+  return `${keyFingerprint(key)}:${modelId}`;
+}
+
+function isGeminiModelCoolingDown(key, modelId) {
+  const expiresAt = GEMINI_MODEL_COOLDOWN.get(geminiCooldownKey(key, modelId)) || 0;
+  if (expiresAt <= Date.now()) {
+    GEMINI_MODEL_COOLDOWN.delete(geminiCooldownKey(key, modelId));
+    return false;
+  }
+  return true;
+}
+
+function rememberGeminiQuota(key, modelId, error) {
+  const status = error?.details?.providerStatus || error?.status || 0;
+  if (status === 429 || /quota|resource.?exhausted|rate.?limit/i.test(String(error?.message || ""))) {
+    GEMINI_MODEL_COOLDOWN.set(geminiCooldownKey(key, modelId), Date.now() + GEMINI_QUOTA_COOLDOWN_MS);
+    console.warn(`Gemini quota cooldown key model=${modelId} seconds=60`);
+  }
 }
 
 function keySummary(key, index) {
@@ -301,6 +324,10 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
       .filter(model => type !== "text" || model.methods.includes("generateContent"));
 
     for (const model of models) {
+      if (isGeminiModelCoolingDown(key, model.id)) {
+        console.info(`Gemini ${type} skipped cooling model key=${keyLabel(keyEntry.index)} model=${model.id}`);
+        continue;
+      }
       const remainingMs = deadline - Date.now();
       if (remainingMs <= 0) break;
       const timeoutMs = Math.max(1, Math.min(options.attemptTimeoutMs || options.timeoutMs || 8_000, 8_000, remainingMs));
@@ -317,6 +344,7 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
         lastError = error;
         const status = error?.details?.providerStatus || error?.status || 0;
         const isAuthFailure = status === 401 || status === 403 || error?.details?.category === "key_rejected";
+        rememberGeminiQuota(key, model.id, error);
         console.warn(`Gemini ${type} fallback key=${keyLabel(keyEntry.index)} model=${model.id} status=${status}: ${sanitize(error.message, [key])}`);
         if (isAuthFailure) break; // skip this key completely
         // 404/model-not-found, quota, server errors, timeout and transient network failures
@@ -388,6 +416,10 @@ export async function streamGeminiChat(body, onEvent, options = {}) {
     for (const modelId of TEXT_PREFERENCE) {
       const model = catalog.models.find(item => item.id === modelId && item.methods.includes("generateContent"));
       if (!model || Date.now() >= deadline) continue;
+      if (isGeminiModelCoolingDown(entry.key, model.id)) {
+        console.info(`Gemini stream skipped cooling model key=${keyLabel(entry.index)} model=${model.id}`);
+        continue;
+      }
       let emitted = false;
       try {
         const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
@@ -412,6 +444,7 @@ export async function streamGeminiChat(body, onEvent, options = {}) {
       } catch (error) {
         lastError = error;
         const status = error?.details?.providerStatus || error?.status || 0;
+        rememberGeminiQuota(entry.key, model.id, error);
         console.warn(`Gemini stream fallback key=${keyLabel(entry.index)} model=${model.id} status=${status}: ${sanitize(error.message, [entry.key])}`);
         if (emitted) onEvent({ type: "reset" });
         if (status === 401 || status === 403 || error?.details?.category === "key_rejected") break;
@@ -419,6 +452,27 @@ export async function streamGeminiChat(body, onEvent, options = {}) {
     }
   }
   throw lastError || new HttpError(504, "Gemini stream budget expired.", { category: "timed_out", providerStatus: 504 });
+}
+
+export async function translateGeminiImagePrompt(prompt, timeoutMs = 1_500) {
+  const original = String(prompt || "").trim().slice(0, 1_800);
+  if (!original) return "";
+  try {
+    const translated = await streamGeminiChat({
+      message: original,
+      history: [],
+      systemInstruction: "Rewrite the user's image idea as one short, clear English image-generation prompt. Preserve only their intended subject and style. Do not add text, logos, extra people or new objects. Keep it age-appropriate, fully clothed, non-sexual, non-violent and family-safe. Output only the prompt."
+    }, () => {}, {
+      deadline: Date.now() + Math.max(1, timeoutMs),
+      attemptTimeoutMs: Math.min(900, timeoutMs),
+      catalogTimeoutMs: Math.min(450, timeoutMs)
+    });
+    const value = String(translated.text || "").replace(/^["'“”]+|["'“”]+$/g, "").trim();
+    return value ? value.slice(0, 1_800) : original;
+  } catch (error) {
+    console.warn(`Gemini image prompt translation skipped: ${sanitize(error.message, apiKeys())}`);
+    return original;
+  }
 }
 
 export async function generateChat(body, options = {}) {
