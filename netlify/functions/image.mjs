@@ -3,7 +3,7 @@ import { generateImage, geminiImageFreeQuotaEnabled } from "./_shared/gemini.mjs
 import { generateCloudflareImage, translateImagePrompt } from "./_shared/cloudflare.mjs";
 import { enforceAiRequest } from "./_shared/rate-limit.mjs";
 
-const UNSAFE_IMAGE_REQUEST = /(?:\\b(?:porn(?:ographic)?|nsfw|nude|nudity|topless|sex(?:ual)?|erotic|fetish|gore|graphic violence|mutilat(?:e|ion)|behead(?:ing)?|self.?harm)\\b|\\b(?:بے لباس|فحش|عریاں)\\b)/i;
+const UNSAFE_IMAGE_REQUEST = /(?:\b(?:porn(?:ographic)?|nsfw|nude|nudity|topless|sex(?:ual)?|erotic|fetish|gore|graphic violence|mutilat(?:e|ion)|behead(?:ing)?|self.?harm)\b|\b(?:بے لباس|فحش|عریاں)\b)/i;
 
 function familySafePrompt(prompt) {
   const value = String(prompt || "").trim();
