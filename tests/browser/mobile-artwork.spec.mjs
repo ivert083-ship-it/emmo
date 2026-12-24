@@ -157,6 +157,17 @@ test("Guriya wardrobe and camera controls work on a 390x844 phone", async ({ pag
   await expect(gharara).toBeVisible();
   await gharara.click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("emmo_guriya_house_look_v1") || "{}").style)).toBe("gharara");
+  await page.locator('[data-guriya-colour="emerald"]').click();
+  await page.locator('[data-guriya-pattern="royal"]').click();
+  await page.locator('[data-guriya-makeup="glam"]').click();
+  await page.locator('[data-guriya-hair="bun"]').click();
+  await page.locator('[data-guriya-extra="dupatta"]').click();
+  await page.locator('[data-guriya-extra="shoes"]').click();
+  await page.locator('[data-guriya-extra="accessories"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("emmo_guriya_house_look_v1") || "{}"))).toMatchObject({
+    style: "gharara", palette: "emerald", pattern: "royal", makeup: "glam", hair: "bun",
+    dupatta: false, shoes: false, accessories: true
+  });
   await page.locator('[data-guriya-view="face"]').click();
   await page.locator('[data-guriya-view="full"]').click();
   await page.locator('[data-guriya-zoom="in"]').click();
