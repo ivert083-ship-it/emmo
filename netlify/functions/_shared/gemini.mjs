@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { HttpError } from "./http.mjs";
+import { consumeEventStream } from "./sse.mjs";
 
 const BASE = "https://generativelanguage.googleapis.com/v1beta";
 const API_REVISION = "v1beta";
@@ -325,6 +326,99 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
   }
 
   throw lastError || new HttpError(504, `Gemini ${type} fallback budget expired.`, { category: "timed_out", providerStatus: 504 });
+}
+
+function geminiDeltaText(event) {
+  if (event?.event_type === "step.delta" || event?.type === "step.delta") {
+    if (event?.delta?.type === "text" && typeof event.delta.text === "string") return event.delta.text;
+    if (typeof event?.delta?.text === "string") return event.delta.text;
+  }
+  if (event?.event_type === "content.delta" && typeof event?.delta?.text === "string") return event.delta.text;
+  return "";
+}
+
+async function callInteractionStream(key, body, timeoutMs, onText) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), Math.max(1, timeoutMs));
+  const started = Date.now();
+  try {
+    const response = await fetch(INTERACTIONS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({ ...body, stream: true, store: false }),
+      signal: controller.signal
+    });
+    let emitted = "";
+    await consumeEventStream(response, async event => {
+      const chunk = geminiDeltaText(event);
+      if (chunk) {
+        emitted += chunk;
+        onText(chunk);
+      }
+    });
+    return { text: emitted.trim(), latencyMs: Date.now() - started };
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      throw new HttpError(408, "Google Gemini stream timed out.", { category: "timed_out", providerStatus: 408 });
+    }
+    if (error instanceof TypeError) {
+      throw new HttpError(503, "Google Gemini stream network error.", { category: "network_offline", providerStatus: 0 });
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function streamGeminiChat(body, onEvent, options = {}) {
+  const entries = apiKeyEntries().slice(0, 2);
+  const deadline = Number(options.deadline) || Date.now() + 16_000;
+  const catalogs = await catalogsForKeys(entries.map(item => item.key), {
+    timeoutMs: Math.max(1, Math.min(options.catalogTimeoutMs || 1_200, deadline - Date.now()))
+  });
+  let lastError = null;
+  for (const catalog of catalogs) {
+    const entry = entries[catalog.keyIndex];
+    if (Date.now() >= deadline) break;
+    if (catalog.error) {
+      lastError = catalog.error;
+      console.warn(`Gemini stream models.list failed for key=${keyLabel(entry.index)}: ${sanitize(catalog.error.message, [entry.key])}`);
+      continue;
+    }
+    for (const modelId of TEXT_PREFERENCE) {
+      const model = catalog.models.find(item => item.id === modelId && item.methods.includes("generateContent"));
+      if (!model || Date.now() >= deadline) continue;
+      let emitted = false;
+      try {
+        const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
+        const contextualText = [
+          ...history.map(item => `${item?.role === "model" ? "Assistant" : "User"}: ${String(item?.text || "").slice(0, 1_800)}`),
+          String(body.message || "").slice(0, 7_000)
+        ].filter(Boolean).join("\n\n");
+        const input = [];
+        const image = cleanImage(body.image);
+        if (image) input.push({ type: "image", mime_type: image.mime_type, data: image.data });
+        input.push({ type: "text", text: contextualText });
+        const timeoutMs = Math.min(options.attemptTimeoutMs || 2_000, 8_000, deadline - Date.now());
+        const result = await callInteractionStream(entry.key, {
+          model: model.id,
+          system_instruction: typeof body.systemInstruction === "string" ? body.systemInstruction.slice(0, 14_000) : "You are a helpful, accurate assistant.",
+          input,
+          generation_config: { max_output_tokens: 1800, temperature: 0.7 }
+        }, timeoutMs, chunk => { emitted = true; onEvent({ type: "delta", text: chunk }); });
+        if (!result.text) throw new HttpError(502, "Gemini stream returned no text.", { category: "provider_error", providerStatus: 502 });
+        console.info(`Gemini stream succeeded: key=${keyLabel(entry.index)} model=${model.id} latencyMs=${result.latencyMs}`);
+        return { text: result.text, modelUsed: model.id, keyUsed: keyLabel(entry.index) };
+      } catch (error) {
+        lastError = error;
+        const status = error?.details?.providerStatus || error?.status || 0;
+        console.warn(`Gemini stream fallback key=${keyLabel(entry.index)} model=${model.id} status=${status}: ${sanitize(error.message, [entry.key])}`);
+        if (emitted) onEvent({ type: "reset" });
+        if (status === 401 || status === 403 || error?.details?.category === "key_rejected") break;
+      }
+    }
+  }
+  throw lastError || new HttpError(504, "Gemini stream budget expired.", { category: "timed_out", providerStatus: 504 });
 }
 
 export async function generateChat(body, options = {}) {
