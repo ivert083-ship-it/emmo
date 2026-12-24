@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v70-vercel-api-streaming";
+const CACHE_NAME = "emmo-family-world-v71-chat-talk-cards";
 const SHELL = [
   "/",
   "/index.html",
@@ -56,6 +56,8 @@ const SHELL = [
   "/assets/vendor/model-viewer/model-viewer.min.js",
   "/assets/guriya-look-builder.js",
   "/assets/offline-responses.js",
+  "/assets/talk-vault-data.js",
+  "/assets/chat-enhancements.js",
   "/assets/app.js",
   "/assets/app-tools.js",
   "/manifest.webmanifest",
