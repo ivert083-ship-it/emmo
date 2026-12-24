@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v72-private-corner";
+const CACHE_NAME = "emmo-family-world-v73-deen-companion";
 const SHELL = [
   "/",
   "/index.html",
@@ -59,6 +59,7 @@ const SHELL = [
   "/assets/talk-vault-data.js",
   "/assets/chat-enhancements.js",
   "/assets/my-corner.js",
+  "/assets/deen-companion.js",
   "/assets/app.js",
   "/assets/app-tools.js",
   "/manifest.webmanifest",
