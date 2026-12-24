@@ -10,7 +10,7 @@ const sw = readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
 
 test("daily card greeting and researched facts work without a network request", () => {
       assert.ok(daily.includes("const greeting = () =>"));
-  assert.match(daily, /function fact\(\)/);
+  assert.ok(daily.includes("const fact = () =>"));
   assert.match(daily, /NASA Space Place/);
   assert.match(daily, /NOAA/);
   assert.match(daily, /San Diego Zoo Safari Park/);
