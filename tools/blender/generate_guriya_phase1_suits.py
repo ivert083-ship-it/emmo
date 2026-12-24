@@ -157,7 +157,7 @@ def main():
     arm=next((m.object for m in body.modifiers if m.type=="ARMATURE" and m.object),None)
     if not arm:raise RuntimeError("Body has no armature")
     ea=arm.copy();ea.data=arm.data.copy();ea.name="Guriya_24_Bone_Armature";bpy.context.collection.objects.link(ea);ea.matrix_world=arm.matrix_world.copy()
-    w=group_weights(body,{"torso":["Spine","Spine01","Spine02","neck"],"arms":["LeftArm","LeftForeArm","RightArm","RightForeArm","LeftShoulder","RightShoulder"],"legs":["LeftUpLeg","LeftLeg","RightUpLeg","RightLeg"],"head":["Head"]})
+    w=group_weights(body,{"torso":["Spine","Spine01","Spine02","neck"],"arms":["LeftArm","LeftForeArm","RightArm","RightForeArm","LeftShoulder","RightShoulder"],"legs":["Hips","LeftUpLeg","LeftLeg","RightUpLeg","RightLeg"],"head":["Head"]})
     c=[v.co for v in body.data.vertices]
     def torso(p):
         ids=p.vertices;z=sum(c[i].z for i in ids)/len(ids);x=sum(c[i].x for i in ids)/len(ids)
@@ -167,7 +167,7 @@ def main():
         return 87<z<137 and abs(x)>14 and sum(w["arms"][i] for i in ids)/len(ids)>.25
     def legs(p):
         ids=p.vertices;z=sum(c[i].z for i in ids)/len(ids)
-        return 10<z<95 and sum(w["legs"][i] for i in ids)/len(ids)>.25
+        return 8<z<108 and sum(w["legs"][i] for i in ids)/len(ids)>.12
     specs=[
       ("bridal-red-zardozi","bridal-red-zardozi.png","lehenga",102,10,17,15,45,39,32,3.2),
       ("nikkah-ivory-mukesh","nikkah-ivory-mukesh.png","peshwas",112,10,17,15,42,37,28,2.5),
@@ -179,7 +179,7 @@ def main():
         parts.append(bodice)
         if kind=="daily":
             parts.append(skirt(body,ea,"Straight_Kameez_Daman",mat,108,55,17,15,24,22,10,1.6))
-            trouser,tn=shell(body,ea,"Trouser_"+ident,legs,mat,.7,(10,95,1.2,1.14));parts.append(trouser)
+            trouser,tn=shell(body,ea,"Trouser_"+ident,legs,mat,.7,(8,108,1.5,1.28));parts.append(trouser)
         else:
             parts.append(skirt(body,ea,"Flared_Skirt_"+ident,mat,top,bot,rx,ry,hx,hy,pleats,amp));tn=0
         parts.append(dupatta(body,ea,"Dupatta_"+ident,mat))
