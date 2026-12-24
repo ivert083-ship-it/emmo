@@ -15,34 +15,27 @@ async function openSection(page, tabId) {
 
 let productionRelease = { matched: false, httpStatus: "not-checked", marker: "missing" };
 
-async function waitForReleaseMarker(page) {
-  const deadline = Date.now() + 6 * 60_000;
-  let lastStatus = "no response";
-  let lastMarker = "missing";
-  while (Date.now() < deadline) {
-    const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 25_000 }).catch(() => null);
-    lastStatus = response?.status() ?? "network error";
-    if (response?.status() === 200) {
-      lastMarker = await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing";
-      if (lastMarker === RELEASE_MARKER) return { matched: true, httpStatus: lastStatus, marker: lastMarker };
-    }
-    await page.waitForTimeout(10_000);
-  }
-  return { matched: false, httpStatus: lastStatus, marker: lastMarker };
+async function readProductionReleaseMarker(page) {
+  const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 }).catch(() => null);
+  const httpStatus = response?.status() ?? "network error";
+  const marker = response?.status() === 200
+    ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
+    : "missing";
+  return { matched: response?.status() === 200 && marker === RELEASE_MARKER, httpStatus, marker };
 }
 
-test.beforeAll(async ({ browser }) => {
+test.beforeAll(async ({ browser }, testInfo) => {
+  testInfo.setTimeout(60_000);
   const page = await browser.newPage();
   try {
-    productionRelease = await waitForReleaseMarker(page);
-    console.log("PRODUCTION_RELEASE_MATCH " + JSON.stringify(productionRelease));
+    productionRelease = await readProductionReleaseMarker(page);
   } catch (error) {
     productionRelease = { matched: false, error: String(error?.message || error) };
-    console.log("PRODUCTION_RELEASE_MATCH " + JSON.stringify(productionRelease));
   } finally {
-    await page.close();
+    await page.close().catch(() => {});
   }
-}, 7 * 60_000);
+  console.log("PRODUCTION_RELEASE_MATCH " + JSON.stringify(productionRelease));
+});
 
 test.beforeEach(async ({ page }) => {
   await mkdir("artifacts", { recursive: true });
