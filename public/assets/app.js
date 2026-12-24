@@ -804,6 +804,7 @@ Current tone: ${moodMap[mood]}${getResponsePlaybookContext(userText || "")}`;
       };
       const result = await postStudioApi("/api/chat", payload, 21_000);
       if (result.offline || !result.text) {
+        removeTyping();
         const offlineText = showOfflineReply(userText, false);
         state.chatHistory.push({ role: "user", text: userText || "Please inspect the attached image." });
         state.chatHistory.push({ role: "model", text: offlineText });
