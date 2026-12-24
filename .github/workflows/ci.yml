@@ -51,6 +51,8 @@ jobs:
           node-version: 22
       - name: Install declared development dependencies
         run: npm install --no-audit --no-fund
+      - name: Build the local Guriya viewer
+        run: npm run build:guriya-wardrobe
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run desktop and mobile browser release suite
