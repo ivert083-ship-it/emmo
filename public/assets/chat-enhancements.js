@@ -89,7 +89,7 @@
     row.dataset.emmoActions="1";
     const actions=document.createElement("div");actions.className="emmo-reply-actions";
     const fav=document.createElement("button");fav.type="button";fav.textContent="♡ Save";
-    const key=text.slice(0,180);
+    
     const refresh=()=>{const saved=read(KEY,[]);fav.textContent=saved.some(x=>x.text===text)?"♥ Saved":"♡ Save";};
     fav.addEventListener("click",()=>{let saved=read(KEY,[]);const at=saved.findIndex(x=>x.text===text);if(at>=0)saved.splice(at,1);else saved.unshift({text,createdAt:new Date().toISOString()});if(write(KEY,saved.slice(0,100))){refresh();toast(at>=0?"Favourite hata diya.":"Jawab save ho gaya. 💗");}});
     const copy=document.createElement("button");copy.type="button";copy.textContent="📋 Copy";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text);toast("Jawab copy ho gaya.");}catch(_){toast("Copy ke liye browser permission chahiye.");}});
@@ -105,9 +105,39 @@
     saved.forEach((item,index)=>{const card=document.createElement("article");card.className="emmo-fav-card";const p=document.createElement("p");p.textContent=item.text;const copy=document.createElement("button");copy.type="button";copy.textContent="Copy";copy.addEventListener("click",()=>navigator.clipboard?.writeText(item.text).then(()=>toast("Copied." )).catch(()=>toast("Copy unavailable.")));const remove=document.createElement("button");remove.type="button";remove.textContent="Hatao";remove.addEventListener("click",()=>{const next=read(KEY,[]);next.splice(index,1);write(KEY,next);showFavourites();});card.append(p,copy,remove);root.appendChild(card);});
   }
   const OBJECTS=[
-    ["apple",["food","small","round","plant"]],["cat",["living","animal","small","indoors"]],["moon",["sky","round","night"]],["book",["indoors","small","paper"]],["bicycle",["transport","large","outdoors"]],["phone",["electronic","small","indoors"]],["flower",["living","plant","small","outdoors"]],["fish",["living","animal","water"]],["chair",["indoors","large","wood"]],["cloud",["sky","water","large"]],["ball",["round","play","small"]],["car",["transport","large","electronic"]],["banana",["food","plant","small"]],["butterfly",["living","animal","small","outdoors"]],["key",["metal","small","indoors"]],["pencil",["paper","small","indoors"]],["tree",["living","plant","large","outdoors"]],["boat",["transport","large","water"]],["star",["sky","night","small"]],["時計",["electronic","small","indoors"]]
+    ["apple",["food","small","round","plant","canhold","nature"]],
+    ["cat",["living","animal","small","indoors","nature"]],
+    ["moon",["sky","round","night","nature","large"]],
+    ["book",["indoors","small","paper","canhold","object"]],
+    ["bicycle",["transport","large","outdoors","metal","play","object"]],
+    ["phone",["electronic","small","indoors","metal","canhold","object"]],
+    ["flower",["living","plant","small","outdoors","nature","canhold"]],
+    ["fish",["living","animal","small","water","nature"]],
+    ["chair",["indoors","large","wood","furniture","object"]],
+    ["cloud",["sky","water","large","nature"]],
+    ["ball",["round","play","small","canhold","object"]],
+    ["car",["transport","large","electronic","metal","object"]],
+    ["banana",["food","plant","small","canhold","nature"]],
+    ["butterfly",["living","animal","small","outdoors","nature"]],
+    ["key",["metal","small","indoors","canhold","object"]],
+    ["pencil",["paper","small","indoors","canhold","object"]],
+    ["tree",["living","plant","large","outdoors","nature"]],
+    ["boat",["transport","large","water","metal","object"]],
+    ["star",["sky","night","small","nature"]],
+    ["watch",["electronic","small","indoors","metal","canhold","object"]]
   ];
-  const QUESTIONS=[["Kya yeh zinda cheez hai?","living"],["Kya yeh khanay ki cheez hai?","food"],["Kya yeh aam tor par ghar ke andar hoti hai?","indoors"],["Kya yeh chhoti cheez hai jo haath mein aa sakti hai?","small"],["Kya iska talluq aasman se hai?","sky"],["Kya yeh janwar ya parinda hai?","animal"],["Kya iska talluq pani se hai?","water"],["Kya yeh safar mein madad karti hai?","transport"]];
+  const QUESTIONS=[
+    ["Kya yeh zinda cheez hai?","living"],["Kya yeh khanay ki cheez hai?","food"],
+    ["Kya yeh aam tor par ghar ke andar hoti hai?","indoors"],["Kya yeh chhoti cheez hai?","small"],
+    ["Kya iska talluq aasman se hai?","sky"],["Kya yeh janwar hai?","animal"],
+    ["Kya iska talluq pani se hai?","water"],["Kya yeh safar mein madad karti hai?","transport"],
+    ["Kya yeh gol hai?","round"],["Kya yeh pauday se related hai?","plant"],
+    ["Kya yeh metal ki bani hoti hai?","metal"],["Kya yeh paper se related hai?","paper"],
+    ["Kya yeh raat ko nazar aati hai?","night"],["Kya yeh electronic cheez hai?","electronic"],
+    ["Kya yeh lakri ki ho sakti hai?","wood"],["Kya is se khela ja sakta hai?","play"],
+    ["Kya yeh qudrat mein milti hai?","nature"],["Kya ise pehna ja sakta hai?","clothing"],
+    ["Kya yeh furniture hai?","furniture"],["Kya ise haath mein pakar sakte hain?","canhold"]
+  ];
   let gameState={};
   function openGame(type){
     const panel=$("emmoChatGamePanel"),fav=$("emmoChatFavourites");if(!panel)return;
@@ -119,8 +149,12 @@
     if(type==="roast"){addLocalReply(pick("jokes")||"Tum itni pyari ho ke mirror bhi tumhari tareef karta hoga. 😄","Sirf pyaar wala roast");panel.hidden=true;}
   }
   function drawWould(){
-    const item=pick("would");const p=$("emmoChatGamePanel");p.replaceChildren();p.innerHTML='<div class="emmo-game-head"><strong>Would you rather?</strong><button type="button" data-game-back>← Back</button></div><p>'+esc(item||"Barish mein chai ya sardi mein chocolate?")+'</p><div class="emmo-game-options"><button type="button">Pehla</button><button type="button">Doosra</button></div><small>Apni pasand chuno, phir agla sawal.</small>';
-    p.querySelectorAll(".emmo-game-options button").forEach((b,i)=>b.addEventListener("click",()=>{p.querySelector("small").textContent=(i===0?"Pehla":"Doosra")+" choice! Zabardast. 💗";const n=document.createElement("button");n.type="button";n.textContent="Agla sawal";n.addEventListener("click",drawWould);p.appendChild(n);}));
+    const raw=pick("would")||"Barish mein chai ya sardi mein chocolate?";
+    const parts=raw.split(/\s+ya\s+/i);
+    const left=parts[0]||raw,right=parts.slice(1).join(" ya ")||"Doosra option";
+    const p=$("emmoChatGamePanel");p.replaceChildren();
+    p.innerHTML='<div class="emmo-game-head"><strong>Would you rather?</strong><button type="button" data-game-back>← Back</button></div><p>Kis ko chuno gi?</p><div class="emmo-game-options"><button type="button" data-choice="left">'+esc(left)+'</button><button type="button" data-choice="right">'+esc(right)+'</button></div><small>Apni pasand chuno. Koi ghalat jawab nahi. 💗</small>';
+    p.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{p.querySelector("small").textContent="Tumhari choice: "+(b.dataset.choice==="left"?left:right)+" — zabardast! 💗";const n=document.createElement("button");n.type="button";n.textContent="Agla sawal";n.addEventListener("click",drawWould);p.appendChild(n);}));
     p.querySelector("[data-game-back]").addEventListener("click",closeGame);
   }
   function drawTwenty(){
