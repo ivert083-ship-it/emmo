@@ -42,6 +42,22 @@ def uv_smart(obj):
     bpy.ops.uv.smart_project(island_margin=.018,area_weight=0.0,correct_aspect=True)
     bpy.ops.object.mode_set(mode="OBJECT");obj.select_set(False)
 
+def uv_tailor(obj,name):
+    uv=obj.data.uv_layers.new(name="UVMap")
+    for loop in obj.data.loops:
+        co=obj.data.vertices[loop.vertex_index].co
+        if name.startswith("Trouser"):
+            side=1 if co.x>=0 else -1
+            u=(math.atan2(co.y-2,co.x-side*10)/math.tau+.5)%1
+            v=max(0,min(1,(co.z-10)/85))
+        elif abs(co.x)>14:
+            u=(math.atan2(co.y-2,co.z-110)/math.tau+.5)%1
+            v=max(0,min(1,(abs(co.x)-14)/22))
+        else:
+            u=(math.atan2(co.y-2,co.x)/math.tau+.5)%1
+            v=max(0,min(1,(co.z-102)/33))
+        uv.data[loop.index].uv=(u,v)
+
 def shell(body,arm,name,filter_fn,material,offset=.72,scale=None):
     src=body.data;faces=[];used=set()
     for p in src.polygons:
@@ -108,10 +124,10 @@ def dupatta(body,arm,name,material):
     for v in body.data.vertices:tree.insert(v.co,v.index)
     tree.balance();nu,nv=14,38;verts=[];uvs=[];faces=[]
     for j in range(nv+1):
-        t=j/nv;cx=-16+29*t;cz=140-48*t;width=17+5*t
+        t=j/nv;cx=-18-4*t;cz=140-70*t;width=13+8*t
         for i in range(nu+1):
-            u=i/nu;x=cx+(u-.5)*width;z=cz-3.2*math.sin(math.pi*u)+1.2*math.sin(t*math.pi*3)*(u-.5)
-            co,near,_=tree.find(Vector((x,-14,z)));y=co.y-.9-1.4*math.sin(math.pi*t)*(1-abs(u-.5)*2)
+            u=i/nu;x=cx+(u-.5)*width;z=cz-2.4*math.sin(math.pi*u)+1.2*math.sin(t*math.pi*3)*(u-.5)
+            co,near,_=tree.find(Vector((x,-14,z)));y=co.y-1.1-1.0*math.sin(math.pi*t)*(1-abs(u-.5)*2)
             verts.append((x,y,z));uvs.append((u,1-t))
     for j in range(nv):
         for i in range(nu):
