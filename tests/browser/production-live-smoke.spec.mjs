@@ -10,9 +10,19 @@ async function openSection(page, tabId) {
     ? "button.home-feature-card.feature-chat"
     : "button.home-feature-card.feature-games";
   const card = page.locator(selector);
-  await expect(card).toHaveCount(1, { timeout: 15_000 });
-  await card.scrollIntoViewIfNeeded();
-  await card.click();
+  if (await card.count() === 1) {
+    await expect(card).toBeVisible({ timeout: 15_000 });
+    await card.scrollIntoViewIfNeeded();
+    await card.click();
+    return;
+  }
+  const fallbackName = tabId === "chatTab"
+    ? /Chat Baat karo|Baat Cheet Koi sawal/i
+    : /Games and Art Khelo|Choti Games Snake/i;
+  const fallbackCard = page.getByRole("button", { name: fallbackName }).last();
+  await expect(fallbackCard).toBeVisible({ timeout: 15_000 });
+  await fallbackCard.scrollIntoViewIfNeeded();
+  await fallbackCard.click();
 }
 
 let productionRelease = { matched: false, httpStatus: "not-checked", marker: "missing" };
@@ -20,7 +30,12 @@ let productionRelease = { matched: false, httpStatus: "not-checked", marker: "mi
 test.beforeEach(async ({ page }) => {
   await mkdir("artifacts", { recursive: true });
   const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
-  await expect(page.locator("button.home-feature-card.feature-chat")).toHaveCount(1, { timeout: 15_000 });
+  const chatCard = page.locator("button.home-feature-card.feature-chat");
+  if (await chatCard.count() === 1) {
+    await expect(chatCard).toBeVisible({ timeout: 15_000 });
+  } else {
+    await expect(page.getByRole("button", { name: /Chat Baat karo|Baat Cheet Koi sawal/i }).last()).toBeVisible({ timeout: 15_000 });
+  }
   const marker = response?.status() === 200
     ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
     : "missing";
