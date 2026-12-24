@@ -55,7 +55,7 @@
       ["emmoMiniGames","🎮","Mini Games","Memory, photo puzzle, colour sort aur mazeed"],
       ["paintingStudioTab","🖍️","Drawing","Rang bharo aur apni tasveer banao"],
       ["editorTab","📸","Photos and Stickers","Apni photo sajao aur save karo"],
-      ["galleryTab","🎀","Mehndi and Nails","Designs aur cute stickers"],
+      ["emmoMehndi","🌿","Mehndi and Nails","Original mehndi aur nail ideas"],
       ["emmoRecipes","🍓","Recipes","Asaan ghar ke snacks aur treats"],
       ["emmoColourLessons","🌈","Colouring and Lessons","Chhoti drawing aur colouring seekho"],
       ["openGamesTab","🧩","More Games","Mazeed choti offline games"],
@@ -63,7 +63,7 @@
     ];
     panel.innerHTML='<div class="love-hero"><span class="pill-tag">🎨 GAMES AND ART</span><h2>Games and Art</h2><p class="section-intro">Ek tasveer chuno — sab kuch ek tap par khulay ga.</p></div><div class="emmo-back-row"><button type="button" class="emmo-back-home" data-home>← Home</button></div><div class="emmo-group-grid">'+items.map((item,index)=>'<button type="button" class="emmo-group-card" data-open="'+item[0]+'"><span class="emmo-group-icon">'+item[1]+'</span><strong>'+item[2]+'</strong><small>'+item[3]+'</small></button>').join("")+'</div>';
     panel.querySelector("[data-home]").addEventListener("click",()=>go("homeTab"));
-    panel.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.open;if(["emmoMiniGames","emmoRecipes","emmoColourLessons"].includes(target)&&window.EMMO_GAMES_ART?.open){window.EMMO_GAMES_ART.open(target);return;}go(target);}));
+    panel.querySelectorAll("[data-open]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.open;if(["emmoMiniGames","emmoRecipes","emmoColourLessons","emmoMehndi"].includes(target)&&window.EMMO_GAMES_ART?.open){window.EMMO_GAMES_ART.open(target);return;}go(target);}));
   }
   function setMainNavigation(){
     const nav=document.querySelector(".nav-tabs");if(!nav)return;
