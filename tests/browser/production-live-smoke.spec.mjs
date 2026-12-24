@@ -18,7 +18,8 @@ let productionRelease = { matched: false, httpStatus: "not-checked", marker: "mi
 test.beforeEach(async ({ page }) => {
   await mkdir("artifacts", { recursive: true });
   const response = await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
-  await expect(page.locator(".mobile-menu-btn")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator("#chatInput")).toHaveCount(1, { timeout: 15_000 });
+  await expect(page.locator("#sendBtn")).toHaveCount(1, { timeout: 10_000 });
   const marker = response?.status() === 200
     ? await page.locator('meta[name="emmo-release-smoke"]').getAttribute("content").catch(() => null) || "missing"
     : "missing";
