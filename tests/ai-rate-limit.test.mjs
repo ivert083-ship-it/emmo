@@ -44,6 +44,20 @@ test("shared limiter uses one atomic Upstash EVAL with hashed per-IP and global 
   assert.equal(command[10], command[11]);
 });
 
+test("Vercel preview does not mistake NODE_ENV=production for production target", async t => {
+  isolateEnv(t, { NODE_ENV: "production", VERCEL: "1", VERCEL_ENV: "preview" });
+  // Preview has no Upstash credentials yet; requests must still exercise the
+  // Gemini and Offline Vault paths under the isolated local request limiter.
+  await enforceAiRequest(req("203.0.113.28"), "chat");
+});
+
+test("Vercel production still fails closed when shared storage is absent", async t => {
+  isolateEnv(t, { NODE_ENV: "production", VERCEL: "1", VERCEL_ENV: "production" });
+  await assert.rejects(() => enforceAiRequest(req("203.0.113.29"), "chat"), error =>
+    error instanceof HttpError && error.status === 503 && error.details.code === "RATE_LIMIT_STORE_UNAVAILABLE"
+  );
+});
+
 test("production fails closed when shared storage is absent", async t => {
   isolateEnv(t, { NODE_ENV: "production" });
   await assert.rejects(() => enforceAiRequest(req(), "chat"), error =>
