@@ -112,7 +112,14 @@ test("production: offline reply appears without a provider request", async ({ pa
 
 test("production: Snake game opens and starts", async ({ page }) => {
   await openSection(page, "gamesTab");
+  const miniGames = page.getByRole("button", { name: /Mini Games/i }).last();
+  await expect(miniGames).toBeVisible({ timeout: 15_000 });
+  await miniGames.click();
+  const moreGames = page.getByRole("button", { name: /More Games/i }).last();
+  await expect(moreGames).toBeVisible({ timeout: 15_000 });
+  await moreGames.click();
   const play = page.locator("#snakeGameCard .game-actions button.btn-luxury");
+  await expect(play).toBeVisible({ timeout: 15_000 });
   await play.scrollIntoViewIfNeeded();
   await play.click();
   await expect(page.locator("#arcadePlayOverlay")).toHaveClass(/is-open/);
