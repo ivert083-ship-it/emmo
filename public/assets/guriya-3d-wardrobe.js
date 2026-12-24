@@ -830,7 +830,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   };
   window.setGuriya3DZoom=value=>{state.distance=Math.max(1.8,Math.min(5,Number(value)||2.95));};
   window.setGuriya3DView=view=>{
-    const presets={full:{distance:2.95,target:.86,pitch:.05},threequarter:{distance:2.55,target:1.02,pitch:.08},portrait:{distance:1.95,target:1.42,pitch:.1},face:{distance:1.8,target:1.72,pitch:.02}};
+    const presets={full:{distance:2.95,target:.86,pitch:.05},threequarter:{distance:2.55,target:1.02,pitch:.08},portrait:{distance:1.95,target:1.42,pitch:.1},face:{distance:.95,target:1.72,pitch:.02}};
     const preset=presets[view];if(!preset)return;
     state.distance=preset.distance;state.cameraTarget=preset.target;state.pitch=preset.pitch;
     const zoom=document.querySelector('#guriyaRiggedWardrobePanel input[type="range"][oninput*="setGuriya3DZoom"]');
