@@ -37,5 +37,5 @@ regexes = [ '''emmo_arcade_badges_v3''' ]
 description = "Gentle Rewards browser local-storage namespace"
 condition = "AND"
 regexTarget = "match"
-paths = [ '''public/assets/gentle-rewards\\.js$''' ]
+paths = [ '''public/assets/gentle-rewards\.js$''' ]
 regexes = [ '''emmo_gentle_rewards_v1''' ]
