@@ -15,7 +15,7 @@ test("daily card greeting and researched facts work without a network request", 
   assert.match(daily, /NOAA/);
   assert.match(daily, /San Diego Zoo Safari Park/);
   assert.match(daily, /243 Earth days/);
-  assert.match(daily, /three hearts/);
+  assert.match(daily, /teen dil/);
   assert.match(daily, /taste kar sakti hai/);
 });
 
