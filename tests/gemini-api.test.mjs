@@ -69,7 +69,7 @@ test("404 model falls through to the next listed generateContent model", async (
     return okText("Fallback model answered.");
   });
   const result = await generateChat(requestBody());
-  assert.equal(result.modelUsed, "gemini-3.5-flash-lite");
+  assert.equal(result.modelUsed, "gemini-3.1-flash-lite");
   assert.equal(result.text, "Fallback model answered.");
   assert.deepEqual(calls, ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]);
 });
