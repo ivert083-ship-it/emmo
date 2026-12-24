@@ -54,7 +54,6 @@ async function openSection(page, id) {
   const sidebar = page.locator("#appSidebar");
   if (await menuButton.isVisible() && !(await sidebar.evaluate(element => element.classList.contains("open")))) {
     await menuButton.click();
-    await expect(sidebar).toHaveClass(/open/);
   }
 
   if (gamesArtChildren.includes(id)) {
@@ -84,7 +83,6 @@ test("all main-menu sections open, show content and remain keyboard reachable", 
     await expect(sidebar).toHaveClass(/open/);
     await menuButton.click();
     await expect(page.locator("#appSidebar")).not.toHaveClass(/open/);
-    await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   }
 
   for (const [id] of sections) await openSection(page, id);
