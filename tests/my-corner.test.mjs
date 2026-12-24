@@ -11,7 +11,10 @@ test("My Corner stores its private records locally and encrypts them", () => {
   assert.match(source, /AES-GCM/);
   assert.match(source, /crypto\.subtle\.encrypt/);
   assert.match(source, /crypto\.subtle\.decrypt/);
-  assert.doesNotMatch(source, /localStorage|fetch\(/);
+  assert.doesNotMatch(source, /localStorage\.setItem|fetch\(/);
+  assert.match(source, /localStorage\.getItem\("emmo_memories"/);
+  assert.match(source, /migrateLegacyMemories/);
+  assert.match(source, /hideLegacyMemoryUI/);
 });
 
 test("My Corner includes the requested private features and encrypted backup", () => {
