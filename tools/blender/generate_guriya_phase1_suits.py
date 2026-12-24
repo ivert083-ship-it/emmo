@@ -183,18 +183,19 @@ def main():
         else:
             parts.append(skirt(body,ea,"Flared_Skirt_"+ident,mat,top,bot,rx,ry,hx,hy,pleats,amp));tn=0
         parts.append(dupatta(body,ea,"Dupatta_"+ident,mat))
-        bpy.ops.object.select_all(action="DESELECT")
-        for o in parts:o.select_set(True)
-        bpy.context.view_layer.objects.active=parts[0]
-        if len(parts)>1:bpy.ops.object.join()
-        outfit=parts[0];outfit.name="Guriya_"+ident
-        sol=outfit.modifiers.new("Fabric_Thickness","SOLIDIFY");sol.thickness=.45;sol.offset=0
+        for index,obj in enumerate(parts):
+            obj.name=f"Guriya_{ident}_{index}"
+            obj["wardrobe_id"]=ident;obj["rig_bones"]=24;obj["source_surface_weights"]=True
+            sol=obj.modifiers.new("Fabric_Thickness","SOLIDIFY");sol.thickness=.45;sol.offset=0
         out=os.path.join(a.out_dir,ident+".glb")
-        bpy.ops.object.select_all(action="DESELECT");ea.select_set(True);outfit.select_set(True);bpy.context.view_layer.objects.active=outfit
+        bpy.ops.object.select_all(action="DESELECT");ea.select_set(True)
+        for obj in parts:obj.select_set(True)
+        bpy.context.view_layer.objects.active=parts[0]
         bpy.ops.export_scene.gltf(filepath=out,export_format="GLB",use_selection=True,export_animations=False,export_skins=True,export_image_format="JPEG",export_materials="EXPORT",export_draco_mesh_compression_enable=False)
-        size=os.path.getsize(out);report["items"].append({"id":ident,"file":out,"bytes":size,"bodiceFaces":n,"trouserFaces":tn,"partsJoined":len(parts)})
+        size=os.path.getsize(out);report["items"].append({"id":ident,"file":out,"bytes":size,"bodiceFaces":n,"trouserFaces":tn,"meshParts":len(parts)})
         print("EXPORTED",ident,size,"bytes")
-        bpy.data.objects.remove(outfit,do_unlink=True);bpy.data.materials.remove(mat,do_unlink=True)
+        for obj in parts:bpy.data.objects.remove(obj,do_unlink=True)
+        bpy.data.materials.remove(mat,do_unlink=True)
     with open(os.path.join(a.out_dir,"generation-report.json"),"w") as f:json.dump(report,f,indent=2)
     print(json.dumps(report,indent=2))
 
