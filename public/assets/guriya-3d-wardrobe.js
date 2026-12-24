@@ -830,7 +830,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   };
   window.setGuriya3DZoom=value=>{state.distance=Math.max(1.8,Math.min(5,Number(value)||2.95));};
   window.setGuriya3DView=view=>{
-    const presets={full:{distance:2.95,target:.86,pitch:.05},threequarter:{distance:2.55,target:1.02,pitch:.08},portrait:{distance:1.95,target:1.42,pitch:.1}};
+    const presets={full:{distance:2.95,target:.86,pitch:.05},threequarter:{distance:2.55,target:1.02,pitch:.08},portrait:{distance:1.95,target:1.42,pitch:.1},face:{distance:1.8,target:1.72,pitch:.02}};
     const preset=presets[view];if(!preset)return;
     state.distance=preset.distance;state.cameraTarget=preset.target;state.pitch=preset.pitch;
     const zoom=document.querySelector('#guriyaRiggedWardrobePanel input[type="range"][oninput*="setGuriya3DZoom"]');
@@ -891,7 +891,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     else if(b.dataset.guriyaPattern)window.chooseGuriyaPattern(b.dataset.guriyaPattern);else if(b.dataset.guriyaHair)window.chooseGuriyaHair(b.dataset.guriyaHair);
     else if(b.dataset.guriyaMakeup)window.chooseGuriyaMakeup(b.dataset.guriyaMakeup);else if(b.dataset.guriyaExtra)window.toggleGuriyaExtra(b.dataset.guriyaExtra);
     else if(b.dataset.guriyaMotion)window.playGuriya3DMotion(b.dataset.guriyaMotion);else if(b.dataset.guriyaZoom)window.setGuriya3DZoom(state.distance+(b.dataset.guriyaZoom==="in"?-.45:.45));
-    else if(b.dataset.guriyaView)window.setGuriya3DView("full");});
+    else if(b.dataset.guriyaView)window.setGuriya3DView(b.dataset.guriyaView);});
   restoreGuriyaHouseLook();
   const doll=$("dollTab");if(doll){const sync=()=>{const visible=doll.classList.contains("active");window.setGuriya3DWardrobeVisible(visible);if(visible&&!state.loaded&&!state.loading)window.loadGuriya3DWardrobe();};new MutationObserver(sync).observe(doll,{attributes:true,attributeFilter:["class"]});sync();}
 
