@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EMMO Parent Diagnostics</title>
+<style>
+:root{color-scheme:dark;--bg:#101a27;--panel:#17283a;--line:#31475b;--text:#eef6ff;--muted:#a8bacd;--good:#35d39a;--bad:#ff8a91;--accent:#e9bf63}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:linear-gradient(145deg,#0e2030,#151c30 60%,#241b33);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:24px auto}.card{background:rgba(23,40,58,.94);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 12px 40px #0003}
+h1{margin:0 0 4px;font-size:1.55rem}h2{font-size:1rem;margin:0 0 12px}.muted{color:var(--muted)}label{display:block;font-weight:650;margin:10px 0 6px}input,button{font:inherit;border-radius:10px;padding:11px 13px}input{width:100%;background:#0d1926;border:1px solid var(--line);color:var(--text)}button{border:0;background:var(--accent);color:#18202c;font-weight:750;cursor:pointer;margin-top:10px}button:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.metric{background:#0f1e2c;border:1px solid var(--line);padding:13px;border-radius:12px}.metric strong{display:block;font-size:1.1rem}.ok{color:var(--good)}.fail{color:var(--bad)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1722;padding:12px;border-radius:10px;color:#f2e5c8;font-size:.84rem;max-height:260px;overflow:auto}.hidden{display:none}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff16}.row:last-child{border:0}.small{font-size:.84rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Parent AI Diagnostics</h1>
+    <div class="muted">PIN-protected server diagnostics for EMMO. This page never displays API keys.</div>
+  </header>
+  <section class="card" id="lockCard">
+    <h2>Parent access</h2>
+    <form id="pinForm">
+      <label for="parentPin">Parent PIN</label>
+      <input id="parentPin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="128" required placeholder="Enter the server-configured parent PIN">
+      <button id="unlockButton" type="submit">Unlock diagnostics</button>
+    </form>
+    <p id="lockStatus" class="muted small" role="status">PIN is sent only as a protected request header and is not saved in the browser.</p>
+  </section>
+  <section class="card hidden" id="reportCard" aria-live="polite">
+    <div class="row"><h2>Live provider report</h2><button id="refreshButton" type="button">Refresh</button></div>
+    <div id="metrics" class="grid"></div>
+    <h2 style="margin-top:20px">Gemini key checks</h2>
+    <div id="keysReport"></div>
+    <h2 style="margin-top:20px">Model availability</h2>
+    <div id="modelsReport"></div>
+    <h2 style="margin-top:20px">Latest provider error</h2>
+    <pre id="lastError">None</pre>
+    <p class="muted small">Detailed function logs remain in Vercel → Project → Logs. This page shows only protected, sanitized diagnostic summaries; no key values are returned.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let pin = "";
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function metric(label,value,ok) {
+    return '<div class="metric"><span class="muted small">'+esc(label)+'</span><strong class="'+(ok===true?"ok":ok===false?"fail":"")+'">'+esc(value)+'</strong></div>';
+  }
+  async function loadReport() {
+    const button=$("refreshButton");
+    button.disabled=true;
+    button.textContent="Checking…";
+    try {
+      const response=await fetch("/api/health?deep=1",{headers:{"Accept":"application/json","x-emmo-diagnostics-secret":pin},cache:"no-store"});
+      const data=await response.json().catch(()=>({}));
+      if(response.status===401||response.status===403) throw new Error("PIN was not accepted.");
+      if(!response.ok||!data.deep) throw new Error(data.message||"Diagnostics could not complete.");
+      const summary=data.deep.summary||{};
+      const cf=data.cloudflare||{};
+      $("metrics").innerHTML=[
+        metric("Gemini keys present",summary.keysPresent??0,Number(summary.keysPresent)>0),
+        metric("Gemini key valid",summary.keysValid?"Yes":"No",Boolean(summary.keysValid)),
+        metric("Text models listed",summary.textModelsAvailable?"Yes":"No",Boolean(summary.textModelsAvailable)),
+        metric("Cloudflare credentials",cf.configured?"Present":"Missing",Boolean(cf.configured)),
+        metric("Gemini image quota gate",data.geminiImageFreeQuotaEnabled?"Enabled":"Disabled",null),
+        metric("Chat provider test",summary.textWorks?"Passed":"Not passed",Boolean(summary.textWorks))
+      ].join("");
+      $("keysReport").innerHTML=(data.deep.keys||[]).map(key=>{
+        const text=key.textTest||{}, image=key.imageTest||{};
+        return '<div class="row"><div><strong>'+esc(key.label)+'</strong><div class="muted small">'+(key.present?"Credential present":"Not configured")+'</div></div><div class="small">Text: <b class="'+(text.ok?"ok":"fail")+'">'+(text.ok?"PASS":"FAIL")+'</b> · '+esc(text.latencyMs??"—")+' ms<br>Image: <b class="'+(image.ok?"ok":"fail")+'">'+(image.ok?"PASS":(image.error?"SKIPPED / FAIL":"—"))+'</b></div></div>';
+      }).join("")||'<div class="muted">No Gemini key slots configured.</div>';
+      $("modelsReport").innerHTML=(data.deep.keys||[]).map(key=>'<div class="metric"><strong>'+esc(key.label)+'</strong><div class="small muted">Text: '+esc((key.textModels||[]).join(", ")||"None listed")+'</div><div class="small muted">Image: '+esc((key.imageModels||[]).join(", ")||"None listed")+'</div></div>').join("");
+      $("lastError").textContent=summary.lastError||"None";
+      $("lockStatus").textContent="Diagnostics unlocked. Refresh to run a new protected check.";
+      $("reportCard").classList.remove("hidden");
+    } catch(error) {
+      $("lockStatus").textContent=error.message||"Could not unlock diagnostics.";
+      $("lockStatus").className="fail small";
+      $("reportCard").classList.add("hidden");
+    } finally {
+      button.disabled=false;
+      button.textContent="Refresh";
+    }
+  }
+  $("pinForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+    pin=$("parentPin").value.trim();
+    if(!pin) return;
+    $("unlockButton").disabled=true;
+    $("lockStatus").textContent="Checking the PIN…";
+    try { await loadReport(); }
+    finally { $("unlockButton").disabled=false; }
+  });
+  $("refreshButton").addEventListener("click",loadReport);
+})();
+</script>
+</body>
+</html>
