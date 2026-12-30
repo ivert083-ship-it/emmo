@@ -1,4 +1,4 @@
-const CACHE_NAME = "emmo-family-world-v78-guriya-wardrobe-controls";
+const CACHE_NAME = "emmo-family-world-v79-guriya-offline-and-outfits";
 const SHELL = [
   "/",
   "/index.html",

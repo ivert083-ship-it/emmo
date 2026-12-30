@@ -293,7 +293,7 @@ async function callInteraction(key, body, timeoutMs = REQUEST_TIMEOUT) {
 }
 
 async function executeWithFallback(type, bodyBuilder, options = {}) {
-  const entries = apiKeyEntries().slice(0, 2);
+  const entries = apiKeyEntries().slice(0, 4);
   if (!entries.length) {
     throw new HttpError(503, "Gemini is not configured.", { category: "not_configured" });
   }
@@ -303,7 +303,7 @@ async function executeWithFallback(type, bodyBuilder, options = {}) {
   const catalogs = await catalogsForKeys(entries.map(item => item.key), { timeoutMs: catalogTimeoutMs });
   let lastError = null;
 
-  // Required order: exhaust the listed model chain on key 1 before moving to key 2.
+  // Required order: exhaust each configured Gemini key's model chain before moving to the next key.
   for (const catalog of catalogs) {
     const keyEntry = entries[catalog.keyIndex];
     const key = keyEntry.key;
@@ -399,7 +399,7 @@ async function callInteractionStream(key, body, timeoutMs, onText) {
 }
 
 export async function streamGeminiChat(body, onEvent, options = {}) {
-  const entries = apiKeyEntries().slice(0, 2);
+  const entries = apiKeyEntries().slice(0, 4);
   const deadline = Number(options.deadline) || Date.now() + 16_000;
   const catalogs = await catalogsForKeys(entries.map(item => item.key), {
     timeoutMs: Math.max(1, Math.min(options.catalogTimeoutMs || 1_200, deadline - Date.now()))

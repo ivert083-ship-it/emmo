@@ -121,7 +121,7 @@ test("chat tries the next model on key 1 before switching to key 2", async () =>
   assert.deepEqual(attempts.map(item => item.model), ["gemini-3.5-flash-lite", "gemini-3.8-flash"]);
 });
 
-test("all models on the first two Gemini keys failing returns Offline Vault fallback", async () => {
+test("all models on the first three Gemini keys failing returns Offline Vault fallback", async () => {
   process.env.GEMINI_API_KEY = "unit-test-primary-secret";
   process.env.GEMINI_API_KEY_BACKUP = "unit-test-backup-secret";
   process.env.GEMINI_API_KEY_3 = "unit-test-third-secret";
@@ -139,9 +139,13 @@ test("all models on the first two Gemini keys failing returns Offline Vault fall
   const data = await response.json();
   assert.equal(response.status, 200);
   assert.equal(data.offline, true);
-  assert.equal(attempts.length, 4);
-  assert.equal(attempts.includes("unit-test-third-secret"), false);
-  assert.deepEqual([...new Set(attempts)], ["unit-test-primary-secret", "unit-test-backup-secret"]);
+  assert.equal(attempts.length, 6);
+  assert.equal(attempts.includes("unit-test-third-secret"), true);
+  assert.deepEqual([...new Set(attempts)], [
+    "unit-test-primary-secret",
+    "unit-test-backup-secret",
+    "unit-test-third-secret"
+  ]);
 });
 
 test("GEMINI_API_KEYS comma list supplies extra rotation keys", async () => {

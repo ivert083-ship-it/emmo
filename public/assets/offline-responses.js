@@ -356,7 +356,11 @@
   function topicFor(text) {
     const q = String(text || "").toLowerCase();
     if (/(dua|allah|islam|namaz|quran|qur'an|hadith|sunnah|roza|salah|wazu)/i.test(q)) return "islamic";
-    if (/(funny|joke|mazak|mazaq|roast|hasao|hansao|meme|comedy|drama|😂|😜)/i.test(q)) return "funny";
+    if (/\b(joke|chutkula|latifa)\b/i.test(q) && !/(write|likh|likhna|kaise.*joke|how.*write)/i.test(q)) return "joke";
+    const food = /\b(biryani|pulao|karahi|qorma|nihari|daal|dal|chai|tea|pasta|omelette|anda|egg|paratha|roti|pancake|cake|kheer|halwa|sabzi)\b/i;
+    const cooking = /\b(recipe|cooking|cook|kaise|kese|kaisay|ban|banti|banta|banate|banane|banao|pakao|pakane|pakana|how to)\b/i;
+    if (/\b(recipe|cooking|cook)\b/i.test(q) || (food.test(q) && cooking.test(q))) return "recipe";
+    if (/(funny|mazak|mazaq|roast|hasao|hansao|meme|comedy|drama|😂|😜)/i.test(q)) return "funny";
     if (/(udaas|sad|rona|ro raha|pareshan|tension|gham|dil|anxiety|lonely|akela|stress|hurt)/i.test(q)) return "emotion";
     if (/(study|parhai|padhai|exam|homework|math|english|science|chapter|lesson|assignment)/i.test(q)) return "study";
     if (/(game|gaming|khelo|level|score|snake|arcade|tic.?tac|ball bounce)/i.test(q)) return "game";
@@ -378,12 +382,35 @@
     return list[mixed % list.length];
   }
 
+  const DIRECT_JOKES = [
+    "Teacher: Homework kahan hai? Student: Sir, homework ne mujhe block kar diya. 😂",
+    "Ammi: Phone rakh do. Beta: Bas do minute. Ammi: Yeh do minute kal se chal rahe hain! 😄",
+    "Doctor: Aap roz walk karte hain? Patient: Ji, jab Wi-Fi kamray mein na aaye to router ke paas walk karta hoon. 😂",
+    "Computer: Mujhe thori rest chahiye. User: Kyun? Computer: Tum ne 47 tabs khol kar mujhe family bana diya hai! 😅",
+    "Dost: Tum itne late kyun aaye? Main: Raasta bilkul seedha tha, bas meri planning gol thi. 😂"
+  ];
+  function jokeReply(seed) {
+    return "😂 Suno, aik mazedar joke:\n\n" + pick(DIRECT_JOKES, seed, 8);
+  }
+  function recipeReply(raw) {
+    const q = String(raw || "").toLowerCase();
+    if (/biryani/.test(q)) return "🍲 Chicken Biryani (3–4 afraad)\n\nSamaan:\n• 500 g chicken\n• 2 cup basmati chawal\n• 2 darmiyani piyaz, 2 tamatar\n• ½ cup dahi\n• 2 tbsp adrak-lehsan paste\n• 2 tbsp biryani masala, namak hasb-e-zaiqa\n• Pudina, hara dhania, 2 hari mirchein, 1 lemon\n• ¼ cup oil ya ghee, zara si zafran ya food colour (optional)\n\nTareeqa:\n1. Chawal dho kar 20 minute bhigo dein. Namak aur sabit garam masalay walay pani mein 6–7 minute ubal kar 70% pakne par chhaan lein.\n2. Oil mein piyaz golden karein. Aadha piyaz nikaal kar rakh dein. Baqi mein adrak-lehsan, chicken aur biryani masala daal kar 4–5 minute bhunein.\n3. Tamatar aur dahi mila kar dhak dein. Darmiyani aanch par chicken galne aur masala gaadha hone tak pakayein. Zaroorat par thora pani daal sakte hain.\n4. Degchi mein aadhe chawal, chicken masala, pudina, dhania, hari mirch, lemon aur fried piyaz ki layer lagayein. Upar baqi chawal aur zafran/colour wala doodh daal dein.\n5. Dhakkan tight kar ke bohat halki aanch par 15–20 minute dum dein. Chulha band kar ke 10 minute rehne dein, phir halkay haath se mix karein.\n\nRaita aur salad ke saath garam garam serve karein. Chawal aur chicken dono poori tarah pakne ka khayal rakhein. 🍚";
+    if (/karahi/.test(q)) return "🍅 Chicken Karahi (3–4 afraad)\n\nSamaan:\n• 500 g chicken, 3 tamatar, 2 tbsp oil ya ghee\n• 1 tbsp adrak-lehsan, 1 tsp lal mirch, ½ tsp haldi\n• Namak, kali mirch, hari mirch, adrak ke strips aur hara dhania\n\nTareeqa:\n1. Karahi mein oil garam kar ke chicken ko 5–6 minute bhunein.\n2. Adrak-lehsan, namak, lal mirch aur haldi daal kar mix karein.\n3. Tamatar daal kar dhak dein aur medium aanch par chicken galne dein.\n4. Dhakkan hata kar masala gaadha hone tak bhunein. Kali mirch, hari mirch, adrak aur hara dhania daal dein.\n5. Naan ya roti ke saath serve karein.";
+    if (/(chai|tea)/.test(q)) return "☕ Doodh Patti Chai (2 cups)\n\nSamaan: 1 cup pani, 1 cup doodh, 2 tsp chai patti, 2 tsp cheeni (ya zaiqay ke mutabiq), elaichi optional.\n\nTareeqa:\n1. Pani aur chai patti ko 2 minute ubaalein.\n2. Doodh, cheeni aur elaichi daal dein.\n3. Halki aanch par 3–4 minute pakayein, phir chhaan kar serve karein.\n\nChai ko ubalte waqt nazar rakhein taa-ke bahar na aaye.";
+    if (/(daal|dal)/.test(q)) return "🥣 Masoor Daal (3 afraad)\n\nSamaan: 1 cup masoor daal, 3 cup pani, ½ tsp haldi, namak, 1 piyaz, 1 tamatar, 2 tbsp oil, zeera aur lehsan.\n\nTareeqa:\n1. Daal dho kar pani, haldi aur namak ke saath 20–25 minute galne tak pakayein.\n2. Alag pan mein oil garam kar ke zeera, kata lehsan aur piyaz halka golden karein.\n3. Tamatar daal kar naram karein, phir yeh tarka daal mein mila dein.\n4. 3–4 minute halki aanch par paka kar chawal ke saath serve karein.";
+    if (/pasta/.test(q)) return "🍝 Simple Tomato Pasta (2 afraad)\n\nSamaan: 200 g pasta, 2 tamatar ya ½ cup tomato sauce, 2 lehsan ke jaway, 1 tbsp oil, namak, kali mirch aur oregano optional.\n\nTareeqa:\n1. Pasta ko namak walay ubaltay pani mein packet ke waqt ke mutabiq al dente pakayein aur thora pasta water bacha lein.\n2. Pan mein oil aur chopped lehsan halka sa bhunein. Tamatar/sauce, namak aur kali mirch daal kar 5 minute pakayein.\n3. Pasta mila kar zaroorat ke mutabiq pasta water daalein. Achhi tarah toss kar ke serve karein.";
+    if (/(omelette|anda|egg)/.test(q)) return "🍳 Aasan Anda Omelette (1–2 afraad)\n\nSamaan: 2 anday, 1 chhoti piyaz, 1 hari mirch, hara dhania, namak, kali mirch aur 1 tsp oil.\n\nTareeqa:\n1. Anday phent kar piyaz, hari mirch, dhania, namak aur kali mirch mila dein.\n2. Pan mein oil garam kar ke mixture daalein.\n3. Halki darmiyani aanch par dono taraf se golden aur andar tak pakne dein. Roti ya toast ke saath serve karein.";
+    return "🍳 Aasan Anda Omelette (1–2 afraad)\n\nSamaan: 2 anday, 1 chhoti piyaz, 1 hari mirch, hara dhania, namak aur 1 tsp oil.\n\nTareeqa:\n1. Anday phent kar kati piyaz, hari mirch, dhania aur namak mila dein.\n2. Garam pan mein oil daal kar mixture phaila dein.\n3. Dono taraf se golden aur andar tak pakayein. Garam roti ke saath serve karein.\n\nKisi aur dish ka naam bata dein to us ki recipe bhi mil jayegi.";
+  }
+
   function build(userText, options = {}) {
     const raw = String(userText || "").trim();
     const topic = topicFor(raw);
     const bank = BANKS[topic] || BANKS.general;
     const sequence = Math.max(0, Number(options.sequence) || 0);
     const seed = (hashText(raw) + Math.imul(sequence + 1, 7919)) >>> 0;
+    if (topic === "joke") return jokeReply(seed);
+    if (topic === "recipe") return recipeReply(raw);
     const depth = options.depth || "auto";
     const long = depth === "long" || (depth === "auto" && raw.split(/\s+/).length > 5);
     const detailed = depth === "detailed" || long;
@@ -437,8 +464,9 @@
 
   window.EMMO_OFFLINE_RESPONSES = Object.freeze({
     build,
+    classify: topicFor,
     variantCount: VARIANT_COUNT,
-    categoryCount: Object.keys(BANKS).length,
+    categoryCount: Object.keys(BANKS).length + 2,
     layoutCount: LAYOUTS.length,
     description: "Locally composed Roman Urdu replies: multiple layouts, rotating sections and a no-repeat guard. Prepared phrase banks, not a live AI model."
   });

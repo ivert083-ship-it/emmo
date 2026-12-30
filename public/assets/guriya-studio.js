@@ -1,7 +1,7 @@
 /* EMMO Guriya Couture Studio 2.4 — local-first rigged character collection.
    The Quaternius variants are complete CC0 characters sharing a 62-bone rig
    and 24 clips. They are not represented as individual fitted Pakistani
-   garments. Existing static garment studies remain clearly labelled. */
+   garments. This gallery uses local character assets only. */
 (() => {
   "use strict";
 
@@ -175,231 +175,7 @@
       alt: "Quaternius Worker full-body rigged female 3D character",
       rigged: true, animationCount: 24, skeleton: "CharacterArmature · 62 bones"
     },
-    pakistani: {
-      title: "Burgundy Pakistani Shalwar Kameez",
-      short: "Burgundy suit · cream dupatta",
-      description: "Long burgundy kameez with matching loose trousers, cream dupatta and traditional flats.",
-      type: "character", typeLabel: "Online-only · Complete 3D character",
-      silhouette: "Long kameez + loose shalwar",
-      fabric: "Matte woven suit with a soft dupatta",
-      craft: "Clean neckline and coordinated dupatta drape",
-      occasion: "Everyday / cultural look",
-      facts: "1.4 MB · 19,636 triangles · 3 textures · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez",
-      src: "https://cdn.mint.gg/owned-artifacts/4f023028fd1ff0acc6d0ca85ce2055dd652da29319b2425e6f7f0f01ed8f4edd",
-      preview: "https://mint.gg/free-3d-models/pakistani-woman-in-shalwar-kameez.webp",
-      alt: "3D render of a woman in burgundy Pakistani shalwar kameez with cream dupatta"
-    },
-    teal: {
-      title: "Teal Embroidered Salwar Kameez",
-      short: "Teal suit · gold neckline",
-      description: "Teal tunic with matching trousers, gold neckline and hem detail, plus a pale blue dupatta.",
-      type: "garment", typeLabel: "Online-only · Garment on display form",
-      silhouette: "Straight kameez + loose trousers",
-      fabric: "Soft teal fabric with sheer dupatta",
-      craft: "Gold embroidered neckline and hem trim",
-      occasion: "Festive / semi-formal",
-      facts: "1.6 MB · 19,320 triangles · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/womens-salwar-kameez",
-      src: "https://cdn.mint.gg/owned-artifacts/9bdaace0375da6cd4414280316fad42e66b739cdda1024ac5d5bbdcbb4651439",
-      preview: "https://mint.gg/free-3d-models/womens-salwar-kameez.webp",
-      alt: "3D render of teal salwar kameez with gold embroidered neckline and dupatta"
-    },
-    bridal: {
-      title: "Red Bridal Lehenga Look",
-      short: "Red bridal · gold details",
-      description: "A complete bridal character in a deep red lehenga look with gold-inspired details and dupatta.",
-      type: "character", typeLabel: "Online-only · Complete 3D character",
-      silhouette: "Fitted blouse + flared lehenga",
-      fabric: "Bridal silk-style finish",
-      craft: "Gold-style trims and coordinated dupatta",
-      occasion: "Wedding / bridal inspiration",
-      facts: "2.5 MB · 19,234 triangles · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/indian-bride-in-red-lehenga",
-      src: "https://cdn.mint.gg/owned-artifacts/417a12226aa78dd6e44c240ad89f2a18b129c15eb709b1f5c76ce6a85030e2c3",
-      preview: "https://mint.gg/free-3d-models/indian-bride-in-red-lehenga.webp",
-      alt: "3D character in a deep red bridal lehenga"
-    },
-    embroidered: {
-      title: "Embroidered Long Dress",
-      short: "Dark dress · red detailing",
-      description: "A fully dressed figure wearing a dark floor-length embroidered dress and white headscarf.",
-      type: "character", typeLabel: "Online-only · Complete 3D character",
-      silhouette: "Floor-length straight dress",
-      fabric: "Dark woven look with scarf",
-      craft: "Deep red embroidery across the upper dress",
-      occasion: "Traditional / formal inspiration",
-      facts: "1.3 MB · 19,430 triangles · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/palestinian-woman-in-embroidered-dress",
-      src: "https://cdn.mint.gg/owned-artifacts/d83a0ca505953378cf51410cfe96836ba89bacfdbf0b28a88a7d33ab1995a216",
-      preview: "https://mint.gg/free-3d-models/palestinian-woman-in-embroidered-dress.webp",
-      alt: "3D character in dark embroidered dress with white headscarf"
-    },
-    abaya: {
-      title: "Black Abaya Character",
-      short: "Black abaya · modest look",
-      description: "A complete character in a black abaya and matching hijab.",
-      type: "character", typeLabel: "Online-only · Complete 3D character",
-      silhouette: "Long modest outer layer",
-      fabric: "Matte black abaya finish",
-      craft: "Flowing sleeves and simple clean lines",
-      occasion: "Modest / everyday",
-      facts: "1.2 MB · 19,650 triangles · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/arab-woman-in-abaya",
-      src: "https://cdn.mint.gg/owned-artifacts/5b55e5e388b7e5b755f656a861e523b893d274d20009e45700fb92cfe007f0d8",
-      preview: "https://mint.gg/free-3d-models/arab-woman-in-abaya.webp",
-      alt: "3D character in black abaya and hijab"
-    },
-    hijabWoman: {
-      title: "Navy Tunic & Grey Hijab",
-      short: "Navy tunic · grey hijab",
-      description: "A realistic full-body woman wearing a navy long tunic, loose grey trousers, light grey hijab and flats.",
-      type: "character", typeLabel: "Online-only · Complete 3D character",
-      silhouette: "Long tunic + loose trousers",
-      fabric: "Matte navy and grey outfit",
-      craft: "Layered hijab and simple crossbody detail",
-      occasion: "Modest / everyday",
-      facts: "1.3 MB · 19,430 triangles · 3 textures · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/woman-in-hijab",
-      src: "https://cdn.mint.gg/owned-artifacts/74e54ff8cd345bdec3aff8b475b9e90a44b396c4095002d4d9619b1c9f2ce82a",
-      preview: "https://mint.gg/free-3d-models/woman-in-hijab.webp",
-      alt: "Realistic full-body 3D woman wearing a grey hijab and navy tunic"
-    },
-    indianSalwar: {
-      title: "Teal Salwar with Mustard Dupatta",
-      short: "Teal salwar · mustard dupatta",
-      description: "A complete figure wearing a teal salwar kameez with matching trousers and bright mustard dupatta.",
-      type: "character", typeLabel: "Online-only · Complete 3D character",
-      silhouette: "Classic salwar kameez",
-      fabric: "Teal woven suit with contrasting dupatta",
-      craft: "Contrasting dupatta styling",
-      occasion: "Festive / cultural",
-      facts: "1.5 MB · 19,902 triangles · 3 textures · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/indian-woman-in-salwar-kameez",
-      src: "https://cdn.mint.gg/owned-artifacts/5f92455cdd064c7f987a47f94917f7309090839b1d6b63fb33b9d688e9382078",
-      preview: "https://mint.gg/free-3d-models/indian-woman-in-salwar-kameez.webp",
-      alt: "3D woman in teal salwar kameez and mustard dupatta"
-    },
-    lehengaForm: {
-      title: "Red Bridal Lehenga — Garment Study",
-      short: "Red blouse · flared skirt",
-      description: "The garment itself, displayed on a white mannequin torso: fitted blouse, full flared lehenga and draped dupatta.",
-      type: "garment", typeLabel: "Online-only · Garment on display form",
-      silhouette: "Fitted blouse + full lehenga",
-      fabric: "Red bridal fabric with soft sheen",
-      craft: "Gold-toned borders on hem, sleeves and dupatta",
-      occasion: "Bridal construction reference",
-      facts: "2.3 MB · 19,486 triangles · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/red-bridal-lehenga",
-      src: "https://cdn.mint.gg/owned-artifacts/d3f98ce84f8eb1fbc0864452f105366eb7f0323a294b819ee2800ed5d7b941b6",
-      preview: "https://mint.gg/free-3d-models/red-bridal-lehenga.webp",
-      alt: "Red bridal lehenga garment on a white mannequin torso"
-    },
-    anarkali: {
-      title: "Emerald Anarkali — Garment Study",
-      short: "Emerald flare · gold hem",
-      description: "Long green Anarkali on a white mannequin torso, with fitted embroidered bodice, flared skirt and sheer dupatta.",
-      type: "garment", typeLabel: "Online-only · Garment on display form",
-      silhouette: "Fitted bodice + circular flared skirt",
-      fabric: "Emerald green soft-finish fabric",
-      craft: "Gold patterned hem and dupatta trim",
-      occasion: "Festive / wedding guest",
-      facts: "2.8 MB · 19,510 triangles · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/indian-anarkali-dress",
-      src: "https://cdn.mint.gg/owned-artifacts/d4fdce6071073dfa385ea961687f951ec8e72d707bdbd168238758af2e2d10f8",
-      preview: "https://mint.gg/free-3d-models/indian-anarkali-dress.webp",
-      alt: "Emerald green Anarkali garment on a white mannequin torso"
-    },
-    cottonKurti: {
-      title: "Mustard Cotton Kurti — Garment Study",
-      short: "Mustard cotton · geometric borders",
-      description: "Long mustard cotton kurti on a mannequin torso with three-quarter sleeves and a side slit.",
-      type: "garment", typeLabel: "Online-only · Garment on display form",
-      silhouette: "Straight long kurti",
-      fabric: "Cotton / lawn-style daily fabric",
-      craft: "Geometric embroidered neck, cuffs and hem borders",
-      occasion: "Everyday / summer",
-      facts: "2.3 MB · 19,488 triangles · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/womens-cotton-kurti",
-      src: "https://cdn.mint.gg/owned-artifacts/9f21a2ba0cf10ac564bc763e5fd132734a819fa1a8a92c85391d565fb4665988",
-      preview: "https://mint.gg/free-3d-models/womens-cotton-kurti.webp",
-      alt: "Mustard cotton kurti garment displayed on a white mannequin torso"
-    },
-    abayaForm: {
-      title: "Charcoal Batwing Abaya — Garment Study",
-      short: "Charcoal · wide flowing sleeves",
-      description: "An empty garment mesh showing a loose, floor-length batwing abaya with round neckline and soft folds.",
-      type: "garment", typeLabel: "Online-only · Garment only · no body",
-      silhouette: "Floor-length batwing cut",
-      fabric: "Dark charcoal matte fabric",
-      craft: "Clean neckline and wide sleeves",
-      occasion: "Modest / abaya construction reference",
-      facts: "1.1 MB · 18,856 triangles · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/black-abaya",
-      src: "https://cdn.mint.gg/owned-artifacts/4e606beab9d362d2e168044ae719814c7a24a24eb2efe9a469495f15ca1cadca",
-      preview: "https://mint.gg/free-3d-models/black-abaya.webp",
-      alt: "Empty charcoal batwing abaya garment mesh"
-    },
-    hijabForm: {
-      title: "Teal Hijab — Accessory Study",
-      short: "Teal headscarf · soft folds",
-      description: "A separate hijab accessory displayed on a bust form, for drape and shape reference.",
-      type: "accessory", typeLabel: "Online-only · Accessory on bust",
-      silhouette: "Headscarf / hijab wrap",
-      fabric: "Teal fabric with soft folded drape",
-      craft: "Face opening and shoulder fall",
-      occasion: "Hijab styling reference",
-      facts: "1.3 MB · 19,452 triangles · 3 textures · linked source licence · online-only",
-      source: "https://mint.gg/free-3d-models/hijab-headscarf",
-      src: "https://cdn.mint.gg/owned-artifacts/73dd1c4255916bf16d90063248dd644d175dbda7be87f25e4be9f2ba6c2b1136",
-      preview: "https://mint.gg/free-3d-models/hijab-headscarf.webp",
-      alt: "Teal hijab headscarf displayed on a bust form"
-    },
-    bollywoodDancer: {
-      title: "Fuchsia Lehenga Dance Pose",
-      short: "Pink lehenga · gold border",
-      description: "A complete figure in a deep pink lehenga with a cropped embroidered blouse, wide gold hem and flowing dupatta. The raised-arm dance pose is a single static display pose.",
-      type: "character", typeLabel: "Online-only · Complete 3D character · static pose",
-      silhouette: "Cropped blouse + full flared lehenga",
-      fabric: "Fuchsia silk-look skirt with sheer flowing dupatta",
-      craft: "Wide gold hem, embroidered blouse and bangle details",
-      occasion: "Mehndi / sangeet inspiration",
-      facts: "2.3 MB · 19,120 triangles · 3 textures · linked source licence · online-only · Static",
-      source: "https://mint.gg/free-3d-models/bollywood-dancer",
-      src: "https://cdn.mint.gg/owned-artifacts/642aeb257c9aa8ccd1d20eedee500f6aac82e8815dd7c1f641aaa092af0514a2",
-      preview: "https://mint.gg/free-3d-models/bollywood-dancer.webp",
-      alt: "Static 3D character in fuchsia lehenga with gold border and raised-arm dance pose"
-    },
-    traditionalSari: {
-      title: "Ruby Red Traditional Sari",
-      short: "Red sari · broad gold border",
-      description: "A complete dressed figure wearing a deep red sari with broad gold edging, matching blouse and a long braid.",
-      type: "character", typeLabel: "Online-only · Complete 3D character",
-      silhouette: "Draped sari + fitted short-sleeve blouse",
-      fabric: "Deep red sari with gold woven-looking border",
-      craft: "Wide gold pallu edge and matching blouse accents",
-      occasion: "Traditional / formal inspiration",
-      facts: "1.8 MB · 18,896 triangles · 3 textures · linked source licence · online-only · Static",
-      source: "https://mint.gg/free-3d-models/woman-in-traditional-sari",
-      src: "https://cdn.mint.gg/owned-artifacts/6056a767de1fea74534778be696637a8c2b0c7ec2c7bccd2ec3b4152da38de92",
-      preview: "https://mint.gg/free-3d-models/woman-in-traditional-sari.webp",
-      alt: "Complete 3D character in a deep red sari with wide gold border"
-    },
-    maharani: {
-      title: "Royal Purple Maharani Lehenga",
-      short: "Purple lehenga · royal gold",
-      description: "A complete royal character in a purple lehenga with elaborate gold embroidery, crown, sheer veil and jewellery.",
-      type: "character", typeLabel: "Online-only · Complete 3D character",
-      silhouette: "Full lehenga + fitted ornate bodice",
-      fabric: "Purple velvet/silk-look bridal fabric with veil",
-      craft: "Gold ornamental bodice and lehenga hem with jewellery",
-      occasion: "Royal / bridal inspiration",
-      facts: "3.0 MB · 19,048 triangles · 3 textures · linked source licence · online-only · Static",
-      source: "https://mint.gg/free-3d-models/indian-maharani-queen",
-      src: "https://cdn.mint.gg/owned-artifacts/4db55ab719816ad3283ab4950073269e503d0890af5881215328577744557f2b",
-      preview: "https://mint.gg/free-3d-models/indian-maharani-queen.webp",
-      alt: "Complete royal character in purple lehenga with gold embroidery and crown"
-    }
+
   };
 
   const DESIGNS = [
@@ -625,7 +401,7 @@
   ];
 
   const state = {
-    viewerPromise: null, currentId: "pakistani", loadedSrc: "", generation: 0, timeout: 0,
+    viewerPromise: null, currentId: "riggedFormal", loadedSrc: "", generation: 0, timeout: 0,
     objectUrls: Object.create(null), prefetch: Object.create(null),
     favorites: readJSON(FAVORITES_KEY, []), history: readJSON(HISTORY_KEY, []),
     activeFilter: "all", search: "", activeDesign: DESIGNS[0].id
@@ -1442,7 +1218,7 @@
   window.loadGuriyaLookGallery = function () {
     const viewer = $("guriyaLookViewer");
     if (!viewer) return;
-    if (!viewer.dataset.loadedLook || !viewer.model) loadLook(state.currentId || "pakistani");
+    if (!viewer.dataset.loadedLook || !viewer.model) loadLook(state.currentId || "riggedFormal");
   };
   window.EMMO_GURIYA_COUTURE = Object.freeze({
     models: Object.keys(MODELS).length,

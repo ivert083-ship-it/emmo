@@ -114,22 +114,64 @@ data: {"event_type":"step.delta","delta":{"type":"text","text":"OK"}}
   ]);
 });
 
-test("both Gemini keys failing silently falls through to Cloudflare text", async () => {
+test("fourth Gemini key succeeds only after primary, backup, and existing key 3 fail", async () => {
   clearProviderEnv();
-  process.env.GEMINI_API_KEY = "gemini-primary-stream-test";
-  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-stream-test";
+  process.env.GEMINI_API_KEY = "gemini-primary-fourth-key-test";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-fourth-key-test";
+  process.env.GEMINI_API_KEY_3 = "gemini-existing-third-key-test";
+  process.env.GEMINI_API_KEY_4 = "gemini-new-fourth-account-test";
   cloudflareCredentials();
-  const attempts = { gemini: 0, cloudflare: [] };
+  const attempts = [];
+  let cloudflareCalls = 0;
   global.fetch = async (url, options = {}) => {
     const target = String(url);
     if (target.includes("/models")) return catalogResponse();
     if (target.includes("/interactions")) {
-      attempts.gemini += 1;
+      const body = JSON.parse(options.body);
+      const key = options.headers["x-goog-api-key"];
+      attempts.push({ key, model: body.model });
+      if (key === "gemini-new-fourth-account-test") return textSuccess("Alag account wali Gemini key se jawab.");
+      return json({ error: { message: "temporarily unavailable" } }, 503);
+    }
+    if (target.includes("/ai/run/")) {
+      cloudflareCalls += 1;
+      return json({ success: true, result: { response: "Cloudflare reply" } });
+    }
+    throw new Error("Unexpected mocked URL: " + target);
+  };
+  const response = await chatHandler(request("/api/chat", { message: "Salam" }));
+  const result = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(result.text, "Alag account wali Gemini key se jawab.");
+  assert.deepEqual(attempts.map(item => item.key), [
+    "gemini-primary-fourth-key-test", "gemini-primary-fourth-key-test", "gemini-primary-fourth-key-test",
+    "gemini-backup-fourth-key-test", "gemini-backup-fourth-key-test", "gemini-backup-fourth-key-test",
+    "gemini-existing-third-key-test", "gemini-existing-third-key-test", "gemini-existing-third-key-test",
+    "gemini-new-fourth-account-test"
+  ]);
+  assert.equal(cloudflareCalls, 0, "Cloudflare must not run when the fourth Gemini key succeeds");
+});
+
+test("all four Gemini keys failing silently falls through to Cloudflare text", async () => {
+  clearProviderEnv();
+  process.env.GEMINI_API_KEY = "gemini-primary-four-keys-test";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-four-keys-test";
+  process.env.GEMINI_API_KEY_3 = "gemini-existing-third-four-keys-test";
+  process.env.GEMINI_API_KEY_4 = "gemini-new-fourth-four-keys-test";
+  cloudflareCredentials();
+  const attempts = [];
+  const cloudflareModels = [];
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("/models")) return catalogResponse();
+    if (target.includes("/interactions")) {
+      const body = JSON.parse(options.body);
+      attempts.push({ key: options.headers["x-goog-api-key"], model: body.model });
       return json({ error: { message: "high demand" } }, 503);
     }
     if (target.includes("/ai/run/")) {
       const model = decodeURIComponent(target.split("/ai/run/")[1]);
-      attempts.cloudflare.push(model);
+      cloudflareModels.push(model);
       return json({ success: true, result: { response: "Cloudflare ne jawab de diya." } });
     }
     throw new Error("Unexpected mocked URL: " + target);
@@ -138,8 +180,52 @@ test("both Gemini keys failing silently falls through to Cloudflare text", async
   const result = await response.json();
   assert.equal(response.status, 200);
   assert.equal(result.text, "Cloudflare ne jawab de diya.");
-  assert.equal(attempts.gemini, 6);
-  assert.deepEqual(attempts.cloudflare, ["@cf/zai-org/glm-4.7-flash"]);
+  assert.deepEqual(attempts.map(item => item.key), [
+    "gemini-primary-four-keys-test", "gemini-primary-four-keys-test", "gemini-primary-four-keys-test",
+    "gemini-backup-four-keys-test", "gemini-backup-four-keys-test", "gemini-backup-four-keys-test",
+    "gemini-existing-third-four-keys-test", "gemini-existing-third-four-keys-test", "gemini-existing-third-four-keys-test",
+    "gemini-new-fourth-four-keys-test", "gemini-new-fourth-four-keys-test", "gemini-new-fourth-four-keys-test"
+  ]);
+  assert.deepEqual(cloudflareModels, ["@cf/zai-org/glm-4.7-flash"]);
+});
+
+test("streaming chat also tries the fourth Gemini key after the first three fail", async () => {
+  clearProviderEnv();
+  process.env.GEMINI_API_KEY = "gemini-primary-streaming-fourth";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-streaming-fourth";
+  process.env.GEMINI_API_KEY_3 = "gemini-existing-third-streaming";
+  process.env.GEMINI_API_KEY_4 = "gemini-new-fourth-streaming-account";
+  const attempts = [];
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("/models")) return catalogResponse();
+    if (target.includes("/interactions")) {
+      const body = JSON.parse(options.body);
+      const key = options.headers["x-goog-api-key"];
+      attempts.push({ key, model: body.model });
+      if (key === "gemini-new-fourth-streaming-account") {
+        return new Response('event: step.delta\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"Streaming fourth-key reply."}}\n\nevent: interaction.completed\ndata: {"event_type":"interaction.completed"}\n\n', {
+          status: 200, headers: { "content-type": "text/event-stream" }
+        });
+      }
+      return json({ error: { message: "temporarily unavailable" } }, 503);
+    }
+    throw new Error("Unexpected mocked URL: " + target);
+  };
+  const { streamGeminiChat } = await import("../netlify/functions/_shared/gemini.mjs");
+  const result = await streamGeminiChat(
+    { message: "Reply briefly", history: [], systemInstruction: "Be helpful." },
+    () => {},
+    { deadline: Date.now() + 5_000, attemptTimeoutMs: 500, catalogTimeoutMs: 500 }
+  );
+  assert.equal(result.keyUsed, "key4");
+  assert.equal(result.text, "Streaming fourth-key reply.");
+  assert.deepEqual(attempts.map(item => item.key), [
+    "gemini-primary-streaming-fourth", "gemini-primary-streaming-fourth", "gemini-primary-streaming-fourth",
+    "gemini-backup-streaming-fourth", "gemini-backup-streaming-fourth", "gemini-backup-streaming-fourth",
+    "gemini-existing-third-streaming", "gemini-existing-third-streaming", "gemini-existing-third-streaming",
+    "gemini-new-fourth-streaming-account"
+  ]);
 });
 
 test("Gemini, Cloudflare primary, and Cloudflare fallback all failing returns the Offline Vault signal", async () => {
