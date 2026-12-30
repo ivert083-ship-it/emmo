@@ -204,7 +204,7 @@ test("streaming chat also tries the fourth Gemini key after the first three fail
       const key = options.headers["x-goog-api-key"];
       attempts.push({ key, model: body.model });
       if (key === "gemini-new-fourth-streaming-account") {
-        return new Response('event: step.delta\\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"Streaming fourth-key reply."}}\\n\\nevent: interaction.completed\\ndata: {"event_type":"interaction.completed"}\\n\\n', {
+        return new Response('event: step.delta\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"Streaming fourth-key reply."}}\n\nevent: interaction.completed\ndata: {"event_type":"interaction.completed"}\n\n', {
           status: 200, headers: { "content-type": "text/event-stream" }
         });
       }
