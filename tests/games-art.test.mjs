@@ -38,7 +38,7 @@ test("no game or audio starts automatically; recipes use an explicitly started t
 
 test("all new games and art module are included in the offline service-worker shell", () => {
   assert.ok(sw.includes('"/assets/games-art.js"'));
-  assert.match(sw, /const CACHE_NAME = "emmo-family-world-v\\d+-guriya-[^"]+";/);
+  assert.match(sw, /const CACHE_NAME = "emmo-family-world-v[0-9]+-guriya-[^"]+";/);
 });
 
 test("cooking game is an interactive ingredient-choice game, separate from recipes", () => {
