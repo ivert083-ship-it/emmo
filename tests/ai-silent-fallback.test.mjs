@@ -114,22 +114,61 @@ data: {"event_type":"step.delta","delta":{"type":"text","text":"OK"}}
   ]);
 });
 
-test("both Gemini keys failing silently falls through to Cloudflare text", async () => {
+test("a third Gemini key succeeds only after primary and backup keys fail", async () => {
   clearProviderEnv();
-  process.env.GEMINI_API_KEY = "gemini-primary-stream-test";
-  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-stream-test";
+  process.env.GEMINI_API_KEY = "gemini-primary-third-key-test";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-third-key-test";
+  process.env.GEMINI_API_KEY_3 = "gemini-third-account-test";
   cloudflareCredentials();
-  const attempts = { gemini: 0, cloudflare: [] };
+  const attempts = [];
+  let cloudflareCalls = 0;
   global.fetch = async (url, options = {}) => {
     const target = String(url);
     if (target.includes("/models")) return catalogResponse();
     if (target.includes("/interactions")) {
-      attempts.gemini += 1;
+      const body = JSON.parse(options.body);
+      const key = options.headers["x-goog-api-key"];
+      attempts.push({ key, model: body.model });
+      if (key === "gemini-third-account-test") return textSuccess("Alag account wali Gemini key se jawab.");
+      return json({ error: { message: "temporarily unavailable" } }, 503);
+    }
+    if (target.includes("/ai/run/")) {
+      cloudflareCalls += 1;
+      return json({ success: true, result: { response: "Cloudflare reply" } });
+    }
+    throw new Error("Unexpected mocked URL: " + target);
+  };
+  const response = await chatHandler(request("/api/chat", { message: "Salam" }));
+  const result = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(result.text, "Alag account wali Gemini key se jawab.");
+  assert.deepEqual(attempts.map(item => item.key), [
+    "gemini-primary-third-key-test", "gemini-primary-third-key-test", "gemini-primary-third-key-test",
+    "gemini-backup-third-key-test", "gemini-backup-third-key-test", "gemini-backup-third-key-test",
+    "gemini-third-account-test"
+  ]);
+  assert.equal(cloudflareCalls, 0, "Cloudflare must not run when the third Gemini key succeeds");
+});
+
+test("all three Gemini keys failing silently falls through to Cloudflare text", async () => {
+  clearProviderEnv();
+  process.env.GEMINI_API_KEY = "gemini-primary-stream-test";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-stream-test";
+  process.env.GEMINI_API_KEY_3 = "gemini-third-stream-test";
+  cloudflareCredentials();
+  const attempts = [];
+  const cloudflareModels = [];
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("/models")) return catalogResponse();
+    if (target.includes("/interactions")) {
+      const body = JSON.parse(options.body);
+      attempts.push({ key: options.headers["x-goog-api-key"], model: body.model });
       return json({ error: { message: "high demand" } }, 503);
     }
     if (target.includes("/ai/run/")) {
       const model = decodeURIComponent(target.split("/ai/run/")[1]);
-      attempts.cloudflare.push(model);
+      cloudflareModels.push(model);
       return json({ success: true, result: { response: "Cloudflare ne jawab de diya." } });
     }
     throw new Error("Unexpected mocked URL: " + target);
@@ -138,8 +177,49 @@ test("both Gemini keys failing silently falls through to Cloudflare text", async
   const result = await response.json();
   assert.equal(response.status, 200);
   assert.equal(result.text, "Cloudflare ne jawab de diya.");
-  assert.equal(attempts.gemini, 6);
-  assert.deepEqual(attempts.cloudflare, ["@cf/zai-org/glm-4.7-flash"]);
+  assert.deepEqual(attempts.map(item => item.key), [
+    "gemini-primary-stream-test", "gemini-primary-stream-test", "gemini-primary-stream-test",
+    "gemini-backup-stream-test", "gemini-backup-stream-test", "gemini-backup-stream-test",
+    "gemini-third-stream-test", "gemini-third-stream-test", "gemini-third-stream-test"
+  ]);
+  assert.deepEqual(cloudflareModels, ["@cf/zai-org/glm-4.7-flash"]);
+});
+
+test("streaming chat also tries the third Gemini key after primary and backup fail", async () => {
+  clearProviderEnv();
+  process.env.GEMINI_API_KEY = "gemini-primary-streaming-third";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-streaming-third";
+  process.env.GEMINI_API_KEY_3 = "gemini-third-streaming-account";
+  const attempts = [];
+  global.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("/models")) return catalogResponse();
+    if (target.includes("/interactions")) {
+      const body = JSON.parse(options.body);
+      const key = options.headers["x-goog-api-key"];
+      attempts.push({ key, model: body.model });
+      if (key === "gemini-third-streaming-account") {
+        return new Response('event: step.delta\\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"Streaming third-key reply."}}\\n\\nevent: interaction.completed\\ndata: {"event_type":"interaction.completed"}\\n\\n', {
+          status: 200, headers: { "content-type": "text/event-stream" }
+        });
+      }
+      return json({ error: { message: "temporarily unavailable" } }, 503);
+    }
+    throw new Error("Unexpected mocked URL: " + target);
+  };
+  const { streamGeminiChat } = await import("../netlify/functions/_shared/gemini.mjs");
+  const result = await streamGeminiChat(
+    { message: "Reply briefly", history: [], systemInstruction: "Be helpful." },
+    () => {},
+    { deadline: Date.now() + 5_000, attemptTimeoutMs: 500, catalogTimeoutMs: 500 }
+  );
+  assert.equal(result.keyUsed, "key3");
+  assert.equal(result.text, "Streaming third-key reply.");
+  assert.deepEqual(attempts.map(item => item.key), [
+    "gemini-primary-streaming-third", "gemini-primary-streaming-third", "gemini-primary-streaming-third",
+    "gemini-backup-streaming-third", "gemini-backup-streaming-third", "gemini-backup-streaming-third",
+    "gemini-third-streaming-account"
+  ]);
 });
 
 test("Gemini, Cloudflare primary, and Cloudflare fallback all failing returns the Offline Vault signal", async () => {
