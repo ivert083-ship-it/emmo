@@ -114,11 +114,12 @@ data: {"event_type":"step.delta","delta":{"type":"text","text":"OK"}}
   ]);
 });
 
-test("a third Gemini key succeeds only after primary and backup keys fail", async () => {
+test("fourth Gemini key succeeds only after primary, backup, and existing key 3 fail", async () => {
   clearProviderEnv();
-  process.env.GEMINI_API_KEY = "gemini-primary-third-key-test";
-  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-third-key-test";
-  process.env.GEMINI_API_KEY_3 = "gemini-third-account-test";
+  process.env.GEMINI_API_KEY = "gemini-primary-fourth-key-test";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-fourth-key-test";
+  process.env.GEMINI_API_KEY_3 = "gemini-existing-third-key-test";
+  process.env.GEMINI_API_KEY_4 = "gemini-new-fourth-account-test";
   cloudflareCredentials();
   const attempts = [];
   let cloudflareCalls = 0;
@@ -129,7 +130,7 @@ test("a third Gemini key succeeds only after primary and backup keys fail", asyn
       const body = JSON.parse(options.body);
       const key = options.headers["x-goog-api-key"];
       attempts.push({ key, model: body.model });
-      if (key === "gemini-third-account-test") return textSuccess("Alag account wali Gemini key se jawab.");
+      if (key === "gemini-new-fourth-account-test") return textSuccess("Alag account wali Gemini key se jawab.");
       return json({ error: { message: "temporarily unavailable" } }, 503);
     }
     if (target.includes("/ai/run/")) {
@@ -143,18 +144,20 @@ test("a third Gemini key succeeds only after primary and backup keys fail", asyn
   assert.equal(response.status, 200);
   assert.equal(result.text, "Alag account wali Gemini key se jawab.");
   assert.deepEqual(attempts.map(item => item.key), [
-    "gemini-primary-third-key-test", "gemini-primary-third-key-test", "gemini-primary-third-key-test",
-    "gemini-backup-third-key-test", "gemini-backup-third-key-test", "gemini-backup-third-key-test",
-    "gemini-third-account-test"
+    "gemini-primary-fourth-key-test", "gemini-primary-fourth-key-test", "gemini-primary-fourth-key-test",
+    "gemini-backup-fourth-key-test", "gemini-backup-fourth-key-test", "gemini-backup-fourth-key-test",
+    "gemini-existing-third-key-test", "gemini-existing-third-key-test", "gemini-existing-third-key-test",
+    "gemini-new-fourth-account-test"
   ]);
-  assert.equal(cloudflareCalls, 0, "Cloudflare must not run when the third Gemini key succeeds");
+  assert.equal(cloudflareCalls, 0, "Cloudflare must not run when the fourth Gemini key succeeds");
 });
 
-test("all three Gemini keys failing silently falls through to Cloudflare text", async () => {
+test("all four Gemini keys failing silently falls through to Cloudflare text", async () => {
   clearProviderEnv();
-  process.env.GEMINI_API_KEY = "gemini-primary-stream-test";
-  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-stream-test";
-  process.env.GEMINI_API_KEY_3 = "gemini-third-stream-test";
+  process.env.GEMINI_API_KEY = "gemini-primary-four-keys-test";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-four-keys-test";
+  process.env.GEMINI_API_KEY_3 = "gemini-existing-third-four-keys-test";
+  process.env.GEMINI_API_KEY_4 = "gemini-new-fourth-four-keys-test";
   cloudflareCredentials();
   const attempts = [];
   const cloudflareModels = [];
@@ -178,18 +181,20 @@ test("all three Gemini keys failing silently falls through to Cloudflare text", 
   assert.equal(response.status, 200);
   assert.equal(result.text, "Cloudflare ne jawab de diya.");
   assert.deepEqual(attempts.map(item => item.key), [
-    "gemini-primary-stream-test", "gemini-primary-stream-test", "gemini-primary-stream-test",
-    "gemini-backup-stream-test", "gemini-backup-stream-test", "gemini-backup-stream-test",
-    "gemini-third-stream-test", "gemini-third-stream-test", "gemini-third-stream-test"
+    "gemini-primary-four-keys-test", "gemini-primary-four-keys-test", "gemini-primary-four-keys-test",
+    "gemini-backup-four-keys-test", "gemini-backup-four-keys-test", "gemini-backup-four-keys-test",
+    "gemini-existing-third-four-keys-test", "gemini-existing-third-four-keys-test", "gemini-existing-third-four-keys-test",
+    "gemini-new-fourth-four-keys-test", "gemini-new-fourth-four-keys-test", "gemini-new-fourth-four-keys-test"
   ]);
   assert.deepEqual(cloudflareModels, ["@cf/zai-org/glm-4.7-flash"]);
 });
 
-test("streaming chat also tries the third Gemini key after primary and backup fail", async () => {
+test("streaming chat also tries the fourth Gemini key after the first three fail", async () => {
   clearProviderEnv();
-  process.env.GEMINI_API_KEY = "gemini-primary-streaming-third";
-  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-streaming-third";
-  process.env.GEMINI_API_KEY_3 = "gemini-third-streaming-account";
+  process.env.GEMINI_API_KEY = "gemini-primary-streaming-fourth";
+  process.env.GEMINI_API_KEY_BACKUP = "gemini-backup-streaming-fourth";
+  process.env.GEMINI_API_KEY_3 = "gemini-existing-third-streaming";
+  process.env.GEMINI_API_KEY_4 = "gemini-new-fourth-streaming-account";
   const attempts = [];
   global.fetch = async (url, options = {}) => {
     const target = String(url);
@@ -198,8 +203,8 @@ test("streaming chat also tries the third Gemini key after primary and backup fa
       const body = JSON.parse(options.body);
       const key = options.headers["x-goog-api-key"];
       attempts.push({ key, model: body.model });
-      if (key === "gemini-third-streaming-account") {
-        return new Response('event: step.delta\\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"Streaming third-key reply."}}\\n\\nevent: interaction.completed\\ndata: {"event_type":"interaction.completed"}\\n\\n', {
+      if (key === "gemini-new-fourth-streaming-account") {
+        return new Response('event: step.delta\\ndata: {"event_type":"step.delta","delta":{"type":"text","text":"Streaming fourth-key reply."}}\\n\\nevent: interaction.completed\\ndata: {"event_type":"interaction.completed"}\\n\\n', {
           status: 200, headers: { "content-type": "text/event-stream" }
         });
       }
@@ -213,12 +218,13 @@ test("streaming chat also tries the third Gemini key after primary and backup fa
     () => {},
     { deadline: Date.now() + 5_000, attemptTimeoutMs: 500, catalogTimeoutMs: 500 }
   );
-  assert.equal(result.keyUsed, "key3");
-  assert.equal(result.text, "Streaming third-key reply.");
+  assert.equal(result.keyUsed, "key4");
+  assert.equal(result.text, "Streaming fourth-key reply.");
   assert.deepEqual(attempts.map(item => item.key), [
-    "gemini-primary-streaming-third", "gemini-primary-streaming-third", "gemini-primary-streaming-third",
-    "gemini-backup-streaming-third", "gemini-backup-streaming-third", "gemini-backup-streaming-third",
-    "gemini-third-streaming-account"
+    "gemini-primary-streaming-fourth", "gemini-primary-streaming-fourth", "gemini-primary-streaming-fourth",
+    "gemini-backup-streaming-fourth", "gemini-backup-streaming-fourth", "gemini-backup-streaming-fourth",
+    "gemini-existing-third-streaming", "gemini-existing-third-streaming", "gemini-existing-third-streaming",
+    "gemini-new-fourth-streaming-account"
   ]);
 });
 
