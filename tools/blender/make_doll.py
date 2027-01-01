@@ -371,8 +371,12 @@ def render_views(bpy, avatar_collection, armature, actions, output):
         for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items
     }
     scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
-    scene.render.resolution_x = 1024
-    scene.render.resolution_y = 1280
+    # Use a modest sample count so the four review views render reliably
+    # on a free CPU-only runner. The close-up keeps a full 1024px image.
+    if hasattr(scene, "eevee") and hasattr(scene.eevee, "taa_render_samples"):
+        scene.eevee.taa_render_samples = 8
+    scene.render.resolution_x = 640
+    scene.render.resolution_y = 800
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
@@ -427,7 +431,8 @@ def render_views(bpy, avatar_collection, armature, actions, output):
     head_target = armature.matrix_world @ head.head if head else Vector((center.x, center.y, low.z + height * 0.88))
     face_target = head_target + Vector((0, 0, height * 0.035))
 
-    def render(name, location, view_target, ortho_scale, action=None, frame=1):
+    def render(name, location, view_target, ortho_scale, action=None, frame=1, resolution=(640, 800)):
+        scene.render.resolution_x, scene.render.resolution_y = resolution
         camera_data.ortho_scale = ortho_scale
         camera.location = location
         camera.rotation_euler = (Vector(view_target) - camera.location).to_track_quat("-Z", "Y").to_euler()
@@ -445,7 +450,7 @@ def render_views(bpy, avatar_collection, armature, actions, output):
     render("front", (center.x, center.y - height * 2.8, target.z), target, full_scale)
     render("side", (center.x + height * 2.8, center.y, target.z), target, full_scale)
     render("face-closeup", (face_target.x, face_target.y - height * 1.15, face_target.z),
-           face_target, height * 0.38)
+           face_target, height * 0.38, resolution=(1024, 1024))
     walk = actions["walk"]
     mid_frame = int((walk.frame_range[0] + walk.frame_range[1]) / 2)
     render("walking", (center.x, center.y - height * 2.8, target.z),
