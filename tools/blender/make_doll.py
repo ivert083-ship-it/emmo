@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import math
 import os
 import re
 import shutil
@@ -277,14 +278,22 @@ def import_and_retarget_animations(bpy, animation_path, armature, source_collect
 
     def choose(candidates):
         for wanted in candidates:
-            for action in imported_actions:
-                if wanted in action.name.casefold():
-                    return action
+            matches = [
+                action for action in imported_actions
+                if wanted in action.name.casefold()
+            ]
+            if matches:
+                matches.sort(key=lambda action: (
+                    not action.name.casefold().startswith(wanted),
+                    len(action.name),
+                    action.name.casefold(),
+                ))
+                return matches[0]
         return None
 
     selected = {
-        "idle": choose(("idle", "standing")),
-        "walk": choose(("walk", "walking")),
+        "idle": choose(("idle_loop", "idle", "standing")),
+        "walk": choose(("walk_loop", "walk", "walking")),
     }
     missing = [name for name, action in selected.items() if action is None]
     if missing:
