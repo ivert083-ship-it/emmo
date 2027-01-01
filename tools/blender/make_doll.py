@@ -155,27 +155,33 @@ def create_makeup_images(folder):
     folder.mkdir(parents=True, exist_ok=True)
     size = (1024, 1024)
 
+    # The MakeHuman face UV island is on the right side of the diffuse map.
+    # Keep each colour inside that island; MPFB's face/eyelid/lip focus masks
+    # then clip it to the corresponding facial surface.
     image = Image.new("RGBA", size, (0, 0, 0, 0))
-    soft_ellipse(image, (105, 65, 919, 960), (215, 151, 121, 22), 46, size)
+    soft_ellipse(image, (650, 220, 1015, 785), (195, 130, 98, 26), 48, size)
     image.save(folder / MAKEUP[0]["file"], optimize=True)
 
     image = Image.new("RGBA", size, (0, 0, 0, 0))
-    soft_ellipse(image, (165, 390, 435, 660), (205, 85, 113, 88), 55, size)
-    soft_ellipse(image, (590, 390, 860, 660), (205, 85, 113, 88), 55, size)
+    soft_ellipse(image, (810, 405, 940, 535), (205, 78, 111, 108), 42, size)
+    soft_ellipse(image, (810, 565, 940, 695), (205, 78, 111, 108), 42, size)
     image.save(folder / MAKEUP[1]["file"], optimize=True)
 
     image = Image.new("RGBA", size, (0, 0, 0, 0))
-    soft_ellipse(image, (45, 180, 979, 795), (124, 79, 103, 100), 42, size)
+    soft_ellipse(image, (795, 455, 910, 550), (114, 76, 102, 112), 28, size)
+    soft_ellipse(image, (795, 575, 910, 670), (114, 76, 102, 112), 28, size)
     image.save(folder / MAKEUP[2]["file"], optimize=True)
 
     image = Image.new("RGBA", size, (0, 0, 0, 0))
     layer = Image.new("RGBA", size, (0, 0, 0, 0))
-    ImageDraw.Draw(layer).arc((90, 360, 934, 760), 195, 345, fill=(42, 28, 36, 190), width=14)
-    image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(3)))
+    draw = ImageDraw.Draw(layer)
+    draw.arc((800, 465, 910, 540), 190, 350, fill=(42, 28, 36, 210), width=12)
+    draw.arc((800, 585, 910, 660), 190, 350, fill=(42, 28, 36, 210), width=12)
+    image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(2)))
     image.save(folder / MAKEUP[3]["file"], optimize=True)
 
     image = Image.new("RGBA", size, (0, 0, 0, 0))
-    soft_ellipse(image, (150, 300, 874, 730), (151, 35, 69, 155), 16, size)
+    soft_ellipse(image, (875, 485, 1005, 575), (151, 35, 69, 175), 9, size)
     image.save(folder / MAKEUP[4]["file"], optimize=True)
 
 
@@ -197,6 +203,13 @@ def apply_makeup(body, material_service, mpfb_data: Path, folder):
         _uv_node, _texture_node, layer_id = material_service.load_ink_layer(body, str(json_path))
         layers.append({"id": item["id"], "name": item["name"], "focus": item["focus"], "layer": int(layer_id)})
     material = material_service.get_material(body)
+    if material and material.use_nodes and material.node_tree:
+        for node in material.node_tree.nodes:
+            if node.type == "BSDF_PRINCIPLED":
+                node.inputs["Roughness"].default_value = 0.62
+                specular = node.inputs.get("Specular IOR Level")
+                if specular is not None:
+                    specular.default_value = 0.24
     count = material_service.get_number_of_ink_layers(material)
     if count != 5:
         raise RuntimeError(f"MPFB reports {count} face ink layers, expected five")
@@ -392,6 +405,7 @@ def render_views(bpy, avatar_collection, armature, actions, output):
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.image_settings.color_depth = "8"
     scene.view_settings.view_transform = "Standard"
+    scene.view_settings.exposure = -0.32
     scene.render.film_transparent = False
 
     world = bpy.data.worlds.new("Guriya_Stage1_Soft_World")
@@ -460,7 +474,7 @@ def render_views(bpy, avatar_collection, armature, actions, output):
     render("front", (center.x, center.y - height * 2.8, target.z), target, full_scale)
     render("side", (center.x + height * 2.8, center.y, target.z), target, full_scale)
     render("face-closeup", (face_target.x, face_target.y - height * 1.15, face_target.z),
-           face_target, height * 0.38, resolution=(1024, 1024))
+           face_target, height * 0.30, resolution=(1024, 1024))
     walk = actions["walk"]
     mid_frame = int((walk.frame_range[0] + walk.frame_range[1]) / 2)
     render("walking", (center.x, center.y - height * 2.8, target.z),
