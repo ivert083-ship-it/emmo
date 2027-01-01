@@ -423,6 +423,23 @@ def main():
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
     enable_gltf_io(bpy)
+
+    # MPFB normally runs as a Blender extension package (bl_ext.<repo>.mpfb).
+    # The CI wheel loads it from a pinned source checkout instead, so route
+    # its user-data home to a temporary runner directory without changing EMMO.
+    mpfb_runner_home = Path(tempfile.gettempdir()) / "mpfb-stage1-user"
+    mpfb_runner_home.mkdir(parents=True, exist_ok=True)
+    original_extension_path_user = bpy.utils.extension_path_user
+
+    def runner_extension_path_user(package, path=None, create=False):
+        if package == "mpfb":
+            target = mpfb_runner_home if not path else mpfb_runner_home / path
+            if create:
+                target.mkdir(parents=True, exist_ok=True)
+            return str(target)
+        return original_extension_path_user(package, path, create)
+
+    bpy.utils.extension_path_user = runner_extension_path_user
     import mpfb
     mpfb.register()
 
