@@ -33,8 +33,8 @@ test("Guriya uses one local doll, a full-coverage start and big tap choices",asy
   assert.ok(html.includes('id="dollTab"'));
   assert.ok(html.includes('id="guriya3DCanvas"'));
   assert.ok(html.includes('<option value="basewear" selected>basewear</option>'));
-  assert.ok(rig.includes('window.chooseGuriyaOutfit=style=>{if(!["shalwar","peshwas","lehenga"].includes(style))return;'));
-  assert.ok(rig.includes("const featuredOutfits="));
+  assert.ok(rig.includes("window.chooseGuriyaOutfit=()=>false;"));
+  assert.ok(rig.includes('const styleKey="basewear";const style=styles[styleKey];'));assert.ok(rig.includes("outfitGroup.hidden=true"));
   for(const control of ["guriyaColour","guriyaPattern","guriyaHair","guriyaMakeup","guriyaExtra"])assert.ok(rig.includes(control));assert.ok(html.includes('data-guriya-motion="walk"'));assert.ok(html.includes('data-guriya-motion="run"'));
   assert.doesNotMatch(html,/guriyaLookViewer|guriyaModelGrid|guriyaDesignGrid|guriyaReferenceGallery|guriya-hd-studio|guriya-studio|guriya-look-builder/);
   assert.ok(rig.includes('const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb"'));

@@ -146,25 +146,34 @@ test("PaintingLayerStack persists real PNG layers and composites opacity correct
   expect(result.after).toEqual(result.before);
 });
 
-test("Guriya camera and motion remain usable while unfinished wardrobe controls stay hidden", async ({ page }) => {
+test("Guriya hides rejected suits and unfinished style tools while keeping makeup, camera and motion usable", async ({ page }) => {
   test.setTimeout(90_000);
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await openSection(page, "dollTab");
   await expect(page.locator("#guriya3DStage")).toBeVisible();
   await page.waitForFunction(() => window.__guriyaHouseState?.loaded === true, null, { timeout: 60_000 });
 
-  const hidden = await page.evaluate(() => ({
-    groups: ["Kapray", "Makeup", "Mazeed cheezen"].every(label => {
-      const group = [...document.querySelectorAll("#dollTab .guriya-house-group")].find(el => el.getAttribute("aria-label") === label);
-      return !group || group.hidden;
-    }),
-    style: document.querySelector("#guriya3DStyle")?.value,
-    names: window.__guriyaHouseState.garments.map(mesh => mesh.name)
-  }));
-  expect(hidden.groups).toBe(true);
-  expect(hidden.style).toBe("basewear");
-  expect(hidden.names.some(name => name.startsWith("Guriya.Outfit."))).toBe(false);
-  await expect(page.locator("[data-guriya-outfit], [data-guriya-makeup], [data-guriya-hair]")).toHaveCount(0);
+  const safeUi = await page.evaluate(() => {
+    const group = label => [...document.querySelectorAll("#dollTab .guriya-house-group")]
+      .find(el => el.getAttribute("aria-label") === label);
+    const state = window.__guriyaHouseState;
+    return {
+      kaprayHidden: !group("Kapray") || group("Kapray").hidden,
+      makeupVisible: !!group("Makeup") && !group("Makeup").hidden,
+      extrasHidden: !group("Mazeed cheezen") || group("Mazeed cheezen").hidden,
+      style: document.querySelector("#guriya3DStyle")?.value,
+      outfits: state.garments.filter(mesh => mesh.name.startsWith("Guriya.Outfit.")).length,
+      bones: state.skeleton.bones.length
+    };
+  });
+  expect(safeUi.kaprayHidden).toBe(true);
+  expect(safeUi.makeupVisible).toBe(true);
+  expect(safeUi.extrasHidden).toBe(true);
+  expect(safeUi.style).toBe("basewear");
+  expect(safeUi.outfits).toBe(0);
+  expect(safeUi.bones).toBe(24);
+  await expect(page.locator("[data-guriya-outfit], [data-guriya-hair], [data-guriya-colour], [data-guriya-pattern], [data-guriya-extra]")).toHaveCount(0);
+  await expect(page.locator("[data-guriya-makeup]")).toHaveCount(3);
 
   await page.locator('[data-guriya-view="face"]').click();
   await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(0.72, 1);
@@ -174,7 +183,8 @@ test("Guriya camera and motion remain usable while unfinished wardrobe controls 
   await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.distance)).toBeCloseTo(2.75, 1);
   await page.locator('[data-guriya-motion="walk"]').click();
   await expect(page.locator("#guriya3DWardrobeStatus")).toContainText("chal rahi hai");
+  await expect.poll(() => page.evaluate(() => window.__guriyaHouseState.mixer._actions.some(a => a.isRunning()))).toBe(true);
   await page.locator('[data-guriya-motion="stop"]').click();
   await expect(page.locator("#guriya3DWardrobeStatus")).toContainText("ruk gayi");
-  await page.screenshot({ path: "artifacts/guriya-wardrobe-phone-390x844.png", fullPage: true });
+  await page.screenshot({ path: "artifacts/guriya-safe-controls-phone-390x844.png", fullPage: true });
 });

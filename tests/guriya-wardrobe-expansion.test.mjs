@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 const read=p=>readFile(new URL(p,import.meta.url),"utf8");
-test("Guriya offers three working suits, makeup and jewellery on the existing phone-friendly doll",async()=>{
+test("Guriya keeps rejected suits hidden while makeup and motion remain available",async()=>{
  const [html,js,css,sw,pkg,credits,loader,netlify,studio]=await Promise.all([
   read("../public/index.html"),read("../public/assets/guriya-3d-wardrobe.js"),read("../public/assets/guriya-house.css"),read("../public/sw.js"),
   read("../package.json"),read("../CREDITS.md"),read("../public/assets/guriya-house-loader.js"),read("../netlify.toml"),read("../public/assets/guriya-studio.js")
@@ -10,14 +10,17 @@ test("Guriya offers three working suits, makeup and jewellery on the existing ph
  for(const id of ["guriya3DCanvas","guriya3DStage","guriya3DWardrobeStatus","guriya3DMakeup","guriya3DHairStyle"])assert.ok(html.includes('id="'+id+'"'));
  assert.ok(html.includes('data-guriya-view="side"'));
  assert.ok(js.includes("function renderHouseControls"));
- assert.ok(js.includes('const featuredOutfits=[["shalwar",styles.shalwar,"🌼"],["peshwas",styles.peshwas,"🌸"],["lehenga",styles.lehenga,"👑"]]'));
- assert.ok(js.includes('const requestedStyle=$("guriya3DStyle")?.value;'));
- assert.ok(js.includes('window.chooseGuriyaOutfit=style=>{if(!["shalwar","peshwas","lehenga"].includes(style))return;'));
+ assert.ok(js.includes('const styleKey="basewear";const style=styles[styleKey];'));
+ assert.ok(js.includes('outfitGroup.replaceChildren();outfitGroup.hidden=true;'));
+ assert.ok(js.includes('extrasGroup.replaceChildren();extrasGroup.hidden=true;'));
+ assert.ok(js.includes('select.disabled=true;'));
+ assert.ok(js.includes('window.chooseGuriyaOutfit=()=>false;'));
+ assert.ok(js.includes('style:"basewear",'));
+ assert.ok(js.includes('window.chooseGuriyaMakeup=style=>'));
+ assert.ok(js.includes("function addFaceMakeup"));
  assert.ok(js.includes("renderHouseControls();"));
- assert.doesNotMatch(js,/group\.hidden=true;group\.replaceChildren\(\)/);
- assert.ok(js.includes('event.target.closest?.("[data-guriya-motion],[data-guriya-outfit]'));
- for(const needle of ["function makeFlaredSkirt","function makeBodySurfaceGarment","function addFaceMakeup","window.chooseGuriyaMakeup","window.toggleGuriyaExtra"])assert.ok(js.includes(needle));
- assert.doesNotMatch(js,/3D avatar ready.*bones.*animation clips/i);
+ assert.ok(js.includes("window.playGuriya3DMotion"));
+ assert.doesNotMatch(js,/const featuredOutfits=/);
  assert.doesNotMatch(html,/href="\/guriya-hd-studio\.html"|src="\/assets\/guriya-studio\.js"|src="\/assets\/guriya-look-builder\.js"|GURIYA COUTURE HOUSE|Material Colour Lab|Download TXT/);
  assert.ok(js.includes('const MODEL_URL = "/assets/guriya/woman-base-character-rigged.glb"'));
  assert.ok(loader.includes('import("./guriya-3d-wardrobe.bundle.js")'));
@@ -35,10 +38,15 @@ test("the canonical doll has a 24-joint skin and the real Walk and Run clips",as
  assert.equal(gltf.skins.length,1);assert.equal(gltf.skins[0].joints.length,24);assert.deepEqual(gltf.animations.map(x=>x.name).sort(),["run","walk"]);
  assert.ok((await stat(new URL("../public/assets/guriya/woman-base-character-rigged.glb",import.meta.url))).size<14*1024*1024);
 });
-test("the three suit cuts use skinned body garments and tap-controlled movement",async()=>{
+test("no rejected suit is selected or exposed while tap-controlled movement remains available",async()=>{
  const js=await read("../public/assets/guriya-3d-wardrobe.js");
- for(const part of ['"Guriya.Outfit.ContinuousBodiceAndSleeves"','"Guriya.Outfit.ContinuousLegwear"','"Guriya.Outfit.FlaredSkirt"'])assert.ok(js.includes(part));
- assert.ok(js.includes("window.playGuriya3DMotion"));assert.ok(js.includes("state.mixer.clipAction(clip).reset().play()"));
+ assert.ok(js.includes('const styleKey="basewear";const style=styles[styleKey];'));
+ assert.ok(js.includes("if(!style.basewearOnly)"));
+ assert.ok(js.includes("outfitGroup.hidden=true"));
+ assert.ok(js.includes("window.chooseGuriyaOutfit=()=>false;"));
+ assert.ok(js.includes("window.playGuriya3DMotion"));
+ assert.ok(js.includes("state.mixer.clipAction(clip).reset().play()"));
+ assert.doesNotMatch(js,/const featuredOutfits=/);
  assert.doesNotMatch(js,/clipAction\(preferred\)\.reset\(\)\.play\(\)/);
 });
 test("all referenced local GLB assets exist",async()=>{
