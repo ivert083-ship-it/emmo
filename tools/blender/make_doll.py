@@ -441,6 +441,26 @@ def main():
 
     bpy.utils.extension_path_user = runner_extension_path_user
     import mpfb
+
+    # MPFB's services read AddonPreferences during import. The runner imports
+    # the pinned source tree as a build module, not as an enabled interactive
+    # Blender addon, so provide only the documented defaults those services
+    # expect. No user preferences or secrets are copied into the candidate.
+    runner_preferences = {
+        "mpfb_shelf_label": "MPFB",
+        "mpfb_user_data": "",
+        "mpfb_second_root": None,
+        "mh_user_data": "",
+        "mh_auto_user_data": False,
+        "mpfb_boilerplate_tags": "makehuman™",
+        "mpfb_show_start_here": False,
+        "mpfb_codechecks": False,
+    }
+
+    def runner_get_preference(name):
+        return runner_preferences.get(name)
+
+    mpfb.get_preference = runner_get_preference
     mpfb.register()
 
     from mpfb.services.locationservice import LocationService
