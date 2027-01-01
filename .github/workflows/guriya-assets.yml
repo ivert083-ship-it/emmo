@@ -43,6 +43,16 @@ jobs:
           print("glTF extension candidates:", [name for name in names if "gltf" in name.lower()])
           PY
 
+      - name: Install headless software-rendering libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libglx-mesa0 libegl-mesa0 libgbm1 libxkbcommon0 libx11-6 libxrender1 libxi6 libxfixes3 libxext6
+          python - <<'PY'
+          import ctypes
+          ctypes.CDLL("libEGL.so.1")
+          print("Headless EGL runtime is available")
+          PY
+
       - name: Download pinned MPFB build tool (GPL; runner only)
         run: |
           curl --fail --location --retry 3 --max-time 180 \
@@ -73,7 +83,7 @@ jobs:
       - name: Build MPFB doll, retarget real animations and apply five face makeup layers
         run: |
           mkdir -p artifacts/stage1
-          python tools/blender/make_doll.py \
+          LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless python tools/blender/make_doll.py \
             --mpfb-src /tmp/mpfb-src \
             --asset-pack /tmp/makehuman-system-assets.zip \
             --animation-zip /tmp/quaternius-ual1-standard.zip \
