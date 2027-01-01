@@ -12,7 +12,7 @@ test("Stage 1 MPFB candidate is isolated from the live Guriya viewer", async () 
   ]);
   assert.match(workflow, /branches:\s*\[testing\]/);
   assert.match(workflow, /bpy==4\.2\.23/);
-  assert.match(workflow, /Universal-Animation-Library-2-Standard\.zip/);
+  assert.match(workflow, /Universal-Animation-Library-Standard\.zip/);
   assert.match(workflow, /guriya-stage1-mpfb-candidate/);
   assert.match(builder, /HumanService\.create_human/);
   assert.match(builder, /HumanService\.add_builtin_rig\(body, "mixamo"/);
@@ -23,7 +23,7 @@ test("Stage 1 MPFB candidate is isolated from the live Guriya viewer", async () 
   assert.match(builder, /6 \* 1024 \* 1024/);
   assert.match(builder, /approval_status/);
   assert.match(credits, /MakeHuman system assets.*CC0/i);
-  assert.match(credits, /Quaternius Universal Animation Library 2 Standard.*CC0/i);
+  assert.match(credits, /Quaternius Universal Animation Library 1 Standard.*CC0/i);
   assert.match(credits, /GPL.*runner only/i);
 });
 
