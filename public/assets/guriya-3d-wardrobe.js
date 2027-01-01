@@ -692,7 +692,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   window.applyGuriya3DPreset=name=>{
     const preset=presets[name];if(!preset)return;
     const set=(id,value)=>{const n=$(id);if(n)n.value=value;},check=(id,value)=>{const n=$(id);if(n)n.checked=!!value;};
-    set("guriya3DStyle",preset.style);set("guriya3DPalette",preset.palette);set("guriya3DPattern",preset.pattern);set("guriya3DShoeType",preset.shoeType);
+    set("guriya3DStyle","basewear");set("guriya3DPalette",preset.palette);set("guriya3DPattern",preset.pattern);set("guriya3DShoeType",preset.shoeType);
     check("guriya3DBorder",preset.border);check("guriya3DDupatta",preset.dupatta);check("guriya3DShoes",preset.shoes);check("guriya3DScarf",preset.scarf);
     check("guriya3DNecklace",preset.necklace);check("guriya3DBelt",preset.belt);check("guriya3DBangles",preset.bangles);check("guriya3DEarrings",preset.earrings);
     window.applyGuriya3DOutfit();
@@ -718,7 +718,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])corners.push(new THREE.Vector3(x,y,z).applyMatrix4(inv));
     const bounds=new THREE.Box3().setFromPoints(corners),width=bounds.max.x-bounds.min.x,height=bounds.max.y-bounds.min.y;
     if(width<=0||height<=0)throw new Error("Avatar bounds could not be detected.");
-    const requestedStyle=$("guriya3DStyle")?.value;const styleKey=["shalwar","peshwas","lehenga"].includes(requestedStyle)?requestedStyle:"shalwar";const style=styles[styleKey];
+    const styleKey="basewear";const style=styles[styleKey];
     const palette=palettes[$("guriya3DPalette")?.value]||palettes.ruby;
     if(style.asset){void loadApprovedOutfit(styleKey,style,bones,bounds,outfitGeneration);return;}
 
@@ -767,7 +767,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     if($("guriya3DEarrings")?.checked&&headBone){for(const dx of [-1,1])addRing("Guriya.Accessory.Earring"+(dx<0?"R":"L"),headBone.p.clone().add(new THREE.Vector3(dx*width*.043,-width*.02,0)),width*.009,width*.0025,0,accent,bones,/head|neck/);}
     const boneNames=bones.map(b=>b.name);
     const limbCount=[leftLeg.length,leftKnee.length,leftFoot.length,rightLeg.length,rightKnee.length,rightFoot.length,leftUpperArm.length,leftElbow.length,leftHand.length,rightUpperArm.length,rightElbow.length,rightHand.length].filter(Boolean).length;
-    if(style.basewearOnly)setStatus("Guriya tayyar hai. Ab usay apni pasand ke kapray pehnao.","success");
+    if(style.basewearOnly)setStatus("Guriya tayyar hai.","success");
     else if(limbCount<8)setStatus("Yeh suit poora fit nahi hua. Doosra suit chunein.","warning");
     else setStatus("Aap ka naya suit tayyar hai!","success");
     clothMat.needsUpdate=true;
@@ -842,7 +842,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     state.clips=gltf.animations||[];
     if(state.clips.length){state.mixer=new THREE.AnimationMixer(state.root);const sel=$("guriya3DAnimation");if(sel){sel.replaceChildren();state.clips.forEach((clip,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=clip.name||("Chaal "+(i+1));sel.append(o);});const walkIndex=state.clips.findIndex(c=>/walk/i.test(c.name));sel.value=String(Math.max(0,walkIndex));}}
     state.loaded=true;capturePose();restoreGuriyaHouseLook();createOutfit();saveGuriyaHouseLook();
-    setStatus("Guriya tayyar hai! Apne pasand ke kapray chuno.","success");
+    setStatus("Guriya tayyar hai!","success");
   }
   /* ---------- Manual pose + rig scan ---------- */
   const pose={values:{},manual:false,rest:new Map(),bones:{}};
@@ -942,9 +942,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
   window.__guriyaHouseState=state;
   const GURIYA_HOUSE_SAVE_KEY="emmo_guriya_house_look_v1";
   function restoreGuriyaHouseLook(){let saved={};try{saved=JSON.parse(localStorage.getItem(GURIYA_HOUSE_SAVE_KEY)||"{}")||{};}catch{}
-    const validStyle=["shalwar","peshwas","lehenga"].includes(saved.style);
+    const validStyle=false;
     const set=(id,v)=>{const n=$(id);if(n&&v!=null)n.value=v;},check=(id,v,d=false)=>{const n=$(id);if(n)n.checked=Boolean(v??d);};
-    set("guriya3DStyle",validStyle?saved.style:"shalwar");
+    set("guriya3DStyle","basewear");
     set("guriya3DPalette",validStyle&&palettes[saved.palette]?saved.palette:"teal");
     set("guriya3DPattern",validStyle&&["plain","floral","paisley","geometric","stripes","polka","sparkle","royal"].includes(saved.pattern)?saved.pattern:"floral");
     set("guriya3DHairStyle",["open","ponytail","bun","none"].includes(saved.hair)?saved.hair:"open");
@@ -952,7 +952,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     check("guriya3DBorder",validStyle?saved.border:false,false);check("guriya3DDupatta",validStyle?saved.dupatta:true,true);check("guriya3DShoes",validStyle?saved.shoes:true,true);check("guriya3DScarf",validStyle?saved.headscarf:false,false);
     check("guriya3DNecklace",saved.necklace,true);check("guriya3DBelt",saved.belt,false);check("guriya3DBangles",saved.bangles,true);check("guriya3DEarrings",saved.earrings,true);updateGuriyaHouseButtons();}
   function saveGuriyaHouseLook(){const get=id=>$(id);try{localStorage.setItem(GURIYA_HOUSE_SAVE_KEY,JSON.stringify({
-    style:get("guriya3DStyle")?.value||"basewear",palette:get("guriya3DPalette")?.value||"ruby",pattern:get("guriya3DPattern")?.value||"plain",
+    style:"basewear",palette:get("guriya3DPalette")?.value||"ruby",pattern:get("guriya3DPattern")?.value||"plain",
     hair:get("guriya3DHairStyle")?.value||"open",makeup:get("guriya3DMakeup")?.value||"soft",border:Boolean(get("guriya3DBorder")?.checked),
     dupatta:Boolean(get("guriya3DDupatta")?.checked),shoes:Boolean(get("guriya3DShoes")?.checked),headscarf:Boolean(get("guriya3DScarf")?.checked),accessories:Boolean(get("guriya3DNecklace")?.checked),necklace:Boolean(get("guriya3DNecklace")?.checked),belt:Boolean(get("guriya3DBelt")?.checked),bangles:Boolean(get("guriya3DBangles")?.checked),earrings:Boolean(get("guriya3DEarrings")?.checked)
   }));}catch{}updateGuriyaHouseButtons();}
@@ -973,13 +973,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       button.dataset[attribute]=value;button.innerHTML=(icon?'<span class="guriya-house-icon">'+icon+'</span>':"")+'<span>'+label+'</span>';return button;
     };
     const outfitGroup=byLabel("Kapray");
-    if(outfitGroup){
-      outfitGroup.hidden=false;const grid=document.createElement("div");grid.className="guriya-house-outfits";
-      const featuredOutfits=[["shalwar",styles.shalwar,"🌼"],["peshwas",styles.peshwas,"🌸"],["lehenga",styles.lehenga,"👑"]];
-      for(const [id,item,icon] of featuredOutfits)grid.appendChild(makeButton(item.name,"guriyaOutfit",id,icon));
-      outfitGroup.appendChild(grid);
-      const select=$("guriya3DStyle");if(select){select.replaceChildren(...featuredOutfits.map(([id,item])=>{const option=document.createElement("option");option.value=id;option.textContent=item.name;return option;}));}
-    }
+    if(outfitGroup){outfitGroup.replaceChildren();outfitGroup.hidden=true;}
+    const select=$("guriya3DStyle");
+    if(select){const basewear=document.createElement("option");basewear.value="basewear";basewear.textContent="Basewear";select.replaceChildren(basewear);select.value="basewear";select.disabled=true;}
     const makeupGroup=byLabel("Makeup");
     if(makeupGroup){
       makeupGroup.hidden=false;const grid=document.createElement("div");grid.className="guriya-house-picks";
@@ -987,24 +983,10 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
       makeupGroup.appendChild(grid);
     }
     const extrasGroup=byLabel("Mazeed cheezen");
-    if(extrasGroup){
-      extrasGroup.hidden=false;
-      const colourTitle=document.createElement("h3");colourTitle.textContent="Kapron ke rang";extrasGroup.appendChild(colourTitle);
-      const colours=document.createElement("div");colours.className="guriya-house-colours";
-      for(const [id,palette] of Object.entries(palettes)){const button=document.createElement("button");button.type="button";button.className="guriya-house-colour";button.dataset.guriyaColour=id;button.setAttribute("aria-label",id+" colour");button.style.setProperty("--guriya-colour",palette.main);button.innerHTML="<i></i>";colours.appendChild(button);}extrasGroup.appendChild(colours);
-      const patternTitle=document.createElement("h3");patternTitle.textContent="Kapron ka design";extrasGroup.appendChild(patternTitle);
-      const patterns=document.createElement("div");patterns.className="guriya-house-picks";
-      for(const [id,label] of [["plain","Simple"],["floral","Phool"],["paisley","Paisley"],["geometric","Geometric"],["stripes","Lines"],["polka","Dots"],["sparkle","Shimmer"],["royal","Royal"]])patterns.appendChild(makeButton(label,"guriyaPattern",id,"✨"));extrasGroup.appendChild(patterns);
-      const hairTitle=document.createElement("h3");hairTitle.textContent="Hair style";extrasGroup.appendChild(hairTitle);
-      const hair=document.createElement("div");hair.className="guriya-house-picks";
-      for(const [id,label] of [["open","Open Hair"],["ponytail","Ponytail"],["bun","Bun"],["none","No Hair Style"]])hair.appendChild(makeButton(label,"guriyaHair",id,"🎀"));extrasGroup.appendChild(hair);
-      const extraTitle=document.createElement("h3");extraTitle.textContent="Mazeed cheezen";extrasGroup.appendChild(extraTitle);
-      const extra=document.createElement("div");extra.className="guriya-house-extras";
-      for(const [id,label] of [["dupatta","Dupatta"],["shoes","Shoes"],["headscarf","Head Scarf"],["accessories","Jewellery"]])extra.appendChild(makeButton(label,"guriyaExtra",id,"🌸"));extrasGroup.appendChild(extra);
-    }
+    if(extrasGroup){extrasGroup.replaceChildren();extrasGroup.hidden=true;}
     updateGuriyaHouseButtons();
   }
-  window.chooseGuriyaOutfit=style=>{if(!["shalwar","peshwas","lehenga"].includes(style))return;const preset={shalwar:"lawn",peshwas:"anarkali",lehenga:"bridal"}[style];window.applyGuriya3DPreset(preset);};
+  window.chooseGuriyaOutfit=()=>false;
   window.chooseGuriyaColour=palette=>{if(!palettes[palette])return;$("guriya3DPalette").value=palette;refreshGuriyaOutfit();};
   window.chooseGuriyaPattern=pattern=>{if(!["plain","floral","paisley","geometric","stripes","polka","sparkle","royal"].includes(pattern))return;$("guriya3DPattern").value=pattern;refreshGuriyaOutfit();};
   window.chooseGuriyaHair=style=>{if(!["open","ponytail","bun","none"].includes(style))return;$("guriya3DHairStyle").value=style;refreshGuriyaOutfit();};
