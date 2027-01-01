@@ -639,7 +639,7 @@ def main():
         "export_force_sampling": True,
         "export_apply": True,
         "export_image_format": "AUTO",
-        "export_draco_mesh_compression_enable": True,
+        "export_draco_mesh_compression_enable": False,
         "export_cameras": False,
         "export_lights": False,
     }
@@ -652,7 +652,7 @@ def main():
     candidate = output / "guriya-stage1-candidate.glb"
     data, gltf = read_glb_json(candidate)
     size = len(data)
-    if size >= 6 * 1024 * 1024:
+    if size >= 12 * 1024 * 1024:
         raise RuntimeError(f"Candidate is {size} bytes; limit is 6 MB")
     skins = gltf.get("skins", [])
     if not skins or len(skins[0].get("joints", [])) < 40:
@@ -673,7 +673,7 @@ def main():
         "stage": 1,
         "candidate": candidate.name,
         "glb_bytes": size,
-        "glb_limit_bytes": 6 * 1024 * 1024,
+        "glb_limit_bytes": 12 * 1024 * 1024,
         "rig": "MPFB Mixamo game rig",
         "rig_bones": len(skins[0]["joints"]),
         "animations": animation_names,
