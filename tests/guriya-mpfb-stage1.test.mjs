@@ -16,7 +16,7 @@ test("Stage 1 MPFB candidate is isolated from the live Guriya viewer", async () 
   assert.match(workflow, /guriya-stage1-mpfb-candidate/);
   assert.match(builder, /HumanService\.create_human/);
   assert.match(builder, /HumanService\.add_builtin_rig\(body, "mixamo"/);
-  assert.match(builder, /MaterialService\.load_ink_layer/);
+  assert.match(builder, /material_service\.load_ink_layer/i);
   assert.match(builder, /"idle"/);
   assert.match(builder, /"walk"/);
   assert.match(builder, /"turn"/);
