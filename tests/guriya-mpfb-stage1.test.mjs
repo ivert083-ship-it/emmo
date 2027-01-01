@@ -21,6 +21,8 @@ test("Stage 1 MPFB candidate is isolated from the live Guriya viewer", async () 
   assert.match(builder, /"walk"/);
   assert.match(builder, /"turn"/);
   assert.match(builder, /create_original_turn_action/);
+  assert.match(builder, /before_object_ptrs/);
+  assert.match(builder, /UAL_SOURCE_CLEANUP/);
   assert.match(builder, /12 \* 1024 \* 1024/);
   assert.match(builder, /approval_status/);
   assert.match(credits, /MakeHuman system assets.*CC0/i);

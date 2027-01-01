@@ -251,7 +251,8 @@ def create_original_turn_action(bpy, armature):
 
 
 def import_and_retarget_animations(bpy, animation_path, armature, source_collection):
-    before = {action.name for action in bpy.data.actions}
+    before_actions = {action.name for action in bpy.data.actions}
+    before_object_ptrs = {obj.as_pointer() for obj in bpy.data.objects}
     target_layer = next(
         child for child in bpy.context.view_layer.layer_collection.children
         if child.collection == source_collection
@@ -260,17 +261,19 @@ def import_and_retarget_animations(bpy, animation_path, armature, source_collect
     bpy.ops.object.select_all(action="DESELECT")
     bpy.ops.import_scene.gltf(filepath=str(animation_path), import_pack_images=True)
 
-    source_rigs = [obj for obj in source_collection.objects if obj.type == "ARMATURE"]
-    if not source_rigs:
-        source_rigs = [
-            obj for obj in bpy.context.scene.objects
-            if obj.type == "ARMATURE" and obj != armature
-        ]
+    # The glTF importer can link its mannequin to the scene collection rather
+    # than the requested collection. Track all newly-created objects so every
+    # animation-source mesh and armature is removed before rendering/export.
+    imported_objects = [
+        obj for obj in bpy.data.objects
+        if obj.as_pointer() not in before_object_ptrs
+    ]
+    source_rigs = [obj for obj in imported_objects if obj.type == "ARMATURE"]
     if not source_rigs:
         raise RuntimeError("Quaternius GLB did not import an armature")
     source_bones = {bone.name for bone in source_rigs[0].data.bones}
     target_names = {bone.name for bone in armature.data.bones}
-    imported_actions = [action for action in bpy.data.actions if action.name not in before]
+    imported_actions = [action for action in bpy.data.actions if action.name not in before_actions]
     if not imported_actions:
         raise RuntimeError("Quaternius GLB did not import any animation actions")
     print("UAL_SOURCE_BONES=" + json.dumps(sorted(source_bones)))
@@ -344,8 +347,15 @@ def import_and_retarget_animations(bpy, animation_path, armature, source_collect
         strip.extrapolation = "NOTHING"
         strip.mute = False
 
-    for obj in list(source_collection.objects):
+    removed_objects = 0
+    for obj in imported_objects:
         bpy.data.objects.remove(obj, do_unlink=True)
+        removed_objects += 1
+    # Retargeted actions are independent copies; imported source actions are
+    # no longer needed once the source armature/mesh have been removed.
+    for source_action in imported_actions:
+        bpy.data.actions.remove(source_action)
+    print(f"UAL_SOURCE_CLEANUP removed_objects={removed_objects} removed_actions={len(imported_actions)}")
     return result, sorted(source_bones), turn_source
 
 
@@ -387,7 +397,7 @@ def render_views(bpy, avatar_collection, armature, actions, output):
     world = bpy.data.worlds.new("Guriya_Stage1_Soft_World")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.84, 0.78, 0.84, 1)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.75
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.42
     scene.world = world
 
     bpy.context.view_layer.update()
@@ -417,9 +427,9 @@ def render_views(bpy, avatar_collection, armature, actions, output):
     floor_mat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.92
     floor.data.materials.append(floor_mat)
 
-    add_area_light(bpy, stage, "Key_Light", target + Vector((-2.7, -3.4, height * 1.4)), target, 1000, height, (1.0, 0.88, 0.82))
-    add_area_light(bpy, stage, "Fill_Light", target + Vector((2.5, -2.0, height * 0.75)), target, 620, height * 1.1, (0.82, 0.88, 1.0))
-    add_area_light(bpy, stage, "Rim_Light", target + Vector((0.4, 2.2, height * 1.25)), target, 780, height * 0.95, (1.0, 0.9, 0.98))
+    add_area_light(bpy, stage, "Key_Light", target + Vector((-2.7, -3.4, height * 1.4)), target, 480, height, (1.0, 0.88, 0.82))
+    add_area_light(bpy, stage, "Fill_Light", target + Vector((2.5, -2.0, height * 0.75)), target, 160, height * 1.1, (0.82, 0.88, 1.0))
+    add_area_light(bpy, stage, "Rim_Light", target + Vector((0.4, 2.2, height * 1.25)), target, 220, height * 0.95, (1.0, 0.9, 0.98))
 
     camera_data = bpy.data.cameras.new("Guriya_Stage1_Camera")
     camera = bpy.data.objects.new("Guriya_Stage1_Camera", camera_data)
