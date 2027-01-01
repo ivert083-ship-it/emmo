@@ -26,7 +26,7 @@ test("Stage 1 MPFB candidate is isolated from the live Guriya viewer", async () 
   assert.match(credits, /MakeHuman system assets.*CC0/i);
   assert.match(credits, /Universal Animation Library 1, Standard \(UAL1\).*CC0/i);
   assert.match(credits, /Original EMMO-authored 180-degree root rotation/i);
-  assert.match(credits, /GPL.*runner only/i);
+  assert.match(credits, /GPL-3\.0-or-later/i);
 });
 
 test("the previous safe Guriya app remains the active app while a new candidate is reviewed", async () => {
