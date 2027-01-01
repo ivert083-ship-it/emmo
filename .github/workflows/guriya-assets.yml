@@ -67,8 +67,8 @@ jobs:
         run: |
           curl --fail --location --retry 3 --max-time 300 \
             'https://github.com/WaviestSun/atelier-packs/releases/download/characters-1/Universal-Animation-Library-Standard.zip' \
-            --output /tmp/quaternius-ual2-standard.zip
-          echo 'cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724  /tmp/quaternius-ual2-standard.zip' | sha256sum --check
+            --output /tmp/quaternius-ual1-standard.zip
+          echo 'cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724  /tmp/quaternius-ual1-standard.zip' | sha256sum --check
 
       - name: Build MPFB doll, retarget real animations and apply five face makeup layers
         run: |
@@ -76,7 +76,7 @@ jobs:
           python tools/blender/make_doll.py \
             --mpfb-src /tmp/mpfb-src \
             --asset-pack /tmp/makehuman-system-assets.zip \
-            --animation-zip /tmp/quaternius-ual2-standard.zip \
+            --animation-zip /tmp/quaternius-ual1-standard.zip \
             --out-dir artifacts/stage1
           test -s artifacts/stage1/guriya-stage1-candidate.glb
           test -s artifacts/stage1/front.png

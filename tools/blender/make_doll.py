@@ -212,8 +212,44 @@ def find_animation_glb(extract_dir):
     return sorted(paths, key=lambda path: (("standard" not in path.stem.lower()), len(path.name)))[0]
 
 
+def create_original_turn_action(bpy, armature):
+    """Create an EMMO-authored 180-degree in-place turn on the root node.
+
+    Quaternius' free UAL1 Standard GLB contains idle and walk but no turn clip.
+    This small root rotation is original EMMO work, not a Quaternius asset.
+    """
+    action = bpy.data.actions.new("Guriya_Turn")
+    armature.animation_data_create()
+    previous_action = armature.animation_data.action
+    previous_mode = armature.rotation_mode
+    previous_rotation = armature.rotation_euler.copy()
+    armature.rotation_mode = "XYZ"
+    armature.animation_data.action = action
+    scene = bpy.context.scene
+    for frame, angle in ((1, 0.0), (10, math.pi / 2), (19, math.pi)):
+        scene.frame_set(frame)
+        armature.rotation_euler = (
+            previous_rotation.x,
+            previous_rotation.y,
+            previous_rotation.z + angle,
+        )
+        armature.keyframe_insert(
+            data_path="rotation_euler",
+            frame=frame,
+            group="Guriya_Turn_Root",
+        )
+    for curve in action.fcurves:
+        for point in curve.keyframe_points:
+            point.interpolation = "BEZIER"
+    action.use_fake_user = True
+    armature.animation_data.action = previous_action
+    armature.rotation_mode = previous_mode
+    armature.rotation_euler = previous_rotation
+    scene.frame_set(1)
+    return action
+
+
 def import_and_retarget_animations(bpy, animation_path, armature, source_collection):
-    import addon_utils
     before = {action.name for action in bpy.data.actions}
     target_layer = next(
         child for child in bpy.context.view_layer.layer_collection.children
@@ -249,12 +285,11 @@ def import_and_retarget_animations(bpy, animation_path, armature, source_collect
     selected = {
         "idle": choose(("idle", "standing")),
         "walk": choose(("walk", "walking")),
-        "turn": choose(("turn", "rotate")),
     }
     missing = [name for name, action in selected.items() if action is None]
     if missing:
         raise RuntimeError(
-            "UAL2 Standard is missing required clips: "
+            "UAL1 Standard is missing required idle/walk clips: "
             + ", ".join(missing)
             + ". Available clips: "
             + ", ".join(sorted(action.name for action in imported_actions))
@@ -272,6 +307,23 @@ def import_and_retarget_animations(bpy, animation_path, armature, source_collect
         result[key] = action
         print(f"RETARGET {key}: source={source_action.name} mapped={mapped} dropped={dropped}")
 
+    source_turn = choose(("turn", "rotate"))
+    if source_turn is not None:
+        turn_action, mapped, dropped = remap_action(source_turn, target_names)
+        if mapped < 12:
+            raise RuntimeError(
+                f"Quaternius turn {source_turn.name} mapped only {mapped} channels; "
+                "this retarget is not safe."
+            )
+        turn_action.name = "Guriya_Turn"
+        result["turn"] = turn_action
+        turn_source = "Quaternius UAL1 Standard (CC0)"
+        print(f"RETARGET turn: source={source_turn.name} mapped={mapped} dropped={dropped}")
+    else:
+        result["turn"] = create_original_turn_action(bpy, armature)
+        turn_source = "Original EMMO root rotation"
+        print("TURN_SOURCE=Original EMMO root rotation; UAL1 Standard free GLB has no turn clip")
+
     armature.animation_data_create()
     armature.animation_data.action = None
     armature.animation_data.use_nla = True
@@ -285,7 +337,7 @@ def import_and_retarget_animations(bpy, animation_path, armature, source_collect
 
     for obj in list(source_collection.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
-    return result, sorted(source_bones)
+    return result, sorted(source_bones), turn_source
 
 
 def add_area_light(bpy, collection, name, location, target, power, size, colour):
@@ -549,7 +601,7 @@ def main():
 
     source_collection = bpy.data.collections.new("UAL_Animation_Source")
     scene.collection.children.link(source_collection)
-    actions, source_bones = import_and_retarget_animations(
+    actions, source_bones, turn_source = import_and_retarget_animations(
         bpy, animation_path, armature, source_collection
     )
 
@@ -611,7 +663,7 @@ def main():
         "rig": "MPFB Mixamo game rig",
         "rig_bones": len(skins[0]["joints"]),
         "animations": animation_names,
-        "animation_source": "Quaternius Universal Animation Library 2 Standard (CC0)",
+        "animation_sources": {"idle": "Quaternius UAL1 Standard (CC0)", "walk": "Quaternius UAL1 Standard (CC0)", "turn": turn_source},
         "source_bones": source_bones,
         "makehuman_assets": fitted_assets,
         "makeup_layers": makeup_layers,
