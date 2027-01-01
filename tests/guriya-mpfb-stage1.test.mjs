@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = path => readFile(new URL(path, import.meta.url), "utf8");
+
+test("Stage 1 MPFB candidate is isolated from the live Guriya viewer", async () => {
+  const [workflow, builder, credits] = await Promise.all([
+    read("../.github/workflows/guriya-assets.yml"),
+    read("../tools/blender/make_doll.py"),
+    read("../CREDITS.md")
+  ]);
+  assert.match(workflow, /branches:\s*\[testing\]/);
+  assert.match(workflow, /bpy==4\.2\.23/);
+  assert.match(workflow, /Universal-Animation-Library-2-Standard\.zip/);
+  assert.match(workflow, /guriya-stage1-mpfb-candidate/);
+  assert.match(builder, /HumanService\.create_human/);
+  assert.match(builder, /HumanService\.add_builtin_rig\(body, "mixamo"/);
+  assert.match(builder, /MaterialService\.load_ink_layer/);
+  assert.match(builder, /"idle"/);
+  assert.match(builder, /"walk"/);
+  assert.match(builder, /"turn"/);
+  assert.match(builder, /6 \* 1024 \* 1024/);
+  assert.match(builder, /approval_status/);
+  assert.match(credits, /MakeHuman system assets.*CC0/i);
+  assert.match(credits, /Quaternius Universal Animation Library 2 Standard.*CC0/i);
+  assert.match(credits, /GPL.*runner only/i);
+});
+
+test("the previous safe Guriya app remains the active app while a new candidate is reviewed", async () => {
+  const loader = await read("../public/assets/guriya-house-loader.js");
+  const html = await read("../public/index.html");
+  assert.match(loader, /guriya-3d-wardrobe\.bundle\.js/);
+  assert.doesNotMatch(html, /guriya-stage1-candidate/);
+});

@@ -1,0 +1,96 @@
+name: Guriya Stage 1 MPFB doll and makeup
+
+on:
+  push:
+    branches: [testing]
+    paths:
+      - 'tools/blender/make_doll.py'
+      - 'tests/guriya-mpfb-stage1.test.mjs'
+      - '.github/workflows/guriya-assets.yml'
+      - 'CREDITS.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guriya-stage1-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-stage1-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out testing
+        uses: actions/checkout@v4
+
+      - name: Set up Python for Blender 4.2
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install Blender Python module and image tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir bpy==4.2.23 Pillow==11.2.1
+          python - <<'PY'
+          import bpy
+          print("Blender Python:", bpy.app.version_string)
+          assert bpy.app.version >= (4, 2, 0)
+          import addon_utils
+          names = {module.__name__ for module in addon_utils.modules(refresh=True)}
+          print("glTF extension candidates:", [name for name in names if "gltf" in name.lower()])
+          PY
+
+      - name: Download pinned MPFB build tool (GPL; runner only)
+        run: |
+          curl --fail --location --retry 3 --max-time 180 \
+            'https://codeload.github.com/makehumancommunity/mpfb2/tar.gz/113dd36d0fc07068651ce4a9b12e9afd437e0f8e' \
+            --output /tmp/mpfb-src.tar.gz
+          mkdir -p /tmp/mpfb-src
+          tar -xzf /tmp/mpfb-src.tar.gz --strip-components=1 -C /tmp/mpfb-src
+          test -f /tmp/mpfb-src/src/mpfb/__init__.py
+
+      - name: Download CC0 MakeHuman system assets
+        run: |
+          curl --fail --location --retry 3 --max-time 900 \
+            'https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip' \
+            --output /tmp/makehuman-system-assets.zip \
+          || curl --fail --location --retry 3 --max-time 900 \
+            'https://files1.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip' \
+            --output /tmp/makehuman-system-assets.zip
+          sha256sum /tmp/makehuman-system-assets.zip | tee /tmp/makehuman-system-assets.sha256
+          test -s /tmp/makehuman-system-assets.zip
+
+      - name: Download CC0 Quaternius Universal Animation Library 2 Standard
+        run: |
+          curl --fail --location --retry 3 --max-time 300 \
+            'https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/Universal-Animation-Library-2-Standard.zip' \
+            --output /tmp/quaternius-ual2-standard.zip
+          echo '4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68  /tmp/quaternius-ual2-standard.zip' | sha256sum --check
+
+      - name: Build MPFB doll, retarget real animations and apply five face makeup layers
+        run: |
+          mkdir -p artifacts/stage1
+          python tools/blender/make_doll.py \
+            --mpfb-src /tmp/mpfb-src \
+            --asset-pack /tmp/makehuman-system-assets.zip \
+            --animation-zip /tmp/quaternius-ual2-standard.zip \
+            --out-dir artifacts/stage1
+          test -s artifacts/stage1/guriya-stage1-candidate.glb
+          test -s artifacts/stage1/front.png
+          test -s artifacts/stage1/side.png
+          test -s artifacts/stage1/face-closeup.png
+          test -s artifacts/stage1/walking.png
+          test -s artifacts/stage1/stage1-report.json
+
+      - name: Upload Stage 1 candidate and visual proof
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guriya-stage1-mpfb-candidate
+          path: artifacts/stage1/
+          if-no-files-found: error
+          retention-days: 14
