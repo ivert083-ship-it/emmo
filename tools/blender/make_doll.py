@@ -696,3 +696,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # The bundled bpy module can segfault during CPython interpreter teardown
+    # after all GLB/PNG outputs have been written. Flush logs and exit directly
+    # so GitHub Actions records the successful artifact build as exit code 0.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
